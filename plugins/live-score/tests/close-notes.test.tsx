@@ -160,3 +160,14 @@ test('in Condensed, a lower voice stands clear of both heads of a second above i
 
   expect(['C5', 'D5', 'C#5'].map(headX)).toEqual([0, 9, 18]);
 });
+
+test("a note's length line passes behind the chord's stem", () => {
+  drawStaff([chord(['C4', 'D4'])]);
+
+  const stem = document.querySelector('.live-score-stem') ?? document.body;
+  const lines = [...document.querySelectorAll('.live-score-tail')];
+  expect(lines).toHaveLength(2);
+  for (const line of lines) {
+    expect(line.compareDocumentPosition(stem)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+});

@@ -69,8 +69,8 @@ export function WrittenStaff(props: WrittenStaffProps) {
       <StaffFrame clef={clef} range={range} barLines={barLines} width={width} labels={labels} />
       <StaffSignatures plan={plan} barLines={barLines} props={signatures} />
       <WrittenMarks plan={plan} />
-      <WrittenStems plan={plan} />
       <WrittenHeads plan={plan} labels={labels} />
+      <WrittenStems plan={plan} />
       <InstrumentMarks marks={instrumentMarks} plan={plan} />
       <LineSoundNames plan={plan} />
     </svg>

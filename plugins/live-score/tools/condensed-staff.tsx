@@ -50,8 +50,8 @@ function VoiceLayer(props: LayerProps) {
   return (
     <g transform={props.shift > 0 ? `translate(${String(props.shift)} 0)` : undefined}>
       <WrittenMarks plan={plan} />
-      <WrittenStems plan={plan} />
       <LayerHeads plan={plan} props={props} />
+      <WrittenStems plan={plan} />
     </g>
   );
 }
