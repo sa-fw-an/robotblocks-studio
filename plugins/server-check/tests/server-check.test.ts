@@ -103,33 +103,23 @@ test('an answer that is not a health answer counts as no answer', async () => {
   expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'noAnswer' });
 });
 
-test('watchFeature shows each change of the connection, and asks the server nothing', async () => {
+test('watchFeature shows each change of the connection until stopped, and asks the server nothing', async () => {
   const fetchFake = serverAnswers({});
   const connection = makeConnection({ kind: 'connecting' });
   const check = await startServerCheck('http://localhost:8787', connection);
   const shown: unknown[] = [];
-  check.watchFeature('ai', (found) => shown.push(found));
+  const stop = check.watchFeature('ai', (found) => shown.push(found));
 
   connection.change({ kind: 'connected', features: ['ai'] });
   connection.change({ kind: 'lost', features: [] });
+  stop();
+  connection.change({ kind: 'connected', features: ['ai'] });
 
   expect(shown).toEqual([
     { isOn: true, address: 'http://localhost:8787' },
     { isOn: false, reason: 'noAnswer' },
   ]);
   expect(fetchFake).not.toHaveBeenCalled();
-});
-
-test('watchFeature stops showing once stopped', async () => {
-  const connection = makeConnection({ kind: 'connecting' });
-  const check = await startServerCheck('http://localhost:8787', connection);
-  const shown: unknown[] = [];
-  const stop = check.watchFeature('ai', (found) => shown.push(found));
-
-  stop();
-  connection.change({ kind: 'connected', features: ['ai'] });
-
-  expect(shown).toEqual([]);
 });
 
 test('whyOff gives the words for the reason, from this plugin', async () => {
@@ -163,25 +153,17 @@ test("call gives the server's error code when the server says no", async () => {
   });
 });
 
-test('call gives no-answer when the server does not answer', async () => {
-  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
-  const check = await startServerCheck('http://localhost:8787');
+test('call gives no-answer when the server does not answer, or no address is set', async () => {
+  const fetchFake = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+  vi.stubGlobal('fetch', fetchFake);
+  const noAnswer = { isOk: false, error: 'no-answer' };
 
-  expect(await check.call('/ai/debug', { waitMs: 1000 })).toEqual({
-    isOk: false,
-    error: 'no-answer',
-  });
-});
-
-test('call gives no-answer when no server address is set', async () => {
-  const fetchFake = serverAnswers({});
-  const check = await startServerCheck(null);
-
-  expect(await check.call('/ai/debug', { waitMs: 1000 })).toEqual({
-    isOk: false,
-    error: 'no-answer',
-  });
+  const unset = await startServerCheck(null);
+  expect(await unset.call('/ai/debug', { waitMs: 1000 })).toEqual(noAnswer);
   expect(fetchFake).not.toHaveBeenCalled();
+
+  const silent = await startServerCheck('http://localhost:8787');
+  expect(await silent.call('/ai/debug', { waitMs: 1000 })).toEqual(noAnswer);
 });
 
 test('call ends with no-answer, and closes its connection, when its stop signal aborts', async () => {
