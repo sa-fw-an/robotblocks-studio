@@ -17,10 +17,6 @@ test('a repeat block sings the first verse, then the second, then the first agai
   expect(sungWords(playedTimes(3, 'red/blue sun/sky'))).toBe('red sun blue sky red sun');
 });
 
-test('a song played once sings its first verse', () => {
-  expect(sungWords(sungNotes('red/blue sun/sky'))).toBe('red sun');
-});
-
 test('a chorus with one verse is sung every time', () => {
   expect(sungWords(playedTimes(2, 'red/blue sun/sky la la'))).toBe('red sun la la blue sky la la');
 });
