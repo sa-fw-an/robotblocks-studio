@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Dropdown, ToolChoices } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { ModeInSteps } from '../music/services';
+import type { ModeInSteps, MusicWordsService } from '../music/services';
 import { invertSteps, rotateSteps, stepsOfOffsets } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 import { findOwnMode } from './own-modes';
@@ -44,17 +44,15 @@ function ModePicker({ api, modes, modeName, mode }: SideProps): ReactNode {
   };
   const quick = QUICK_MODES.filter((name) => modes.some((mode) => mode.name === name));
   const loadLabel = api.text.find('loadMode');
+  const words = api.services.get<MusicWordsService>('music.words');
   // A wheel set by hand matches no mode: it shows as Custom, which loads nothing.
-  const modeOptions = modes.map(({ name }) => ({
-    value: name,
-    label: api.text.find(`modes.${name}`),
-  }));
+  const modeOptions = modes.map(({ name }) => ({ value: name, label: words.modeWords(name) }));
   return (
     <section className="rbs-tool-section">
       <h3 className="rbs-tool-heading">{api.text.find('mode')}</h3>
       <ToolChoices
         label={api.text.find('mode')}
-        choices={quick.map((name) => ({ value: name, label: api.text.find(`modes.${name}`) }))}
+        choices={quick.map((name) => ({ value: name, label: words.modeWords(name) }))}
         chosen={modeName ?? ''}
         onChoose={load}
       />

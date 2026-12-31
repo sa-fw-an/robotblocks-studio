@@ -237,10 +237,12 @@ export type MusicKeyService = {
   spellingNow: () => string;
 };
 
-/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names. */
+/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names, and names modes. */
 export type MusicWordsService = {
   /** The words for a pitch spelled as a pitch slot saves it, like `{ name: 'Bb', octave: 4 }`, in the pitch-names setting: `B♭ 4`, `ti♭ 4` or `ni♭ 4`. */
   pitchWords(pitch: { name: string; octave: number }): string;
+  /** The words for a mode by music's name, like `harmonic minor` for `harmonic-minor`, as `set-key` shows it. */
+  modeWords(mode: string): string;
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */

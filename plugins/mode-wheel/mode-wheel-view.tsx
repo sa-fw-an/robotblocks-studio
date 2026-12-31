@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction, ToolPlayer, ToolProps } from '@rbs/plugin-api';
-import type { MusicModesService } from '../music/services';
+import type { MusicModesService, MusicWordsService } from '../music/services';
 import { gapsOf } from './mode-files';
 import { clearSteps, findModeName, toggleStep } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
@@ -103,7 +103,8 @@ function useModeWheel({ api, toolWindow }: ToolProps) {
   const modes = modesOf(api, mode.mode);
   const modeName = findModeName(mode.steps, modes);
   const ownName = findOwnMode(mode.ownModes, mode.mode)?.name ?? api.text.find('custom');
-  const modeWords = modeName === undefined ? ownName : api.text.find(`modes.${modeName}`);
+  const words = api.services.get<MusicWordsService>('music.words');
+  const modeWords = modeName === undefined ? ownName : words.modeWords(modeName);
   const share = useModeShare({
     api,
     name: modeName ?? name,

@@ -75,8 +75,9 @@ inside it are the same.
 
 - `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the `music.modes` service for the named modes in any
-  number of steps or tuning, its equal temperaments and the note names of each tuning, and the
-  `music.tuning` service for its temperaments, their ratios and the hertz of C4 in each.
+  number of steps or tuning, its equal temperaments and the note names of each tuning, the
+  `music.tuning` service for its temperaments, their ratios and the hertz of C4 in each, and the
+  `music.words` service for the modes' names, the same as on `set-key`.
 - `sound`: plays the previews.
 
 ## Services it gives

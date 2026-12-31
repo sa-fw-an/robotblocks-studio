@@ -116,6 +116,7 @@ function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
       makeServicePlugin('music', {
         'music.modes': MODES_SERVICE_STAND_IN,
         'music.tuning': TUNING_SERVICE_STAND_IN,
+        'music.words': { modeWords: (mode: string) => mode.replaceAll('-', ' ') },
       }),
       makeServicePlugin('sound', { sound }),
     ],
