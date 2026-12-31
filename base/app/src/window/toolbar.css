@@ -211,9 +211,22 @@
   display: none;
 }
 
-.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-button-words,
-.rbs-toolbar[data-words] .rbs-play .rbs-button-words {
+.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-button-words {
   display: inline;
+}
+
+/* Play and Stop lie on each other, so the button is as wide as the longer word and never changes size. */
+.rbs-toolbar[data-words] .rbs-play .rbs-button-words {
+  display: inline-grid;
+}
+
+.rbs-play .rbs-button-words > span {
+  grid-area: 1 / 1;
+}
+
+.rbs-play .rbs-button-words > [hidden] {
+  display: inline;
+  visibility: hidden;
 }
 
 .rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-icon-button,
@@ -348,7 +361,7 @@
   transform-origin: var(--rbs-tip-end-origin);
 }
 
-/* The run controls are one row: Play in the accent colour, Stop and Pause on a soft fill, then Step and the
+/* The run controls are one row: Play or Stop in the accent colour, Pause on a soft fill, then Step and the
    speed, which are plain and muted. The welcome tour shows the very same buttons. */
 .rbs-run {
   display: flex;

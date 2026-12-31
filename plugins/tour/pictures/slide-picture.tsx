@@ -8,6 +8,7 @@ import { HomePicture, OneHomeTile, PickerCards } from './start-pictures';
 import {
   HelpMenuPicture,
   ProjectMenuPicture,
+  PlayAndStopPicture,
   RunButtonsPicture,
   ToolbarPicture,
 } from './toolbar-pictures';
@@ -31,7 +32,7 @@ const PICTURES = {
   blockMenu: ({ find }: PictureParts) => <BlockMenu find={find} />,
   delete: ({ find }: PictureParts) => <BlockMenu find={find} lit="delete" />,
   workspace: ({ find }: PictureParts) => <WorkspacePicture find={find} />,
-  play: ({ find }: PictureParts) => <RunButtonsPicture find={find} lit={['play', 'stop']} />,
+  play: PlayAndStopPicture,
   step: ({ find }: PictureParts) => <RunButtonsPicture find={find} lit={['step', 'slow']} />,
   stage: (parts: PictureParts) => <StageAndTray {...parts} />,
   stageButtons: (parts: PictureParts) => <StageButtons {...parts} />,

@@ -150,7 +150,7 @@ for (const phone of PHONES) {
       await page.getByRole('button', { name: 'Play', exact: true }).tap();
       await expect(bottomBar(page).getByRole('tab', { selected: true })).toHaveText('Stage');
       await expect(page.getByRole('region', { name: 'Stage' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Run controls' })).toBeVisible();
       expect(await sidewaysOverflow(page)).toBe(0);
     });
 

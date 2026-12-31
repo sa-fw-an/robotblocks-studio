@@ -31,10 +31,15 @@
   align-self: stretch;
 }
 
+/* Two rows of run buttons, one under the other. */
+.tour-play-and-stop {
+  display: grid;
+  gap: 0.75rem;
+}
+
 /* The part a slide is about has the accent ring round it. */
 .tour-lit > button,
 .tour-run[data-lit~='play'] .rbs-play,
-.tour-run[data-lit~='stop'] button:has(> .rbs-icon-stop),
 .tour-run[data-lit~='step'] button:has(> .rbs-icon-step),
 .tour-run[data-lit~='slow'] .rbs-speed {
   outline: 2px solid var(--ui-accent);

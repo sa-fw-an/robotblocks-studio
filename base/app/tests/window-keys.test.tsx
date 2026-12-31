@@ -83,14 +83,14 @@ test('while a program that reads keys runs, Space goes to the program and Esc st
   expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play', 'stop']);
 });
 
-test('while a program that reads keys runs, Space on the Play button does not play again', async () => {
+test('while a program that reads keys runs, Space on the Stop button does not stop it', async () => {
   const { calls } = await showKeyGame();
   await act(async () => {
     fireEvent.keyDown(document.body, { key: ' ' });
     await messagesDelivered();
   });
 
-  const wasNotPrevented = fireEvent.keyDown(screen.getByRole('button', { name: 'Play' }), {
+  const wasNotPrevented = fireEvent.keyDown(screen.getByRole('button', { name: 'Stop' }), {
     key: ' ',
   });
 

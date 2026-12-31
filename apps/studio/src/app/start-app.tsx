@@ -76,9 +76,6 @@ function connectRunSource(base: Base, pluginSet: PluginSet) {
   // A tool's api.tools.play presses this same Play, so it prepares and starts the run the same way.
   base.setRunner({
     ...run,
-    stop: () => {
-      engine.stop();
-    },
     resume: () => {
       engine.resume();
     },

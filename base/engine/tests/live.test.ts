@@ -201,15 +201,27 @@ test('Step runs one block at a time, in the same order as a normal run', async (
   expect(saidWords(messages)).toEqual(['a1', 'a2']);
 });
 
-test('Pressing Step while stopped starts a run in Step mode, paused before the first block', async () => {
+test('Step while stopped starts a run, does its first block and waits there', async () => {
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
   await engine.step(1);
   clock.advance(1);
   expect(engine.status()).toBe('paused');
-  expect(saidWords(messages)).toEqual([]);
-
-  await engine.step(1);
   expect(saidWords(messages)).toEqual(['a1']);
+});
+
+test('a Step that was cancelled while it got ready leaves the next Play alone', async () => {
+  let finishPreparing = () => {};
+  const preparing = new Promise<void>((resolve) => (finishPreparing = resolve));
+  const loading = { name: 'slow', contents: { run: { prepare: () => preparing } } };
+  const { engine, messages } = makeLiveEngine(makeRunParts(twoStacks, [loading]));
+  const stepping = engine.step(1);
+  engine.stop();
+  const playing = engine.play(1);
+  finishPreparing();
+  await Promise.all([stepping, playing]);
+
+  expect(engine.status()).toBe('running');
+  expect(saidWords(messages)).toEqual([]);
 });
 
 test('Step ends when a thread comes back without running a block, so an empty loop cannot freeze it', async () => {

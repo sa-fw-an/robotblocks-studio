@@ -180,8 +180,8 @@ test('step mode moves every turtle one block at a time, in the fixed order', asy
     movesPerPress.push(spriteIds(stepped.stage).length - movesBefore);
   }
 
-  // The first press starts the run, which puts both turtles at home before any block runs.
-  expect(movesPerPress[0]).toBe(2);
+  // The first press starts the run, which puts both turtles at home, and does the first block.
+  expect(movesPerPress[0]).toBe(3);
   expect(movesPerPress.slice(1).every((moves) => moves <= 1)).toBe(true);
   expect(spriteIds(stepped.stage)).toEqual(spriteIds(normal.stage));
   expect(spriteIds(stepped.stage)).toEqual([

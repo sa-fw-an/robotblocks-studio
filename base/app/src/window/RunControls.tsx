@@ -5,6 +5,7 @@ import type { RunButtonWords, RunState } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { fillWords } from './language-files';
+import { canStop } from './run-source';
 import type { RunEngine, RunSource } from './run-source';
 import type { SharedPlay } from './use-play';
 import { useProject } from './use-project';
@@ -102,10 +103,10 @@ function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
   };
 }
 
-/** Play, Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space. */
+/** Play or Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space. */
 export function RunControls(props: RunControlsProps): ReactNode {
   const { run, engine, slowSeconds, play, findText } = props;
-  const { status } = useSyncExternalStore(run.subscribe, run.read);
+  const view = useSyncExternalStore(run.subscribe, run.read);
   const { isSlow, setIsSlow } = play;
   const needsStartHint = useStartHint(props);
   const tray = useRef<HTMLDivElement>(null);
@@ -119,24 +120,23 @@ export function RunControls(props: RunControlsProps): ReactNode {
       id="run-controls"
       data-rbs-target="run.controls"
       className="rbs-run"
-      data-state={status}
+      data-state={view.status}
       role="group"
       aria-label={findText('window.runControls')}
       tabIndex={-1}
     >
       <RunButtons
         words={runWords(findText, isSlow)}
+        canStop={canStop(view)}
         isSlow={isSlow}
         onPlay={() => void play.pressPlay()}
-        onStop={() => {
-          engine.stop();
-        }}
+        onStop={run.stop}
         onStep={() => void run.step()}
         onSlowChange={setIsSlow}
-        pauseButton={<PauseButton status={status} engine={engine} findText={findText} />}
+        pauseButton={<PauseButton status={view.status} engine={engine} findText={findText} />}
       />
       <RunSign run={run} findText={findText} />
-      {needsStartHint && status === 'stopped' && (
+      {needsStartHint && view.status === 'stopped' && (
         <StartHint
           {...props}
           focusPlay={() => tray.current?.querySelector<HTMLElement>('.rbs-play')?.focus()}

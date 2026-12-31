@@ -224,6 +224,21 @@ test('a dialog box blocks everything behind it but Stop, until it closes', () =>
   expect(isBlocked(PLAY)).toBe(false);
 });
 
+test('Stop is blocked too once it is Play again behind the dialog box', async () => {
+  showDialogOver(
+    <button type="button" data-works-behind-dialog>
+      {STOP}
+    </button>,
+  );
+  const button = screen.getByText(STOP);
+
+  button.removeAttribute('data-works-behind-dialog');
+
+  await waitFor(() => {
+    expect(button.closest('[inert]')).not.toBeNull();
+  });
+});
+
 test.each(['on nothing', 'on Stop'])('Escape answers a dialog box with the focus %s', (place) => {
   const { pressed } = showDialogOver(
     <button type="button" data-works-behind-dialog>
