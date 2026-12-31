@@ -85,6 +85,7 @@ function GridRows(props: DrawnGridProps): ReactNode {
             type="button"
             dir="auto"
             className={`phrase-maker-row is-${row.kind}`}
+            title={label}
             aria-pressed={isPicked(props.selection, 'row', rowIndex)}
             onClick={() => {
               props.onSelect({ kind: 'row', index: rowIndex });

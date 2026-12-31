@@ -81,6 +81,7 @@ export function RulerRow(props: RulerRowProps): ReactNode {
         type="button"
         dir="auto"
         className="rhythm-maker-play"
+        title={props.name}
         aria-pressed={isPlaying}
         onClick={props.onPlay}
       >
