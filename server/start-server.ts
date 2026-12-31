@@ -86,7 +86,7 @@ async function answerRoute(request: Request, response: Response, handler: Handle
 }
 
 function sendReply(request: IncomingMessage, response: ServerResponse, reply: Reply): void {
-  writeJson(response, reply, {});
+  writeJson(response, reply);
   // The rest of a refused body is never read: hang up once the answer is sent.
   if (BODY_REPLIES.includes(reply)) {
     response.on('finish', () => {
