@@ -73,3 +73,15 @@ test('quick notes float at most three ♪ over one turtle at once', async () => 
   );
   expect(marks).toEqual([1, 1.1, 1.2, 2]);
 });
+
+test('stopping the plugin stops it hearing notes', async () => {
+  const world = await startTurtle();
+  const [thread] = threadsOnStage(world.stage, ['s1']);
+  if (thread === undefined) throw new Error('No thread');
+  const bookingsBefore = world.stage.bookings.length;
+
+  world.kernel.stopPlugins();
+  world.playNote(thread.ctx, 1);
+
+  expect(world.stage.bookings).toHaveLength(bookingsBefore);
+});
