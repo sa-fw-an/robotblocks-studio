@@ -31,6 +31,17 @@ export async function askForMicrophone(audio: true | MediaTrackConstraints): Pro
   }
 }
 
+/** Starts an audio context that hears the stream. Throws when the browser refuses the microphone's sample rate. */
+export function hearStream(stream: MediaStream) {
+  const context = new AudioContext();
+  try {
+    return { context, source: context.createMediaStreamSource(stream) };
+  } catch (error) {
+    void context.close();
+    throw error;
+  }
+}
+
 /** Lets go of a microphone stream: the browser's recording light goes out. */
 export function letGo(stream: MediaStream | undefined): void {
   if (stream === undefined) return;

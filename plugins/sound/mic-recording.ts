@@ -60,8 +60,15 @@ async function askAndRecord(devices: RecordingDevices, state: RecordingState): P
     letGo(stream);
     return false;
   }
+  try {
+    state.recorder = devices.startRecorder(stream);
+  } catch {
+    // Some browsers can't record a microphone they do give: the same answer as none.
+    state.isWanted = false;
+    letGo(stream);
+    return false;
+  }
   state.stream = stream;
-  state.recorder = devices.startRecorder(stream);
   return true;
 }
 

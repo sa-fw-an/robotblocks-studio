@@ -279,7 +279,7 @@ export type SoundMicService = {
   read(): MicReading;
   /** Lets go of the microphone, once every part that opened it has closed it. Turning the plugin off lets go at once. */
   close(): void;
-  /** Starts recording a clip, after a click. Resolves to false if the user says no or there is no microphone. */
+  /** Starts recording a clip, after a click. Resolves to false if the user says no, there is no microphone, or the browser can't record it. */
   startRecording(): Promise<boolean>;
   /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
   stopRecording(): Promise<RecordedClip | undefined>;

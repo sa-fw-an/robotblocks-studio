@@ -1,4 +1,4 @@
-import { askForMicrophone, letGo } from './microphone';
+import { askForMicrophone, hearStream, letGo } from './microphone';
 import type { SoundSingingService, VoiceListener, VoiceProblem } from './services';
 import { makeMomentReader } from './voice-moments';
 
@@ -29,8 +29,7 @@ export const browserVoiceDevices: VoiceDevices = {
   askForStream: () =>
     askForMicrophone({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }),
   listen(stream) {
-    const context = new AudioContext();
-    const source = context.createMediaStreamSource(stream);
+    const { context, source } = hearStream(stream);
     const lowCut = new BiquadFilterNode(context, { type: 'highpass', frequency: LOWEST_HZ });
     const highCut = new BiquadFilterNode(context, { type: 'lowpass', frequency: HIGHEST_HZ });
     const analyser = new AnalyserNode(context, { fftSize: SAMPLE_COUNT });
