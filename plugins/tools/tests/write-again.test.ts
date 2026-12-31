@@ -7,7 +7,7 @@ import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugi
 import contents from '../main';
 import info from '../plugin';
 import type { ToolsService } from '../services';
-import { stillMade } from '../write-again';
+import { stillMade, writeAgainStep } from '../write-again';
 
 function projectOf(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
   return {
@@ -46,12 +46,14 @@ test('blocksToUpdate gives the program’s only block with the name, not one tha
     trigger: 'tool',
     tool: 'dial',
   });
+  const start = defineBlock({ name: 'start', palette: 'flow', shape: 'start', trigger: 'play' });
   const kernel = await startWithBase(
     [
+      makePlugin('logic', { contents: { blocks: [start] } }),
       { info, load: () => Promise.resolve(contents) },
       makePlugin('dial', { needs: ['tools'], contents: { blocks: [opener] } }),
     ],
-    ['tools', 'dial'],
+    ['logic', 'tools', 'dial'],
     makeBaseStandIns(),
   );
   const project = projectOf(
@@ -65,4 +67,19 @@ test('blocksToUpdate gives the program’s only block with the name, not one tha
   expect(tools.blocksToUpdate(project, ['r1'], ['music.set-tempo'])).toEqual(['r1']);
   const names = ['music.note', 'music.rest'];
   expect(tools.blocksToUpdate(project, undefined, names)).toEqual([]);
+});
+
+test('blocks written again take the blocks plugged into the old ones away too', () => {
+  const pitch = { name: 'music.pitch', slots: { octave: { block: 'v1' } } };
+  const project = projectOf({ p1: pitch, v1: { name: 'logic.number' } }, ['p1']);
+  const { step } = writeAgainStep(project, {
+    blocks: [SLOWER],
+    made: ['p1'],
+    label: 'tempo.make',
+    toolBlock: undefined,
+  });
+  const removed = step.changes.flatMap((change) =>
+    change.kind === 'removeBlock' ? [change.id] : [],
+  );
+  expect(removed).toEqual(['p1', 'v1']);
 });
