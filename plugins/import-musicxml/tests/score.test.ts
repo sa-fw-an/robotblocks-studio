@@ -71,6 +71,17 @@ test('a mode names its tonic by its signature: no sharps in dorian is D dorian',
   });
 });
 
+test('a key of the lower staff alone does not become the key of the song', () => {
+  const key = (staff: number, fifths: number) =>
+    `<attributes><key number="${String(staff)}"><fifths>${String(fifths)}</fifths></key></attributes>`;
+  const backup = '<backup><duration>1</duration></backup>';
+  const measure = key(1, 0) + note('F4', 1) + backup + key(2, 2) + note('B2', 1);
+
+  expect(changesOf(onePart([measure])).slice(1)).toEqual([
+    { ...AT_START, kind: 'key', key: { tonic: 'C', mode: 'major' } },
+  ]);
+});
+
 test('repeat bar lines and endings mark each measure, so the measures can be played in order', () => {
   handedBars.length = 0;
   const forward = '<barline location="left"><repeat direction="forward"/></barline>';

@@ -58,9 +58,10 @@ None. Import music's tool block is `import-song`'s.
 - **Tempo, meter and key** (`part-reading.ts`): `<sound tempo>` gives the tempo; a metronome mark
   (`beat-unit`, its dots, `per-minute`) gives it when there is no `<sound>`. A score with no tempo
   plays at 120 quarter notes a minute. `<time>` gives the meter (`3+2` beats add up, and so do
-  several pairs, like 3/8 + 3/4, in the shortest beat; `senza-misura` is left out). `<key>` gives the key by its `fifths` and `mode` (major, minor, ionian, dorian,
-  phrygian, lydian, mixolydian, aeolian, locrian; any other is major). Every part's changes hold
-  for the whole song; a drum part has no key.
+  several pairs, like 3/8 + 3/4, in the shortest beat; `senza-misura` is left out). `<key>` gives
+  the key by its `fifths` and `mode` (major, minor, ionian, dorian, phrygian, lydian, mixolydian,
+  aeolian, locrian; any other is major); a key of a lower staff alone is left out. Every part's
+  changes hold for the whole song; a drum part has no key.
 - **Measures:** in each measure, every part lasts as long as its longest part, so a part with an
   empty measure keeps in time with the others.
 - **A pickup** (`pickup.ts`): a first measure marked `implicit="yes"` (not counted) that is

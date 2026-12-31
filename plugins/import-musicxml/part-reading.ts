@@ -122,7 +122,10 @@ function readAttributes(reading: PartReading, attributes: Element): void {
   if (divisions !== undefined && divisions > 0) reading.divisions = divisions;
   const transpose = childNamed(attributes, 'transpose');
   if (transpose !== undefined) reading.transpose = readTranspose(transpose);
-  const keyElement = childNamed(attributes, 'key');
+  // A key with a staff number is that staff's own. The song has one key at a time: the top staff's.
+  const keyElement = childrenNamed(attributes, 'key').find(
+    (each) => (each.getAttribute('number') ?? '1') === '1',
+  );
   const key = keyElement === undefined ? undefined : readKey(keyElement, reading.transpose);
   const { changes } = reading.music;
   if (key !== undefined && !reading.isDrums) changes.push({ at: reading.at, kind: 'key', key });
