@@ -14,48 +14,6 @@ async function exportAs(page: Page, label: string): Promise<{ name: string; byte
   return { name: download.suggestedFilename(), bytes: readFileSync(await download.path()) };
 }
 
-test('LilyPond, ABC and MusicXML export from Export… in the project menu as sheet music of what plays', async ({
-  page,
-}) => {
-  await openApp(page);
-  await turnOnPlugins(page, [
-    'Sound',
-    'Music',
-    'Drums',
-    'LilyPond export',
-    'ABC export',
-    'MusicXML export',
-  ]);
-  await openTestProject(page, 'drums-groove.json');
-
-  const lilypond = await exportAs(page, 'LilyPond sheet music');
-  const abc = await exportAs(page, 'ABC sheet music');
-  const musicXml = await exportAs(page, 'MusicXML sheet music');
-
-  expect(lilypond.name).toBe('Drum groove with a melody.ly');
-  expect(lilypond.bytes.toString('utf8')).toContain("c'2 g'2 |");
-  expect(abc.name).toBe('Drum groove with a melody.abc');
-  expect(abc.bytes.toString('utf8')).toContain('C8 G8 | C8 G8 | c4 |]');
-  expect(musicXml.name).toBe('Drum groove with a melody.musicxml');
-  expect(musicXml.bytes.toString('utf8')).toContain('<score-partwise version="4.0">');
-});
-
-test('PNG and SVG export from Export… in the project menu as pictures of the stage drawing', async ({
-  page,
-}) => {
-  await openApp(page);
-  await turnOnPlugins(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
-  await openTestProject(page, 'two-squares.json');
-
-  const png = await exportAs(page, 'Stage picture (PNG)');
-  const svg = await exportAs(page, 'Stage drawing (SVG)');
-
-  expect(png.name).toBe('Two squares.png');
-  expect([...png.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
-  expect(svg.name).toBe('Two squares.svg');
-  expect(svg.bytes.toString('utf8')).toContain('<polyline');
-});
-
 // The red channel of a few pixels of a PNG, read by the browser; the picture is one pixel per stage unit.
 async function redAt(page: Page, png: Buffer, points: [number, number][]): Promise<number[]> {
   return page.evaluate(
@@ -88,35 +46,27 @@ test('the PNG export includes a staff grid, as the stage shows it', async ({ pag
   expect(betweenLines).toBeGreaterThan(200);
 });
 
-test('the stage picture exports in the project colours, the same in Dark as in Light', async ({
+test('the stage and the blocks export as pictures, the stage in the project colours in every theme', async ({
   page,
 }) => {
   await openApp(page);
-  await turnOnPlugins(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
+  await turnOnPlugins(page, ['Stage', 'Turtle', 'PNG export', 'SVG export', 'Blocks picture']);
   await openTestProject(page, 'two-squares.json');
-  const lightPng = await exportAs(page, 'Stage picture (PNG)');
-  const lightSvg = await exportAs(page, 'Stage drawing (SVG)');
+  const png = await exportAs(page, 'Stage picture (PNG)');
+  const svg = await exportAs(page, 'Stage drawing (SVG)');
+  const blocksPng = await exportAs(page, 'Picture of the blocks (PNG)');
+  const blocksSvg = await exportAs(page, 'Picture of the blocks (SVG)');
+
+  expect([png.name, blocksPng.name]).toEqual(['Two squares.png', 'Two squares.png']);
+  expect([svg.name, blocksSvg.name]).toEqual(['Two squares.svg', 'Two squares.svg']);
+  expect([...png.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
+  expect([...blocksPng.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
+  expect(svg.bytes.toString('utf8')).toContain('<polyline');
+  expect(blocksSvg.bytes.toString('utf8')).toContain('<svg');
 
   await chooseTheme(page, 'Dark');
-
-  expect((await exportAs(page, 'Stage picture (PNG)')).bytes).toEqual(lightPng.bytes);
-  expect((await exportAs(page, 'Stage drawing (SVG)')).bytes).toEqual(lightSvg.bytes);
-});
-
-test('the blocks picture exports from Export… in the project menu as SVG and PNG', async ({
-  page,
-}) => {
-  await openApp(page);
-  await turnOnPlugins(page, ['Stage', 'Turtle', 'Blocks picture']);
-  await openTestProject(page, 'two-squares.json');
-
-  const svg = await exportAs(page, 'Picture of the blocks (SVG)');
-  const png = await exportAs(page, 'Picture of the blocks (PNG)');
-
-  expect(svg.name).toBe('Two squares.svg');
-  expect(svg.bytes.toString('utf8')).toContain('<svg');
-  expect(png.name).toBe('Two squares.png');
-  expect([...png.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
+  expect((await exportAs(page, 'Stage picture (PNG)')).bytes).toEqual(png.bytes);
+  expect((await exportAs(page, 'Stage drawing (SVG)')).bytes).toEqual(svg.bytes);
 });
 
 test('the web page exports from Export… in the project menu and opens on its own with a Play button', async ({

@@ -97,24 +97,22 @@ test('a hidden tab still draws: the wake-up timer shows due drawings when no scr
   await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
 });
 
-test('the Art preset runs in step mode: each press of Step draws more', async ({ page }) => {
-  await openArtSquares(page);
-
-  await stepUntilDrawn(page);
-
-  await expect(page.getByRole('contentinfo', { name: 'Status' })).toContainText('Paused');
-});
-
-test('the Art preset runs slow, then normal', async ({ page }) => {
+test('stepping draws, and a slow run draws the same picture as a run at full speed', async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openArtSquares(page);
+  await stepUntilDrawn(page);
+  await expect(page.getByRole('contentinfo', { name: 'Status' })).toContainText('Paused');
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
 
-  await page.getByRole('button', { name: 'Slow' }).click();
+  const slow = page.getByRole('button', { name: 'Slow' });
+  await slow.click();
   await page.getByRole('button', { name: 'Play' }).click();
   await waitForRunToEnd(page, SLOW_RUN_TIMEOUT_MS);
   const slowPixels = await countDrawnPixels(page);
-  await page.getByRole('button', { name: 'Slow' }).click();
+  await slow.click();
   await page.getByRole('button', { name: 'Play' }).click();
   await waitForRunToEnd(page, RUN_TIMEOUT_MS);
 

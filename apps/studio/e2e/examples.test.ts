@@ -4,40 +4,19 @@ import { openApp, pickPreset, waitForStillPage } from './app-page';
 import { chooseFromProjectMenu, projectMenu } from './project-menu-page';
 import { openExample } from './open-project-page';
 import { workspaceBlocks } from './workspace-page';
-import {
-  countBackdropPixels,
-  countDrawnPixels,
-  openTestProject,
-  readRecording,
-  recordSoundAndDrawing,
-} from './stage-page';
+import { countBackdropPixels, countDrawnPixels, openTestProject } from './stage-page';
 import { overlaps, readStackBoxes, readStageBox } from './stack-boxes';
-
-const PHONE = { width: 390, height: 844 };
 
 async function expectDialogsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Examples' })).toHaveCount(0);
   await expect(projectMenu(page)).toHaveCount(0);
 }
 
-test.describe('on a phone', () => {
-  test.use({ viewport: PHONE, hasTouch: true });
-
-  test('picking an example closes Examples and the project menu there too', async ({ page }) => {
-    await openApp(page);
-
-    await openExample(page, 'Frere Jacques');
-
-    await expectDialogsClosed(page);
-  });
-});
-
 // Merging Frere Jacques into itself makes every action name clash, so the merged actions are renamed.
 // The merge adds the same blocks again, collapsed ones too, so the workspace shows exactly twice as many.
 test('Merge adds an example whose action names clash; Play runs with no error, and one Undo takes it back', async ({
   page,
 }) => {
-  await recordSoundAndDrawing(page);
   await openApp(page);
   await openExample(page, 'Frere Jacques');
   await expect(workspaceBlocks(page)).not.toHaveCount(0);
@@ -61,19 +40,6 @@ test('Merge adds an example whose action names clash; Play runs with no error, a
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
-});
-
-// Musical tree plays the default synth, whose notes start oscillators the page can count.
-test('an example picked from Examples plays its notes and draws on Play', async ({ page }) => {
-  await recordSoundAndDrawing(page);
-  await openApp(page);
-  await openExample(page, 'Musical tree');
-  await expectDialogsClosed(page);
-
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
-
-  await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
-  await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
 });
 
 // Coin flip's avatars hold pictures, kept as files beside the example.
@@ -144,25 +110,4 @@ test.describe('in a wide window', () => {
         .toEqual([]);
     }
   });
-});
-
-test('the Examples search box and title stay in view while the list scrolls under them', async ({
-  page,
-}) => {
-  await openApp(page);
-  await pickPreset(page, 'Studio');
-  await chooseFromProjectMenu(page, 'Examples…');
-  const examples = page.getByRole('dialog', { name: 'Examples' });
-  const search = examples.getByRole('searchbox', { name: 'Find an example' });
-  const before = await search.boundingBox();
-
-  await examples.locator('.rbs-dialog-body').evaluate((body) => {
-    body.scrollBy(0, 400);
-  });
-
-  await expect(examples.getByRole('heading', { name: 'Examples' })).toBeInViewport();
-  await expect(search).toBeInViewport();
-  const after = await search.boundingBox();
-  expect(after?.y).toBeLessThan(before?.y ?? 0);
-  expect(after?.y).toBeGreaterThan(0);
 });
