@@ -118,6 +118,21 @@ test('a refused microphone opens as false and keeps reading silence', async () =
   expect(mic.read().loudness).toBe(0);
 });
 
+test('a microphone the browser can not listen to is let go, and opens as false', async () => {
+  const { devices, events, answer } = makeFakeDevices();
+  const listen = () => {
+    throw new DOMException('Sample rates differ', 'NotSupportedError');
+  };
+  const mic = makeMicService({ ...devices, listen }, LIVE);
+
+  const opened = mic.open();
+  answer();
+
+  expect(await opened).toBe(false);
+  expect(events).toEqual(['asked', 'track stopped']);
+  expect(mic.read()).toEqual({ loudness: 0, hz: 0 });
+});
+
 test('asking twice while waiting asks the user once', async () => {
   const fake = makeFakeDevices();
   const mic = makeMicService(fake.devices, LIVE);

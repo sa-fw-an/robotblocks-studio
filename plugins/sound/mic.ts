@@ -87,8 +87,14 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
     letGo(stream);
     return false;
   }
+  try {
+    state.input = devices.listen(stream, SAMPLE_COUNT);
+  } catch {
+    // Some browsers refuse a microphone whose sample rate is not the speakers': the same answer as none.
+    letGo(stream);
+    return false;
+  }
   state.stream = stream;
-  state.input = devices.listen(stream, SAMPLE_COUNT);
   return true;
 }
 
