@@ -202,6 +202,18 @@ test('setting the same meter again starts no new bar', () => {
   expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 1, 1, 2]);
 });
 
+test('a meter changed and changed back before the next note starts no new bar', () => {
+  const score = hearAll([
+    { meter: THREE_FOUR },
+    notePlayed(),
+    { meter: { beatsPerBar: 2, beatValue: makeFraction(1, 4), top: 2, bottom: 4 } },
+    { meter: THREE_FOUR },
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 1]);
+});
+
 function hearWithPickup(pickup: string, heard: Heard[]): LiveScore {
   const score = hearAll([{ name: 'run.threadStarted', data: { stack: 's1' } }]);
   const thread = score.threads[0];

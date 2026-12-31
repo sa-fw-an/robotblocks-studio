@@ -48,10 +48,8 @@ export type LiveThread = {
   // The rest its waits in seconds put before a note, from the score service.
   countWaits?: ReturnType<ScoreService['countWaits']>;
   bars: BarCount;
-  // The meter last set, so setting the same one again starts no new bar.
+  // The meter its bars are counted in.
   meter: StartingMusic['meter'];
-  // A meter set since the last note: it starts counting at the next note.
-  nextBarLength?: Fraction;
   // A key, meter or tempo set since the last note: sheet music writes it at the next note.
   nextChange?: HeardChange;
 };
@@ -127,15 +125,16 @@ function hearNote(score: LiveScore, message: SentMessage): void {
   if (heard === undefined) return;
   const thread = threadOf(score, heard.thread);
   const played = placeNote(thread, heard);
+  const change = thread.nextChange;
+  const meter = change?.meter ?? thread.meter;
   // A meter set before the first note is the one the thread starts in, not a change.
   if (thread.notes.length === 0) {
-    thread.bars = startBars(thread.pickup, thread.nextBarLength ?? thread.bars.barLength);
-  } else if (thread.nextBarLength !== undefined) {
-    thread.bars = changeMeter(thread.bars, played.wholeNotesPlayed, thread.nextBarLength);
+    thread.bars = startBars(thread.pickup, barLengthOf(meter));
+  } else if (!isSameMeter(meter, thread.meter)) {
+    thread.bars = changeMeter(thread.bars, played.wholeNotesPlayed, barLengthOf(meter));
   }
-  thread.nextBarLength = undefined;
+  thread.meter = meter;
   const bar = barAt(thread.bars, played.wholeNotesPlayed);
-  const change = thread.nextChange;
   thread.nextChange = undefined;
   thread.notes.push(change === undefined ? { ...played, bar } : { ...played, bar, change });
 }
@@ -151,9 +150,6 @@ function isSameMeter(first: StartingMusic['meter'], second: StartingMusic['meter
 export function hearChange(score: LiveScore, threadId: number, change: HeardChange): void {
   const thread = threadOf(score, threadId);
   thread.nextChange = { ...thread.nextChange, ...change };
-  if (change.meter === undefined) return;
-  if (!isSameMeter(change.meter, thread.meter)) thread.nextBarLength = barLengthOf(change.meter);
-  thread.meter = change.meter;
 }
 
 function hearMove(score: LiveScore, message: SentMessage): void {

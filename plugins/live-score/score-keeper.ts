@@ -1,7 +1,6 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { MusicSettingsService } from '../music/services';
 import type { ScoreService } from '../score/services';
-import { barLengthOf, startBars } from './bars';
 import { HEARD_MESSAGES, hearChange, hearMessage, makeScore } from './live-score';
 import type { LiveScore } from './live-score';
 
@@ -17,7 +16,6 @@ function readThreadStart(api: PluginApi, score: LiveScore, startedAt: number): v
   const thread = score.threads.findLast((each) => each.id === score.startedCount);
   if (thread === undefined) return;
   thread.meter = api.services.get<MusicSettingsService>('music.settings').startingMusic().meter;
-  thread.bars = startBars(undefined, barLengthOf(thread.meter));
   const scoreService = api.services.get<ScoreService>('score');
   const project = api.program.read();
   thread.countWaits = scoreService.countWaits(project, startedAt);
