@@ -1,11 +1,9 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
+import { musicDataChange, readMusicData } from './saved-data';
 
 /** A volume that leaves the sound as it is, which every stack and the whole song have until it is changed. */
 export const FULL_MIX_VOLUME = 100;
-
-// Where the mix is kept in music's plugin data.
-const MIX_FIELDS = ['stackVolumes', 'songVolume'];
 
 /** One slider of the mix: a stack's, or the whole song's when `stack` is null. */
 export type MixSlider = { stack: BlockId | null; volume: number };
@@ -16,19 +14,14 @@ function readVolume(value: PlainValue | undefined): number {
   return Math.min(Math.max(value, 0), FULL_MIX_VOLUME);
 }
 
-function musicData(project: Project): PlainObject {
-  const data = project.pluginData.music;
-  return isPlainObject(data) ? data : {};
-}
-
 function stackVolumes(project: Project): PlainObject {
-  const { stackVolumes: saved } = musicData(project);
+  const { stackVolumes: saved } = readMusicData(project);
   return isPlainObject(saved) ? saved : {};
 }
 
 /** The saved volume of a stack, or of the whole song when `stack` is null: 0 to 100. */
 export function savedMixVolume(project: Project, stack: BlockId | null): number {
-  if (stack === null) return readVolume(musicData(project).songVolume);
+  if (stack === null) return readVolume(readMusicData(project).songVolume);
   return readVolume(stackVolumes(project)[stack]);
 }
 
@@ -49,24 +42,16 @@ function volumesAfter(project: Project, { stack, volume }: MixSlider): PlainObje
 
 /** The edit step that saves one slider. With every slider full again, music's data is as if there were no mix. */
 export function makeMixStep(project: Project, slider: MixSlider): EditStep {
-  const before = project.pluginData.music;
-  // Music's plugin data holds more than the mix, like mutes and named temperaments, so the rest is kept.
-  const otherData = Object.fromEntries(
-    Object.entries(musicData(project)).filter(([field]) => !MIX_FIELDS.includes(field)),
-  );
   const volumes = volumesAfter(project, slider);
   const songVolume = slider.stack === null ? slider.volume : savedMixVolume(project, null);
-  const after = {
-    ...otherData,
-    ...(Object.keys(volumes).length === 0 ? {} : { stackVolumes: volumes }),
-    ...(songVolume === FULL_MIX_VOLUME ? {} : { songVolume }),
-  };
-  const isEmpty = Object.keys(after).length === 0;
-  const change = { kind: 'setPluginData' as const, plugin: 'music', before };
+  const change = musicDataChange(project, {
+    stackVolumes: Object.keys(volumes).length === 0 ? undefined : volumes,
+    songVolume: songVolume === FULL_MIX_VOLUME ? undefined : songVolume,
+  });
   return {
     label: slider.stack === null ? 'music.mix.songVolume' : 'music.mix.stackVolume',
     source: 'user',
-    changes: [isEmpty ? change : { ...change, after }],
+    changes: [change],
     focus: slider.stack === null ? [] : [slider.stack],
   };
 }
