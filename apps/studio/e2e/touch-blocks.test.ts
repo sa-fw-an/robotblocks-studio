@@ -5,7 +5,7 @@ import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock } from './palette-page';
 import { bodyOf, boxOf, middleOf } from './pointer-page';
 import { openPalettes } from './phone-page';
-import { fingerDrag, fingerTap, fingerTapAt } from './touch-page';
+import { TABLET, fingerDrag, fingerTap, fingerTapAt } from './touch-page';
 
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
@@ -72,6 +72,21 @@ test('a block held still in the palette, then dragged down, lands in the workspa
   const to = { x: from.x + 20, y: from.y + 200 };
   await fingerDrag(page, from, to, { atStart: HOLD_MS, atEnd: 0 });
   await expect(workspaceBlocks(page)).toHaveCount(1);
+});
+
+test.describe('on a tablet, where the palette stays open', () => {
+  test.use({ viewport: TABLET });
+
+  test('a block dragged back onto the palette is deleted', async ({ page }) => {
+    await choosePalette(page, 'Action');
+    const palette = await middleOf(paletteBlock(page, 'start'));
+    await fingerDrag(page, palette, await inWorkspace(page, { x: 120, y: 200 }));
+    await expect(workspaceBlocks(page)).toHaveCount(1);
+
+    await fingerDrag(page, await bodyOf(block(page, /^start/)), palette);
+
+    await expect(workspaceBlocks(page)).toHaveCount(0);
+  });
 });
 
 // Where the box is once it has stopped moving: a pan shows on the next screen frame, and a tap
