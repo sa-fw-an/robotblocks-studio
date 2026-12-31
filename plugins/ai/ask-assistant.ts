@@ -67,7 +67,7 @@ export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]):
   const written = code.write();
   const sentCode = written.length > MOST_CODE_CHARACTERS ? '' : written;
   return {
-    // The short list of the blocks: all that a server from before `plugins` reads.
+    // The short list of the blocks, for a request that must be small. A server from before `plugins` reads only this.
     guide: code.guide(),
     plugins: code.listPlugins(),
     offPlugins: api.actions.listOffPlugins(),
