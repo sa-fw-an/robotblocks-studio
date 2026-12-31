@@ -21,6 +21,8 @@ function tapEmptySpace(editor: BlockEditor): void {
 // One finger or the mouse pans; a second finger makes it a pinch.
 function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPointerEvent): void {
   const point = { x: event.clientX, y: event.clientY };
+  // A primary pointer means nothing else is down, so any other still here is one whose lift was never heard.
+  if (event.isPrimary) gesture.pointers.clear();
   gesture.pointers.set(event.pointerId, point);
   if (gesture.pointers.size > 1) {
     // The first finger's press ends, so its long-press timer can't open a menu mid-pinch.

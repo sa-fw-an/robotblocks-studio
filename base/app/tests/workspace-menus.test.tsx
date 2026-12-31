@@ -119,6 +119,33 @@ test('a pinch on empty space never opens the workspace menu, however long it las
   expect(screen.queryByRole('menu')).toBeNull();
 });
 
+const FINGER = { pointerType: 'touch', button: 0, clientY: 300 };
+
+test('a finger whose lift was never heard is forgotten at the next first finger, which pans', async () => {
+  const { editor } = await mountEditor(project);
+  const space = screen.getByRole('tree', { name: /^Blocks/ });
+  fireEvent.pointerDown(space, { ...FINGER, pointerId: 5, isPrimary: true, clientX: 300 });
+  const before = editor.workspace.getState().camera;
+
+  fireEvent.pointerDown(space, { ...FINGER, pointerId: 7, isPrimary: true, clientX: 400 });
+  fireEvent.pointerMove(space, { ...FINGER, pointerId: 7, isPrimary: true, clientX: 450 });
+
+  expect(editor.workspace.getState().camera).toEqual({ ...before, x: before.x + 50 });
+});
+
+test('two real fingers pinch, also after a finger whose lift was never heard', async () => {
+  const { editor } = await mountEditor(project);
+  const space = screen.getByRole('tree', { name: /^Blocks/ });
+  fireEvent.pointerDown(space, { ...FINGER, pointerId: 5, isPrimary: true, clientX: 700 });
+  const { zoom } = editor.workspace.getState().camera;
+
+  fireEvent.pointerDown(space, { ...FINGER, pointerId: 7, isPrimary: true, clientX: 300 });
+  fireEvent.pointerDown(space, { ...FINGER, pointerId: 8, isPrimary: false, clientX: 400 });
+  fireEvent.pointerMove(space, { ...FINGER, pointerId: 8, isPrimary: false, clientX: 450 });
+
+  expect(editor.workspace.getState().camera.zoom).toBeCloseTo(zoom * 1.5);
+});
+
 test('copy and paste in the workspace add a copy with new ids as one edit step', async () => {
   const mounted = await mountEditor(project);
   fireEvent.contextMenu(findBlock('say hi'), { clientX: 20, clientY: 20 });
