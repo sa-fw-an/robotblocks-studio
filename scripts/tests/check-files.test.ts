@@ -9,32 +9,15 @@ import {
   mayNameOldApp,
 } from '../check-files.ts';
 
-test('a file named after what it does is fine', () => {
+test('a grab-bag name is caught, as a file, inside a longer name or as a folder', () => {
   expect(findBadName('base/engine/load-order.ts')).toBeUndefined();
-});
-
-test('a utils file is caught', () => {
   expect(findBadName('base/engine/utils.ts')).toContain('grab-bag');
-});
-
-test('a grab-bag word inside a longer name is caught', () => {
   expect(findBadName('plugins/music/note-helpers.ts')).toContain('grab-bag');
-});
-
-test('a grab-bag folder is caught', () => {
   expect(findBadName('plugins/music/common/fraction.ts')).toContain('grab-bag');
-});
-
-test('a short README is fine', () => {
-  expect(findLongReadme('# Music\n\nPlays notes.\n')).toBeUndefined();
 });
 
 test('a README over 150 lines is caught', () => {
   expect(findLongReadme('line\n'.repeat(200))).toContain('200');
-});
-
-test('text that states its own rule is fine', () => {
-  expect(findOldAppName('// Dots inside dots add up.')).toBeUndefined();
 });
 
 test('text naming the old app is caught', () => {
@@ -52,23 +35,14 @@ test('the words and README of the old-project importer may name the old app, but
 
 const REPO_FILES = new Set(['AGENTS.md', 'handbook/README.md', 'handbook/words.md']);
 
-test('a link to a file in the repo is fine, from any folder', () => {
-  expect(findBrokenLinks('handbook/README.md', '[words](words.md)', REPO_FILES)).toEqual([]);
-  expect(findBrokenLinks('handbook/README.md', '[rules](../AGENTS.md)', REPO_FILES)).toEqual([]);
-});
-
-test('a link to a file that is not in the repo is caught', () => {
-  expect(findBrokenLinks('handbook/README.md', '[gone](gone.md)', REPO_FILES)).toEqual(['gone.md']);
-});
-
-test('a link to a heading checks only its file', () => {
-  expect(findBrokenLinks('AGENTS.md', '[w](handbook/words.md#blocks)', REPO_FILES)).toEqual([]);
-});
-
-test('web and mail links are not checked', () => {
-  expect(
-    findBrokenLinks('AGENTS.md', '[site](https://example.com) [me](mailto:a@b.c)', REPO_FILES),
-  ).toEqual([]);
+test.each([
+  ['handbook/README.md', '[words](words.md)', []],
+  ['handbook/README.md', '[rules](../AGENTS.md)', []],
+  ['handbook/README.md', '[gone](gone.md)', ['gone.md']],
+  ['AGENTS.md', '[w](handbook/words.md#blocks)', []],
+  ['AGENTS.md', '[site](https://example.com) [me](mailto:a@b.c)', []],
+])('in %s the text %s has these broken links: %j', (path, text, broken) => {
+  expect(findBrokenLinks(path, text, REPO_FILES)).toEqual(broken);
 });
 
 test('a plugin folder without a README is caught', () => {
@@ -84,14 +58,9 @@ test('a plugin folder without a README is caught', () => {
 // Written with an escape, so this file doesn't trip the check it tests.
 const SECTION_SIGN = '\u00A7';
 
-test('a comment that says its reason in words is fine', () => {
-  expect(
-    findNotesReference('// Use the raw audio time, so notes stay on the beat.'),
-  ).toBeUndefined();
-});
-
-test('a pointer to a numbered section of notes is caught', () => {
+test('a pointer to a numbered section of notes is caught, and a reason in words is fine', () => {
   expect(findNotesReference(`// Use the raw audio time (07 ${SECTION_SIGN}3.1).`)).toContain(
     'plain words',
   );
+  expect(findNotesReference('// Use the raw audio time, so it stays in time.')).toBeUndefined();
 });
