@@ -92,7 +92,7 @@ export function nameSlots(
   shape.slots.forEach((slot, index) => {
     const value = values[index];
     if (value === undefined) return;
-    if (!fitsSlot(slot, value, shape.isPlain)) {
+    if (!fitsSlot(slot, value, shape)) {
       throw new CodeProblem('problems.notFit', line, { text: slot.name });
     }
     slots[slot.name] = value;

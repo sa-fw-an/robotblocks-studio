@@ -165,7 +165,6 @@
 :where(
   .rbs-dropdown,
   .rbs-tool-body textarea,
-  .rbs-project-change input,
   .rbs-my-block-form input,
   .rbs-picker-input,
   .rbs-preset-form input:not([type='file']),

@@ -40,11 +40,12 @@ function joinPitchBlocks(first: PlannedNote, second: PlannedNote): BlockId[][] {
   ]);
 }
 
-// The joined note starts with the first note but sounds like the second, with both notes' drums.
+// The joined note starts with the first note but sounds like the second, with both notes' drums at their own volumes.
 function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   return {
     ...second,
     drums: joinDrums(first, second),
+    drumVolumes: { ...second.drumVolumes, ...first.drumVolumes },
     tiedPitchBlocks: joinPitchBlocks(first, second),
     start: first.start,
     soundLength: second.start - first.start + second.soundLength,

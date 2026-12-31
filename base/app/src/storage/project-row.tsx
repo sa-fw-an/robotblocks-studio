@@ -1,5 +1,4 @@
 import { useId, useState } from 'react';
-import type { KeyboardEvent } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { shownTitle } from '../shown-title';
@@ -26,54 +25,43 @@ export type ProjectRowProps = {
 
 type RowMode = 'normal' | 'renaming' | 'deleting';
 
-// Escape here only stops renaming: the dialog around it stays open, and the program keeps running.
-function stopOnEscape(event: KeyboardEvent, stop: () => void): void {
-  if (event.key !== 'Escape') return;
-  event.preventDefault();
-  event.stopPropagation();
-  stop();
-}
-
-function RenameForm(props: {
+/** Asks for a project's new title. Cancel, Escape and an empty box keep the title it has. */
+export function RenameDialog(props: {
   title: string;
   findText: FindText;
-  onDone: (title?: string) => void;
+  onDone: (newTitle?: string) => void;
 }) {
-  const [title, setTitle] = useState(props.title);
+  const { findText, onDone } = props;
+  const fieldId = useId();
+  const [typed, setTyped] = useState(props.title);
   return (
-    <form
-      className="rbs-project-change"
-      onSubmit={(event) => {
-        event.preventDefault();
-        props.onDone(title);
+    <DialogBox
+      role="dialog"
+      title={findText('storage.rename')}
+      confirm={{
+        words: findText('storage.rename'),
+        press: () => {
+          const newTitle = typed.trim();
+          onDone(newTitle === '' ? undefined : newTitle);
+        },
+      }}
+      cancel={{
+        words: findText('storage.cancel'),
+        press: () => {
+          onDone();
+        },
       }}
     >
-      <label>
-        {props.findText('storage.projectName')}
-        <input
-          value={title}
-          autoFocus
-          onFocus={(event) => {
-            event.target.select();
-          }}
-          onChange={(event) => {
-            setTitle(event.target.value);
-          }}
-          onKeyDown={(event) => {
-            stopOnEscape(event, props.onDone);
-          }}
-        />
-      </label>
-      <button type="submit">{props.findText('storage.save')}</button>
-      <button
-        type="button"
-        onClick={() => {
-          props.onDone();
+      <label htmlFor={fieldId}>{findText('storage.projectName')}</label>
+      <input
+        id={fieldId}
+        value={typed}
+        placeholder={findText('window.untitled')}
+        onChange={(event) => {
+          setTyped(event.target.value);
         }}
-      >
-        {props.findText('storage.cancel')}
-      </button>
-    </form>
+      />
+    </DialogBox>
   );
 }
 
@@ -108,19 +96,13 @@ export function DeleteDialog(props: {
 
 /** A button in a project's row. */
 // Its name is its own word plus the project's title, like "Rename My song", for screen readers.
-export function ActionButton(props: {
-  label: string;
-  titleId: string;
-  autoFocus?: boolean;
-  onClick: () => void;
-}) {
+export function ActionButton(props: { label: string; titleId: string; onClick: () => void }) {
   const ownId = useId();
   return (
     <button
       type="button"
       id={ownId}
       aria-labelledby={`${ownId} ${props.titleId}`}
-      autoFocus={props.autoFocus}
       onClick={props.onClick}
     >
       {props.label}
@@ -131,8 +113,6 @@ export function ActionButton(props: {
 function RowActions(props: {
   titleId: string;
   title: string;
-  // The rename form had the focus, so once it is gone Rename takes it back.
-  isBackFromRename: boolean;
   findText: FindText;
   onOpen: (() => void) | undefined;
   onMerge: (() => void) | undefined;
@@ -156,7 +136,6 @@ function RowActions(props: {
       <ActionButton
         label={findText('storage.rename')}
         titleId={titleId}
-        autoFocus={props.isBackFromRename}
         onClick={() => {
           onMode('renaming');
         }}
@@ -179,7 +158,7 @@ function RowActions(props: {
   );
 }
 
-// The rename form or the delete question, while one of them is open.
+// The rename dialog or the delete question, while one of them is open.
 function RowChange(props: {
   mode: RowMode;
   onMode: (mode: RowMode) => void;
@@ -194,12 +173,12 @@ function RowChange(props: {
   return (
     <>
       {mode === 'renaming' && (
-        <RenameForm
+        <RenameDialog
           title={project.title}
           findText={findText}
           onDone={(newTitle) => {
             setMode('normal');
-            if (newTitle !== undefined) onRename(newTitle.trim());
+            if (newTitle !== undefined) onRename(newTitle);
           }}
         />
       )}
@@ -235,7 +214,6 @@ function RowDetails({ modified, openWords }: { modified: string; openWords: stri
 export function ProjectRow(props: ProjectRowProps) {
   const { project, findText } = props;
   const [mode, setMode] = useState<RowMode>('normal');
-  const [isBackFromRename, setIsBackFromRename] = useState(false);
   const titleId = useId();
   const title = shownTitle(project.title, findText);
   return (
@@ -246,21 +224,15 @@ export function ProjectRow(props: ProjectRowProps) {
         </span>{' '}
         <RowDetails modified={project.modified} openWords={props.openWords} />
       </span>
-      {mode !== 'renaming' && (
-        <RowActions
-          titleId={titleId}
-          title={title}
-          findText={findText}
-          onMerge={props.onMerge}
-          isBackFromRename={isBackFromRename}
-          onOpen={props.onOpen}
-          onMode={(newMode) => {
-            setMode(newMode);
-            setIsBackFromRename(newMode === 'renaming');
-          }}
-          onDownloadOldVersion={props.onDownloadOldVersion}
-        />
-      )}
+      <RowActions
+        titleId={titleId}
+        title={title}
+        findText={findText}
+        onMerge={props.onMerge}
+        onOpen={props.onOpen}
+        onMode={setMode}
+        onDownloadOldVersion={props.onDownloadOldVersion}
+      />
       <RowChange {...props} mode={mode} onMode={setMode} title={title} />
     </li>
   );

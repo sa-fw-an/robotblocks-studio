@@ -151,6 +151,12 @@ test('a fraction slot takes a fraction written as text, but not other text', () 
   expect(problemOf(inStack("  await mouse.changeBy('box', 'half');")).key).toBe('problems.notFit');
 });
 
+test("a Start's slot can not hold a plugged block, which would never be worked out", () => {
+  const plugged =
+    "async function stack1(mouse) {\n  await mouse.start(mouse.calc('jump', []), async () => {});\n}";
+  expect(problemOf(plugged)).toMatchObject({ key: 'problems.notFit', marks: { text: 'name' } });
+});
+
 test('a plain value block can not hold a plugged block, which the editor could never show', () => {
   expect(
     problemOf(inStack('  await mouse.print(mouse.number(mouse.random(1, 10)));')),

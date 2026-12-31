@@ -52,12 +52,10 @@ test("an instrument the sound plugin doesn't have is told, with the ones it has"
 });
 
 test('a name that something may have is let through', () => {
-  const doBeat = clicked("await mouse.doAction('Beat', []);");
   base.program.open(readExampleFile('twinkle-twinkle.json'));
 
   const programs = [
-    doBeat + action("'beat'"),
-    doBeat + action("mouse.oneOf('a', 'b')"),
+    clicked("await mouse.doAction('Beat', []);") + action("'beat'"),
     clicked("await mouse.doAction(mouse.oneOf('a', 'b'), []);"),
     clicked("await mouse.startThread('Ann 2');") + start('Ann'),
     clicked("await mouse.startThread('Bo');") + start('', "await mouse.setName('Bo');"),
@@ -66,6 +64,17 @@ test('a name that something may have is let through', () => {
   ];
   expect(programs.map((program) => lostNameIn(program))).toEqual(programs.map(() => undefined));
   expect(lostNameIn(clicked("await mouse.doAction('part1', []);"), 'add')).toBeUndefined();
+});
+
+test('any action name is let through beside an older action with a block for its name', () => {
+  const blocks = {
+    older: { name: 'logic.action', slots: { name: { block: 'word' } } },
+    word: { name: 'logic.text', slots: { value: 'hum' } },
+  };
+  const older = { ...base.program.read(), stacks: [{ top: 'older', x: 0, y: 0 }], blocks };
+  base.program.open(JSON.stringify(older));
+
+  expect(lostNameIn(clicked("await mouse.doAction('Beat', []);"), 'add')).toBeUndefined();
 });
 
 test('no example has a name that leads nowhere', () => {
