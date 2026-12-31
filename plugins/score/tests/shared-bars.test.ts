@@ -52,6 +52,14 @@ test('a note over the bar lines is cut into tied pieces, and the new meter goes 
   ]);
 });
 
+test('a note tied to the next one keeps that tie on its last piece', () => {
+  const plan = planIn(2, makeFraction(1, 1));
+
+  const pieces = cutAtBars([{ ...lasting(3, 4), isTiedToNext: true }, lasting(1, 4)], plan);
+
+  expect(pieces.map((piece) => piece.isTiedToNext)).toEqual([true, true, false]);
+});
+
 test('a tuplet over a bar line is cut there', () => {
   const triplet = [lasting(1, 6), lasting(1, 6), lasting(1, 6)];
 

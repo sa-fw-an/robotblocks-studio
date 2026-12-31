@@ -73,8 +73,8 @@ test('a pitch two chords share is tied in the ABC file and the others are not', 
   expect(text).toContain('[B-d]2 [Bf]2');
 });
 
-test('a single pitch tied on its own to a chord is tied after its length', () => {
-  const notes = [eighth([B_FLAT], { tiedPitches: [0] }), eighth([B_FLAT])];
+test('a single tied pitch is tied after its length', () => {
+  const notes = [eighth([B_FLAT], { isTiedToNext: true }), eighth([B_FLAT])];
 
   const text = writeAbc(scoreOf({ measures: [{ notes }] }), meterNumbers);
 

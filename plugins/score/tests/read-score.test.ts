@@ -307,3 +307,16 @@ test('a pitch two chords share is tied on its own, and the other pitches are not
   expect(notes?.[0]).toMatchObject({ isTiedToNext: false, tiedPitches: [0] });
   expect(notes?.[1]?.tiedPitches).toBeUndefined();
 });
+
+test('a single pitch the next chord holds on ties its whole note', () => {
+  const render = renderOf([
+    STARTED,
+    chordAt('0', ['sol 4'], [392], []),
+    chordAt('1/4', ['sol 4', 'do 4'], [392, 261.63], [392]),
+  ]);
+
+  const notes = readScore(PROJECT, render, MUSIC, WORDS).parts[0]?.measures[0]?.notes;
+
+  expect(notes?.map((note) => note.isTiedToNext)).toEqual([true, false]);
+  expect(notes?.[0]?.tiedPitches).toBeUndefined();
+});

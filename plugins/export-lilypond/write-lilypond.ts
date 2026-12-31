@@ -52,12 +52,6 @@ function soundName(note: WrittenNote): string {
   return `<${marked.join(' ')}>`;
 }
 
-// A single note's tie goes after it, as a whole chord's does: c'4 ~.
-function isTiedAfter(note: WrittenNote): boolean {
-  const isSingle = note.pitches.length + note.drums.length === 1;
-  return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
-}
-
 function keyText(key: ScoreKey): string {
   return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${key.mode}`;
 }
@@ -124,7 +118,7 @@ function soundAndDuration(note: WrittenNote): string {
 
 // `change` is the note's key, meter and tempo change, already written.
 function noteText(note: WrittenNote, change: string): string {
-  const tie = isTiedAfter(note) ? ' ~' : '';
+  const tie = note.isTiedToNext ? ' ~' : '';
   const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(note.soundNames) + tie;
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;

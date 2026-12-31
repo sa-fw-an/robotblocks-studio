@@ -72,9 +72,9 @@ test('a pitch two chords share is tied in the LilyPond file and the others are n
   expect(text).toContain("  <c'~ e' g'>4 <c' e'>4 |");
 });
 
-test('a single pitch tied on its own to a chord is tied after its length', () => {
+test('a single tied pitch is tied after its length', () => {
   const C4 = { step: 'C', alter: 0, octave: 4 };
-  const notes = [quarter([C4], { tiedPitches: [0] }), quarter([C4])];
+  const notes = [quarter([C4], { isTiedToNext: true }), quarter([C4])];
 
   const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers);
 

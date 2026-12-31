@@ -23,10 +23,11 @@ export type ScoreEvent = {
   marks?: NoteMarks;
   lyrics?: ScoreLyric[];
   source?: NoteSource;
-  // The places in `pitches` of those tied to the next event on their own.
+  // The places in `pitches` of a chord's pitches tied to the next event on their own.
   tiedPitches?: number[];
-  // Only on a note cut at the bar lines of another part: it is tied on whole, or starts a bar.
+  // It is tied on whole: its one pitch is held on, or it is a piece of a note cut at another part's bar line.
   isTiedToNext?: boolean;
+  // Only on a note cut at the bar lines of another part: it starts a bar.
   isBarStart?: boolean;
 };
 

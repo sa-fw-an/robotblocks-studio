@@ -70,12 +70,6 @@ function soundText(note: WrittenNote, place: PartPlace, written: BarAccidentals)
   return `[${marked.join('')}]`;
 }
 
-// A single note's tie goes after its length, as a whole chord's does: B2-.
-function isTiedAfter(note: WrittenNote): boolean {
-  const isSingle = note.pitches.length + note.drums.length === 1;
-  return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
-}
-
 // A tuplet opens with `(3:2:3`: 3 notes in the time of 2, for the next 3 notes.
 function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: number): string {
   const tuplet = note.tuplet;
@@ -134,7 +128,7 @@ function marksAfter(marks: NoteMarks | undefined): string {
 function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
   // ABC's Z is a rest of one whole bar, in any meter.
   if (note.isWholeBarRest === true) return 'Z';
-  const tie = isTiedAfter(note) ? '-' : '';
+  const tie = note.isTiedToNext ? '-' : '';
   const sound = soundText(note, place, written) + lengthText(note) + tie;
   return lineName(note) + marksBefore(note.marks) + sound + marksAfter(note.marks);
 }
