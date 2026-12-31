@@ -113,7 +113,7 @@ function writePieces(event: ScoreEvent, pieces: readonly Piece[]): ScoreEvent[] 
       ...(Object.keys(ownMarks).length > 0 && { marks: ownMarks }),
       ...(isFirst && lyrics !== undefined && { lyrics }),
       ...(isLast && tiedPitches !== undefined && { tiedPitches }),
-      isTiedToNext: !isLast && !isRest(event),
+      isTiedToNext: isLast ? event.isTiedToNext === true : !isRest(event),
       isBarStart: barStart !== undefined,
     };
   });

@@ -57,8 +57,18 @@ function rollSpotOfNote(note: Element): RollSpot | undefined {
   return { thread: Number(roll.getAttribute('data-roll-thread')), key: Number(key), time };
 }
 
-// A digit key makes a tuplet of that many notes, from 2 to 9.
-const TUPLET_COUNTS: Record<string, number> = { 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9 };
+/** How many notes a tuplet takes: each count has a digit key and a button. */
+export const TUPLET_COUNTS = [2, 3, 4, 5, 6, 7, 8, 9];
+
+function tupletCountOf(key: string): number | undefined {
+  return TUPLET_COUNTS.find((count) => String(count) === key);
+}
+
+/** Whether `keyEdit` can change a picked note by this key. */
+export function isEditKey(key: string): boolean {
+  if (key === 't' || key === 'Insert' || tupletCountOf(key) !== undefined) return true;
+  return UP_DOWN_KEYS[key] !== undefined || LENGTH_KEYS[key] !== undefined;
+}
 
 // T ties a picked note to the next one, or unties it; a digit makes a tuplet from it, or unmakes it.
 function holderEdit(
@@ -71,7 +81,7 @@ function holderEdit(
   if (noteBlock === null) return undefined;
   const at = Number(note.getAttribute('data-start'));
   if (key === 't') return toggleTie(api, keeper, noteBlock, at);
-  const count = TUPLET_COUNTS[key];
+  const count = tupletCountOf(key);
   return count === undefined ? undefined : toggleTuplet(api, keeper, { noteBlock, at }, count);
 }
 

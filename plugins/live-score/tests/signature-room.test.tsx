@@ -9,15 +9,14 @@ import { timeX } from '../timeline';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
 import { drawnPlace } from './drawn-place';
-import { meterNumbers } from './fake-score';
 
 afterEach(cleanup);
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
 const D_MAJOR: ScoreKey = { tonic: { step: 'D', alter: 0 }, mode: 'major', fifths: 2 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
-const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
-const LABELS = { words: (key: string) => key, threadName: '', meterNumbers };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
+const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4), top: 3, bottom: 4 };
+const LABELS = { words: (key: string) => key, threadName: '' };
 // The gap an accidental leaves before its head, as the heads draw it.
 const ACCIDENTAL_GAP = 11;
 
@@ -91,7 +90,7 @@ test("on a grand staff the opening tempo mark starts inside the timeline, not un
 });
 
 test("2 beats of 3/8 show as a 6/8 time signature, by the score service's rule", () => {
-  const sixEight = { beatsPerBar: 2, beatValue: makeFraction(3, 8) };
+  const sixEight = { beatsPerBar: 2, beatValue: makeFraction(3, 8), top: 6, bottom: 8 };
   const measures = [{ notes: [wholeNote(0)] }];
 
   drawStaff({ name: '', clef: 'treble', key: C_MAJOR, meter: sixEight, measures });

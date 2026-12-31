@@ -1,9 +1,9 @@
 import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
 import type { BlockRule } from './block-rule';
 import { ruleFor } from './block-rules';
 import { applyRule, convertByRule, convertChain, placeholder, slotValue } from './convert-blocks';
-import { addBlock, docksOf, findBlock, ourId } from './conversion';
+import { addBlock, docksOf, findBlock, insideOf, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import type { OldBlock } from './old-block';
 import { convertPitch, convertToFrequency, randomPitchName, readPitchPair } from './pitch-blocks';
@@ -12,11 +12,6 @@ const SET_KEY_RULE: BlockRule = { name: 'music.set-key', slots: ['key', 'mode'] 
 const MILLISECONDS = 1000;
 // A note in seconds with no length given lasts half a second.
 const DEFAULT_SECONDS = 0.5;
-
-// A plugged block's slot value is an object, like { block: "b7" }.
-function isPlugged(value: PlainValue | undefined): value is PlainObject {
-  return isPlainObject(value);
-}
 
 // The old "pitch number" value is the current pitch as a number.
 function currentPitchNumber(conversion: Conversion, block: OldBlock): Made {
@@ -47,13 +42,13 @@ function tuplet(conversion: Conversion, block: OldBlock): Made {
   const [countDock = null, bottomDock = null, insideDock = null, nextDock = null] = docksOf(block);
   const count = slotValue(conversion, countDock, '');
   const bottom = slotValue(conversion, bottomDock, '');
-  if (isPlugged(count) || isPlugged(bottom)) return placeholder(conversion, block, true);
+  // A plugged block's slot value is an object, like { block: "b7" }.
+  if (isPlainObject(count) || isPlainObject(bottom)) return placeholder(conversion, block, true);
   const isFixed = typeof count === 'number' && typeof bottom === 'number';
-  const inside = convertChain(conversion, insideDock);
   addBlock(conversion, ourId(block), {
     name: 'music.tuplet',
     slots: { value: isFixed ? `${String(count)}/${String(bottom)}` : '1/2' },
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(convertChain(conversion, insideDock)),
   });
   return { id: ourId(block), nextDock };
 }
@@ -76,7 +71,7 @@ function setKey(conversion: Conversion, block: OldBlock): Made {
   const made = applyRule(conversion, block, SET_KEY_RULE);
   const slots = conversion.blocks[ourId(block)]?.slots;
   const key = slots?.key;
-  if (slots === undefined || !isPlugged(key)) return made;
+  if (slots === undefined || !isPlainObject(key)) return made;
   addBlock(conversion, ourId(block, 'k'), {
     name: 'music.pitch-as',
     slots: { pitch: key, as: 'alphabet' },
@@ -102,18 +97,17 @@ function noteInMilliseconds(conversion: Conversion, block: OldBlock): Made {
   const length = slotValue(conversion, lengthDock, '');
   let seconds: PlainValue = DEFAULT_SECONDS;
   if (typeof length === 'number') seconds = length / MILLISECONDS;
-  if (isPlugged(length)) {
+  if (isPlainObject(length)) {
     addBlock(conversion, ourId(block, 's'), {
       name: 'logic.divide',
       slots: { left: length, right: MILLISECONDS },
     });
     seconds = { block: ourId(block, 's') };
   }
-  const inside = convertChain(conversion, insideDock);
   addBlock(conversion, ourId(block), {
     name: 'music.note-seconds',
     slots: { seconds },
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(convertChain(conversion, insideDock)),
   });
   return { id: ourId(block), nextDock };
 }

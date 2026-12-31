@@ -12,7 +12,7 @@ export default defineBlock({
     scoreService.readWhenHeard(
       ctx.now(),
       (score) => {
-        const text = writeMusicXml(score, scoreService.meterNumbers);
+        const text = writeMusicXml(score);
         downloadFile(file, text, 'application/vnd.recordare.musicxml+xml');
       },
       'shared',

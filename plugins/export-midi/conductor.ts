@@ -17,6 +17,8 @@ const KEY_SIGNATURE = [0xff, 0x59, 0x02];
 // The usual metronome click: 24 MIDI clocks, and 8 thirty-second notes to a quarter note.
 const CLOCKS_PER_CLICK = 24;
 const THIRTY_SECONDS_PER_QUARTER = 8;
+// The top number of a time signature is one byte.
+const MOST_BEATS = 255;
 
 // Messages come from the music plugin, so each field is checked before it is used.
 function numberIn(data: PlainValue, field: string): number | undefined {
@@ -47,7 +49,8 @@ function meterOf(data: PlainValue, meterNumbers: MeterNumbers): Meter | undefine
   const beatValue = beatText === undefined ? undefined : readFraction(beatText);
   if (beatsPerBar === undefined || beatValue === undefined) return undefined;
   const { top, bottom } = meterNumbers({ beatsPerBar, beatValue });
-  if (!Number.isInteger(top) || top < 1 || !Number.isInteger(Math.log2(bottom))) return undefined;
+  if (!Number.isInteger(top) || top < 1 || top > MOST_BEATS) return undefined;
+  if (!Number.isInteger(Math.log2(bottom))) return undefined;
   return { numerator: top, denominator: bottom };
 }
 

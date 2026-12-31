@@ -10,7 +10,7 @@ export default defineBlock({
   run(ctx, { file }) {
     const scoreService = ctx.service<ScoreService>('score');
     scoreService.readWhenHeard(ctx.now(), (score) => {
-      downloadFile(file, writeAbc(score, scoreService.meterNumbers), 'text/vnd.abc');
+      downloadFile(file, writeAbc(score), 'text/vnd.abc');
     });
   },
 });

@@ -6,7 +6,7 @@ import { stepY } from '../staff-layout';
 import { planWrittenStaff } from '../written-staff-plan';
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
 const D5 = 36;
 const B4 = 34;
 const F3 = 24;

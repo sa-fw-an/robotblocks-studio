@@ -1,16 +1,13 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { ScoreMeter } from '../services';
+import { scoreMeter } from '../measures';
 import { cutAtBars, haveSameBars } from '../shared-bars';
 import type { BarPlan } from '../shared-bars';
 import type { ScoreEvent } from '../tuplets';
 
 const START = makeFraction(0, 1);
-const inBeats = (beatsPerBar: number): ScoreMeter => ({
-  beatsPerBar,
-  beatValue: makeFraction(1, 4),
-});
+const inBeats = (beatsPerBar: number) => scoreMeter({ beatsPerBar, beatValue: makeFraction(1, 4) });
 
 function planIn(beatsPerBar: number, end: Fraction, change?: { at: Fraction; beats: number }) {
   const meters = [{ place: START, meter: inBeats(beatsPerBar) }];
@@ -50,6 +47,14 @@ test('a note over the bar lines is cut into tied pieces, and the new meter goes 
     [undefined, undefined],
     [undefined, { slur: 'end' }],
   ]);
+});
+
+test('a note tied to the next one keeps that tie on its last piece', () => {
+  const plan = planIn(2, makeFraction(1, 1));
+
+  const pieces = cutAtBars([{ ...lasting(3, 4), isTiedToNext: true }, lasting(1, 4)], plan);
+
+  expect(pieces.map((piece) => piece.isTiedToNext)).toEqual([true, true, false]);
 });
 
 test('a tuplet over a bar line is cut there', () => {

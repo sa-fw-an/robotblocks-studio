@@ -7,8 +7,8 @@ import { scoreDrumAt } from './score-drums';
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
 const G_MAJOR: ScoreKey = { tonic: { step: 'G', alter: 0 }, mode: 'major', fifths: 1 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
-const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8) };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
+const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8), top: 6, bottom: 8 };
 
 // A pitch like `F#4`, `Bb3` or `C5`.
 function pitch(name: string): ScorePitch {
@@ -78,7 +78,7 @@ test('in 6/8 eighth notes are beamed in threes, the dotted-quarter beat', () => 
 });
 
 test('in 6/4 eighth notes are beamed in sixes, the dotted-half beat, as its rests count it', () => {
-  const sixFour = { beatsPerBar: 6, beatValue: makeFraction(1, 4) };
+  const sixFour = { beatsPerBar: 6, beatValue: makeFraction(1, 4), top: 6, bottom: 4 };
   const bar = Array.from({ length: 12 }, () => note(8, ['C5']));
 
   const plan = planWrittenStaff(partOf([bar], { meter: sixFour }), 'pitch', 90);

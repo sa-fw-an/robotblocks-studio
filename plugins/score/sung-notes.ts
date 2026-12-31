@@ -1,23 +1,26 @@
 import { divideFractions, makeFraction, readFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction, Project, SentMessage } from '@rbs/plugin-api';
+import type { StartingMusic } from '../music/services';
 import { findLyrics, makeSyllableReader } from './lyrics';
 import type { LyricsOf } from './lyrics';
-import { barLengthOf } from './measures';
-import { pickupOfStack } from './pickup';
+import { barLengthOf, scoreMeter } from './measures';
+import { isSameMeter } from './part-events';
+import { pickupIn, pickupOfStack } from './pickup';
 import { readChange } from './played-changes';
 import { readNotePlayed, textIn } from './played-notes';
 import type { ReadNote } from './played-notes';
 import type { ScoreLyric, ScoreMeter, SungNote } from './services';
 
-// One thread, and how it counts bars: from `barsFrom` whole notes on, each `barLength` long.
+// One thread, and how it counts bars: from `barsFrom` whole notes on, in `meter`.
 type SingingThread = {
   stack: string;
   name: string;
-  barsFrom: Fraction;
-  barLength: Fraction;
-  hasPlayed: boolean;
-  // A new meter starts a new bar at the next note.
-  isMeterNew: boolean;
+  pickup: Fraction | undefined;
+  // Not known before the first note, since its meter says whether the pickup fits a bar.
+  barsFrom: Fraction | undefined;
+  meter: ScoreMeter;
+  // The meter last set: a new one starts a new bar at the next note.
+  nextMeter: ScoreMeter;
   readSyllables: (lines: readonly string[]) => ScoreLyric[];
 };
 
@@ -26,29 +29,22 @@ function makeThread(project: Project, meter: ScoreMeter, started: SentMessage): 
   return {
     stack,
     name: textIn(started.data, 'name'),
-    barsFrom: pickupOfStack(project, stack) ?? makeFraction(0, 1),
-    barLength: barLengthOf(meter),
-    hasPlayed: false,
-    isMeterNew: false,
+    pickup: pickupOfStack(project, stack),
+    barsFrom: undefined,
+    meter,
+    nextMeter: meter,
     readSyllables: makeSyllableReader(),
   };
 }
 
-function hearMeter(thread: SingingThread, meter: ScoreMeter): void {
-  const barLength = barLengthOf(meter);
-  const isSame =
-    barLength.top === thread.barLength.top && barLength.bottom === thread.barLength.bottom;
-  if (isSame) return;
-  thread.barLength = barLength;
-  thread.isMeterNew = thread.hasPlayed;
-}
-
 function startsBar(thread: SingingThread, start: Fraction): boolean {
-  if (thread.isMeterNew) thread.barsFrom = start;
-  thread.isMeterNew = false;
-  thread.hasPlayed = true;
+  const { meter, nextMeter, pickup } = thread;
+  let barsFrom = thread.barsFrom ?? pickupIn(nextMeter, pickup) ?? makeFraction(0, 1);
+  if (thread.barsFrom !== undefined && !isSameMeter(meter, nextMeter)) barsFrom = start;
+  thread.barsFrom = barsFrom;
+  thread.meter = nextMeter;
   // A fraction is always reduced, so a whole number of bars has a bottom of 1.
-  return divideFractions(subtractFractions(start, thread.barsFrom), thread.barLength).bottom === 1;
+  return divideFractions(subtractFractions(start, barsFrom), barLengthOf(nextMeter)).bottom === 1;
 }
 
 // Finding the words reads every block, so it is done again only after the project changed.
@@ -83,20 +79,20 @@ function sungNote(thread: SingingThread, played: ReadNote, lines: string[]): Sun
 /** Reads one run's messages in order, and gives each played note with the words sung on it. `meter` is the one the project starts in. */
 export function readSungNotes(
   readProject: () => Project,
-  meter: ScoreMeter,
+  meter: StartingMusic['meter'],
 ): (message: SentMessage) => SungNote | undefined {
   const lyricsOf = followLyrics(readProject);
   // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.
   const threads: SingingThread[] = [];
   return (message) => {
     if (message.name === 'run.threadStarted') {
-      threads.push(makeThread(readProject(), meter, message));
+      threads.push(makeThread(readProject(), scoreMeter(meter), message));
       return undefined;
     }
     const changed = readChange(message);
     const changedThread = changed === undefined ? undefined : threads[changed.thread - 1];
     if (changedThread !== undefined && changed?.change.meter !== undefined) {
-      hearMeter(changedThread, changed.change.meter);
+      changedThread.nextMeter = changed.change.meter;
     }
     const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
     const thread = played === undefined ? undefined : threads[played.thread - 1];

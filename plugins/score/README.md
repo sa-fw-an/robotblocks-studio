@@ -123,9 +123,10 @@ played at or after it (`heard-run.ts`). An unrecorded note before a recorded one
   `writeHeard(notes, pickup)` writes the notes one thread played so far, as the Live
   score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
   parts, each written note keeping its run time in seconds and the blocks that played it
-  (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
+  (`source`), so a note split into tied heads gives each head its share. `readChange(message)` reads
+  the key, meter and tempo changes those notes come with. `pickupOf(project,
 stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
-  signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
+  signature's numbers (2 beats of 3/8 is 6/8), as every meter in a score has them, for the MIDI exporter.
   `hasLyrics(project)` says whether any note has words, and `readSungNotes(readProject)` reads a
   run's messages, live or rendered, and gives each played note with its time, its words by the rule
   above and whether it starts a bar, for the Sing-along tool (`sung-notes.ts`). It keeps the words

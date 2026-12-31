@@ -9,7 +9,7 @@ import { planWrittenStaff } from '../written-staff-plan';
 afterEach(cleanup);
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const SIX_FOUR = { beatsPerBar: 6, beatValue: makeFraction(1, 4) };
+const SIX_FOUR = { beatsPerBar: 6, beatValue: makeFraction(1, 4), top: 6, bottom: 4 };
 
 function drawnRest(rest: WrittenNote) {
   const measures = [{ notes: [rest] }];

@@ -14,7 +14,7 @@ export default definePlugin({
       async run(project, ctx) {
         const scoreService = ctx.api.services.get<ScoreService>('score');
         const score = await scoreService.read(project, ctx, 'shared');
-        return score === undefined ? undefined : writeMusicXml(score, scoreService.meterNumbers);
+        return score === undefined ? undefined : writeMusicXml(score);
       },
     },
   ],

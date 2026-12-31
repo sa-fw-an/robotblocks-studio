@@ -1,22 +1,16 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { Score, ScoreDrum, ScoreMeter, ScorePart, WrittenNote } from '../../score/services';
+import type { Score, ScoreDrum, ScorePart, WrittenNote } from '../../score/services';
 import { writeMusicXml } from '../write-musicxml';
 
 const C_MAJOR = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const TWO_FOUR = { beatsPerBar: 2, beatValue: makeFraction(1, 4) };
+const TWO_FOUR = { beatsPerBar: 2, beatValue: makeFraction(1, 4), top: 2, bottom: 4 };
 const C4 = { step: 'C', alter: 0, octave: 4 };
 
 function head(top: number, bottom: number, extra: Partial<WrittenNote> = {}): WrittenNote {
   const value = makeFraction(top, bottom);
   return { pitches: [C4], drums: [], value, dots: 0, length: value, isTiedToNext: false, ...extra };
 }
-
-// A plugin's tests may not use the score plugin's code, so its meter rule stands in here.
-const meterNumbers = (meter: ScoreMeter) => ({
-  top: meter.beatsPerBar * meter.beatValue.top,
-  bottom: meter.beatValue.bottom,
-});
 
 function scoreOf(part: Partial<ScorePart>): Score {
   const whole: ScorePart = {
@@ -36,10 +30,7 @@ test('a triplet eighth lasts 1 of the 3 divisions of a quarter note and carries 
     tuplet: { actual: 3, normal: 2, place: 'first' },
   });
 
-  const text = writeMusicXml(
-    scoreOf({ measures: [{ notes: [triplet, head(1, 4)] }] }),
-    meterNumbers,
-  );
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [triplet, head(1, 4)] }] }));
 
   expect(text).toContain('<divisions>3</divisions>');
   expect(text).toContain(
@@ -54,7 +45,7 @@ test('a chord starts its tuplet once, not once for each pitch', () => {
     tuplet: { actual: 3, normal: 2, place: 'first' },
   });
 
-  const text = writeMusicXml(scoreOf({ measures: [{ notes: [chord] }] }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [chord] }] }));
 
   expect(text.match(/<tuplet type="start"\/>/g)).toHaveLength(1);
 });
@@ -62,7 +53,7 @@ test('a chord starts its tuplet once, not once for each pitch', () => {
 test('the shortest notes MusicXML names keep their own type', () => {
   const notes = [head(1, 512), head(1, 1024)];
 
-  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }));
 
   expect(text).toContain('<type>512th</type>');
   expect(text).toContain('<type>1024th</type>');
@@ -71,7 +62,7 @@ test('the shortest notes MusicXML names keep their own type', () => {
 test('a tie across a bar line starts on one note and stops on the next', () => {
   const bars = [{ notes: [head(1, 2, { isTiedToNext: true })] }, { notes: [head(1, 4)] }];
 
-  const text = writeMusicXml(scoreOf({ measures: bars }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: bars }));
 
   expect(text).toContain(
     '<tie type="start"/><voice>1</voice><type>half</type><notations><tied type="start"/></notations>',
@@ -90,7 +81,7 @@ test('a pitch two chords share is tied in the MusicXML file and the others are n
     head(1, 4, { pitches: [C4, G4] }),
   ];
 
-  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }));
 
   const quarter = '<voice>1</voice><type>quarter</type>';
   const notesOf = (step: string) => text.split('<note>').filter((note) => note.includes(step));
@@ -130,7 +121,6 @@ function hit(drums: ScoreDrum[]): WrittenNote {
 test('a drum is an unpitched note on its staff line, in a part with a percussion clef and no key', () => {
   const text = writeMusicXml(
     scoreOf({ clef: 'percussion', measures: [{ notes: [hit([SNARE])] }] }),
-    meterNumbers,
   );
 
   expect(text).toContain(
@@ -143,7 +133,7 @@ test('a drum is an unpitched note on its staff line, in a part with a percussion
 test('each drum is a named instrument of its part, and a hi-hat has an x note head', () => {
   const measures = [{ notes: [hit([SNARE, HI_HAT])] }];
 
-  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }));
 
   expect(text).toContain(
     '<score-instrument id="P1-I1"><instrument-name>snare drum</instrument-name></score-instrument><score-instrument id="P1-I2"><instrument-name>hi hat</instrument-name></score-instrument>',
@@ -156,7 +146,7 @@ test('each drum is a named instrument of its part, and a hi-hat has an x note he
 test('each drum plays on channel 10 as its General MIDI drum key, counted from 1', () => {
   const measures = [{ notes: [hit([SNARE, HI_HAT])] }];
 
-  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }));
 
   expect(text).toContain(
     '</score-instrument><midi-instrument id="P1-I1"><midi-channel>10</midi-channel><midi-unpitched>39</midi-unpitched></midi-instrument><midi-instrument id="P1-I2"><midi-channel>10</midi-channel><midi-unpitched>43</midi-unpitched></midi-instrument></score-part>',
@@ -167,7 +157,7 @@ test('a percussion line has one staff line and names its sound where the sound c
   const named = { ...hit([GONG, DOG]), soundNames: ['gong', 'dog'] };
   const measures = [{ notes: [named, hit([GONG])] }];
 
-  const text = writeMusicXml(scoreOf({ clef: 'percussion-line', measures }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ clef: 'percussion-line', measures }));
 
   expect(text).toContain('<staff-details><staff-lines>1</staff-lines></staff-details>');
   expect(text.match(/<words font-size="small">[^<]+/g)).toEqual([
@@ -178,13 +168,13 @@ test('a percussion line has one staff line and names its sound where the sound c
 test('a whole-bar rest is a measure rest as long as the bar', () => {
   const barRest = head(1, 1, { pitches: [], length: makeFraction(1, 2), isWholeBarRest: true });
 
-  const text = writeMusicXml(scoreOf({ measures: [{ notes: [barRest] }] }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [barRest] }] }));
 
   expect(text).toContain('<note><rest measure="yes"/><duration>2</duration>');
 });
 
 test('the title and part names are escaped as XML', () => {
-  const text = writeMusicXml(scoreOf({ measures: [{ notes: [head(1, 4)] }] }), meterNumbers);
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [head(1, 4)] }] }));
 
   expect(text).toContain('<work-title>&lt;Song&gt;</work-title>');
   expect(text).toContain('<part-name>A &amp; B</part-name>');

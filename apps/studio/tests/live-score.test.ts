@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { findLoopBrackets } from '../../../plugins/live-score/loop-brackets';
 import { findScoreKeeper } from '../../../plugins/live-score/score-keeper';
 import { timeX } from '../../../plugins/live-score/timeline';
+import { writeThread } from '../../../plugins/live-score/tools/score-rows';
 import { openProject, runLive, startTestBase } from './test-base';
 
 // One Start block named "melody" that plays sol 4 as a quarter note.
@@ -101,4 +102,21 @@ test('a wait in seconds is a rest on the live score, so the notes after it move 
 
   const notes = findScoreKeeper(base.kernel.apiFor('live-score')).score.threads[0]?.notes;
   expect(notes?.map((note) => note.bar)).toEqual([1, 3]);
+});
+
+test('a meter no sheet music can show, like 7 beats of 1/997, is left out, so a quarter note stays in one bar', async () => {
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  const setMeter = { name: 'music.set-meter', slots: { beats: 7, value: '1/997' }, next: 'n1' };
+  const s1 = { ...PROJECT.blocks.s1, inside: { do: 'm1' } };
+  openProject(
+    base,
+    JSON.stringify({ ...PROJECT, blocks: { ...PROJECT.blocks, s1, m1: setMeter } }),
+  );
+  const api = base.kernel.apiFor('live-score');
+
+  await runLive(base);
+
+  const thread = findScoreKeeper(api).score.threads[0];
+  if (thread === undefined) throw new Error('Nothing played');
+  expect(writeThread(api, thread).written.pitch?.measures).toHaveLength(1);
 });

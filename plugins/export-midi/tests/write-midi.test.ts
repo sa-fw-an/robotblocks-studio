@@ -1,6 +1,6 @@
 import type { Booking, HeadlessRender, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { ScoreMeter } from '../../score/services';
+import type { MeterNumbers } from '../../score/services';
 import type { KeyChange } from '../key-changes';
 import { writeMidi } from '../write-midi';
 import type { StartTiming } from '../write-midi';
@@ -14,7 +14,7 @@ const A4_HZ = 440;
 const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
 const PROGRAMS: Record<string, number> = { 'sound.violin': 40, 'sound.flute': 73 };
 const programOf = (instrument: string) => PROGRAMS[instrument] ?? 0;
-const meterNumbers = (meter: ScoreMeter) => ({
+const meterNumbers: MeterNumbers = (meter) => ({
   top: meter.beatsPerBar * meter.beatValue.top,
   bottom: meter.beatValue.bottom,
 });
@@ -176,6 +176,16 @@ test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cann
 
   expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x58, 4, 6, 3, 24, 8] });
   expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
+});
+
+test('a meter of more than 255 beats, which MIDI cannot write, is left out', () => {
+  const file = readWritten(
+    [note()],
+    [message('music.meterChanged', 0.5, { thread: 1, beatsPerBar: 300, beatValue: '1/4' })],
+  );
+
+  const meters = file.tracks[0]?.filter((event) => event.bytes[1] === 0x58);
+  expect(meters).toEqual([{ tick: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] }]);
 });
 
 test('a run whose notes are all silent or out of range writes no file', () => {

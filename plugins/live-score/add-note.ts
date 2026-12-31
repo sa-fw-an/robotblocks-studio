@@ -3,13 +3,12 @@ import type { BlockId, Change, ParentLink, PluginApi, Project } from '@rbs/plugi
 import { countPlays } from './live-score';
 import type { LiveNote, LiveThread } from './live-score';
 import { keyName } from './piano-roll-plan';
-import { spellKey } from './read-pitch';
+import { LETTERS, spellKey } from './read-pitch';
 import type { ScoreKeeper } from './score-keeper';
 
 /** Where a click in a thread's piano roll adds a note: the key of its row, as semitones above C0, and its run time in seconds. */
 export type RollSpot = { thread: number; key: number; time: number };
 
-const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 // A new note is a quarter note, saved as a note value slot saves it.
 const NEW_NOTE_VALUE = '1/4';
 // A new block's id only needs to be new in this project.

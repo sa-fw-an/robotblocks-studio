@@ -90,7 +90,7 @@ export function CondensedStaff(props: CondensedStaffProps) {
       <StaffSignatures
         plan={signaturePlan}
         barLines={barLines}
-        props={{ clef: 'grand', range, meterNumbers: labels.meterNumbers, tempoWords }}
+        props={{ clef: 'grand', range, tempoWords }}
       />
       <WrittenMarks plan={tiePlan} />
       {grand.voices.flatMap((voice, index) =>
