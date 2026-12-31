@@ -50,46 +50,22 @@ async function showMyProjects(openers: FileOpener[] = []) {
   return { ...started, reports, announcer, changedSettings, notifications };
 }
 
-test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
+test("My Projects lists the stored projects, a long title cut at its own language's end", async () => {
   await showMyProjects();
 
-  expect(screen.getByRole('region', { name: 'My Projects' })).toBeDefined();
-  expect(screen.queryByRole('heading')).toBeNull();
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
-});
-
-test("a long title is cut at its own language's end, whatever the page's language", async () => {
-  await showMyProjects();
-
   expect(screen.getByText('Untitled project').dir).toBe('auto');
 });
 
-test('each action button is named with the project it acts on', async () => {
-  await showMyProjects();
-
-  expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
-  expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
-  expect(screen.getByRole('button', { name: 'Delete Untitled project' })).toBeDefined();
-});
-
-test('New project and Export all show their icons beside their words', async () => {
-  await showMyProjects();
-
-  const newProject = screen.getByRole('button', { name: 'New project' });
-  const exportAll = screen.getByRole('button', { name: 'Export all' });
-
-  expect(newProject.querySelector('svg.rbs-icon-newFile')).not.toBeNull();
-  expect(exportAll.querySelector('svg.rbs-icon-download')).not.toBeNull();
-});
-
-test('New project adds a project to the list', async () => {
-  const { program } = await showMyProjects();
+test('New project adds a project, and counts as opening one so My Projects can close', async () => {
+  const { program, reports } = await showMyProjects();
   program.apply(addSwim('b1'));
 
   fireEvent.click(screen.getByRole('button', { name: 'New project' }));
 
   await waitFor(() => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(reports).toEqual([[]]);
   });
 });
 
@@ -161,25 +137,6 @@ test('Escape in the delete dialog keeps the project and My Projects open', async
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 
-test('the delete dialog draws Delete as the destructive answer', async () => {
-  await showMyProjects();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
-
-  const question = screen.getByRole('alertdialog');
-  expect(within(question).getByRole('button', { name: 'Delete' }).className).toBe('is-destructive');
-});
-
-test('New project counts as opening a project, so whoever showed My Projects can close it', async () => {
-  const { reports } = await showMyProjects();
-
-  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
-
-  await waitFor(() => {
-    expect(reports).toEqual([[]]);
-  });
-});
-
 test('opening a project passes on what the open check found', async () => {
   const { reports, database, program } = await showOneWithBlocks();
   const { id } = program.read();
@@ -197,31 +154,21 @@ test('opening a project passes on what the open check found', async () => {
   });
 });
 
-test('a file that is not a project shows a plain message', async () => {
-  await showMyProjects();
-  const notAProject = new File([new Uint8Array([0xff, 0xfe])], 'photo.rbs');
-
-  fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
-
-  expect(await screen.findByText("This isn't a RobotBlocks project.")).toBeDefined();
-});
-
-test('a file problem is said through the one announcer, with no live region of its own', async () => {
+test('a file that is not a project shows a plain message, said through the one announcer', async () => {
   const { announcer } = await showMyProjects();
   const notAProject = new File([new Uint8Array([0xff, 0xfe])], 'photo.rbs');
 
   fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
 
-  await waitFor(() => {
-    expect(announcer.read().assertive).toBe("This isn't a RobotBlocks project.");
-  });
+  expect(await screen.findByText("This isn't a RobotBlocks project.")).toBeDefined();
+  expect(announcer.read().assertive).toBe("This isn't a RobotBlocks project.");
   expect(screen.queryByRole('alert')).toBeNull();
 });
 
 test('a backup that is too big shows a plain message', async () => {
   await showMyProjects();
   // Copied, since a File wants bytes on a plain ArrayBuffer.
-  const backup = new File([new Uint8Array(makeHugeLookingBackup())], 'backup.zip');
+  const backup = new File([new Uint8Array(makeHugeLookingBackup(5, 110))], 'backup.zip');
 
   fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
 
@@ -243,7 +190,7 @@ test('Export all says at once when the backup is too big to import again', async
   const { storage } = await showMyProjects();
   vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
   vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
-  vi.spyOn(storage, 'exportAll').mockResolvedValue(makeHugeLookingBackup());
+  vi.spyOn(storage, 'exportAll').mockResolvedValue(makeHugeLookingBackup(5, 110));
 
   fireEvent.click(screen.getByRole('button', { name: 'Export all' }));
 

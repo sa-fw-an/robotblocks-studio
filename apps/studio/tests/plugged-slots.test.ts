@@ -5,12 +5,12 @@ import { block, withPlug } from './music-rhythm-project';
 import type { TestBlock } from './music-rhythm-project';
 import { fieldOf, notesPlayed, printedTexts, runStacks } from './music-rhythm-timing';
 import { startTestBase } from './test-base';
+import type { TestBase } from './test-base';
 
 const PLUGINS = ['logic', 'music', 'sound', 'drums', 'stage'];
 
 // One holder block with one slot, and a loose Value block: may the Value snap into that slot?
-async function snapsInto(holder: string, slot: string, value: string): Promise<boolean> {
-  const base = await startTestBase(PLUGINS);
+function snapsInto(base: TestBase, holder: string, slot: string, value: string): boolean {
   const registry = base.kernel.registry;
   const holderBlock: ProjectBlock = { name: holder };
   const project: Project = {
@@ -92,14 +92,14 @@ const FITS: { slotType: string; holder: string; slot: string; values: string[] }
   },
 ];
 
-for (const { slotType, holder, slot, values } of FITS) {
-  test(`a ${slotType} slot takes ${values.join(', ')}`, async () => {
-    for (const value of values) expect(await snapsInto(holder, slot, value)).toBe(true);
-  });
-}
+test('each slot takes the blocks that give its kind of value, and a yes/no slot no number', async () => {
+  const base = await startTestBase(PLUGINS);
 
-test('a yes/no slot does not take a number block', async () => {
-  expect(await snapsInto('logic.if', 'test', 'logic.number')).toBe(false);
+  for (const { slotType, holder, slot, values } of FITS) {
+    const taken = values.filter((value) => snapsInto(base, holder, slot, value));
+    expect(taken, slotType).toEqual(values);
+  }
+  expect(snapsInto(base, 'logic.if', 'test', 'logic.number')).toBe(false);
 });
 
 function noteWithValue(value: TestBlock): TestBlock {

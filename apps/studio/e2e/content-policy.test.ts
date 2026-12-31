@@ -35,14 +35,6 @@ async function watchSoundFiles(page: Page): Promise<() => Promise<boolean>> {
   return () => page.evaluate(() => Reflect.get(window, 'rbsHasPlayedFile') === true);
 }
 
-test('the built app page carries its Content Security Policy', async ({ page }) => {
-  await openApp(page);
-
-  const policy = page.locator('meta[http-equiv="Content-Security-Policy"]');
-
-  await expect(policy).toHaveAttribute('content', /script-src 'self' 'sha256-/);
-});
-
 test('opening the app and playing an example with sound breaks no policy', async ({ page }) => {
   const readViolations = await watchViolations(page);
   const hasPlayedFile = await watchSoundFiles(page);

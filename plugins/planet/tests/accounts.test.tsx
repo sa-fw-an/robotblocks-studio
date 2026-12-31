@@ -117,6 +117,16 @@ test('when the session ended, it asks to sign in again as the same person, then 
   });
 });
 
+test('Share asks to sign in when the session ended before its words came', async () => {
+  storeMemory({ account: { username: 'ana', token: 'old' }, mine: [TRACKED] });
+  fakeServer({ '/commitHistory': [], '/openPR': [], '/mine': NOT_SIGNED_IN });
+  await showPlanet({ shown: 'mine' });
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Share on Planet…' }));
+
+  expect(await screen.findByRole('dialog', { name: 'Sign in to Planet' })).toBeTruthy();
+});
+
 test('an account on its way can not be cancelled, so its recovery code is always shown', async () => {
   fakeServer({ ...LIST, '/account/signUp': NEW_ACCOUNT });
   await showPlanet();
@@ -242,9 +252,9 @@ test('changing the password keeps the new session', async () => {
   expect(storedMemory()).toMatchObject({ account: { username: 'ana', token: 't2' } });
 });
 
-test('deleting the account asks for the password, and its projects leave My Projects', async () => {
+test('deleting the account asks for the password, and its projects leave My Projects and Explore', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
-  fakeServer({ ...LIST, '/account/delete': { success: true } });
+  const calls = fakeServer({ ...LIST, '/account/delete': { success: true } });
   await showPlanet();
   press(await openAccount(), 'Delete account');
   const dialog = screen.getByRole('dialog', { name: 'Delete account' });
@@ -254,18 +264,7 @@ test('deleting the account asks for the password, and its projects leave My Proj
 
   expect(await screen.findByText('Your account is deleted.')).toBeTruthy();
   expect(storedMemory()).toMatchObject({ account: null, mine: [] });
-});
-
-test('deleting the account asks Explore for its list again', async () => {
-  storeMemory({ account: SIGNED_IN });
-  const calls = fakeServer({ ...LIST, '/account/delete': { success: true } });
-  await showPlanet();
-  press(await openAccount(), 'Delete account');
-  const dialog = screen.getByRole('dialog', { name: 'Delete account' });
-  type(dialog, 'Password', PASSWORD);
-  submit(dialog);
-
-  await screen.findByText('Your account is deleted.');
+  // Explore asks for its list again.
   await vi.waitFor(() => {
     expect(calls.at(-1)?.path).toContain('/allRepos');
   });
@@ -285,6 +284,18 @@ test('a maker with an account is a button that lists their projects, and there i
   await vi.waitFor(() => {
     expect(calls.at(-1)?.path).toContain('/allRepos');
   });
+});
+
+test('the maker of a project up close leads to their projects', async () => {
+  const list = { data: [{ ...ROW, maker: 'ana' }], meta: { page: 1, totalPages: 1 } };
+  fakeServer({ ...LIST, '/allRepos': list, '/maker/ana': list });
+  await showPlanet();
+  fireEvent.click(await screen.findByRole('button', { name: /Rain song/ }));
+
+  press(screen.getByRole('dialog', { name: 'Rain song' }), 'Projects by ana');
+
+  expect(await screen.findByRole('heading', { name: 'Projects by ana' })).toBeTruthy();
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
 test('a project from before accounts names its maker with no button', async () => {

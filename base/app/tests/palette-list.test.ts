@@ -5,7 +5,7 @@ import { startSea } from './test-base';
 const SHOW_ALL = () => true;
 const findText = makeFindText({}, { sea: { title: 'Sea', palettes: { waves: 'Waves' } } });
 
-test('palettes are grouped under their plugin title, in the order the plugin lists them', async () => {
+test('palettes are grouped under their plugin title, in its order, without the empty ones', async () => {
   const kernel = await startSea();
 
   const groups = listPalettes(kernel, findText, SHOW_ALL);
@@ -29,20 +29,6 @@ test('a palette shows its words, colour name and blocks in the order the plugin 
   });
 });
 
-test("a palette with no blocks isn't shown", async () => {
-  const kernel = await startSea();
-
-  const names = listPalettes(kernel, findText, SHOW_ALL).flatMap((group) => group.palettes);
-
-  expect(names.map((palette) => palette.fullName)).not.toContain('sea.empty');
-});
-
-test('a plugin with no palettes adds no group', async () => {
-  const kernel = await startSea({});
-
-  expect(listPalettes(kernel, findText, SHOW_ALL)).toEqual([]);
-});
-
 test('a block the preset hides is left off its palette', async () => {
   const kernel = await startSea();
 
@@ -52,10 +38,10 @@ test('a block the preset hides is left off its palette', async () => {
   expect(entries.map((entry) => entry.fullName)).toEqual(['sea.start', 'sea.if-wet']);
 });
 
-test("A palette whose blocks are all hidden isn't shown", async () => {
+test("a plugin whose blocks are all hidden, or that has none, isn't shown", async () => {
   const kernel = await startSea();
+  const emptyKernel = await startSea({});
 
-  const groups = listPalettes(kernel, findText, () => false);
-
-  expect(groups).toEqual([]);
+  expect(listPalettes(kernel, findText, () => false)).toEqual([]);
+  expect(listPalettes(emptyKernel, findText, SHOW_ALL)).toEqual([]);
 });

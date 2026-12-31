@@ -61,3 +61,15 @@ export function makeFakeContext(): FakeContext {
     direction: 'inherit',
   };
 }
+
+/** A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites. */
+export class FakeCanvas {
+  static contexts: FakeContext[] = [];
+  readonly context = makeFakeContext();
+  constructor() {
+    FakeCanvas.contexts.push(this.context);
+  }
+  getContext() {
+    return this.context;
+  }
+}

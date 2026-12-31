@@ -138,20 +138,14 @@ test('a new sampler block goes beside the stacks already there, else at the top 
   expect(placed?.kind === 'addStack' ? placed.stack.x : 0).toBeGreaterThan(40);
 });
 
-test('after Add a sampler block the status line says it is made and undo takes it back', async () => {
+test('with no sampler block the status line says so, and after Add a sampler block that it is made', async () => {
   const { shown } = await showTool({ ...samplerProject(), stacks: [], blocks: {} });
+  expect(screen.getByRole('status').textContent).toBe('sampler.tool.noFile');
+
   // The real program changes the project on apply; this stand-in shows the new block by hand.
   shown.project = samplerProject();
-
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.addSampler' }));
-
   expect(screen.getByText('sampler.tool.made').getAttribute('role')).toBe('status');
-});
-
-test('in a project with no sampler block, the status line says there is no sound yet', async () => {
-  await showTool({ ...samplerProject(), stacks: [], blocks: {} });
-
-  expect(screen.getByRole('status').textContent).toBe('sampler.tool.noFile');
 });
 
 test("Record then Stop keeps the recording and makes it the sample's sound with one edit step", async () => {
@@ -261,11 +255,10 @@ test('Reset puts the cents back to 0 in one edit step', async () => {
   ]);
 });
 
-test('Play the sound comes first and waits until the sample has a sound', async () => {
+test('Play the sound waits until the sample has a sound', async () => {
   await showTool(samplerProject());
-  const play = screen.getByRole('button', { name: 'sampler.tool.playSample' });
 
-  expect(screen.getAllByRole('button')[0]).toBe(play);
+  const play = screen.getByRole('button', { name: 'sampler.tool.playSample' });
   expect(play).toHaveProperty('disabled', true);
 });
 

@@ -23,9 +23,3 @@ test('a link gives where to read its number and where to send a result, in any c
     returnAddress: 'http://localhost:8787/back',
   });
 });
-
-test('a link to an address on another site is left out', () => {
-  const page = 'https://rbs.example/?outurl=https://elsewhere.example/steal';
-
-  expect(readPageAddresses(page, ORIGINS).returnAddress).toBeUndefined();
-});

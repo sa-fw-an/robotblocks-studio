@@ -24,27 +24,17 @@ test('every code shape gives one example', () => {
   expect(count).toBe(SHAPES.byName.size);
 });
 
-test('blocks written as plain JavaScript show their JavaScript', () => {
+test('a block shows as it is written: plain JavaScript, a sign, or a value with no await', () => {
   const logic = listExamples(SHAPES, '').find((group) => group.plugin === 'logic');
 
   expect(logic?.examples).toContain('for (let i = 0; i < 4; i++) { … }');
   expect(logic?.examples).toContain('if (false) { … } else { … }');
-});
-
-test('a value block shows without await, since it goes inside another block', () => {
-  const turtle = listExamples(SHAPES, 'mouse.x(');
-
-  expect(turtle).toEqual([{ plugin: 'turtle', examples: ['mouse.x()'] }]);
+  expect(logic?.examples).toEqual(expect.arrayContaining(['1 + 1', '0 < 0', '!false']));
+  expect(listExamples(SHAPES, 'mouse.x(')).toEqual([{ plugin: 'turtle', examples: ['mouse.x()'] }]);
 });
 
 test('a search keeps only the examples that hold it, in any case', () => {
   expect(listExamples(SHAPES, 'PENUP')).toEqual([
     { plugin: 'turtle', examples: ['await mouse.penUp();'] },
   ]);
-});
-
-test('a block written as a sign shows its sign', () => {
-  const logic = listExamples(SHAPES, '').find((group) => group.plugin === 'logic');
-
-  expect(logic?.examples).toEqual(expect.arrayContaining(['1 + 1', '0 < 0', '!false']));
 });

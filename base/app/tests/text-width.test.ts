@@ -22,39 +22,21 @@ function fakeCanvas(measured: string[]): { font: string } {
   return context;
 }
 
-test('words are measured with the page canvas, each once', () => {
-  const measured: string[] = [];
-  fakeCanvas(measured);
-  const measureText = makePageTextMeasurer();
-
-  expect(measureText('repeat', 15)).toBe(42);
-  expect(measureText('repeat', 15)).toBe(42);
-  expect(measured).toEqual(['repeat']);
-});
-
-test('the same words are measured again in another language, whose font may be wider', () => {
+test('words are measured with the page canvas, once for each language, as its font may be wider', () => {
   const measured: string[] = [];
   fakeCanvas(measured);
   const measureText = makePageTextMeasurer();
 
   document.documentElement.lang = 'en';
-  measureText('repeat', 15);
+  expect([measureText('repeat', 15), measureText('repeat', 15)]).toEqual([42, 42]);
   document.documentElement.lang = 'ja';
   measureText('repeat', 15);
 
   expect(measured).toEqual(['repeat', 'repeat']);
 });
 
-test('the measuring canvas is on the page, so it takes the page language', () => {
+test('one measuring canvas is on the page, so it takes the page language, also after a rebuild', () => {
   fakeCanvas([]);
-  makePageTextMeasurer();
-
-  expect(document.body.querySelector('canvas')).not.toBeNull();
-});
-
-test('a rebuild makes a new measurer but no new canvas: the page keeps one', () => {
-  fakeCanvas([]);
-  makePageTextMeasurer();
   makePageTextMeasurer();
   makePageTextMeasurer();
 

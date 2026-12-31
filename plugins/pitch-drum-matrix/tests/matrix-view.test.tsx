@@ -73,22 +73,19 @@ test('pressing a cell marks it, plays the pitch, then the drum', async () => {
   expect(record.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
 });
 
-test('Make blocks is off until a cell is marked', async () => {
-  await showMatrix();
-
-  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
-});
-
-test('Make blocks writes every marked row in one edit step', async () => {
+test('Make blocks waits for a mark, then writes every marked row in one edit step', async () => {
   const record = await showMatrix();
+  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
+
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
   fireEvent.click(screen.getByRole('button', { name: 're 4, ride bell' }));
-
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
   expect(record.applied).toHaveLength(1);
   expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the pitch-drum blocks. Undo takes them back.',
+  );
 });
 
 test('the marks are kept: closing the matrix and opening it again from its block brings them back', async () => {
@@ -186,17 +183,6 @@ test('the status line says which pitch plays which drum, or how to start', async
 
   expect(screen.getByRole('status').textContent).toBe(
     'sol 4 plays kick drum · mi 4 plays snare drum',
-  );
-});
-
-test('after Make blocks the status line says what it made and that undo takes them back', async () => {
-  await showMatrix();
-  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the pitch-drum blocks. Undo takes them back.',
   );
 });
 

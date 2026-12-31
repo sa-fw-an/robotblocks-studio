@@ -9,7 +9,7 @@ import type {
 } from '../services';
 import { makeStagePainter } from '../stage-painter';
 import { dressedSprites, makePicture, placeSprite, startEffect } from '../stage-picture';
-import { makeFakeContext } from './fake-context';
+import { FakeCanvas, makeFakeContext } from './fake-context';
 import type { FakeContext } from './fake-context';
 import { GIF_URL, RED_THEN_BLUE, stubBrowserGif } from './gif-world';
 import { startStageWorld } from './stage-world';
@@ -23,18 +23,6 @@ const SPRITE: StageSprite = {
   layer: 'actor',
 };
 const GROW: StageSpriteEffect = { kind: 'grow', seconds: 0.2 };
-
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
-class FakeCanvas {
-  static contexts: FakeContext[] = [];
-  readonly context = makeFakeContext();
-  constructor() {
-    FakeCanvas.contexts.push(this.context);
-  }
-  getContext() {
-    return this.context;
-  }
-}
 
 function startPainter(isMotionReduced = false) {
   const picture = makePicture();

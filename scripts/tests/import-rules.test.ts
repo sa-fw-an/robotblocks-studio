@@ -44,20 +44,13 @@ test.each([
   expect(await findBrokenRules(fixture)).toContain(rule);
 });
 
-test("a plugin may import types from another plugin's services.ts", async () => {
-  expect(await findBrokenRules('plugins/music/uses-sound-type.ts')).toEqual([]);
-});
-
-test("a plugin's tests may use test libraries", async () => {
-  expect(await findBrokenRules('plugins/music/tests/reads-files.test.ts')).toEqual([]);
-});
-
-test("a plugin's tests may use the Kernel", async () => {
-  expect(await findBrokenRules('plugins/music/tests/uses-kernel.test.ts')).toEqual([]);
-});
-
-test("the server may use Node's built-in parts", async () => {
-  expect(await findBrokenRules('server/uses-node.ts')).toEqual([]);
+test.each([
+  'plugins/music/uses-sound-type.ts',
+  'plugins/music/tests/reads-files.test.ts',
+  'plugins/music/tests/uses-kernel.test.ts',
+  'server/uses-node.ts',
+])('%s breaks no rule', async (fixture) => {
+  expect(await findBrokenRules(fixture)).toEqual([]);
 });
 
 test('the server may use its libraries, and git-planet may use jsonwebtoken', async () => {

@@ -1,3 +1,4 @@
+import type { ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { readDesign, readDesigns } from '../read-designs';
 import { timbreProject } from './start-timbre';
@@ -12,32 +13,25 @@ test('a timbre with nothing inside plays like a default oscillator block and env
   });
 });
 
-test('oscillator sets the wave and how many partials sound', () => {
-  const design = readDesign([
-    { name: 'timbre.oscillator', slots: { type: 'square', partials: 3 } },
-  ]);
+test('each synth block gives its own synth, with the numbers in its slots', () => {
+  const synthOf = (name: string, slots: ProjectBlock['slots']) =>
+    readDesign([{ name: `timbre.${name}`, slots }]).synth;
 
-  expect(design.synth).toEqual({ kind: 'oscillator', wave: 'square', partialCount: 3 });
-});
-
-test('am-synth sets the harmonicity', () => {
-  const design = readDesign([{ name: 'timbre.am-synth', slots: { harmonicity: 2 } }]);
-
-  expect(design.synth).toEqual({ kind: 'am', harmonicity: 2 });
-});
-
-test('fm-synth sets the modulation index and the harmonicity', () => {
-  const slots = { modulation: 25, harmonicity: 2 };
-
-  const design = readDesign([{ name: 'timbre.fm-synth', slots }]);
-
-  expect(design.synth).toEqual({ kind: 'fm', modulationIndex: 25, harmonicity: 2 });
-});
-
-test('duo-synth sets the vibrato rate and intensity', () => {
-  const design = readDesign([{ name: 'timbre.duo-synth', slots: { rate: 6, intensity: 40 } }]);
-
-  expect(design.synth).toEqual({ kind: 'duo', vibrato: { rateHz: 6, depth: 40 } });
+  expect(synthOf('oscillator', { type: 'square', partials: 3 })).toEqual({
+    kind: 'oscillator',
+    wave: 'square',
+    partialCount: 3,
+  });
+  expect(synthOf('am-synth', { harmonicity: 2 })).toEqual({ kind: 'am', harmonicity: 2 });
+  expect(synthOf('fm-synth', { modulation: 25, harmonicity: 2 })).toEqual({
+    kind: 'fm',
+    modulationIndex: 25,
+    harmonicity: 2,
+  });
+  expect(synthOf('duo-synth', { rate: 6, intensity: 40 })).toEqual({
+    kind: 'duo',
+    vibrato: { rateHz: 6, depth: 40 },
+  });
 });
 
 test('envelope counts 0 to 100: hundredths of a second, and a sustain level in percent', () => {

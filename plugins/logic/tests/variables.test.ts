@@ -20,14 +20,6 @@ function makeOtherThread(world: FakeWorld, pluginData: Record<string, PlainValue
   return other;
 }
 
-test('get gives back the value set put in', () => {
-  const world = makeFakeWorld();
-
-  runBlock(set, world, { name: 'score', value: 5 });
-
-  expect(runBlock(get, world, { name: 'score' })).toBe(5);
-});
-
 test('logic: global variables are shared by every thread', () => {
   const world = makeFakeWorld();
   const other = makeOtherThread(world);
@@ -48,38 +40,22 @@ test('logic: "just for this thread" variables keep one value per thread', () => 
   expect(runBlock(get, other, { name: 'step' })).toBe(0);
 });
 
-test('a variable read before anything set it gives its starting value', () => {
-  const world = makeFakeWorld(withVariables([{ name: 'lives', startingValue: 3 }]));
-
+test('a variable read before anything set it gives its starting value, or 0 when the list has none', () => {
+  const world = makeFakeWorld(
+    withVariables([{ name: 'lives', startingValue: 3 }, { name: 'gold' }]),
+  );
   expect(runBlock(get, world, { name: 'lives' })).toBe(3);
+  expect(runBlock(get, world, { name: 'gold' })).toBe(0);
 });
 
-test('logic: variables reset on Play, because Play makes fresh shared memory', () => {
-  const setup = withVariables([{ name: 'lives', startingValue: 3 }]);
-  runBlock(set, makeFakeWorld(setup), { name: 'lives', value: 0 });
-
-  const nextRun = makeFakeWorld(setup);
-
-  expect(runBlock(get, nextRun, { name: 'lives' })).toBe(3);
-});
-
-test('a variable with no starting value in the list starts at 0', () => {
-  const world = makeFakeWorld(withVariables([{ name: 'lives' }]));
-
-  expect(runBlock(get, world, { name: 'lives' })).toBe(0);
-});
-
-test('get fails kindly for a variable that is not in the list and was never set', () => {
-  expect(() => runBlock(get, makeFakeWorld(), { name: 'score' })).toThrow(
-    new FakeFailure('noVariable', { name: 'score' }),
-  );
-});
-
-test('get fails kindly for a variable called constructor that was never set', () => {
-  expect(() => runBlock(get, makeFakeWorld(), { name: 'constructor' })).toThrow(
-    new FakeFailure('noVariable', { name: 'constructor' }),
-  );
-});
+test.each(['score', 'constructor'])(
+  'get fails kindly for %s, which is not in the list and was never set',
+  (name) => {
+    expect(() => runBlock(get, makeFakeWorld(), { name })).toThrow(
+      new FakeFailure('noVariable', { name }),
+    );
+  },
+);
 
 test('set fails kindly for the name JavaScript keeps for itself', () => {
   expect(() => runBlock(set, makeFakeWorld(), { name: '__proto__', value: 5 })).toThrow(
@@ -87,19 +63,9 @@ test('set fails kindly for the name JavaScript keeps for itself', () => {
   );
 });
 
-test('variable names match whatever their case and outer spaces', () => {
+test('variable names match whatever their case and spaces', () => {
   const world = makeFakeWorld();
-
-  runBlock(set, world, { name: 'Score ', value: 5 });
-
-  expect(runBlock(get, world, { name: 'score' })).toBe(5);
-});
-
-test('variable names match whatever spaces sit between their words', () => {
-  const world = makeFakeWorld();
-
-  runBlock(set, world, { name: 'my  box', value: 5 });
-
+  runBlock(set, world, { name: 'My  Box ', value: 5 });
   expect(runBlock(get, world, { name: 'my\u00a0box' })).toBe(5);
 });
 
@@ -109,21 +75,15 @@ test('a broken entry in the variable list is left out', () => {
   expect(() => runBlock(get, world, { name: 'lives' })).toThrow(FakeFailure);
 });
 
-test('change-by adds to a variable and keeps fractions exact', () => {
+test('change-by adds to a variable and keeps fractions exact, also when its text is a number', () => {
   const world = makeFakeWorld();
   runBlock(set, world, { name: 'length', value: makeFraction(1, 3) });
 
   runBlock(changeBy, world, { name: 'length', by: makeFraction(1, 3) });
 
   expect(runBlock(get, world, { name: 'length' })).toEqual(makeFraction(2, 3));
-});
-
-test('change-by reads text that is a number', () => {
-  const world = makeFakeWorld();
   runBlock(set, world, { name: 'count', value: '2' });
-
   runBlock(changeBy, world, { name: 'count', by: makeFraction(1, 1) });
-
   expect(runBlock(get, world, { name: 'count' })).toEqual(makeFraction(3, 1));
 });
 

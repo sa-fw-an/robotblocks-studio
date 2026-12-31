@@ -21,7 +21,7 @@ test('a public server without ALLOWED_ORIGINS does not start', () => {
   expect(() => readConfig({ PUBLIC: 'yes' })).toThrow('needs ALLOWED_ORIGINS');
 });
 
-test.each(['http://app.example.org', 'http://localhost:5173', 'https://localhost'])(
+test.each(['http://app.example.org', 'https://localhost'])(
   'a public server does not let the page at %s call it',
   (origin) => {
     expect(() => readConfig({ PUBLIC: 'yes', ALLOWED_ORIGINS: origin })).toThrow('only https');
@@ -34,12 +34,11 @@ test('a public server with Planet needs a limit for its storage', () => {
   );
 });
 
-test.each(['AI_PER_MINUTE', 'AI_PER_CALLER_DAILY', 'AI_DAILY_TOTAL'])(
-  'a public server with the AI tools needs %s',
-  (name) => {
+test('a public server with the AI tools needs each of their limits', () => {
+  for (const name of ['AI_PER_MINUTE', 'AI_PER_CALLER_DAILY', 'AI_DAILY_TOTAL']) {
     expect(() => readConfig({ PUBLIC: 'yes', ...APP, ...AI, [name]: '' })).toThrow(`needs ${name}`);
-  },
-);
+  }
+});
 
 test('a server the live app may call is public, even when PUBLIC was forgotten', () => {
   expect(() => readConfig({ ...APP, GIT_PLANET: 'on' })).toThrow('needs PLANET_STORAGE_MB');

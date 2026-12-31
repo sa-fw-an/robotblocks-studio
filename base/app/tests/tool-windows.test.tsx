@@ -84,8 +84,6 @@ const HARBOUR: ToolDefinition = {
   ...NET,
   name: 'harbour',
   title: 'sea.harbour',
-  description: 'sea.tide',
-  color: 'sea.waves',
   opensDocked: true,
 };
 const SEA_WITH_TOOLS: PluginContents = {
@@ -233,16 +231,6 @@ test('a tool that first opens docked starts in the side panel until the user flo
   });
 });
 
-test("the header shows the tool's coloured tile, its title and its one line", async () => {
-  const shown = await showWithTools();
-  shown.open('sea.harbour');
-  const header = byTarget('tool.sea.harbour').querySelector('.rbs-tool-header');
-
-  const tile = header?.querySelector<HTMLElement>('.rbs-tool-tile');
-  expect(tile?.style.background).toBe('var(--block-sea-waves-fill)');
-  expect(header?.querySelector('.rbs-tool-line')?.textContent).toBe('Tide');
-});
-
 test('maximize fills the workspace, and Ctrl+Shift+M brings it back', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
@@ -287,27 +275,19 @@ test('Alt and arrow keys move the window, and its place is stored for this layou
   });
 });
 
-test('on a phone a tool is a full-screen sheet, and only the top one shows', async () => {
+test('on a phone a tool is a full-screen sheet with no Minimize, and only the top one shows', async () => {
   fakePhoneScreen();
   const shown = await showWithTools();
   shown.open('sea.net');
-  shown.open('sea.crab');
+  expect(screen.queryByRole('button', { name: 'Minimize' })).toBeNull();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  shown.open('sea.crab');
 
   // A hidden sheet has no accessible name, so it is found by its tour target.
   const net = byTarget('tool.sea.net');
   expect(net.dataset.mode).toBe('sheet');
   expect(net.hidden).toBe(true);
   expect(screen.getByRole('dialog', { name: 'Crab' }).hidden).toBe(false);
-});
-
-test('a phone sheet has no minimize button: it already fills the screen', async () => {
-  fakePhoneScreen();
-  const shown = await showWithTools();
-
-  shown.open('sea.net');
-
-  expect(screen.queryByRole('button', { name: 'Minimize' })).toBeNull();
 });
 
 test('a click on a second tool block draws the tool fresh for that block', async () => {

@@ -44,7 +44,7 @@ test('the Play slide puts a ring around the run buttons', async () => {
   fireEvent.click(screen.getByRole('button', { name: english.nextSlide }));
 
   expect(slidesWindow().textContent).toContain(english.steps.play);
-  expect(ring()?.style.left).toBe('396px');
+  expect(ring()?.style).toMatchObject({ left: '396px', width: '208px' });
 });
 
 test('a part that is not drawn, like the palettes on a phone, gets no ring', async () => {

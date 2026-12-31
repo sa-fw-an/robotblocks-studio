@@ -7,60 +7,23 @@ async function heightOf(locator: Locator): Promise<number> {
   return (await boxOf(locator)).height;
 }
 
-test("a one-staff score's frame is about one staff row tall, not the window's height", async ({
+test('a one-staff score shows its whole staff at the opening size, and keeps its first row zoomed in', async ({
   page,
 }) => {
   const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
   const frame = tool.locator('.live-score-scroll');
   const row = tool.locator('.live-score-row').first();
-
-  const frameHeight = await heightOf(frame);
-  const rowHeight = await heightOf(row);
+  const body = tool.locator('.rbs-tool-body');
 
   // The row, then about one staff of room below it (40 pixels at the default size), and the frame's border.
-  expect(frameHeight).toBeGreaterThan(rowHeight);
-  expect(frameHeight).toBeLessThan(rowHeight + 60);
-});
-
-test("a grand staff's frame wraps its two staves and the room below them, no more", async ({
-  page,
-}) => {
-  const tool = await playIntoLiveScore(page);
-
-  const frameHeight = await heightOf(tool.locator('.live-score-scroll'));
-  const rows = await tool
-    .locator('.live-score-row')
-    .evaluateAll((found) =>
-      found.reduce((total, row) => total + row.getBoundingClientRect().height, 0),
-    );
-
-  // Taller than the window's room it would scroll instead, so it is never more than this.
-  expect(frameHeight).toBeLessThan(rows + 60);
-});
-
-test('at its opening size the window shows every toolbar control with its words, and one whole staff without scrolling', async ({
-  page,
-}) => {
-  const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
-  const buttons = tool.getByRole('toolbar').getByRole('button');
-  const body = tool.locator('.rbs-tool-body');
-
-  // Three two-way switches, Follow, and −, the percentage and +.
-  await expect(buttons).toHaveCount(10);
-  await expect(buttons).toContainText(['Staff', 'Piano roll', 'View', 'Edit', 'Separate parts']);
+  const roomBelowRow = (await heightOf(frame)) - (await heightOf(row));
+  expect(roomBelowRow).toBeGreaterThan(0);
+  expect(roomBelowRow).toBeLessThan(60);
   expect(await body.evaluate((found) => found.scrollHeight - found.clientHeight)).toBe(0);
-});
 
-test('zoomed taller than the window, the frame keeps its whole first staff row and the window scrolls', async ({
-  page,
-}) => {
-  const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
+  // Zoomed taller than the window, the window scrolls instead of cutting the row.
   await zoomInThrough(tool, ['125%', '156%', '195%', '244%', '300%']);
-  const frame = tool.locator('.live-score-scroll');
-  const row = tool.locator('.live-score-row').first();
-
   await expect.poll(async () => (await heightOf(frame)) - (await heightOf(row))).toBeGreaterThan(0);
-  const body = tool.locator('.rbs-tool-body');
   expect(await body.evaluate((found) => found.scrollHeight > found.clientHeight)).toBe(true);
   // + zooms round the view's middle, so it leaves the toolbar in view.
   expect(await body.evaluate((found) => found.scrollTop)).toBe(0);

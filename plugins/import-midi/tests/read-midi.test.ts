@@ -86,20 +86,11 @@ test('controllers and pitch bend are read past and left out', () => {
   expect(kinds).toEqual(['note', 'end']);
 });
 
-test('a file that is not MIDI says so', () => {
-  expect(readMidi(new TextEncoder().encode('Hello, this is text'))).toEqual({ problem: 'notMidi' });
-});
-
-test('a file cut short is broken, not a crash', () => {
+test('a file it can not read says why: not MIDI, cut short, time in frames a second, or several songs', () => {
   const whole = midiFile(0, [[...noteOn(0, 60), ...noteOff(QUARTER, 60)]]);
 
+  expect(readMidi(new TextEncoder().encode('Hello, this is text'))).toEqual({ problem: 'notMidi' });
   expect(readMidi(whole.slice(0, whole.length - 6))).toEqual({ problem: 'broken' });
-});
-
-test('a file that counts time in frames a second (SMPTE) says so', () => {
   expect(readMidi(midiFile(0, [[]], 0xe728))).toEqual({ problem: 'smpteTime' });
-});
-
-test('a format 2 file, songs one after another, says so', () => {
   expect(readMidi(midiFile(2, [[]]))).toEqual({ problem: 'severalSongs' });
 });

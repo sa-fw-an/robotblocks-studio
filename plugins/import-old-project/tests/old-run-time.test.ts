@@ -229,3 +229,25 @@ test('the old app heap blocks read and send a heap at their web address, as our 
   });
   expect(reportLines).toEqual([]);
 });
+
+test('an old "on click do action" becomes a stack of its own that starts when that turtle is clicked', async () => {
+  const blocks = [
+    [0, ['start', { name: 'Yertle' }], 0, 0, [null, 1, null]],
+    [1, ['listen', {}], 0, 0, [0, 2, 3, 4]],
+    [2, ['myclick', {}], 0, 0, [1]],
+    [3, ['text', { value: 'jump' }], 0, 0, [1]],
+    [4, ['penup', {}], 0, 0, [1, null]],
+  ];
+
+  const { project } = await openAsProject('click.tb', JSON.stringify(blocks));
+
+  const clicked = project.stacks
+    .map(({ top }) => project.blocks[top])
+    .find((block) => block?.name === 'sensors.when-turtle-clicked');
+  expect(clicked?.slots).toEqual({ turtle: 'Yertle' });
+  expect(project.blocks[clicked?.inside?.do ?? '']).toMatchObject({
+    name: 'logic.do',
+    slots: { name: 'jump' },
+  });
+  expect(project.blocks.b0?.inside).toEqual({ do: 'b4' });
+});

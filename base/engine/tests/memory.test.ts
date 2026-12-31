@@ -1,3 +1,5 @@
+import { defineBlock, definePlugin } from '@rbs/plugin-api';
+import type { PluginMemory } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
 import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
@@ -35,6 +37,47 @@ test('a started thread copies only the copyFromStarter fields from the thread th
   const result = await runHeadless(makeRunParts(project), { seed: 1 });
 
   expect(saidWords(result.messages)).toEqual([{ mood: 'excited', stack: 'r1' }]);
+});
+
+const bagMemory: PluginMemory<{ things: string[] }> = {
+  thread: { things: [] },
+  copyFromStarter: ['things'],
+};
+const bag = definePlugin({
+  memory: bagMemory,
+  messages: ['holds'],
+  blocks: [
+    defineBlock({
+      name: 'add',
+      palette: 'bag',
+      shape: 'command',
+      run(ctx) {
+        const { things } = ctx.memory(bagMemory);
+        things.push('shell');
+        ctx.send('bag.holds', things.length);
+      },
+    }),
+  ],
+});
+
+test('a list a started thread copied is its own: adding to it changes nothing for its starter', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'bag.add', next: 'a2' },
+      a2: { name: 'test.signal', slots: { name: 'go' }, next: 'a3' },
+      a3: { name: 'test.wait', slots: { seconds: 1 }, next: 'a4' },
+      a4: { name: 'bag.add' },
+      r1: { name: 'test.receive', slots: { name: 'go' }, inside: { do: 'r2' } },
+      r2: { name: 'bag.add' },
+    },
+    ['s1', 'r1'],
+  );
+  const parts = makeRunParts(project, [{ name: 'bag', contents: bag }]);
+  const { messages } = await runHeadless(parts, { seed: 1 });
+
+  const held = messages.filter((message) => message.name === 'bag.holds');
+  expect(held.map((message) => message.data)).toEqual([1, 2, 2]);
 });
 
 const totalProject = makeProject(

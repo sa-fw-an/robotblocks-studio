@@ -157,6 +157,49 @@ test('flush during a save that is being written ends only once the change is sto
   expect(await flushed).toContain('"b1"');
 });
 
+test('a change made while a save is being written is saved too', async () => {
+  const { database, source } = await startAutosaving();
+  const write = database.write.bind(database);
+  database.write = async (writes) => {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await write(writes);
+  };
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1050);
+
+  source.apply(addSwim('b2'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1200);
+
+  expect(storedText(database)).toContain('"b2"');
+});
+
+test('a saved change leaves no copy behind, which could bring back a deleted project', async () => {
+  const { source } = await startAutosaving();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  window.dispatchEvent(new Event('pagehide'));
+  expect(localStorage).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(localStorage).toHaveLength(0);
+});
+
+test('dropping a change that could not be saved takes "Not saved" away', async () => {
+  const { database, source, autosave } = await startAutosaving();
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await autosave.saveInBackground();
+  expect(autosave.readSaveState()).toBe('failed');
+
+  autosave.dropWaitingChange();
+
+  expect(autosave.readSaveState()).toBe('saved');
+});
+
 test('a save that failed on a full disk is tried again by itself, without a new edit', async () => {
   const { database, source, states } = await startAutosaving();
   database.failWith = new DOMException('The disk is full', 'QuotaExceededError');

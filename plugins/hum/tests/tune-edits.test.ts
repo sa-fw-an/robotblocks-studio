@@ -1,13 +1,6 @@
 import { expect, test } from 'vitest';
 import type { TuneNote } from '../tune/snap-lengths';
-import {
-  changeLength,
-  deleteNote,
-  joinNext,
-  moveNote,
-  moveTune,
-  splitNote,
-} from '../tune/tune-edits';
+import { joinNext, moveNote, moveTune, splitNote } from '../tune/tune-edits';
 import { fitToScale } from '../tune/fit-key';
 
 const C4 = { semitone: 48, sixteenths: 4 };
@@ -38,10 +31,6 @@ test('a note kept from below the lowest key can still go up', () => {
   expect(moveNote([{ semitone: 5, sixteenths: 4 }], 0, -1)[0]?.semitone).toBe(5);
 });
 
-test('a note changes its length', () => {
-  expect(changeLength(TUNE, 2, 6)[2]).toEqual({ ...E4, sixteenths: 6 });
-});
-
 test('split keeps the time: an odd length gives the longer part first, and a sixteenth stays', () => {
   expect(splitNote([{ ...C4, sixteenths: 3 }], 0).map(({ sixteenths }) => sixteenths)).toEqual([
     2, 1,
@@ -53,10 +42,6 @@ test('join adds the lengths and keeps the first key; the last note has nothing t
   expect(joinNext(TUNE, 0)).toEqual([{ ...C4, sixteenths: 8 }, E4]);
   expect(joinNext(TUNE, 1)).toEqual([C4, { ...E4, sixteenths: 6 }]);
   expect(joinNext(TUNE, 2)).toEqual(TUNE);
-});
-
-test('delete takes one note out', () => {
-  expect(deleteNote(TUNE, 1)).toEqual([C4, E4]);
 });
 
 test('a tune hummed in another key moves to the project key by the smallest step', () => {

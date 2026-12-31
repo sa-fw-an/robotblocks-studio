@@ -84,6 +84,7 @@ test('a finished lesson is kept as done, with its badge and a journal page', () 
   const kept = readKept(shown.kept.at(-1));
   expect(kept.progress.lessons['9']).toEqual({ isDone: true, badges: ['beaconKeeper'] });
   expect(Object.keys(kept.journal.lessonPages)).toEqual(['9']);
+  expect(screen.getByText(findEnglish('levels.9.badges.beaconKeeper.message'))).toBeTruthy();
 });
 
 test('a hidden badge is found while building, without pressing Check my work', () => {
@@ -119,7 +120,7 @@ test('a lesson that could not open says so, as the old project could not be kept
   expect(await screen.findByText(/The lesson couldn't open/)).toBeTruthy();
 });
 
-test('the main button starts the quest, and continues it once a lesson is done', () => {
+test('the main button starts the quest, and continues it at the first lesson not done', () => {
   showLessons();
   expect(screen.getByRole('button', { name: 'Start the quest' })).toBeTruthy();
   cleanup();
@@ -127,6 +128,8 @@ test('the main button starts the quest, and continues it once a lesson is done',
   showLessons({ saved: { progress: { lessons: { '1': { isDone: true, badges: [] } } } } });
 
   expect(screen.getByRole('button', { name: 'Continue the quest' })).toBeTruthy();
+  press('Continue the quest');
+  expect(screen.getByRole('heading', { name: findEnglish('levels.2.title') })).toBeTruthy();
 });
 
 const MEMORY = { id: 't1', text: 'Kick first', changed: '2026-10-01T09:00:00Z' };
@@ -139,6 +142,22 @@ function showDrumsNote() {
   const readNotes = () => readKept(shown.kept.at(-1)).journal.notePages;
   return { ...shown, readNotes };
 }
+
+test('an edited thought is kept with its new words', () => {
+  const { readNotes } = showDrumsNote();
+  press('Edit');
+  fireEvent.change(screen.getByLabelText('Edit'), { target: { value: 'Snare first ' } });
+  press('Save edit');
+  expect(readNotes()[0]?.thoughts.map((thought) => thought.text)).toEqual(['Snare first']);
+});
+
+test('a renamed note is kept under its new title', () => {
+  const { readNotes } = showDrumsNote();
+  const title = screen.getByLabelText('Title');
+  fireEvent.change(title, { target: { value: ' Loud drums ' } });
+  fireEvent.blur(title);
+  expect(readNotes().map((note) => note.title)).toEqual(['Loud drums']);
+});
 
 test('deleting a thought asks first, and Cancel keeps it', () => {
   const { kept, readNotes } = showDrumsNote();

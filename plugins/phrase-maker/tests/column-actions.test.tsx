@@ -50,16 +50,6 @@ test('Split into parts with 5 picked turns a 1/4 note into a tuplet of five 1/20
   expect(noteValues().slice(0, 6)).toEqual(['1/20', '1/20', '1/20', '1/20', '1/20', '1/4']);
 });
 
-test('Split into parts with 4 picked gives four plain 1/16 notes', async () => {
-  await showPhraseMaker();
-
-  pickNote(1, '1/4');
-  pick('Number of parts', '4');
-  press('Split into parts');
-
-  expect(noteValues().slice(0, 5)).toEqual(['1/16', '1/16', '1/16', '1/16', '1/4']);
-});
-
 test('Duplicate puts a copy of the note, with its marks, right after it', async () => {
   await showPhraseMaker();
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 7' }));

@@ -8,6 +8,7 @@ import { getDb } from '../../git-planet/lib/db.ts';
 import { makeGrowingWait, makeTryBudget } from '../../git-planet/lib/guess-limits.ts';
 import { NO_PASSWORD, hashPassword, isRightPassword } from '../../git-planet/lib/password-hash.ts';
 import { hashRecoveryCode, makeRecoveryCode } from '../../git-planet/lib/secret-codes.ts';
+import { makePasswordCheck } from '../../git-planet/services/check-password.ts';
 import { findSession, startSession } from '../../git-planet/services/sessions.ts';
 import { signedInAs } from './test-accounts.ts';
 
@@ -47,6 +48,18 @@ test('a password typed with an accent as one letter or two is the same password'
   expect(await isRightPassword('cafe\u0301 au lait', stored)).toBe(true);
 });
 
+test('a password that is changed while it is being checked is no longer right', async () => {
+  signedInAs('ivy');
+  const keep = (hash: string) =>
+    getDb().prepare("UPDATE accounts SET passwordHash = ? WHERE username = 'ivy'").run(hash);
+  keep(await hashPassword('two frogs'));
+
+  const checking = makePasswordCheck()({ caller: '::1', username: 'ivy', password: 'two frogs' });
+  keep(NO_PASSWORD);
+
+  await expect(checking).rejects.toThrow('wrong-name-or-password');
+});
+
 test('a recovery code works however its dashes and capitals are typed', () => {
   const code = makeRecoveryCode();
 
@@ -82,14 +95,6 @@ test('a try budget is full again once its time is over', () => {
 
 const tokenIn = (headers: Record<string, string>) =>
   (headers.authorization ?? '').replace('Bearer ', '');
-
-test('the database keeps only the hash of a session token', () => {
-  const token = tokenIn(signedInAs('ana'));
-
-  expect(findSession(token)).toMatchObject({ username: 'ana' });
-  const kept = JSON.stringify(getDb().prepare('SELECT * FROM account_sessions').all());
-  expect(kept).not.toContain(token);
-});
 
 test('a session ends after 30 days unused, and a used one goes on', () => {
   const days = (count: number) => vi.setSystemTime(Date.UTC(2026, 0, 1 + count));

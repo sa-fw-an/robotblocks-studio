@@ -40,26 +40,7 @@ function move(world: World, x: number, y: number) {
   movePointer(world.pointer, world.stage.picture, { x, y });
 }
 
-test('dragging a sprite moves its picture with the pointer, keeping where it was grabbed', async () => {
-  const world = await startWithDraggableTurtle();
-
-  press(world, 110, 5, true);
-  move(world, 210, 105);
-
-  expect(world.stage.picture.sprites.get('turtle.s1')?.at).toEqual({ x: 200, y: 100 });
-});
-
-test('a drag is not a click', async () => {
-  const world = await startWithDraggableTurtle();
-
-  press(world, 100, 0, true);
-  move(world, 200, 0);
-  press(world, 200, 0, false);
-
-  expect(world.heard.map((event) => event.kind)).not.toContain('click');
-});
-
-test('a small wobble while pressing moves nothing and is still a click', async () => {
+test('a small wobble while pressing moves and drops nothing, and is still a click', async () => {
   const world = await startWithDraggableTurtle();
 
   press(world, 100, 0, true);
@@ -67,6 +48,7 @@ test('a small wobble while pressing moves nothing and is still a click', async (
   press(world, 103, 2, false);
 
   expect(world.stage.picture.sprites.get('turtle.s1')?.at).toEqual(TURTLE.at);
+  expect(world.dropped).toEqual([]);
   expect(world.heard.map((event) => event.kind)).toContain('click');
 });
 
@@ -92,23 +74,16 @@ test('the cursor shows grab over a draggable sprite and grabbing while it moves'
   expect(world.cursors).toEqual(['grab', 'grab', 'grabbing', 'grab', '']);
 });
 
-test('letting go of a dragged sprite tells its rule where the sprite was dropped', async () => {
+test('a drag moves the sprite from where it was grabbed, tells its rule where it dropped, and is no click', async () => {
   const world = await startWithDraggableTurtle();
 
   press(world, 110, 5, true);
   move(world, 210, 105);
+  expect(world.stage.picture.sprites.get('turtle.s1')?.at).toEqual({ x: 200, y: 100 });
   press(world, 210, 105, false);
 
   expect(world.dropped).toEqual([{ sprite: 'turtle.s1', at: { x: 200, y: 100 } }]);
-});
-
-test('a tap on a draggable sprite drops nothing', async () => {
-  const world = await startWithDraggableTurtle();
-
-  press(world, 100, 0, true);
-  press(world, 100, 0, false);
-
-  expect(world.dropped).toEqual([]);
+  expect(world.heard.map((event) => event.kind)).not.toContain('click');
 });
 
 test('leaving the stage while dragging drops the sprite where it shows', async () => {

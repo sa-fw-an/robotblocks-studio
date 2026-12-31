@@ -17,18 +17,22 @@ export async function openTestProject(page: Page, fileName: string): Promise<voi
   });
 }
 
-/** Opens the test project with every picker, then the picker of one of its slots. */
-export async function openPicker(page: Page, slot: RegExp): Promise<void> {
+/** Opens the test project with a slot for every picker. */
+export async function openPickerProject(page: Page): Promise<void> {
   await openApp(page);
   await openTestProject(page, 'every-picker.json');
   // My Projects hands focus back to the project title as it closes, so wait for that first.
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
+}
+
+/** Opens the picker of one slot in the workspace. */
+export async function openPicker(page: Page, slot: RegExp): Promise<void> {
   // By keyboard, so no banner or card over the slot can take the press.
   await workspace(page).getByRole('button', { name: slot }).focus();
   await page.keyboard.press('Enter');
 }
 
-/** Opens the wheel picker of one of the every-picker test project's slots. */
+/** Opens the wheel picker of one slot in the workspace. */
 export async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
   await openPicker(page, slot);
   // Found by its class, as on a phone My Projects can still be closing behind it.

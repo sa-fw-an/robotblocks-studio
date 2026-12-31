@@ -71,8 +71,8 @@ const KEY: MusicKeyService = {
   spellingNow: () => '',
 };
 
-/** The `music.key` stand-in for a person who picked letters as their pitch names. */
-export const LETTERS_KEY: MusicKeyService = {
+// The same key for a person who picked letters as their pitch names.
+const LETTERS_KEY: MusicKeyService = {
   ...KEY,
   pitchWordsInProjectKey: (semitones) =>
     `${(C_MAJOR_LETTERS[semitones % 12] ?? 'C').replace('#', '♯')} ${String(Math.floor(semitones / 12))}`,

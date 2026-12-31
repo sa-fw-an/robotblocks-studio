@@ -61,6 +61,18 @@ test('the next run starts a new group once the last one is closed', () => {
   expect(timesNow(program)).toBe(5);
 });
 
+test('an undo during a run closes the group, so the next program edit is a step of its own', () => {
+  const { program } = makeSmallProgram();
+  program.apply(setTimes(4, 5, 'user'));
+  program.apply(setTimes(5, 6, 'run'));
+  program.undo();
+  program.apply(setTimes(5, 7, 'run'));
+
+  program.undo();
+
+  expect(timesNow(program)).toBe(5);
+});
+
 test('tool steps are never grouped: each one undoes on its own', () => {
   const { program } = makeSmallProgram();
   program.apply(setTimes(4, 5, 'tool'));
@@ -106,4 +118,23 @@ test('a visit joins only its own steps, never the visit before it or an edit mad
   });
 
   expect(seen).toEqual([7, 6, 5, 4]);
+});
+
+test("undoing a visit that saved the tool's data many times brings back the data from before it", () => {
+  const { program } = makeSmallProgram();
+  const saveData = (before: string | undefined, after: string): EditStep => ({
+    label: 'sea.net',
+    source: 'tool',
+    changes: [{ kind: 'setPluginData', plugin: 'logic', before, after }],
+    focus: [],
+  });
+  program.apply({ ...saveData(undefined, 'first'), label: 'Other' });
+  const endVisit = program.startVisit('sea.net');
+  program.apply(saveData('first', 'second'));
+  program.apply(saveData('second', 'third'));
+  endVisit();
+
+  program.undo();
+
+  expect(program.read().pluginData).toEqual({ logic: 'first' });
 });

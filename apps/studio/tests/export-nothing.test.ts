@@ -20,22 +20,16 @@ test('a project that plays no sound makes no WAV file and says why, once', async
   expect(base.notified).toEqual(['export-wav.nothingToSave']);
 });
 
-test('a project that plays no sound makes no MIDI file and says why, once', async () => {
-  const { base } = await startExportBase('silent.json');
+test('a project that plays no sound makes no MIDI or sheet music file, and says why, once', async () => {
+  for (const [exporter, notified] of [
+    ['export-midi.midi', 'export-midi.nothingToSave'],
+    ['export-abc.abc', 'score.nothingToSave'],
+    ['export-lilypond.lilypond', 'score.nothingToSave'],
+    ['export-musicxml.musicxml', 'score.nothingToSave'],
+  ] as const) {
+    const { base } = await startExportBase('silent.json', [exporter.replace(/\..*/, '')]);
 
-  expect(await exportOrNothing(base, 'export-midi.midi')).toBeUndefined();
-
-  expect(base.notified).toEqual(['export-midi.nothingToSave']);
+    expect(await exportOrNothing(base, exporter), exporter).toBeUndefined();
+    expect(base.notified, exporter).toEqual([notified]);
+  }
 });
-
-test.each(['export-musicxml.musicxml', 'export-abc.abc', 'export-lilypond.lilypond'])(
-  'a project that plays no sound makes no %s file and says why, once',
-  async (exporter) => {
-    const plugin = exporter.split('.')[0] ?? '';
-    const { base } = await startExportBase('silent.json', [plugin]);
-
-    expect(await exportOrNothing(base, exporter)).toBeUndefined();
-
-    expect(base.notified).toEqual(['score.nothingToSave']);
-  },
-);

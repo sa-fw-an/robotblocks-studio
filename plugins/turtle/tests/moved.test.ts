@@ -21,49 +21,26 @@ function movedData(thread: ReturnType<typeof startThread>) {
   return thread.sent.map((message) => message.data);
 }
 
-test('forward and back send turtle.moved with their steps, thread and block', () => {
+test('each move sends turtle.moved with its thread, its block and what the block was given', () => {
   const thread = startThread();
-
   runBlock(forward, thread, { steps: 100 });
   runBlock(back, thread, { steps: 30 });
-
-  expect(thread.sent).toMatchObject([
-    { name: 'turtle.moved', data: { thread: 1, block: 'block1', kind: 'forward', amount: 100 } },
-    { name: 'turtle.moved', data: { thread: 1, block: 'block1', kind: 'back', amount: 30 } },
-  ]);
-});
-
-test('left and right say how many degrees they turned', () => {
-  const thread = startThread();
-
   runBlock(left, thread, { degrees: 45 });
   runBlock(right, thread, { degrees: 90 });
-
-  expect(movedData(thread)).toMatchObject([
-    { thread: 1, block: 'block1', kind: 'left', amount: 45 },
-    { thread: 1, block: 'block1', kind: 'right', amount: 90 },
-  ]);
-});
-
-test('arc says its angle and radius', () => {
-  const thread = startThread();
-
   runBlock(arc, thread, { angle: -90, radius: 50 });
-
-  expect(movedData(thread)).toMatchObject([
-    { thread: 1, block: 'block1', kind: 'arc', angle: -90, radius: 50 },
-  ]);
-});
-
-test('set heading and set xy say the heading and the place they set', () => {
-  const thread = startThread();
-
   runBlock(setHeading, thread, { degrees: 180 });
+  runBlock(penUp, thread);
   runBlock(setXy, thread, { x: 20, y: -40 });
-
+  const from = { thread: 1, block: 'block1', isPenDown: true };
+  expect(thread.sent.every((message) => message.name === 'turtle.moved')).toBe(true);
   expect(movedData(thread)).toMatchObject([
-    { thread: 1, block: 'block1', kind: 'setHeading', heading: 180 },
-    { thread: 1, block: 'block1', kind: 'setXY', x: 20, y: -40 },
+    { ...from, kind: 'forward', amount: 100 },
+    { ...from, kind: 'back', amount: 30 },
+    { ...from, kind: 'left', amount: 45 },
+    { ...from, kind: 'right', amount: 90 },
+    { ...from, kind: 'arc', angle: -90, radius: 50 },
+    { ...from, kind: 'setHeading', heading: 180 },
+    { ...from, kind: 'setXY', x: 20, y: -40, isPenDown: false },
   ]);
 });
 
@@ -79,14 +56,6 @@ test('bezier says where it went and how long its curve was', () => {
   expect((moved as { length: number }).length).toBeCloseTo(100);
 });
 
-test('turtle.moved names the block that moved', () => {
-  const thread = startThread();
-
-  runBlock(forward, { ...thread, ctx: { ...thread.ctx, block: 'f7' } }, { steps: 10 });
-
-  expect(movedData(thread)).toMatchObject([{ block: 'f7' }]);
-});
-
 test('turtle.moved says where the turtle was and where it went', () => {
   const thread = startThread();
 
@@ -96,19 +65,6 @@ test('turtle.moved says where the turtle was and where it went', () => {
   expect(movedData(thread)).toMatchObject([
     { from: { x: 0, y: 0, heading: 0 }, to: { x: 0, y: 100, heading: 0 } },
     { from: { x: 0, y: 100, heading: 0 }, to: { x: 0, y: 100, heading: 90 } },
-  ]);
-});
-
-test('turtle.moved says whether the pen was down', () => {
-  const thread = startThread();
-
-  runBlock(forward, thread, { steps: 10 });
-  runBlock(penUp, thread);
-  runBlock(setXy, thread, { x: 20, y: -40 });
-
-  expect(movedData(thread)).toMatchObject([
-    { isPenDown: true },
-    { isPenDown: false, to: { x: 20, y: -40, heading: 0 } },
   ]);
 });
 

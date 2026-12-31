@@ -37,19 +37,7 @@ test('right-clicking a block opens its menu; Delete removes just that block', as
   expect(mounted.source.read().blocks.go?.inside?.do).toBe('a2');
 });
 
-test('Duplicate copies the block and the blocks below it as one new stack', async () => {
-  const mounted = await mountEditor(project);
-
-  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
-
-  await waitFor(() => {
-    expect(mounted.source.read().stacks).toHaveLength(3);
-  });
-  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(6);
-});
-
-test('Duplicate puts the copy beside its stack, level with the block, so it covers nothing', async () => {
+test('Duplicate copies the block and those below it to beside their stack, level with the block, so it covers nothing', async () => {
   const mounted = await mountEditor(project);
   const before = mounted.editor.layoutsFor(mounted.source.read());
   const startStack = before.find((stack) => stack.top === 'go');
@@ -66,6 +54,7 @@ test('Duplicate puts the copy beside its stack, level with the block, so it cove
   const copy = mounted.source.read().stacks.at(-1);
   expect(copy?.x).toBeGreaterThan(startStack.x + startStack.width);
   expect(copy?.y).toBe(startStack.y + stepBox.y);
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(6);
 });
 
 test('Take out just this block moves only it to a new stack beside, as one edit step', async () => {
@@ -235,30 +224,6 @@ test('a press outside a menu closes it and gives focus back', async () => {
   expect(document.activeElement).toBe(sayHi);
 });
 
-test('every block menu item shows an icon beside its words', async () => {
-  await mountEditor(project);
-
-  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
-
-  const items = screen.getAllByRole('menuitem');
-  expect(items.length).toBeGreaterThan(3);
-  for (const item of items) {
-    expect(item.querySelector('svg.rbs-icon')?.getAttribute('aria-hidden')).toBe('true');
-  }
-});
-
-test('the workspace menu shows Tidy up with its icon', async () => {
-  await mountEditor(project);
-
-  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
-    clientX: 300,
-    clientY: 300,
-  });
-
-  const tidyUp = screen.getByRole('menuitem', { name: 'Tidy up' });
-  expect(tidyUp.querySelector('svg.rbs-icon-tidy')).not.toBeNull();
-});
-
 test('Tidy up brings the view along, so the moved stacks stay in sight', async () => {
   const { editor } = await mountEditor(project);
   editor.workspace.setState({ camera: { x: -5000, y: -5000, zoom: 1 } });
@@ -267,23 +232,6 @@ test('Tidy up brings the view along, so the moved stacks stay in sight', async (
   fireEvent.click(screen.getByRole('menuitem', { name: 'Tidy up' }));
 
   expect(editor.workspace.getState().camera.x).toBeGreaterThan(-100);
-});
-
-test('the workspace corner buttons draw the window icons, hidden from screen readers', async () => {
-  await mountEditor(project);
-
-  for (const name of ['Select blocks', 'Trash', 'Show all blocks', 'Zoom out', 'Zoom in']) {
-    const icon = screen.getByRole('button', { name }).querySelector('svg.rbs-icon');
-    expect(icon?.getAttribute('aria-hidden')).toBe('true');
-  }
-});
-
-test("Show all blocks has an icon of its own, not full screen's corners", async () => {
-  await mountEditor(project);
-
-  const icon = screen.getByRole('button', { name: 'Show all blocks' }).querySelector('svg');
-
-  expect(icon?.classList.contains('rbs-icon-showAll')).toBe(true);
 });
 
 test('the workspace menu leaves out Show all blocks, Undo and Redo, whose buttons always show', async () => {

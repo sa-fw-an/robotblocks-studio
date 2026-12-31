@@ -118,10 +118,8 @@ test('Rest silences a piece, Join ties it to the next, and Undo takes each chang
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
 });
 
-test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler', async () => {
+test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler, and says what it made', async () => {
   const { asked } = await showRhythmMaker();
-
-  fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
 
@@ -129,6 +127,9 @@ test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler'
   expect(asked.shown).toEqual(asked.applied[0]?.focus.slice(0, 1));
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the drum machine actions. Undo in the top bar takes them back.',
+  );
 });
 
 test('after Save rhythms the status line says what it made, until a ruler changes', async () => {
@@ -142,27 +143,20 @@ test('after Save rhythms the status line says what it made, until a ruler change
   expect(screen.getByRole('status').textContent).not.toBe(made);
 });
 
-test('after Save drum machine the status line says what it made', async () => {
-  await showRhythmMaker();
-
-  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the drum machine actions. Undo in the top bar takes them back.',
-  );
-});
-
 test('Play all plays every ruler from the start and goes round again until Stop, rests staying silent', async () => {
   const { asked } = await showRhythmMaker();
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
-  fireEvent.click(piece('kick, piece 2, 1/2'));
+  fireEvent.click(piece('kick, piece 1, 1/2'));
   vi.useFakeTimers();
 
   fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
   act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS * 1.5);
+    vi.advanceTimersByTime(WHOLE_NOTE_MS * 0.4);
+  });
+  expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
+  act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS);
   });
   fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
   act(() => {
@@ -170,7 +164,7 @@ test('Play all plays every ruler from the start and goes round again until Stop,
   });
 
   const drums = asked.hits.map((hit) => hit.instrument);
-  expect(drums).toEqual(['drums.snare', 'drums.kick', 'drums.snare', 'drums.kick']);
+  expect(drums).toEqual(['drums.snare', 'drums.kick', 'drums.snare']);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
 });
 
@@ -305,14 +299,17 @@ test('Clear, in the ⋯ menu, puts the rulers back to the tool block’s setup',
 });
 
 test('a ruler is as long as its share of the longest ruler, so the rulers line up in time', async () => {
-  await showRhythmMaker();
+  const rulers = [
+    { sound: 'drums.snare', cells: [{ value: '1/2', isRest: false }] },
+    { sound: 'drums.kick', cells: [{ value: '1', isRest: false }] },
+  ];
+  await showRhythmMaker(undefined, { rulers });
 
   const rows = screen
     .getByRole('list', { name: 'Rulers' })
     .querySelectorAll('.rhythm-maker-pieces');
-
   expect([...rows].map((row) => row.getAttribute('style'))).toEqual([
-    'width: 100%;',
+    'width: 50%;',
     'width: 100%;',
   ]);
 });
@@ -347,6 +344,9 @@ test('in Resize mode a drag moves the piece’s end in one change, and so do the
   fireEvent.keyDown(piece('snare, piece 1, 3/4'), { key: 'ArrowLeft' });
 
   expect(pieceNames()).toEqual(['snare, piece 1, 11/16', 'snare, piece 2, 5/16']);
+  fireEvent.keyDown(piece('snare, piece 1, 11/16'), { key: 'ArrowRight' });
+  expect(pieceNames()).toEqual(['snare, piece 1, 3/4', 'snare, piece 2, 1/4']);
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);

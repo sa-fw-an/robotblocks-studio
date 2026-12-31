@@ -8,20 +8,20 @@ test('an address that names something to open is a visit by a link', () => {
   expect(isLinkVisit('')).toBe(false);
 });
 
-test('a first visit by a link opens at what it names; the intro waits for the next plain visit', () => {
+test('the intro shows first, then the picker, each once, and a visit by a link shows neither', () => {
   expect(findStartScreen({}, true)).toBe('none');
   expect(findStartScreen({}, false)).toBe('intro');
+  expect(findStartScreen({ 'app.introSeen': true }, false)).toBe('picker');
+  expect(findStartScreen({ 'app.introSeen': true, preset: 'art' }, false)).toBe('none');
 });
 
-test.each([
-  ['?id=rain-song', ['planet']],
-  ['?REPO=rain-song&run=true', ['planet']],
-  ['?room=k3v9k3v9k3v9k3v9', ['rooms']],
-  ['?id=', []],
-  ['?id=%20', []],
-  ['', []],
-])('a visit to %s turns on %j', (search, names) => {
+test('a visit by a link turns on the plugin that opens what it names', () => {
   const plugins = catalog.map((entry) => entry.info);
+  const turnedOn = (search: string) => findLinkPlugins(plugins, search);
 
-  expect(findLinkPlugins(plugins, search)).toEqual(names);
+  expect(turnedOn('?id=rain-song')).toEqual(['planet']);
+  expect(turnedOn('?REPO=rain-song&run=true')).toEqual(['planet']);
+  expect(turnedOn('?room=k3v9k3v9k3v9k3v9')).toEqual(['rooms']);
+  expect(turnedOn('?id=%20')).toEqual([]);
+  expect(turnedOn('')).toEqual([]);
 });

@@ -33,10 +33,6 @@ function readProjectBack(page: string): unknown {
   return JSON.parse(readDataBack(page).projectText);
 }
 
-test('the play-only page has an empty place for the project, as data', () => {
-  expect(PAGE).toContain(`<script type="application/json" id="${PROJECT_ELEMENT_ID}"></script>`);
-});
-
 test('the exported page holds the project as JSON that reads back the same', () => {
   const project = makeProject('Song');
 

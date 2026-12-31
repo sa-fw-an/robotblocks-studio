@@ -1,6 +1,5 @@
 import { choosePlugins, readPresetFile, writePresetFile } from '@rbs/kernel';
 import type { PresetChanges } from '@rbs/kernel';
-import type { UserSettings } from '@rbs/app';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { makePresetActions } from '../src/app/custom-presets';
@@ -8,22 +7,10 @@ import { makePluginSet } from '../src/app/plugin-set';
 import type { PluginSet } from '../src/app/plugin-set';
 import { readCustomPresets, readPresetChoice } from '../src/presets/preset-choice';
 import { findPreset } from '../src/presets/shipped-presets';
+import { makeMemorySettings, rebuilt } from './memory-settings';
 import { startTestBase } from './test-base';
 
 const NO_CHANGES: PresetChanges = { pluginsOn: [], pluginsOff: [] };
-
-// User settings kept in memory, as one browser's storage would keep them.
-function makeMemorySettings(): UserSettings {
-  let values: Record<string, PlainValue> = {};
-  return {
-    read: () => values,
-    subscribe: () => () => undefined,
-    change(name, value) {
-      values = { ...values, [name]: value };
-      return Promise.resolve();
-    },
-  };
-}
 
 // One browser: its own storage and plugin set, starting on a shipped preset.
 async function startBrowser(presetId: string) {
@@ -37,15 +24,6 @@ async function startBrowser(presetId: string) {
     afterRebuild: () => undefined,
   });
   return { pluginSet, userSettings, presets: makePresetActions(pluginSet, userSettings) };
-}
-
-function rebuilt(pluginSet: PluginSet): Promise<void> {
-  return new Promise((resolve) => {
-    const stop = pluginSet.subscribe(() => {
-      stop();
-      resolve();
-    });
-  });
 }
 
 test("a preset a teacher saves as a file opens in a student's browser", async () => {
@@ -77,6 +55,31 @@ test('an opened preset is kept in browser storage and chosen again on the next s
 
   expect(nextStart.name).toBe('Drawing club');
   expect(readPresetChoice(values).changes).toEqual(NO_CHANGES);
+});
+
+test('opening a preset keeps the ones opened before, and opening one again replaces it', async () => {
+  const student = await startBrowser('starter');
+  const open = async (id: string, name: string) => {
+    student.presets.open(writePresetFile({ ...findPreset('art', []), id, name })).switchTo();
+    await student.pluginSet.whenBuilt();
+  };
+
+  await open('class', 'My Class');
+  await open('club', 'Drawing club');
+  await open('class', 'My Class, week 2');
+
+  const kept = readCustomPresets(student.userSettings.read());
+  expect(kept.map(({ name }) => name)).toEqual(['Drawing club', 'My Class, week 2']);
+});
+
+test('a stored preset that can no longer be read is left out, and the others still open', () => {
+  const stored = JSON.parse(
+    writePresetFile({ ...findPreset('art', []), id: 'class' }),
+  ) as PlainValue;
+
+  const kept = readCustomPresets({ customPresets: [{ id: 'broken' }, stored] });
+
+  expect(kept.map(({ id }) => id)).toEqual(['class']);
 });
 
 test("the teacher's settings travel in the preset, but theme and language stay each person's own", async () => {

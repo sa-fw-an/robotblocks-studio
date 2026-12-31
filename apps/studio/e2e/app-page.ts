@@ -76,8 +76,11 @@ export async function openApp(page: Page, path = '/'): Promise<void> {
 
 /** Waits until nothing on the page is moving, like a window still opening or a dialog still fading. */
 export async function waitForStillPage(page: Page): Promise<void> {
+  // While a new theme is revealed, the other animations are paused, and go on after it.
   await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== 'running'),
+    document
+      .getAnimations()
+      .every(({ playState }) => playState !== 'running' && playState !== 'paused'),
   );
 }
 

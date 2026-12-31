@@ -48,7 +48,7 @@ test('a new member gets the newest snapshot, and their stream brings the steps a
   });
 });
 
-test('a snapshot that is not newer is refused', async () => {
+test('a snapshot that is not newer, or is ahead of the room, is refused', async () => {
   const address = await startRooms();
   const ada = await makeRoom(address);
   await sendSteps(address, ada, 0, ['a']);
@@ -58,13 +58,7 @@ test('a snapshot that is not newer is refused', async () => {
     status: 409,
     body: { error: 'old-snapshot' },
   });
-});
-
-test('a snapshot ahead of the room is refused', async () => {
-  const address = await startRooms();
-  const ada = await makeRoom(address);
-
-  expect((await callAs(address, ada, 'snapshot', { seq: 1, project: '{}' })).status).toBe(400);
+  expect((await callAs(address, ada, 'snapshot', { seq: 2, project: '{}' })).status).toBe(400);
 });
 
 test('a stream whose steps are no longer kept is told to restart, and ends', async () => {

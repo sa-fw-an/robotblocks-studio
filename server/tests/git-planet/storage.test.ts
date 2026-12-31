@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { planet } from '../../routes/planet.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
 const folder = useTemporaryLocalGithub();
@@ -60,7 +60,7 @@ test.each([
   ['/fork', 'one-song', { repositoryName: 'one-song', sourceRepo: 'none' }],
   ['/forkHistory', 'two-song', { sourceRepo: 'two-song', repositoryName: 'none' }],
 ])(
-  'a copy made by %s counts the project it copies, whatever else is named',
+  'a copy made by %s counts the project it copies for the day, whatever else is named',
   async (path, source, body) => {
     const address = await startPlanet();
     await send(address, 'POST', '/create', { repoName: source, projectData: 'b25l' });
@@ -74,8 +74,27 @@ test.each([
     }
 
     expect(statuses).toEqual([200, 200, 429]);
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 24 * 60 * 60 * 1000 });
+    expect((await send(address, 'POST', path, body)).status).toBe(200);
   },
 );
+
+test('all accounts at one address together add at most 400 MB in a day', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'class-song', projectData: 'b25l' });
+  shareOnPlanet('class-song');
+  vi.spyOn(githubLocal, 'sizeOf').mockImplementation((repo) =>
+    repo === 'class-song' ? 99_000_000 : 0,
+  );
+
+  const statuses: number[] = [];
+  for (const who of ['ben', 'cleo', 'dan', 'eli', 'fay']) {
+    const copy = await sendAs(who)(address, 'POST', '/fork', { repositoryName: 'class-song' });
+    statuses.push(copy.status);
+  }
+
+  expect(statuses).toEqual([200, 200, 200, 200, 429]);
+});
 
 test('a new project is not refused for the size of a deleted one with its name', async () => {
   const repoFolder = join(folder, 'repos', 'local', 'reused-name');

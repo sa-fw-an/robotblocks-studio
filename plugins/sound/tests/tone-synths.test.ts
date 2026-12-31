@@ -122,6 +122,14 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
   );
 });
 
+test("vibrato wobbles a synth's pitch at its rate, from the start of the note", () => {
+  startSynthVoice('sine', { ...NOTE, vibrato: { depth: 20, rateHz: 5 } }, OUTPUT);
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['new LFO [{"frequency":5,"min":-20,"max":20}]', 'LFO starts at 2']),
+  );
+});
+
 test('a bend slides the synth from its pitch now', () => {
   const voice = startSynthVoice('sine', NOTE, OUTPUT);
 
@@ -155,10 +163,11 @@ test('an AM or FM synth plays its loudness through its fader, at full velocity, 
   );
 });
 
-test('a voice outside a crescendo keeps its fader steady', () => {
+test('a plain voice keeps its fader steady and makes no panner', () => {
   startSynthVoice('sine', NOTE, OUTPUT);
 
   expect(heard.calls.some((call) => call.includes('ramps'))).toBe(false);
+  expect(heard.calls.some((call) => call.startsWith('new Panner'))).toBe(false);
 });
 
 test('a panned voice plays through a panner after its effects, counting -100 to 100 as -1 to 1', () => {
@@ -167,25 +176,18 @@ test('a panned voice plays through a panner after its effects, counting -100 to 
     { ...NOTE, effects: [{ kind: 'distortion', amount: 40 }], pan: -50 },
     OUTPUT,
   );
+  startSynthVoice('sine', { ...NOTE, pan: 250 }, OUTPUT);
 
   expect(heard.calls).toEqual(
-    expect.arrayContaining(['new Panner [-0.5]', 'Synth plays through 2 effects']),
+    expect.arrayContaining([
+      'new Panner [-0.5]',
+      'Synth plays through 2 effects',
+      'new Panner [1]',
+    ]),
   );
   expect(heard.calls.indexOf('new Panner [-0.5]')).toBeGreaterThan(
     heard.calls.indexOf('new Distortion [0.4]'),
   );
-});
-
-test('a pan past either side is kept to that side', () => {
-  startSynthVoice('sine', { ...NOTE, pan: 250 }, OUTPUT);
-
-  expect(heard.calls).toContain('new Panner [1]');
-});
-
-test('a voice with no pan makes no panner', () => {
-  startSynthVoice('sine', NOTE, OUTPUT);
-
-  expect(heard.calls.some((call) => call.startsWith('new Panner'))).toBe(false);
 });
 
 test('letting go of a voice lets go of its effects too', () => {
@@ -200,26 +202,20 @@ test('letting go of a voice lets go of its effects too', () => {
   expect(heard.calls).toEqual(expect.arrayContaining(['Synth lets go', 'Distortion lets go']));
 });
 
-test('pink noise is a noise synth of pink noise that holds for the whole length', () => {
-  startSynthVoice('pink-noise', { ...NOTE, hz: 0, at: 2, length: 1.5, loudness: 0.5 }, OUTPUT);
-
-  expect(heard.noiseOptions.at(-1)).toMatchObject({
-    noise: { type: 'pink' },
-    envelope: { sustain: 1 },
-  });
-  expect(heard.calls).toEqual(
-    expect.arrayContaining(['NoiseSynth plays [1.5,2]', 'new Gain [0.5]']),
-  );
-});
-
-test('white and brown noise each make their own kind of noise', () => {
-  startSynthVoice('white-noise', { ...NOTE, hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
-  startSynthVoice('brown-noise', { ...NOTE, hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+test('each noise is a noise synth of its own kind, held for the whole length at its loudness', () => {
+  const noise = { ...NOTE, hz: 0, at: 2, length: 1.5, loudness: 0.5 };
+  startSynthVoice('pink-noise', noise, OUTPUT);
+  startSynthVoice('white-noise', noise, OUTPUT);
+  startSynthVoice('brown-noise', noise, OUTPUT);
 
   expect(heard.noiseOptions).toMatchObject([
+    { noise: { type: 'pink' }, envelope: { sustain: 1 } },
     { noise: { type: 'white' } },
     { noise: { type: 'brown' } },
   ]);
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['NoiseSynth plays [1.5,2]', 'new Gain [0.5]']),
+  );
 });
 
 test('the FM synth uses harmonicity 1, modulation index 10, square modulation', () => {

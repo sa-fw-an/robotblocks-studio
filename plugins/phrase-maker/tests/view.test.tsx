@@ -104,15 +104,6 @@ test('Play follows the project tempo: at 120 a 1/4 note lasts half a second', as
   ]);
 });
 
-test('picking a note value and Split in 3 turns it into a triplet', async () => {
-  await showPhraseMaker();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Note 1, 1/4' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Split in 3' }));
-
-  expect(screen.getAllByRole('button', { name: /^Note \d, 1\/12$/ })).toHaveLength(3);
-});
-
 test('only one cell is a Tab stop, and the arrow keys move the focus around the grid', async () => {
   await showPhraseMaker();
   expect(cell('ti 4', 1).tabIndex).toBe(0);

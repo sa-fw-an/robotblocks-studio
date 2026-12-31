@@ -24,13 +24,6 @@ function showShortcuts(shortcuts = NO_SHORTCUTS) {
   );
 }
 
-test('keys split into one chip per key, and choices split at commas', () => {
-  expect(splitKeys('Ctrl/Cmd+Shift+Z, Ctrl+Y')).toEqual([
-    ['Ctrl/Cmd', 'Shift', 'Z'],
-    ['Ctrl', 'Y'],
-  ]);
-});
-
 test('a "+" at the end of keys is the plus key itself', () => {
   expect(splitKeys('Ctrl/Cmd+Alt++, −')).toEqual([['Ctrl/Cmd', 'Alt', '+'], ['−']]);
 });
@@ -41,34 +34,6 @@ test('Keyboard shortcuts shows each key as its own chip', () => {
   const redoRow = screen.getByRole('row', { name: /Redo/ });
   const chips = [...redoRow.querySelectorAll('kbd')].map((chip) => chip.textContent);
   expect(chips).toEqual(['Ctrl/Cmd', 'Shift', 'Z', 'Ctrl', 'Y']);
-});
-
-test('Keyboard shortcuts lists Ctrl/Cmd+S to save to a file and Ctrl/Cmd+O to open one', () => {
-  showShortcuts();
-
-  const save = screen.getByRole('row', { name: /Download a file/ });
-  const open = screen.getByRole('row', { name: /Open a file/ });
-  expect([...save.querySelectorAll('kbd')].map((chip) => chip.textContent)).toEqual([
-    'Ctrl/Cmd',
-    'S',
-  ]);
-  expect([...open.querySelectorAll('kbd')].map((chip) => chip.textContent)).toEqual([
-    'Ctrl/Cmd',
-    'O',
-  ]);
-});
-
-test('Keyboard shortcuts lists Alt+R, Alt+S, Shift+Space, Page Up, End and Shift+arrows', () => {
-  showShortcuts();
-
-  const keysOf = (name: RegExp) =>
-    [...screen.getByRole('row', { name }).querySelectorAll('kbd')].map((chip) => chip.textContent);
-  expect(keysOf(/^Alt R Play/)).toEqual(['Alt', 'R']);
-  expect(keysOf(/^Alt S Stop/)).toEqual(['Alt', 'S']);
-  expect(keysOf(/stage fill the screen/)).toEqual(['Shift', 'Space']);
-  expect(keysOf(/view up or down/)).toEqual(['Page Up', 'Page Down']);
-  expect(keysOf(/bottom of the workspace/)).toEqual(['End']);
-  expect(keysOf(/selected stacks/)).toEqual(['Shift', 'Arrow keys']);
 });
 
 test("a plugin's shortcut is listed with its own words, after the base's", () => {

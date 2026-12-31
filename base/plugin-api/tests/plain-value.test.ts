@@ -1,15 +1,9 @@
 import { expect, test } from 'vitest';
 import { isList, isPlainObject } from '../src/index';
 
-test('a list is told apart from one value', () => {
-  expect(isList([1, 2])).toBe(true);
-  expect(isList(1)).toBe(false);
-  expect(isList({ block: 'b1' })).toBe(false);
-});
+test('a list, a plain object and one value are told apart', () => {
+  const values = [[1, 2], { block: 'b1' }, 1, null, undefined];
 
-test('a plain object is neither a list nor null', () => {
-  expect(isPlainObject({ text: 'hi' })).toBe(true);
-  expect(isPlainObject([1])).toBe(false);
-  expect(isPlainObject(null)).toBe(false);
-  expect(isPlainObject(undefined)).toBe(false);
+  expect(values.map(isList)).toEqual([true, false, false, false, false]);
+  expect(values.map(isPlainObject)).toEqual([false, true, false, false, false]);
 });

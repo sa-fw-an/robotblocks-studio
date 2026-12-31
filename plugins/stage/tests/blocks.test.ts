@@ -29,15 +29,6 @@ test('background books the colour at the thread’s run time', async () => {
   expect(world.stage.picture.background).toEqual({ hue: 40, shade: 50, grey: 100 });
 });
 
-test('background takes a colour value from the picker', async () => {
-  const world = await startBlocks();
-
-  runBlock(setBackgroundBlock, world.ctx, { color: { hue: 0, shade: 0, grey: 0 } });
-  world.showBooked();
-
-  expect(world.stage.picture.background).toEqual({ hue: 0, shade: 0, grey: 0 });
-});
-
 test('background with something that is not a colour stops with a kind error', async () => {
   const world = await startBlocks();
 
@@ -63,36 +54,21 @@ test('show grid with an unknown grid stops with a kind error', async () => {
   expect(() => runBlock(showGridBlock, world.ctx, { grid: 'treble' })).toThrow(FakeFailure);
 });
 
-test('scroll moves the view by x and y', async () => {
+test('scroll moves the view by x and y, and the edges follow at once', async () => {
   const world = await startBlocks();
 
   runBlock(scrollBlock, world.ctx, { x: 100, y: 0 });
-  world.showBooked();
+  expect(runBlock(leftBlock, world.ctx)).toBe(-500);
 
+  world.showBooked();
   expect(world.stage.picture.middle).toEqual({ x: 100, y: 0 });
 });
 
-test('left, right, top and bottom give the edges of the stage', async () => {
+test('the edge and size blocks give the edges and the size of the stage', async () => {
   const world = await startBlocks();
+  const blocks = [leftBlock, rightBlock, topBlock, bottomBlock, widthBlock, heightBlock];
 
-  const edges = [leftBlock, rightBlock, topBlock, bottomBlock].map((block) =>
-    runBlock(block, world.ctx),
-  );
+  const values = blocks.map((block) => runBlock(block, world.ctx));
 
-  expect(edges).toEqual([-600, 600, 450, -450]);
-});
-
-test('the edges follow a scroll at once', async () => {
-  const world = await startBlocks();
-
-  runBlock(scrollBlock, world.ctx, { x: 100, y: 0 });
-
-  expect(runBlock(leftBlock, world.ctx)).toBe(-500);
-});
-
-test('width and height give the size of the stage', async () => {
-  const world = await startBlocks();
-
-  expect(runBlock(widthBlock, world.ctx)).toBe(1200);
-  expect(runBlock(heightBlock, world.ctx)).toBe(900);
+  expect(values).toEqual([-600, 600, 450, -450, 1200, 900]);
 });

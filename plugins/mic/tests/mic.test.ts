@@ -15,15 +15,9 @@ function runWithMic(block: BlockDefinition, mic: object): unknown {
   return block.run(ctx, {});
 }
 
-test('loudness gives what the microphone hears, 0 to 100', () => {
+test('loudness gives what the microphone hears, and pitch heard gives whole hertz', () => {
   const { mic } = makeFakeMic(true, HEARD);
-
   expect(runWithMic(loudnessBlock, mic)).toBe(42);
-});
-
-test('pitch heard gives the pitch in whole hertz', () => {
-  const { mic } = makeFakeMic(true, HEARD);
-
   expect(runWithMic(pitchHeardBlock, mic)).toBe(440);
 });
 
@@ -36,21 +30,13 @@ test('Play asks for the microphone when the project uses a mic block', async () 
   expect(events).toEqual(['open']);
 });
 
-test('a project without mic blocks never asks', async () => {
+test.each([
+  ['a project without mic blocks', { b1: { name: 'logic.start' } }, false],
+  ['a headless run', USES_MIC, true],
+])('%s never asks for the microphone', async (_what, blocks, isHeadless) => {
   const { mic, events } = makeFakeMic(true, HEARD);
-  const world = await startMic(mic, { b1: { name: 'logic.start' } });
-
-  await world.prepare(false);
-
-  expect(events).toEqual([]);
-});
-
-test('a headless run never asks', async () => {
-  const { mic, events } = makeFakeMic(true, HEARD);
-  const world = await startMic(mic, USES_MIC);
-
-  await world.prepare(true);
-
+  const world = await startMic(mic, blocks);
+  await world.prepare(isHeadless);
   expect(events).toEqual([]);
 });
 
@@ -74,33 +60,27 @@ test('Stop while the browser still asks for the microphone says nothing was refu
   expect(world.announced).toEqual([]);
 });
 
-test('Stop lets go of the microphone', async () => {
+type MicWorld = Awaited<ReturnType<typeof startMic>>;
+
+test.each<[string, (world: MicWorld) => void]>([
+  ['Stop', (world) => world.pressStop()],
+  [
+    'turning the plugin off',
+    (world) => {
+      world.kernel.stopPlugins();
+    },
+  ],
+  [
+    'a run that finishes by itself',
+    (world) => {
+      world.kernel.messages.send('run.finished', {});
+    },
+  ],
+])('%s lets go of the microphone', async (_how, end) => {
   const { mic, events } = makeFakeMic(true, HEARD);
   const world = await startMic(mic, USES_MIC);
   await world.prepare(false);
-
-  world.pressStop();
-
-  expect(events).toEqual(['open', 'close']);
-});
-
-test('turning the plugin off lets go of the microphone', async () => {
-  const { mic, events } = makeFakeMic(true, HEARD);
-  const world = await startMic(mic, USES_MIC);
-  await world.prepare(false);
-
-  world.kernel.stopPlugins();
-
-  expect(events).toEqual(['open', 'close']);
-});
-
-test('a run that finishes by itself lets go of the microphone', async () => {
-  const { mic, events } = makeFakeMic(true, HEARD);
-  const world = await startMic(mic, USES_MIC);
-  await world.prepare(false);
-
-  world.kernel.messages.send('run.finished', {});
+  end(world);
   await Promise.resolve(); // Messages arrive after the current step.
-
   expect(events).toEqual(['open', 'close']);
 });

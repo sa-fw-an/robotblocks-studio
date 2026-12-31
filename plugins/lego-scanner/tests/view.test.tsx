@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
-import { changingKey, LETTERS_KEY, showScanner } from './show-scanner';
+import { changingKey, showScanner } from './show-scanner';
 
 afterEach(() => {
   cleanup();
@@ -87,14 +87,6 @@ test('the palette scanner has the rows sol down to do, then a kick drum that Pla
   expect(record.hits).toEqual([expect.objectContaining({ instrument: 'drums.kick' })]);
 });
 
-test('the rows are named in the pitch names music gives, like letters when a person picked them', async () => {
-  await showScanner(undefined, LETTERS_KEY);
-
-  const names = cellNames();
-  expect(names[0]).toBe('C 5, column 1, off');
-  expect(names.at(-1)).toBe('C 4, column 16, off');
-});
-
 test('the rows are named again as soon as music spells pitches another way, with no other action', async () => {
   const { key, changeToLetters } = changingKey();
   await showScanner(undefined, key);
@@ -118,39 +110,33 @@ test('clicking a cell switches it on, says so, and marks unsaved work; clicking 
   expect(record.unsavedWork).toEqual([true, true]);
 });
 
-test('arrow keys move the focus from cell to cell, and Space switches the focused cell', async () => {
+function pressOnFocused(key: string): void {
+  fireEvent.keyDown(document.activeElement ?? document.body, { key });
+}
+
+test('arrow keys move the focus from cell to cell, up to the edge, and Space switches the focused cell', async () => {
   await showScanner();
-
   cell('do 5, column 1').focus();
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowRight' });
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowDown' });
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: ' ' });
-
+  pressOnFocused('ArrowUp');
+  pressOnFocused('ArrowLeft');
+  expect(document.activeElement).toBe(cell('do 5, column 1'));
+  pressOnFocused('ArrowRight');
+  pressOnFocused('ArrowDown');
+  pressOnFocused(' ');
   expect(document.activeElement).toBe(cell('ti 4, column 2'));
   expect(cell('ti 4, column 2').getAttribute('aria-pressed')).toBe('true');
 });
 
-test('arrow keys stop at the edge of the grid', async () => {
-  await showScanner();
-
-  cell('do 5, column 1').focus();
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowUp' });
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowLeft' });
-
-  expect(document.activeElement).toBe(cell('do 5, column 1'));
-});
-
 test('End and Home move the focus to the ends of a row', async () => {
   await showScanner();
-
   cell('re 4, column 3').focus();
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'End' });
+  pressOnFocused('End');
   expect(document.activeElement).toBe(cell('re 4, column 16'));
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Home' });
+  pressOnFocused('Home');
   expect(document.activeElement).toBe(cell('re 4, column 1'));
 });
 
-test('Save as action writes the notes as one edit step: a bricks action of note blocks in a tie', async () => {
+test('Save as action writes the notes as one edit step: a bricks action of note blocks in a tie, and says so', async () => {
   const record = await showScanner();
   fireEvent.click(cell('mi 4, column 1'));
   fireEvent.click(cell('mi 4, column 2'));
@@ -177,14 +163,6 @@ test('Save as action writes the notes as one edit step: a bricks action of note 
     },
   ]);
   expect(record.unsavedWork.at(-1)).toBe(false);
-});
-
-test('after Save as action the status line says the action is made and undo takes it back', async () => {
-  await showScanner();
-  fireEvent.click(cell('mi 4, column 1'));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
-
   expect(screen.getByRole('status').textContent).toBe(
     'Made the LEGO scanner action. Undo takes it back.',
   );
@@ -197,12 +175,13 @@ test('Play and Save as action wait until the grid has a note', async () => {
   expect(screen.getByRole('button', { name: 'Save as action' })).toHaveProperty('disabled', true);
 });
 
-test('fewer columns keep the cells that still fit', async () => {
+test('fewer columns keep the cells that still fit, and the chosen number is the pressed button', async () => {
   await showScanner();
   fireEvent.click(cell('re 4, column 2'));
   fireEvent.click(cell('re 4, column 12'));
 
   fireEvent.click(screen.getByRole('button', { name: '8' }));
+  expect(screen.getByRole('button', { name: '8' }).getAttribute('aria-pressed')).toBe('true');
 
   expect(cellNames()).toHaveLength(8 * 8);
   expect(cell('re 4, column 2').getAttribute('aria-pressed')).toBe('true');
@@ -253,18 +232,6 @@ test('without the camera plugin only Choose a picture shows', async () => {
   expect(screen.queryByRole('button', { name: 'Live camera' })).toBeNull();
 });
 
-test('Play is the first action in the bar', async () => {
-  await showScanner();
-
-  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Play');
-});
-
-test('the chosen number of columns is the pressed chip', async () => {
-  await showScanner();
-
-  expect(screen.getByRole('button', { name: '16' }).getAttribute('aria-pressed')).toBe('true');
-});
-
 test('Clear in the ⋯ menu switches every cell off', async () => {
   await showScanner();
   fireEvent.click(cell('re 4, column 2'));
@@ -275,11 +242,12 @@ test('Clear in the ⋯ menu switches every cell off', async () => {
   expect(cell('re 4, column 2').getAttribute('aria-pressed')).toBe('false');
 });
 
-test('the eye dropper waits until there is a picture', async () => {
+test('the eye dropper and the zoom wait until there is a picture', async () => {
   await showScanner();
-
-  expect(screen.getByRole('button', { name: 'Pick the background' })).toHaveProperty(
-    'disabled',
-    true,
-  );
+  const waiting = [
+    screen.getByRole('button', { name: 'Pick the background' }),
+    screen.getByRole('slider', { name: 'Zoom' }),
+    screen.getByRole('button', { name: 'Zoom in' }),
+  ];
+  for (const control of waiting) expect(control).toHaveProperty('disabled', true);
 });

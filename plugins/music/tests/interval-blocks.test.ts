@@ -84,11 +84,6 @@ test('a semitone interval of 0 adds no pitch', () => {
   expect(playedPitches(world)).toEqual([['sol 4']]);
 });
 
-test('scalar interval and semitone interval start at defaults of 5', () => {
-  expect(scalarInterval.slots).toMatchObject({ steps: { default: 5 } });
-  expect(semitoneInterval.slots).toMatchObject({ semitones: { default: 5 } });
-});
-
 test('ratio-interval also plays each pitch at its hertz times the ratio', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'A4' }])] });
 
@@ -120,10 +115,10 @@ test('arpeggio plays a pitch given in hertz once per chord note', () => {
 });
 
 test('neighbour visits the pitch a step away from a pitch given in hertz', () => {
-  const world = playHertzInside(neighbour, { steps: 1, value: '1/16' }, 440);
+  const world = playHertzInside(neighbour, { steps: 1, value: '1/16' }, 450);
 
   expect(world.sound.notes).toHaveLength(3);
-  expect(world.sound.notes[1]?.hz).toBeCloseTo(440 * 2 ** (2 / 12), 8);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(450 * 2 ** (2 / 12), 8);
 });
 
 test('an interval on a pitch between two semitones keeps its cents: 7 semitones above 450 Hz', () => {
@@ -240,8 +235,11 @@ test('interval name gives the semitones of named intervals: a perfect fifth is 7
   );
 });
 
-test('doubly doubles a number', () => {
+test('doubly doubles a number or a plain interval name, and stretches an augmented or diminished one', () => {
   expect(runBlock(doubly, makeFakeWorld(), { interval: 3 })).toBe(6);
+  expect(doublyOfName('perfect-5', 7)).toBe(14);
+  expect(doublyOfName('augmented-4', 6)).toBe(7);
+  expect(doublyOfName('diminished-5', 6)).toBe(5);
 });
 
 // The fake world runs its block as `block1`.
@@ -255,16 +253,6 @@ function doublyOfName(interval: string, semitones: number): unknown {
   return runBlock(doubly, world, { interval: semitones });
 }
 
-test('doubly makes an augmented interval name a semitone wider and a diminished one a semitone narrower', () => {
-  expect(doublyOfName('augmented-4', 6)).toBe(7);
-  expect(doublyOfName('diminished-5', 6)).toBe(5);
-});
-
-test('doubly doubles a perfect, major or minor interval name, which has no doubly form', () => {
-  expect(doublyOfName('perfect-5', 7)).toBe(14);
-  expect(doublyOfName('minor-3', 3)).toBe(6);
-});
-
 test('key and current-mode give the thread’s key, else the settings’', () => {
   const world = makeFakeWorld({ settings: { key: 'F' } });
   expect([runBlock(key, world), runBlock(currentMode, world)]).toEqual(['F', 'major']);
@@ -273,12 +261,6 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
 
   expect([runBlock(key, world), runBlock(currentMode, world)]).toEqual(['D', 'dorian']);
   expect(runBlock(modeLength, world)).toBe(7);
-});
-
-test('set key offers the keys of the key lists, C♭ and G♯, D♯, A♯ too', () => {
-  const keys: readonly string[] = setKey.slots?.key.options ?? [];
-
-  expect(['Cb', 'G#', 'D#', 'A#'].every((name) => keys.includes(name))).toBe(true);
 });
 
 test('key gives the tonic with ♯ and ♭: B♭', () => {

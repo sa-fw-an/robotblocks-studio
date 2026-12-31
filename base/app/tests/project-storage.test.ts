@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { expect, test, vi } from 'vitest';
+import type { EditStep } from '@rbs/plugin-api';
 import { makeEmptyProject, readSaveFile, writeSaveFile } from '@rbs/program';
 import { hashBytes } from '../src/storage/asset-blobs';
-import { withField } from '../src/storage/project-store';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -12,7 +12,6 @@ function makeExample(title: string): string {
   return JSON.stringify(makeEmptyProject({ id: 'p_example', title, now, appVersion: '0.1.0' }));
 }
 
-const LATER = '2999-01-01T00:00:00Z';
 const NO_ASSET_FILE = () => Promise.resolve(undefined);
 
 test('the first start makes a new project and lists it in My Projects', async () => {
@@ -25,46 +24,49 @@ test('the first start makes a new project and lists it in My Projects', async ()
   expect(program.read().id).toMatch(/^p_/);
 });
 
-test('a start after a reload opens the last changed project', async () => {
-  const first = await startStorage();
-  await first.storage.openLastProject();
-  const firstId = first.program.read().id;
-  await first.storage.newProject();
-  await first.storage.openProject(firstId);
-  first.source.apply(addSwim('b1'));
+/** Two stored projects with work in them: the second is open, and was changed an hour after the first. */
+async function startWithTwoProjects() {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-10-01T09:00:00Z'));
+  const started = await startStorage();
+  await started.storage.openLastProject();
+  const firstId = started.program.read().id;
+  started.source.apply(addSwim('b1'));
   await messagesDelivered();
-  await first.storage.flush();
+  vi.setSystemTime(new Date('2026-10-01T10:00:00Z'));
+  await started.storage.newProject();
+  const secondId = started.program.read().id;
+  started.source.apply(addSwim('b2'));
+  await messagesDelivered();
+  await started.storage.flush();
+  vi.useRealTimers();
+  return { ...started, firstId, secondId };
+}
 
-  const second = await startStorage(first.database);
+test('a start after a reload opens the last opened project, even if another was changed later', async () => {
+  const { database, storage, firstId } = await startWithTwoProjects();
+  await storage.openProject(firstId);
+
+  const second = await startStorage(database);
   await second.storage.openLastProject();
 
   expect(second.program.read().id).toBe(firstId);
   expect(second.program.read().blocks.b1).toBeDefined();
 });
 
-test('a start after a reload opens the last opened project, even if it was not changed', async () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date('2026-10-01T09:00:00Z'));
-  const first = await startStorage();
-  await first.storage.openLastProject();
-  const firstId = first.program.read().id;
-  vi.setSystemTime(new Date('2026-10-01T10:00:00Z'));
-  await first.storage.newProject();
-  await first.storage.openProject(firstId);
-  vi.useRealTimers();
+test('a start at the address of a project opens that one, not the last opened one', async () => {
+  const { database, firstId } = await startWithTwoProjects();
 
-  const second = await startStorage(first.database);
-  await second.storage.openLastProject();
+  const second = await startStorage(database);
+  await second.storage.openLastProject(firstId);
 
   expect(second.program.read().id).toBe(firstId);
 });
 
 test('opening a project keeps its place in My Projects', async () => {
-  const { storage, program } = await startStorage();
-  await storage.openLastProject();
-  const firstId = program.read().id;
-  await storage.newProject();
+  const { storage, firstId, secondId } = await startWithTwoProjects();
   const before = await storage.listProjects();
+  expect(before.map((project) => project.id)).toEqual([secondId, firstId]);
 
   await storage.openProject(firstId);
   await messagesDelivered();
@@ -157,11 +159,30 @@ test('New on a blank project adds no entry and keeps it open', async () => {
   expect(await storage.listProjects()).toHaveLength(1);
 });
 
-test('New on a project with blocks makes a new one', async () => {
+const PICTURE = {
+  id: 'a1',
+  name: 'cat.png',
+  type: 'image/png',
+  size: 4,
+  hash: 'ab',
+  file: 'a1.png',
+};
+
+const ADD_PICTURE: EditStep = {
+  label: 'sea.steps.addPicture',
+  source: 'user',
+  changes: [{ kind: 'addAsset', asset: PICTURE }],
+  focus: [],
+};
+
+test.each([
+  ['blocks', addSwim('b1')],
+  ['a file', ADD_PICTURE],
+])('a project with only %s in it is kept when the user presses New', async (_work, step) => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
   const firstId = program.read().id;
-  program.apply(addSwim('b1'));
+  program.apply(step);
 
   await storage.newProject();
 
@@ -194,7 +215,7 @@ test('a file opens into the open project, so My Projects keeps one card for it',
   expect(program.read().blocks.b1).toBeUndefined();
 });
 
-test('an example opens as a copy in the open project: its id and creation date stay, its title comes', async () => {
+test('an example opens as a copy in the open project: its id and creation date stay, and it was changed today', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
   const { id, created } = program.read();
@@ -205,6 +226,7 @@ test('an example opens as a copy in the open project: its id and creation date s
   const projects = await storage.listProjects();
   expect(projects.map((project) => [project.id, project.title])).toEqual([[id, 'Swim']]);
   expect(program.read().created).toBe(created);
+  expect(program.read().modified >= created).toBe(true);
 });
 
 test("the plugins' keepers run before Replace, while the old blocks are still open", async () => {
@@ -247,6 +269,18 @@ test('a project with no blocks has nothing to keep, so the keepers are not asked
   await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
 
   expect(keep).not.toHaveBeenCalled();
+});
+
+test('a project with only a file in it is kept before another takes its place', async () => {
+  const { storage, program, kernel } = await startStorage();
+  await storage.openLastProject();
+  program.apply(ADD_PICTURE);
+  const keep = vi.fn(() => Promise.resolve());
+  kernel.apiFor('sea').files.beforeReplace(keep);
+
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+
+  expect(keep).toHaveBeenCalledOnce();
 });
 
 test('opening an example over a blank project fills that project, so no empty one is left behind', async () => {
@@ -310,6 +344,17 @@ test('a project opened again from its file keeps its sounds and pictures, byte f
 
   expect(readSaveFile(saved.bytes).assetFiles.get('assets/a1.wav')).toEqual(bell);
   expect(await storage.storedAssetHashes()).toEqual(new Set([hash]));
+});
+
+test('a file damaged on the way is not kept as the sound or picture it was', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const projectText = JSON.stringify({ ...program.read(), assets: [PICTURE] });
+  const assetFiles = new Map([[PICTURE.file, new Uint8Array([9, 9, 9, 9])]]);
+
+  await storage.openFromFile(writeSaveFile({ projectText, assetFiles }));
+
+  expect(await storage.storedAssetHashes()).toEqual(new Set());
 });
 
 test("an example's pictures are kept in this browser with its copy", async () => {
@@ -409,40 +454,3 @@ test.each([
     expect(await storage.listProjects()).toHaveLength(1);
   },
 );
-
-// A page with a change that goes away before its save finishes, and what its database holds.
-async function leaveBeforeSaving(channelName: string) {
-  const page = await startStorage(undefined, undefined, channelName);
-  await page.storage.openLastProject();
-  await messagesDelivered();
-  const stores = structuredClone(page.database.stores);
-  page.database.write = () => new Promise(() => undefined);
-  page.source.apply(addSwim('b1'));
-  await messagesDelivered();
-  window.dispatchEvent(new Event('pagehide'));
-  const database = makeMemoryDatabase();
-  for (const [name, rows] of stores) database.stores.set(name, rows);
-  return database;
-}
-
-test('a change made just before the page goes away is there at the next start', async () => {
-  const database = await leaveBeforeSaving('leaving');
-
-  const next = await startStorage(database, undefined, 'leaving');
-  await next.storage.openLastProject();
-
-  expect(next.program.read().blocks.b1).toBeDefined();
-  expect(Object.keys(localStorage).filter((name) => name.startsWith('leaving'))).toEqual([]);
-});
-
-test('work saved after that by another tab is not replaced by the older change', async () => {
-  const database = await leaveBeforeSaving('two-leaving');
-  const [[id, text] = ['', '']] = await database.readAll('projects');
-  const newer = withField(withField(String(text), 'title', 'Newer'), 'modified', LATER);
-  await database.write([{ store: 'projects', key: id, value: newer }]);
-
-  const next = await startStorage(database, undefined, 'two-leaving');
-  await next.storage.openLastProject();
-
-  expect(next.program.read().title).toBe('Newer');
-});

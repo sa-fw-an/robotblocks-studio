@@ -33,6 +33,14 @@ test('work kept in the project reads back only for its own tool block', () => {
   expect(readWork(project, { tool: 'sea.crab', openedFrom: 'b1' })).toBeUndefined();
 });
 
+test('keeping the work of one tool leaves the work of the others', () => {
+  const crab = { tool: 'sea.crab', openedFrom: undefined };
+  const project = keep(keep(projectWith(), FROM_LIST, 'grid'), crab, 'claws');
+
+  expect(readWork(project, FROM_LIST)).toBe('grid');
+  expect(readWork(project, crab)).toBe('claws');
+});
+
 test('the work of a tool block that is gone is dropped the next time its tool keeps work', () => {
   const kept = keep(projectWith('b1'), FROM_B1, 'grid');
 
@@ -47,7 +55,10 @@ test("a project with only a tool's work is not blank, so it is not deleted as an
 });
 
 test('work kept in the older shape reads back for its project and tool block', () => {
-  const stored = [{ project: 'p1', from: 'b1', work: 'old grid' }];
+  const stored = [
+    { project: 'p2', from: 'b1', work: 'work of another project' },
+    { project: 'p1', from: 'b1', work: 'old grid' },
+  ];
 
   expect(readBrowserWork(stored, projectWith('b1'), FROM_B1)).toBe('old grid');
   expect(readBrowserWork(stored, projectWith('b1'), FROM_LIST)).toBeUndefined();

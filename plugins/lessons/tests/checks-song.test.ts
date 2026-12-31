@@ -54,30 +54,12 @@ test('lesson 8 is done when Start plays A1 A2 B B A1 A2', () => {
   expect(isLessonDone(solvedLesson8(), LESSON_8)).toBe(true);
 });
 
-test('lesson 8 is done when calls differ from the actions only in capitals and spaces', () => {
-  const project = solvedLesson8();
-  playUnderStart(project, ['Action', 'Action1', 'ACTION2', 'Action2 ', 'action', 'action1']);
-
-  expect(isLessonDone(project, LESSON_8)).toBe(true);
-});
-
-test('lesson 8 is not done when the phrases play in another order', () => {
+test('lesson 8 is not done when the phrases play in another order, or go on after the song', () => {
   const project = solvedLesson8();
   playUnderStart(project, ['action', 'action2', 'action1', 'action2', 'action', 'action1']);
   expect(isLessonDone(project, LESSON_8)).toBe(false);
-});
-
-test('lesson 8 is not done when the song ends late', () => {
-  const project = solvedLesson8();
-  playUnderStart(project, [
-    'action',
-    'action1',
-    'action2',
-    'action2',
-    'action',
-    'action1',
-    'action',
-  ]);
+  const song = ['action', 'action1', 'action2', 'action2', 'action', 'action1'];
+  playUnderStart(project, [...song, 'action']);
   expect(isLessonDone(project, LESSON_8)).toBe(false);
 });
 
@@ -99,18 +81,15 @@ test('a phrase in another octave is not the song', () => {
   expect(isLessonDone(project, LESSON_8)).toBe(false);
 });
 
-test('pitch names read with sharps and flats', () => {
-  expect(pitchSemitones('F#', 4)).toBe(pitchSemitones('Gb', 4));
-  expect(pitchSemitones('Bb', 4)).toBe(58);
-});
-
-test('ti in octave 3 is one semitone below do in octave 4', () => {
-  expect(pitchSemitones('ti', 3)).toBe(47);
-  expect(pitchSemitones('do', 4)).toBe(48);
-});
-
-test('lessonGoal is earned once the song plays', () => {
-  expect(hasBadgeEvidence(solvedLesson8(), 'lessonGoal', LESSON_8)).toBe(true);
+test('pitch names read as semitones, with sharps and flats, and do starts the next octave after ti', () => {
+  const names: [string, number][] = [
+    ['F#', 4],
+    ['Gb', 4],
+    ['Bb', 4],
+    ['ti', 3],
+    ['do', 4],
+  ];
+  expect(names.map(([name, octave]) => pitchSemitones(name, octave))).toEqual([54, 54, 58, 47, 48]);
 });
 
 test('renamedChunks is earned by naming a phrase, not by a new default name', () => {

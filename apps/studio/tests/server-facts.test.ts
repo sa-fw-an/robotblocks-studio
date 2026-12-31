@@ -22,7 +22,7 @@ const ACCESS_CHOICE = 'plugins/rooms/tools/access-choice.tsx';
 const ACCOUNT_RULES = 'server/git-planet/lib/account-rules.ts';
 const PASSWORD_BOX = 'plugins/planet/tools/password-box.tsx';
 
-test.each([
+const SAME_LIMITS = [
   [ACCESS_CHOICE, 'FEWEST_PASSWORD_LETTERS', ROOM_LIMITS, 'FEWEST_PASSWORD_CHARS'],
   [ACCESS_CHOICE, 'MOST_PASSWORD_LETTERS', ROOM_LIMITS, 'MOST_PASSWORD_CHARS'],
   ['plugins/rooms/tools/out-of-room.tsx', 'LONGEST_NAME', ROOM_LIMITS, 'MOST_NAME_CHARS'],
@@ -41,8 +41,14 @@ test.each([
     'server/git-planet/lib/picture-check.ts',
     'MOST_PICTURE_CHARS',
   ],
-])("%s keeps %s at the server's own limit", (appFile, appName, serverFile, serverName) => {
-  expect(numberIn(appFile, appName)).toBe(numberIn(serverFile, serverName));
+] as const;
+
+test("the app keeps names, passwords, pictures and steps at the server's own limits", () => {
+  for (const [appFile, appName, serverFile, serverName] of SAME_LIMITS) {
+    expect(numberIn(appFile, appName), `${appFile} ${appName}`).toBe(
+      numberIn(serverFile, serverName),
+    );
+  }
 });
 
 function listServerFeatures(): string[] {

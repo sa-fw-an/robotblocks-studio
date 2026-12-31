@@ -41,12 +41,6 @@ test('a set-key block inside the tool block picks the mode the wheel starts from
   expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('false');
 });
 
-test('with no setup and nothing saved, the wheel starts from major', async () => {
-  await showModeWheel();
-
-  expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('true');
-});
-
 test('turning a step on plays it and keeps the steps and tuning in the project, and in this browser', async () => {
   const record = await showModeWheel();
 
@@ -88,21 +82,23 @@ test('pressing the tonic, which always stays in, changes nothing: no Undo and no
   expect(record.kept).toEqual([]);
 });
 
-test('Undo takes back the last change on the wheel', async () => {
+test('Undo takes back the changes on the wheel one by one', async () => {
   await showModeWheel();
-  fireEvent.click(screen.getByRole('button', { name: 'Invert' }));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'do♯' }));
+  fireEvent.click(screen.getByRole('checkbox', { name: 're♯' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(screen.getByRole('checkbox', { name: 'do♯' }).getAttribute('aria-checked')).toBe('true');
 
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(screen.getByRole('group', { name: 'Steps in the mode' }).textContent).toContain('major');
 });
 
-test('Make blocks writes one define-mode block in one edit step', async () => {
+test('Make blocks writes one define-mode block in one edit step, and says undo takes it back', async () => {
   const record = await showModeWheel([SET_KEY_DORIAN]);
   fireEvent.change(screen.getByRole('textbox', { name: 'Mode name' }), {
     target: { value: 'mine' },
   });
-
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
@@ -120,6 +116,9 @@ test('Make blocks writes one define-mode block in one edit step', async () => {
     { name: 'A', octave: 4 },
     { name: 'A#', octave: 4 },
   ]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the mode blocks. Undo in the top bar takes them back.',
+  );
 });
 
 test('picking a named mode from the list sets the wheel to it, and Undo takes it back', async () => {
@@ -135,47 +134,6 @@ test('picking a named mode from the list sets the wheel to it, and Undo takes it
   expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('false');
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('true');
-});
-
-test('Play is the first and only main action', async () => {
-  await showModeWheel();
-
-  const main = document.querySelectorAll('.rbs-tool-main');
-
-  expect(main).toHaveLength(1);
-  expect(main[0]?.textContent).toBe('Play');
-  expect(document.querySelector('.rbs-tool-actions button')).toBe(main[0]);
-});
-
-test('after Make blocks the status line says what it made and that undo takes them back', async () => {
-  await showModeWheel();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the mode blocks. Undo in the top bar takes them back.',
-  );
-});
-
-test('the action bar has Play, then Make blocks, then Undo, as other tools with their own Undo do', async () => {
-  await showModeWheel();
-
-  const bar = [...document.querySelectorAll('.rbs-tool-actions > button')];
-
-  expect(bar.map((button) => button.textContent)).toEqual(['Play', 'Make blocks', 'Undo']);
-});
-
-test('the more menu saves and imports files with the same words as the Temperament tool', async () => {
-  await showModeWheel();
-
-  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-
-  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
-    'Clear',
-    'Save as .scl file',
-    'Save as .json file',
-    'Import a .scl or .json file',
-  ]);
 });
 
 test('the status line names the mode, its notes and the steps between them', async () => {

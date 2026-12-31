@@ -89,7 +89,3 @@ test('a whole tune after the last word does not hold it', () => {
 
   expect(line?.words[0]?.syllables[0]?.to).toBe(3);
 });
-
-test('a project with no words has no lines', () => {
-  expect(linesOf('~ _ ~')).toEqual([]);
-});

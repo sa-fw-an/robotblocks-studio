@@ -29,30 +29,23 @@ function pianoKeyNames(): (string | null)[] {
   return [...group.querySelectorAll('button')].map((key) => key.getAttribute('aria-label'));
 }
 
-test('Make blocks writes the recording in one edit step', async () => {
+test('Make blocks writes the recording in one edit step, and says undo takes it back', async () => {
   const record = await showKeyboard();
   pressAQuarterNote('mi 4');
-
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
   expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the note blocks. Undo takes them back.',
+  );
 });
 
 // The pitch slot inside the first recorded note that Make blocks wrote.
 function firstWrittenSlot(written: NewBlock[][]): ProjectSlotValue | undefined {
   return written[0]?.[1]?.inside?.do?.[0]?.slots?.pitch;
 }
-
-test('in F major a black key is written as B flat, not A sharp', async () => {
-  const record = await showKeyboard();
-  pressAQuarterNote('ti♭ 4');
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(firstWrittenSlot(record.written)).toEqual({ name: 'Bb', octave: 4 });
-});
 
 test('with movable do on, the written pitch plays the hertz the key played', async () => {
   const record = await showKeyboard();
@@ -65,14 +58,15 @@ test('with movable do on, the written pitch plays the hertz the key played', asy
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.held[0]?.hz);
 });
 
-test('in F major the black key below B is named ti flat, as it is written, on the key and in the recording', async () => {
-  await showKeyboard();
-
+test('in F major the black key below B is named ti flat, on the key and in the recording, and written B flat', async () => {
+  const record = await showKeyboard();
   pressAQuarterNote('ti♭ 4');
-
   expect(pianoKeyNames()).toContain('ti♭ 4');
   expect(pianoKeyNames()).not.toContain('la♯ 4');
   expect(recordedNotes()).toEqual(['ti♭ 4 · 1/4']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  expect(firstWrittenSlot(record.written)).toEqual({ name: 'Bb', octave: 4 });
 });
 
 test('in G major the black key above F is still named fa sharp', async () => {

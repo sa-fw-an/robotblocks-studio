@@ -6,23 +6,12 @@ function valuesOf(...bottoms: number[]) {
   return bottoms.map((bottom) => makeFraction(1, bottom));
 }
 
-test('three eighths make a triplet in the time of a quarter note', () => {
-  expect(tupletValueFor(valuesOf(8, 8, 8))).toEqual(makeFraction(1, 4));
-});
+test('notes that do not fill a plain value make a tuplet in the time of the largest plain value below them', () => {
+  const quarter = makeFraction(1, 4);
 
-test('three quarter notes make a triplet in the time of a half note', () => {
-  expect(tupletValueFor(valuesOf(4, 4, 4))).toEqual(makeFraction(1, 2));
-});
-
-test('a quarter and an eighth count as three eighths: a triplet in the time of a quarter', () => {
-  expect(tupletValueFor(valuesOf(4, 8))).toEqual(makeFraction(1, 4));
-});
-
-test('five sixteenths make a quintuplet in the time of four', () => {
-  expect(tupletValueFor(valuesOf(16, 16, 16, 16, 16))).toEqual(makeFraction(1, 4));
-});
-
-test('six eighths make a sextuplet in the time of four eighths', () => {
+  expect(tupletValueFor(valuesOf(8, 8, 8))).toEqual(quarter);
+  expect(tupletValueFor(valuesOf(4, 8))).toEqual(quarter);
+  expect(tupletValueFor(valuesOf(16, 16, 16, 16, 16))).toEqual(quarter);
   expect(tupletValueFor(valuesOf(8, 8, 8, 8, 8, 8))).toEqual(makeFraction(1, 2));
 });
 

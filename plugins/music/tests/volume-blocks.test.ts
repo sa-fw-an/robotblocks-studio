@@ -129,47 +129,32 @@ test('an instrument slot holding something that is not a name stops the thread',
   expect(() => runBlock(instrumentVolume, world, { instrument: 3 })).toThrow('notInstrument');
 });
 
-test('the volume quick picks are dynamics, ppp 10 to fff 100', () => {
-  expect(setVolume.slots).toMatchObject({
-    volume: { quickPicks: [10, 20, 30, 40, 50, 60, 80, 100] },
-  });
-});
-
-test('instrument volume for plays that instrument at its volume inside, then puts it back', () => {
-  const world = makeFakeWorld({
-    mouths: [mouthOf([setInstrument, { instrument: 'sound.piano' }])],
-  });
-  runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 70 });
-
-  runBlock(instrumentVolumeFor, world, { instrument: 'sound.piano', volume: 10 });
-
-  expect(runBlock(instrumentVolume, world, { instrument: 'sound.piano' })).toBe(70);
-});
-
-test('instrument volume for changes only the notes on its instrument', () => {
+test('instrument volume for changes only the notes on its instrument, then puts its volume back', () => {
   const world = makeFakeWorld({
     mouths: [
-      mouthOf([setInstrument, { instrument: 'sound.piano' }], [pitch, { pitch: SOL_4 }]),
+      mouthOf([setInstrument, { instrument: 'sound.violin' }], [pitch, { pitch: SOL_4 }]),
       PITCH_SOL,
     ],
   });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.violin', volume: 70 });
 
-  runBlock(instrumentVolumeFor, world, { instrument: 'sound.piano', volume: 10 });
+  runBlock(instrumentVolumeFor, world, { instrument: 'sound.violin', volume: 10 });
 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([10, 50]);
+  expect(runBlock(instrumentVolume, world, { instrument: 'sound.violin' })).toBe(70);
 });
 
-test('the dynamics ppp to fff are set volume holders from 10 to 100', () => {
+test('the dynamics from ppp to fff on the palette get louder one after the other', () => {
   const dynamics = MUSIC_TEMPLATES.filter((template) => template.palette === 'volume');
 
-  expect(dynamics.map((template) => [template.name, template.block])).toEqual([
-    ['ppp', { name: 'music.set-volume', slots: { volume: 10 } }],
-    ['pp', { name: 'music.set-volume', slots: { volume: 20 } }],
-    ['p', { name: 'music.set-volume', slots: { volume: 30 } }],
-    ['mp', { name: 'music.set-volume', slots: { volume: 40 } }],
-    ['mf', { name: 'music.set-volume', slots: { volume: 50 } }],
-    ['f', { name: 'music.set-volume', slots: { volume: 60 } }],
-    ['ff', { name: 'music.set-volume', slots: { volume: 80 } }],
-    ['fff', { name: 'music.set-volume', slots: { volume: 100 } }],
+  expect(dynamics.map(({ name, block }) => [name, block.slots?.volume])).toEqual([
+    ['ppp', 10],
+    ['pp', 20],
+    ['p', 30],
+    ['mp', 40],
+    ['mf', 50],
+    ['f', 60],
+    ['ff', 80],
+    ['fff', 100],
   ]);
 });

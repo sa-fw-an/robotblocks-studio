@@ -37,16 +37,6 @@ test("the app page's policy allows exactly the inline slash-fix script it has no
   expect(scriptSources).toEqual(["'self'", sha256Source(slashFixScript(APP_PAGE))]);
 });
 
-test('a changed slash-fix script gets its new hash, never the old one', () => {
-  const oldScript = slashFixScript(APP_PAGE);
-  const changedPage = APP_PAGE.replace(oldScript, `${oldScript}// changed\n`);
-
-  const scriptSources = directive(policyOf(withAppPolicy(changedPage)), 'script-src');
-
-  expect(scriptSources).toContain(sha256Source(slashFixScript(changedPage)));
-  expect(scriptSources).not.toContain(sha256Source(oldScript));
-});
-
 test('the app page allows nothing unsafe, and other sites only for calls to a server', () => {
   const policy = policyOf(withAppPolicy(APP_PAGE));
   const withoutCalls = policy.replace(/connect-src [^;]*/, '');

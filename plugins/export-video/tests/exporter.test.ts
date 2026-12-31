@@ -53,9 +53,10 @@ test('each frame is painted at its run time, then added, 1/30 s apart', async ()
 test('the video lasts until the render ends, plus 1.5 s: 30 frames a second', async () => {
   const { exportRender } = await startVideo(false, written.log);
 
-  await exportRender(renderOf([LINE], 0.5));
+  const file = await exportRender(renderOf([LINE], 0.5));
 
   expect(written.frameLengths).toHaveLength(60);
+  expect(file).toEqual(FINISHED_FILE);
 });
 
 test('the film gets every booking of the render, on a 960 by 720 canvas', async () => {
@@ -66,24 +67,18 @@ test('the film gets every booking of the render, on a 960 by 720 canvas', async 
   expect(filmings).toEqual([{ bookings: [LINE, NOTE], width: 960, height: 720 }]);
 });
 
-test('a video longer than the cap is cut at 10 minutes on computers', async () => {
+test.each([
+  ['10 minutes on computers', false, 600],
+  ['3 minutes on phones and tablets', true, 180],
+])('a video longer than the cap is cut at %s', async (_name, isTouch, longest) => {
+  useScreen(isTouch);
   const { exportRender, maxTimes, offlineRenders } = await startVideo(true);
 
-  await exportRender(renderOf([NOTE], 600));
+  await exportRender(renderOf([NOTE], longest));
 
-  expect(maxTimes).toEqual([600]);
-  expect(offlineRenders[0]?.seconds).toBe(600);
-  expect(written.frameLengths).toHaveLength(600 * 30);
-});
-
-test('a video longer than the cap is cut at 3 minutes on phones and tablets', async () => {
-  useScreen(true);
-  const { exportRender, maxTimes } = await startVideo(false);
-
-  await exportRender(renderOf([LINE], 180));
-
-  expect(maxTimes).toEqual([180]);
-  expect(written.frameLengths).toHaveLength(180 * 30);
+  expect(maxTimes).toEqual([longest]);
+  expect(offlineRenders[0]?.seconds).toBe(longest);
+  expect(written.frameLengths).toHaveLength(longest * 30);
 });
 
 test('a browser with no H.264 encoder fails with kind words, before rendering', async () => {
@@ -177,14 +172,6 @@ test('a browser that can make pictures but not AAC sound makes a silent video', 
 
   expect(offlineRenders).toEqual([]);
   expect(written.tracks).toEqual(['video']);
-});
-
-test('the exporter gives back the finished MP4 file', async () => {
-  const { exportRender } = await startVideo(false);
-
-  const file = await exportRender(renderOf([LINE], 1));
-
-  expect(file).toEqual(FINISHED_FILE);
 });
 
 test('the export says how much is done, once for each second of video', async () => {

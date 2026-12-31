@@ -44,23 +44,18 @@ function listWordKeys(): string[] {
   ]);
 }
 
-test.each(['en', 'es', 'ar'])('each page has its words in %s', (language) => {
-  const findText = findTextIn(language);
-
-  expect(listWordKeys().filter((key) => findText(key) === key)).toEqual([]);
-});
-
-test.each(['en', 'es', 'ar'])(
-  'each button and block a page names in %s is one the app has',
-  (language) => {
+test('each page has its words in English, Spanish and Arabic, and names only buttons and blocks the app has', () => {
+  for (const language of ['en', 'es', 'ar']) {
     const findText = findTextIn(language);
+    const isMissing = (key: string) => findText(key) === key;
     const named = listWordKeys().flatMap((key) =>
       [...findText(key).matchAll(TEXT_KEY)].map((found) => found[1] ?? ''),
     );
 
-    expect(named.filter((key) => findText(key) === key)).toEqual([]);
-  },
-);
+    expect(listWordKeys().filter(isMissing), language).toEqual([]);
+    expect(named.filter(isMissing), language).toEqual([]);
+  }
+});
 
 const pagesWithBlocks = pages.flatMap((page) => {
   const examples: TemplateBlock[] = page.parts.flatMap((part) => part.example ?? []);

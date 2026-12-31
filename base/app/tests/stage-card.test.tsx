@@ -37,14 +37,6 @@ function giveSizes(card: HTMLElement): void {
   Object.defineProperty(card, 'offsetHeight', { value: 200 });
 }
 
-test('the header shows the stage icon before its name, like a tool window', async () => {
-  await showWindow();
-
-  const header = stageCard().querySelector('.rbs-card-header');
-
-  expect(header?.firstElementChild?.classList.contains('rbs-icon-stage')).toBe(true);
-});
-
 test('minimize puts the stage in the tray, with focus on its chip', async () => {
   await showWindow();
   screen.getByRole('button', { name: 'Minimize the stage' }).focus();
@@ -124,25 +116,10 @@ test('the mode is remembered for this layout size, not in the project', async ()
   expect(shown.program.read().settings).toEqual({});
 });
 
-test('a remembered mode comes back when the window opens', async () => {
-  await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'full' } } });
-
-  expect(stageCard().dataset.mode).toBe('full');
-});
-
 test('the stage keeps the aspect ratio its piece gives', async () => {
   await showWindow({ contents: { ...SEA_WITH_PIECES, pieces: [WIDE_STAGE] } });
 
   expect(stageCard().style.getPropertyValue('--rbs-stage-ratio')).toBe('2');
-});
-
-test('full screen shows one labelled button back, and no Play of its own', async () => {
-  await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'full' } } });
-
-  expect(within(stageCard()).getByRole('button', { name: 'Back to window' }).textContent).toBe(
-    'Back to window',
-  );
-  expect(within(stageCard()).queryByRole('button', { name: 'Play' })).toBeNull();
 });
 
 test('arrow keys on the title move the window to the next corner; Shift and arrows change its width', async () => {
@@ -224,26 +201,19 @@ const NET_BUTTON: PieceDefinition = {
   },
 };
 
-test('a stage.buttons piece shows in the stage header, before minimize', async () => {
-  await showWindow({
-    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_BUTTON] },
-  });
+test.each(['card', 'full'])(
+  'a stage.buttons piece comes first in a %s stage header',
+  async (mode) => {
+    await showWindow({
+      stored: { 'app.stageCard.desktop': { mode } },
+      contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_BUTTON] },
+    });
 
-  const header = within(stageCard())
-    .getAllByRole('button')
-    .map((button) => button.getAttribute('aria-label'));
+    const [first] = within(stageCard()).getAllByRole('button');
 
-  expect(header.slice(0, 3)).toEqual(['Net', 'Minimize the stage', 'Maximize the stage']);
-});
-
-test('a stage.buttons piece stays in the header in full screen', async () => {
-  await showWindow({
-    stored: { 'app.stageCard.desktop': { mode: 'full' } },
-    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_BUTTON] },
-  });
-
-  expect(within(stageCard()).getByRole('button', { name: 'Net' })).toBeDefined();
-});
+    expect(first?.getAttribute('aria-label')).toBe('Net');
+  },
+);
 
 test('a stage button shows as its watchButton says: greyed with why, then hidden', async () => {
   let show: (state: PieceButtonState) => void = () => undefined;

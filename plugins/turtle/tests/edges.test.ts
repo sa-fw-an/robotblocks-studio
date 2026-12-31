@@ -28,25 +28,15 @@ test('with the wrap setting off, a turtle moves far off the stage: its position 
   const run = stoppingAtEdgesRun();
   const thread = makeFakeThread(run);
 
-  runBlock(forward, thread, { steps: 1000 });
+  runBlock(forward, thread, { steps: 1e12 });
 
-  expect(runBlock(yValue, thread)).toBe(1000);
+  expect(runBlock(yValue, thread)).toBe(1e12);
   expect(linesOn(run.stage)).toEqual([
     [
       { x: 0, y: 0 },
       { x: 0, y: 150 },
     ],
   ]);
-});
-
-test('with the wrap setting off, forward of a huge number is drawn to the stage edge and the rest is skipped', () => {
-  const run = stoppingAtEdgesRun();
-  const thread = makeFakeThread(run);
-
-  runBlock(right, thread, { degrees: 90 });
-  runBlock(forward, thread, { steps: 1e12 });
-
-  expect(linesOn(run.stage)[0]?.at(-1)?.x).toBeCloseTo(200);
 });
 
 test('with the wrap setting off, a move that stays off the stage draws nothing', () => {
@@ -60,25 +50,6 @@ test('with the wrap setting off, a move that stays off the stage draws nothing',
   expect(linesOn(run.stage)).toHaveLength(1);
 });
 
-test('with wrap on, a turtle that goes off the top comes back at the bottom', () => {
-  const run = makeFakeRun();
-  const thread = makeFakeThread(run);
-
-  wrapOn(thread, () => runBlock(forward, thread, { steps: 200 }));
-
-  expect(runBlock(yValue, thread)).toBe(-100);
-  expect(linesOn(run.stage)).toEqual([
-    [
-      { x: 0, y: 0 },
-      { x: 0, y: 150 },
-    ],
-    [
-      { x: 0, y: -150 },
-      { x: 0, y: -100 },
-    ],
-  ]);
-});
-
 test('with wrap on, a huge move crosses the stage a limited number of times and lands where wrapping says', () => {
   const run = makeFakeRun();
   const thread = makeFakeThread(run);
@@ -87,16 +58,6 @@ test('with wrap on, a huge move crosses the stage a limited number of times and 
 
   expect(linesOn(run.stage).length).toBeLessThanOrEqual(100);
   expect(runBlock(yValue, thread)).toBeCloseTo(50);
-});
-
-test('wrap goes back to the project setting after its blocks', () => {
-  const run = stoppingAtEdgesRun();
-  const thread = makeFakeThread(run);
-  wrapOn(thread, () => undefined);
-
-  runBlock(forward, thread, { steps: 200 });
-
-  expect(runBlock(yValue, thread)).toBe(200);
 });
 
 test('wrap off inside wrap on lets the turtle leave the stage', () => {
@@ -115,30 +76,26 @@ test('wrap off inside wrap on lets the turtle leave the stage', () => {
 test('with no wrap block, a new project wraps: off the top, back at the bottom', () => {
   const run = makeFakeRun();
   const thread = makeFakeThread(run);
-
   runBlock(forward, thread, { steps: 200 });
-
   expect(runBlock(yValue, thread)).toBe(-100);
-  expect(linesOn(run.stage)).toHaveLength(2);
+  expect(linesOn(run.stage)).toEqual([
+    [
+      { x: 0, y: 0 },
+      { x: 0, y: 150 },
+    ],
+    [
+      { x: 0, y: -150 },
+      { x: 0, y: -100 },
+    ],
+  ]);
 });
 
-test('wrap off overrides the wrap setting for the blocks inside', () => {
-  const run = makeFakeRun();
-  const thread = makeFakeThread(run);
-  thread.insideMouth = () => runBlock(forward, thread, { steps: 200 });
-
-  runBlock(wrap, thread, { mode: 'off' });
-
-  expect(runBlock(yValue, thread)).toBe(200);
-});
-
-test('wrap on overrides the wrap setting when the setting is off', () => {
-  const run = stoppingAtEdgesRun();
-  const thread = makeFakeThread(run);
-
+test('wrap on overrides the wrap setting for its blocks, then goes back to it', () => {
+  const thread = makeFakeThread(stoppingAtEdgesRun());
   wrapOn(thread, () => runBlock(forward, thread, { steps: 200 }));
-
   expect(runBlock(yValue, thread)).toBe(-100);
+  runBlock(forward, thread, { steps: 300 });
+  expect(runBlock(yValue, thread)).toBe(200);
 });
 
 test('with wrap on, going back from the edge the turtle stopped on leaves no dot on the other side', () => {

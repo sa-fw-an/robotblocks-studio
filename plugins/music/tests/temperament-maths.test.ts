@@ -71,7 +71,6 @@ test('just intonation counts from A, so C4 is 264 Hz, with a pure fifth and thir
   expect(hertzIn('just', 'A', 5)).toBeCloseTo(880, 9);
 });
 
-// B♭ is 16/9, a Pythagorean seventh, not 9/5.
 test('just intonation tunes by the interval above the base: B♭ is a five-limit minor seventh, 9/5', () => {
   expect(hertzIn('just', 'Bb', 4)).toBeCloseTo((264 * 9) / 5, 9);
 });

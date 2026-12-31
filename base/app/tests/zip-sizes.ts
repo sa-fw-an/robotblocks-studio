@@ -15,11 +15,13 @@ function claimEverySize(zip: Uint8Array, claimedBytes: number): Uint8Array {
   return zip;
 }
 
-/** A small backup zip whose five projects each claim to unpack to 110 MB: 550 MB in all. */
-export function makeHugeLookingBackup(): Uint8Array {
+/** A small backup zip whose projects each claim to unpack to this many MB. */
+export function makeHugeLookingBackup(projectCount: number, megabytesEach: number): Uint8Array {
   const entries: Record<string, [Uint8Array, { level: 0 }]> = {};
-  for (let i = 0; i < 5; i++) entries[`projects/p${i}.rbs`] = [strToU8('{}'), { level: 0 }];
-  return claimEverySize(zipSync(entries), 110 * MEGABYTE);
+  for (let i = 0; i < projectCount; i++) {
+    entries[`projects/p${i}.rbs`] = [strToU8('{}'), { level: 0 }];
+  }
+  return claimEverySize(zipSync(entries), megabytesEach * MEGABYTE);
 }
 
 /** A small save file whose project claims to unpack to 30 MB. */

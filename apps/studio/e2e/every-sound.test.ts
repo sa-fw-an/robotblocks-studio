@@ -15,6 +15,8 @@ const PLAYING_DECIBELS = -50;
 const SMALL_SPEAKERS_DECIBELS = -60;
 // The gong rings for 5 s; each sound waits until the last one is quiet.
 const QUIET_BEFORE_NEXT_MS = 6000;
+// Each sound takes a few seconds, one after the other.
+const EVERY_SOUND_TIMEOUT_MS = 480_000;
 
 async function openSoundCheck(page: Page): Promise<void> {
   await tapSoundOutput(page);
@@ -43,10 +45,10 @@ async function playAndListen(page: Page, sound: string, octave: string): Promise
 }
 
 function expectHeard(loudness: Loudness, what: string): void {
-  expect(loudness.allDecibels, `${what} plays`).toBeGreaterThan(PLAYING_DECIBELS);
-  expect(loudness.highDecibels, `${what} on small speakers`).toBeGreaterThan(
-    SMALL_SPEAKERS_DECIBELS,
-  );
+  expect.soft(loudness.allDecibels, `${what} plays`).toBeGreaterThan(PLAYING_DECIBELS);
+  expect
+    .soft(loudness.highDecibels, `${what} on small speakers`)
+    .toBeGreaterThan(SMALL_SPEAKERS_DECIBELS);
 }
 
 // The sine instrument is a pure tone on purpose, so its low C is the check's own test, below.
@@ -54,21 +56,23 @@ const instruments = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
 const isPureLowSine = (instrument: string, octave: string) =>
   instrument === 'sound.sine' && octave === '2';
 
-for (const instrument of instruments) {
-  test(`${instrument} is heard on small speakers at octaves 2, 4 and 6`, async ({ page }) => {
+for (const octave of OCTAVES) {
+  test(`every instrument is heard on small speakers at octave ${octave}`, async ({ page }) => {
+    test.setTimeout(EVERY_SOUND_TIMEOUT_MS);
     await openSoundCheck(page);
-    for (const octave of OCTAVES.filter((each) => !isPureLowSine(instrument, each))) {
-      expectHeard(await playAndListen(page, instrument, octave), `octave ${octave}`);
+    for (const instrument of instruments.filter((each) => !isPureLowSine(each, octave))) {
+      expectHeard(await playAndListen(page, instrument, octave), `${instrument} ${octave}`);
     }
   });
 }
 
-for (const sound of [...KIT, ...NOISES].map(instrumentName)) {
-  test(`${sound} is heard on small speakers`, async ({ page }) => {
-    await openSoundCheck(page);
+test('every drum and noise is heard on small speakers', async ({ page }) => {
+  test.setTimeout(EVERY_SOUND_TIMEOUT_MS);
+  await openSoundCheck(page);
+  for (const sound of [...KIT, ...NOISES].map(instrumentName)) {
     expectHeard(await playAndListen(page, sound, '4'), sound);
-  });
-}
+  }
+});
 
 test('the check catches a pure low sine: it plays, but small speakers get nothing', async ({
   page,

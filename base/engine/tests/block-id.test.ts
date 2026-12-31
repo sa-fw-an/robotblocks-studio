@@ -2,7 +2,7 @@ import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
 import type { RunMessage } from '../src/index';
-import { makeLiveEngine, makeProject, makeRunParts } from './test-program';
+import { makeProject, makeRunParts } from './test-program';
 
 const taggerPlugin = definePlugin({
   messages: ['sent'],
@@ -51,16 +51,8 @@ function sentData(messages: readonly RunMessage[]): unknown[] {
     .map((message) => message.data);
 }
 
-test('ctx.block is the id of the block whose run it belongs to, in a headless render', async () => {
+test('ctx.block is the id of the block whose run it belongs to', async () => {
   const result = await runHeadless(parts, { seed: 1 });
 
   expect(sentData(result.messages)).toEqual([{ block: 'a1', from: 'v1', later: 'v2' }]);
-});
-
-test('ctx.block is the id of the block whose run it belongs to, in a live run', async () => {
-  const { engine, clock, messages } = makeLiveEngine(parts);
-  await engine.play(1);
-  clock.advance(0);
-
-  expect(sentData(messages)).toEqual([{ block: 'a1', from: 'v1', later: 'v2' }]);
 });

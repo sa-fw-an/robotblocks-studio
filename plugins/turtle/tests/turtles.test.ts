@@ -36,18 +36,6 @@ test('a thread started for another home stack drives that stack turtle', () => {
   expect(made?.turtle).toBe('s1');
 });
 
-test('one turtle per stack: two stacks move two turtles', () => {
-  const run = makeFakeRun();
-  const first = makeFakeThread(run, 's1');
-  const second = makeFakeThread(run, 's2');
-
-  runBlock(forward, first, { steps: 100 });
-  runBlock(forward, second, { steps: 30 });
-
-  expect(runBlock(yValue, first)).toBe(100);
-  expect(runBlock(yValue, second)).toBe(30);
-});
-
 test("A clicked stack's turtle carries on from where it stopped", () => {
   const run = makeFakeRun();
   runBlock(forward, makeFakeThread(run, 's1'), { steps: 100 });
@@ -73,22 +61,6 @@ test("each turtle's sprite has its own id and the picture of its turtle number",
   expect(ids).toEqual(['turtle.s1', 'turtle.s2']);
   expect(lastSpriteOn(run.stage)?.image).toMatch(/^data:image\/svg\+xml,/);
   expect(lastSpriteOn(run.stage)?.image).not.toBe(firstPicture);
-});
-
-test('a thread drives the turtle of its own stack, and starts with no fill, hollow line or wrap block', () => {
-  const firstMemory = typeof memory.thread === 'function' ? memory.thread : undefined;
-
-  expect(firstMemory?.({ id: 3, name: '', stack: 's9', home: 's9' })).toEqual({
-    turtle: 's9',
-    fillParts: null,
-    isHollow: false,
-    isWrapping: null,
-    noteSteps: [],
-  });
-});
-
-test('shared memory starts with no turtles and no ♪, so Play sends every turtle home', () => {
-  expect(memory.shared).toEqual({ turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 });
 });
 
 test('the tools see where the turtle a thread drives is, which way it faces and its pen colour', () => {

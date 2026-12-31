@@ -18,15 +18,9 @@ import {
   subtractFractions,
 } from '../src/index';
 
-test('a fraction is kept reduced, so 2/8 becomes 1/4', () => {
+test('a fraction is kept reduced, with any minus sign on the top, and zero as 0/1', () => {
   expect(makeFraction(2, 8)).toEqual({ top: 1, bottom: 4 });
-});
-
-test('a negative bottom moves the minus sign to the top', () => {
   expect(makeFraction(1, -3)).toEqual({ top: -1, bottom: 3 });
-});
-
-test('zero is always 0/1', () => {
   expect(makeFraction(0, -7)).toEqual({ top: 0, bottom: 1 });
 });
 
@@ -38,21 +32,13 @@ test('a fraction with a huge top and bottom is rounded to the nearest 1/100,000'
   expect(makeFraction(3_000_000_001, 2_000_000_000)).toEqual({ top: 3, bottom: 2 });
 });
 
-test('1/3 plus 1/3 is exactly 2/3', () => {
-  const third = makeFraction(1, 3);
+test('adding, subtracting, multiplying and dividing fractions stays exact', () => {
+  const [quarter, third, half] = [makeFraction(1, 4), makeFraction(1, 3), makeFraction(1, 2)];
+
   expect(addFractions(third, third)).toEqual({ top: 2, bottom: 3 });
-});
-
-test('1/2 minus 3/4 is exactly -1/4', () => {
-  expect(subtractFractions(makeFraction(1, 2), makeFraction(3, 4))).toEqual({ top: -1, bottom: 4 });
-});
-
-test('1/4 times 3/2 is exactly 3/8', () => {
-  expect(multiplyFractions(makeFraction(1, 4), makeFraction(3, 2))).toEqual({ top: 3, bottom: 8 });
-});
-
-test('1/12 divided by 1/3 is exactly 1/4', () => {
-  expect(divideFractions(makeFraction(1, 12), makeFraction(1, 3))).toEqual({ top: 1, bottom: 4 });
+  expect(subtractFractions(quarter, half)).toEqual({ top: -1, bottom: 4 });
+  expect(multiplyFractions(quarter, makeFraction(3, 2))).toEqual({ top: 3, bottom: 8 });
+  expect(divideFractions(quarter, third)).toEqual({ top: 3, bottom: 4 });
 });
 
 test('dividing by 0 is a bug and throws', () => {
@@ -66,8 +52,10 @@ test.each([
   ['-2.5', { top: -5, bottom: 2 }],
   [' 1/4 ', { top: 1, bottom: 4 }],
   ['1 1/2', { top: 3, bottom: 2 }],
+  ['-1 1/2', { top: -3, bottom: 2 }],
   ['3 apples', undefined],
   ['1/0', undefined],
+  ['', undefined],
 ])('typed text "%s" reads as %j', (text, fraction) => {
   expect(readFraction(text)).toEqual(fraction);
 });
@@ -84,10 +72,6 @@ test('a very long number reads back from the text it is written as', () => {
   const long = { top: 1e25, bottom: 1 };
   expect(readFraction('1'.padEnd(26, '0'))).toEqual(long);
   expect(readFraction(fractionToText(long))).toEqual(long);
-});
-
-test('empty text does not read as a number', () => {
-  expect(readFraction('')).toBeUndefined();
 });
 
 test('a neat number like 0.75 becomes exactly 3/4', () => {
@@ -130,14 +114,6 @@ test('compareFractions says which fraction is smaller, so 1/3 comes before 1/2',
   expect(compareFractions(makeFraction(1, 3), makeFraction(1, 2))).toBeLessThan(0);
   expect(compareFractions(makeFraction(1, 2), makeFraction(1, 3))).toBeGreaterThan(0);
   expect(compareFractions(makeFraction(2, 4), makeFraction(1, 2))).toBe(0);
-});
-
-test('compareFractions sorts fractions from smallest to largest', () => {
-  const fractions = [makeFraction(3, 4), makeFraction(-1, 2), makeFraction(1, 8)];
-
-  const sorted = fractions.toSorted(compareFractions);
-
-  expect(sorted.map(fractionToText)).toEqual(['-1/2', '1/8', '3/4']);
 });
 
 test('the greatest common divisor of 8 and 12 is 4, and of a number and 0 is the number', () => {

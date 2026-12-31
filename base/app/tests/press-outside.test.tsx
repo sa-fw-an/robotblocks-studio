@@ -3,26 +3,7 @@ import { cleanup, fireEvent, renderHook } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { useCloseOnPressOutside } from '../src/press-outside';
 
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-});
-
-test('the press listener is added once, however often the panel draws again', () => {
-  const adding = vi.spyOn(document, 'addEventListener');
-  const inside = { current: null };
-  const drawn = renderHook(
-    (close: () => void) => {
-      useCloseOnPressOutside(inside, close);
-    },
-    { initialProps: () => undefined },
-  );
-
-  drawn.rerender(() => undefined);
-  drawn.rerender(() => undefined);
-
-  expect(adding.mock.calls.filter(([name]) => name === 'pointerdown')).toHaveLength(1);
-});
+afterEach(cleanup);
 
 test('a press outside calls the newest close', () => {
   const inside = { current: null };

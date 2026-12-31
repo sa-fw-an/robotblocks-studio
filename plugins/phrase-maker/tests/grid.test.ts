@@ -129,16 +129,18 @@ test('sort puts the highest pitch first, drums last, and merges rows that name t
       { kind: 'hertz', hertz: 440 },
       { kind: 'pitch', pitch: { name: 'G', octave: 4 } },
       { kind: 'pitch', pitch: { name: 'do', octave: 4 } },
+      { kind: 'hertz', hertz: 450 },
     ],
     columns: [{ value: QUARTER, marked: [0, 4] }],
     hasLyrics: false,
   };
   const sorted = sortRows(grid, PITCHES);
   expect(sorted.rows).toEqual([
+    { kind: 'hertz', hertz: 450 },
     { kind: 'hertz', hertz: 440 },
     { kind: 'pitch', pitch: { name: 'G', octave: 4 } },
     { kind: 'pitch', pitch: { name: 'do', octave: 4 } },
     { kind: 'drum', drum: 'kick' },
   ]);
-  expect(sorted.columns[0]?.marked).toEqual([2, 3]);
+  expect(sorted.columns[0]?.marked).toEqual([3, 4]);
 });

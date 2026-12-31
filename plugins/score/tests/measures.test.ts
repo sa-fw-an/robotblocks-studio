@@ -31,16 +31,12 @@ function describe(measures: ScoreMeasure[]): string[] {
   );
 }
 
-test('a note that crosses a bar line is split there and tied across it', () => {
-  const measures = layOutMeasures([note(1, 2), note(1, 2)], THREE_FOUR, undefined);
+test('a note that crosses a bar line is split there and tied across it, a rest is split but never tied', () => {
+  const held = layOutMeasures([note(1, 2), note(1, 2)], THREE_FOUR, undefined);
+  const silent = layOutMeasures([note(1, 2), rest(1, 2)], THREE_FOUR, undefined);
 
-  expect(describe(measures)).toEqual(['c1/2 c1/4~', 'c1/4']);
-});
-
-test('a rest that crosses a bar line is split there but never tied', () => {
-  const measures = layOutMeasures([note(1, 2), rest(1, 2)], THREE_FOUR, undefined);
-
-  expect(describe(measures)).toEqual(['c1/2 r1/4', 'r1/4']);
+  expect(describe(held)).toEqual(['c1/2 c1/4~', 'c1/4']);
+  expect(describe(silent)).toEqual(['c1/2 r1/4', 'r1/4']);
 });
 
 test('three 1/12 notes are a triplet of eighths: 3 in the time of 2', () => {
@@ -63,11 +59,7 @@ test('five 1/20 notes are a quintuplet of sixteenths: 5 in the time of 4', () =>
     undefined,
   );
 
-  expect(
-    describe(measures)[0]
-      ?.split(' ')
-      .filter((head) => head === '5:4'),
-  ).toHaveLength(5);
+  expect(describe(measures)).toEqual([Array(5).fill('c1/16 5:4').join(' ')]);
 });
 
 test('a meter change inside an unfinished tuplet still starts a new bar', () => {
@@ -112,42 +104,31 @@ test('a rest filling a whole bar of 3/4 is one whole-bar rest', () => {
 });
 
 const SIX_EIGHT = scoreMeter({ beatsPerBar: 6, beatValue: makeFraction(1, 8) });
+const NINE_EIGHT = scoreMeter({ beatsPerBar: 9, beatValue: makeFraction(1, 8) });
 const TWELVE_EIGHT = scoreMeter({ beatsPerBar: 12, beatValue: makeFraction(1, 8) });
 
-test('a rest of a whole beat in 6/8 is one dotted quarter rest', () => {
-  const measures = layOutMeasures([note(3, 8), rest(3, 8)], SIX_EIGHT, undefined);
+test('a rest in 6/8 is written so the dotted quarter beats show', () => {
+  const written = (...events: ScoreEvent[]) =>
+    describe(layOutMeasures(events, SIX_EIGHT, undefined))[0];
 
-  expect(describe(measures)).toEqual(['c1/4. r1/4.']);
+  expect(written(note(3, 8), rest(3, 8))).toBe('c1/4. r1/4.');
+  expect(written(note(1, 8), rest(1, 4), note(3, 8))).toBe('c1/8 r1/8 r1/8 c1/4.');
+  expect(written(rest(1, 4), note(1, 8), note(3, 8))).toBe('r1/4 c1/8 c1/4.');
+  expect(written(note(1, 8), rest(5, 8))).toBe('c1/8 r1/8 r1/8 r1/4.');
 });
 
-test('a rest of the last two eighths of a 6/8 beat is two eighth rests, so the beat shows', () => {
-  const measures = layOutMeasures([note(1, 8), rest(1, 4), note(3, 8)], SIX_EIGHT, undefined);
+test('a rest of half a 12/8 bar is one dotted half, but not across the middle of the bar', () => {
+  const written = (...events: ScoreEvent[]) =>
+    describe(layOutMeasures(events, TWELVE_EIGHT, undefined))[0];
 
-  expect(describe(measures)).toEqual(['c1/8 r1/8 r1/8 c1/4.']);
+  expect(written(note(3, 4), rest(3, 4))).toBe('c1/2. r1/2.');
+  expect(written(note(3, 8), rest(3, 4), note(3, 8))).toBe('c1/4. r1/4. r1/4. c1/4.');
 });
 
-test('a rest of the first two eighths of a 6/8 beat is one quarter rest', () => {
-  const measures = layOutMeasures([rest(1, 4), note(1, 8), note(3, 8)], SIX_EIGHT, undefined);
+test('a rest of two beats of 9/8 is two dotted quarter rests, as the bar has no half', () => {
+  const measures = layOutMeasures([rest(3, 4), note(3, 8)], NINE_EIGHT, undefined);
 
-  expect(describe(measures)).toEqual(['r1/4 c1/8 c1/4.']);
-});
-
-test('a rest from the second eighth of 6/8 to the end of the bar fills its beat, then rests a dotted quarter', () => {
-  const measures = layOutMeasures([note(1, 8), rest(5, 8)], SIX_EIGHT, undefined);
-
-  expect(describe(measures)).toEqual(['c1/8 r1/8 r1/8 r1/4.']);
-});
-
-test('a rest of the second half of a 12/8 bar is one dotted half rest', () => {
-  const measures = layOutMeasures([note(3, 4), rest(3, 4)], TWELVE_EIGHT, undefined);
-
-  expect(describe(measures)).toEqual(['c1/2. r1/2.']);
-});
-
-test('a rest of beats 2 and 3 of 12/8 is two dotted quarter rests, not one across the middle', () => {
-  const measures = layOutMeasures([note(3, 8), rest(3, 4), note(3, 8)], TWELVE_EIGHT, undefined);
-
-  expect(describe(measures)).toEqual(['c1/4. r1/4. r1/4. c1/4.']);
+  expect(describe(measures)).toEqual(['r1/4. r1/4. c1/4.']);
 });
 
 test('a note as long as a slip of the finger makes is written for 1000 whole notes only', () => {

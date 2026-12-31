@@ -64,11 +64,8 @@ test('blocks put in a block with no mouth are named as the problem, not its valu
   });
 });
 
-test('a value block on its own line is refused', () => {
+test('a value block on its own line is refused, and so is a command block in a slot', () => {
   expect(problemOf(inStack('  await mouse.random(1, 6);')).key).toBe('problems.notCommand');
-});
-
-test('a block on its own line can not go in a slot', () => {
   expect(problemOf(inStack('  await mouse.print(mouse.clear());')).key).toBe('problems.notValue');
 });
 
@@ -128,39 +125,28 @@ test('an object that looks like a plugged block is refused, so code never links 
   });
 });
 
-test('a value that does not fit its slot is refused, like text for the times of a repeat', () => {
-  expect(problemOf(inStack("  for (let i = 0; i < 'abc'; i++) {", '  }'))).toEqual({
+test.each([
+  ['text for the times of a repeat', "for (let i = 0; i < 'abc'; i++) {}", 'times'],
+  ['nothing in a plain value block', 'await mouse.print(mouse.number(null));', 'value'],
+  [
+    'a block in a plain value block',
+    'await mouse.print(mouse.number(mouse.random(1, 10)));',
+    'value',
+  ],
+  ['one value for a slot that grows', "await mouse.doAction('jump', 3);", 'inputs'],
+  ['words for a fraction', "await mouse.changeBy('box', 'half');", 'by'],
+])('a value that does not fit its slot is refused: %s', (_what, line, slot) => {
+  expect(problemOf(inStack(line))).toEqual({
     key: 'problems.notFit',
     line: 2,
-    marks: { text: 'times' },
+    marks: { text: slot },
   });
-});
-
-test('a plain value block can not be left empty', () => {
-  expect(problemOf(inStack('  await mouse.print(mouse.number(null));'))).toMatchObject({
-    key: 'problems.notFit',
-    marks: { text: 'value' },
-  });
-});
-
-test('a slot that grows needs a list, and its items must fit', () => {
-  expect(problemOf(inStack("  await mouse.doAction('jump', 3);")).key).toBe('problems.notFit');
-});
-
-test('a fraction slot takes a fraction written as text, but not other text', () => {
-  expect(problemOf(inStack("  await mouse.changeBy('box', 'half');")).key).toBe('problems.notFit');
 });
 
 test("a Start's slot can not hold a plugged block, which would never be worked out", () => {
   const plugged =
     "async function stack1(mouse) {\n  await mouse.start(mouse.calc('jump', []), async () => {});\n}";
   expect(problemOf(plugged)).toMatchObject({ key: 'problems.notFit', marks: { text: 'name' } });
-});
-
-test('a plain value block can not hold a plugged block, which the editor could never show', () => {
-  expect(
-    problemOf(inStack('  await mouse.print(mouse.number(mouse.random(1, 10)));')),
-  ).toMatchObject({ key: 'problems.notFit', marks: { text: 'value' } });
 });
 
 test('a comment of my own that starts with ! is a comment block, not a problem', () => {

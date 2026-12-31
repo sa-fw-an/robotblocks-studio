@@ -47,15 +47,6 @@ test("the View menu lists the stage's own grids, then the grids other plugins of
   ]);
 });
 
-test('choosing a grid in the menu shows it at once, while the program is stopped', async () => {
-  const world = await showViewMenu();
-
-  fireEvent.click(screen.getByRole('menuitemradio', { name: 'stage.show-grid.options.polar' }));
-
-  expect(world.stage.picture.grid).toBe('polar');
-  expect(world.bookings).toEqual([]);
-});
-
 test('an offered grid chosen in the menu shows, and the menu ticks it', async () => {
   const world = await showViewMenu();
 
@@ -69,12 +60,12 @@ test('an offered grid chosen in the menu shows, and the menu ticks it', async ()
   );
 });
 
-test('a grid chosen in the menu stays when Play starts again', async () => {
+test('a grid chosen in the menu shows at once, while the program is stopped, and stays when Play starts', async () => {
   const world = await showViewMenu();
   fireEvent.click(screen.getByRole('menuitemradio', { name: 'stage.show-grid.options.cartesian' }));
-
+  expect(world.stage.picture.grid).toBe('cartesian');
+  expect(world.bookings).toEqual([]);
   await world.playAgain();
-
   expect(world.stage.picture.grid).toBe('cartesian');
 });
 

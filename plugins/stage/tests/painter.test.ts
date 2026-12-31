@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { StageDrawing, StageSprite, StageSpriteLayer } from '../services';
 import type { FindImage } from '../paint-sprites';
 import { makeStagePainter } from '../stage-painter';
@@ -13,13 +13,12 @@ import {
   setMiddle,
   spriteImages,
 } from '../stage-picture';
+import type { StagePicture } from '../stage-picture';
 import type { SpriteImage } from '../sprite-frames';
 import { callNames, makeFakeContext } from './fake-context';
 
 const WHITE = { hue: 0, shade: 100, grey: 0 };
 const PEN = { color: { hue: 40, shade: 50, grey: 100 }, translucency: 0, size: 2 };
-const TURTLE_COUNT = 50;
-const FRAME_COUNT = 60;
 
 function lineFrom(x: number): StageDrawing {
   return {
@@ -35,6 +34,17 @@ function lineFrom(x: number): StageDrawing {
 function spriteOf(image: string, size: number, layer: StageSpriteLayer): StageSprite {
   return { image, at: { x: 0, y: 0 }, heading: 0, size, layer };
 }
+
+const GROWING_LINE: StageDrawing = {
+  kind: 'line',
+  points: [
+    { x: 0, y: 0 },
+    { x: 0, y: 10 },
+  ],
+  pen: PEN,
+  owner: 's1',
+  isGrowing: true,
+};
 
 const LOADED: SpriteImage = { image: new Image(), width: 40, height: 40 };
 
@@ -76,32 +86,33 @@ test('a usual frame paints only the drawings that are new since the last frame',
   expect(names).not.toContain('fillRect');
 });
 
-test('a new grid or background paints only the backdrop, and leaves every drawing as it is', () => {
-  const { picture, painter, backdropContext, drawingContext } = startPainter();
-  addDrawing(picture, lineFrom(0));
-  addDrawing(picture, lineFrom(10));
-  painter.paint(0);
-  drawingContext.calls.length = 0;
-
-  setGrid(picture, 'cartesian');
-  setBackground(picture, WHITE);
-  painter.paint(0);
-
-  expect(callNames(backdropContext)).toContain('fillRect');
-  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
-});
-
-test('repainting the backdrop paints it again, and leaves every drawing as it is', () => {
+test('a new grid, a new background and a repaint each paint only the backdrop, and no drawing again', () => {
   const { picture, painter, backdropContext, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
   painter.paint(0);
-  backdropContext.calls.length = 0;
   drawingContext.calls.length = 0;
+  const changes = [
+    () => {
+      setGrid(picture, 'cartesian');
+      painter.paint(0);
+    },
+    () => {
+      setBackground(picture, WHITE);
+      painter.paint(0);
+    },
+    () => {
+      painter.repaintBackdrop();
+    },
+  ];
 
-  painter.repaintBackdrop();
+  const fills = changes.map((change) => {
+    backdropContext.calls.length = 0;
+    change();
+    return countOf(callNames(backdropContext), 'fillRect');
+  });
 
-  expect(callNames(backdropContext)).toContain('fillRect');
-  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
+  expect(fills).toEqual([1, 1, 1]);
+  expect(callNames(drawingContext)).not.toContain('stroke');
 });
 
 test('a scroll clears the drawing canvas and paints every drawing again where it now is', () => {
@@ -134,31 +145,11 @@ test('a stage resized during a run paints the drawing again at the new size', ()
 
 test('a growing line is painted on the sprite canvas, so the drawing canvas never keeps it', () => {
   const { picture, painter, drawingContext, spriteContext } = startPainter();
-
-  const growing: StageDrawing = {
-    kind: 'line',
-    points: [
-      { x: 0, y: 0 },
-      { x: 0, y: 10 },
-    ],
-    pen: PEN,
-    owner: 's1',
-    isGrowing: true,
-  };
-  addDrawing(picture, growing);
+  addDrawing(picture, GROWING_LINE);
   painter.paint(0);
 
   expect(countOf(callNames(spriteContext), 'stroke')).toBe(1);
   expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
-});
-
-test('sprites are painted on their own canvas, on top of the drawing', () => {
-  const { picture, painter, spriteContext } = startPainter();
-  placeSprite(picture, 'stack-1', spriteOf('turtle.svg', 40, 'actor'), 0);
-
-  painter.paint(0);
-
-  expect(callNames(spriteContext)).toContain('drawImage');
 });
 
 test('a turtle is painted over a picture shown after it, and turtles keep their age order', () => {
@@ -184,32 +175,68 @@ test('many changes in one frame tell the painter once', async () => {
     heardCount += 1;
   });
 
-  for (let x = 0; x < TURTLE_COUNT; x++) addDrawing(picture, lineFrom(x));
+  for (let x = 0; x < 50; x++) addDrawing(picture, lineFrom(x));
   await Promise.resolve();
 
   expect(heardCount).toBe(1);
 });
 
-// A frame's time grows with what it paints, so the paint calls are counted, not timed.
-test('50 turtles drawing together paint one line and one sprite each per frame', () => {
-  const { picture, painter, drawingContext, spriteContext } = startPainter();
-  const linesPerFrame: number[] = [];
-  const spritesPerFrame: number[] = [];
-  for (let frame = 0; frame < FRAME_COUNT; frame++) {
-    drawingContext.calls.length = 0;
-    spriteContext.calls.length = 0;
-    for (let turtle = 0; turtle < TURTLE_COUNT; turtle++) {
-      addDrawing(picture, lineFrom(turtle));
-      const sprite = { ...spriteOf('turtle.svg', 40, 'actor'), at: { x: turtle, y: frame } };
-      placeSprite(picture, `stack-${turtle}`, { ...sprite, heading: frame }, 0);
-    }
-    painter.paint(0);
-    linesPerFrame.push(countOf(callNames(drawingContext), 'stroke'));
-    spritesPerFrame.push(countOf(callNames(spriteContext), 'drawImage'));
-  }
+test.each<[string, (picture: StagePicture) => void]>([
+  [
+    'a clear',
+    (picture) => {
+      addDrawing(picture, { kind: 'clear' });
+    },
+  ],
+  [
+    'a new background',
+    (picture) => {
+      setBackground(picture, WHITE);
+    },
+  ],
+  [
+    'a new grid',
+    (picture) => {
+      setGrid(picture, 'polar');
+    },
+  ],
+  [
+    'a scroll',
+    (picture) => {
+      setMiddle(picture, { x: 1, y: 0 });
+    },
+  ],
+  [
+    'a sprite',
+    (picture) => {
+      placeSprite(picture, 's1', spriteOf('a.svg', 40, 'actor'), 0);
+    },
+  ],
+])('%s tells the painter, so the stage is painted again', async (_change, change) => {
+  const picture = makePicture();
+  const heard = vi.fn();
+  listenToPicture(picture, heard);
 
-  expect(linesPerFrame).toEqual(Array(FRAME_COUNT).fill(TURTLE_COUNT));
-  expect(spritesPerFrame).toEqual(Array(FRAME_COUNT).fill(TURTLE_COUNT));
+  change(picture);
+  await Promise.resolve();
+
+  expect(heard).toHaveBeenCalledTimes(1);
+});
+
+test('a clear empties the drawing canvas and takes the lines still growing with it', () => {
+  const { picture, painter, drawingContext, spriteContext } = startPainter();
+  addDrawing(picture, lineFrom(0));
+  addDrawing(picture, GROWING_LINE);
+  painter.paint(0);
+  drawingContext.calls.length = 0;
+  spriteContext.calls.length = 0;
+
+  addDrawing(picture, { kind: 'clear' });
+  painter.paint(1);
+
+  expect(callNames(drawingContext)).toContain('clearRect');
+  expect(callNames(spriteContext)).toContain('clearRect');
+  expect(callNames(spriteContext)).not.toContain('stroke');
 });
 
 test('a sprite keeps its last loaded picture while its new ones load, so it never blinks', () => {

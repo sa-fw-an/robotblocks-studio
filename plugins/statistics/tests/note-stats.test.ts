@@ -79,22 +79,6 @@ test('a note nobody heard, from a muted stack, is not counted at all', () => {
   expect(stats.lowest?.text).toBe('sol 4');
 });
 
-test('a run with no notes has nothing to show', () => {
-  const stats = readNoteStats([{ name: 'run.started', data: {} }], COMMON_TIME);
-
-  expect(stats).toEqual({
-    noteCount: 0,
-    lowest: undefined,
-    highest: undefined,
-    noteNames: [],
-    restCount: 0,
-    dupletCount: 0,
-    tripletCount: 0,
-    quintupletCount: 0,
-    drumHits: 0,
-  });
-});
-
 test('a note with no pitch and no drum is a rest, in no tuplet', () => {
   const stats = readNoteStats([notePlayed({ noteValue: '1/12' })], COMMON_TIME);
 

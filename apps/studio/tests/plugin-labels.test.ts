@@ -50,17 +50,18 @@ test('each title and description has English words', () => {
   );
 });
 
-test.each(['en', 'es', 'ar'])('each privacy text is in its own plugin, in %s', async (language) => {
+test('each privacy text is in its own plugin, in English, Spanish and Arabic', async () => {
   const { kernel } = await startTestBase(plugins.map(({ info }) => info.name));
   const keys = [...kernel.registry.privacy.keys()];
-
-  const texts = keys.map((name) => {
-    const words = WORDS[`../../../plugins/${name}/text/${language}.json`];
-    const [owner, shortKey = ''] = kernel.registry.privacy.get(name)?.split('.') ?? [];
-    return [owner, words?.[shortKey]];
-  });
+  const oneOrMore: unknown = expect.stringMatching(/./);
 
   expect(keys).toEqual(expect.arrayContaining(['ai', 'planet', 'rooms']));
-  const oneOrMore: unknown = expect.stringMatching(/./);
-  expect(texts).toEqual(keys.map((name) => [name, oneOrMore]));
+  for (const language of ['en', 'es', 'ar']) {
+    const texts = keys.map((name) => {
+      const words = WORDS[`../../../plugins/${name}/text/${language}.json`];
+      const [owner, shortKey = ''] = kernel.registry.privacy.get(name)?.split('.') ?? [];
+      return [owner, words?.[shortKey]];
+    });
+    expect(texts, language).toEqual(keys.map((name) => [name, oneOrMore]));
+  }
 });

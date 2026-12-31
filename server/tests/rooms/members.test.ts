@@ -174,10 +174,27 @@ test('a member with no open stream and no call for a minute has left, and one wi
   expect(left.data.members).toHaveLength(1);
 });
 
-test('a room with nobody in it ends after ten minutes, not before', async () => {
+test('a member whose stream is cut has a minute to come back', async () => {
+  stopClock();
+  const address = await startRooms();
+  const ada = await makeRoom(address);
+  const stream = await openStream(address, ada);
+  vi.advanceTimersByTime(2 * MINUTE_MS);
+  stream.close();
+  // The server has seen the cut by the time it has answered this.
+  await join(address, ada.room);
+
+  vi.advanceTimersByTime(55 * SECOND_MS);
+
+  expect((await sendSteps(address, ada, 0, [])).status).toBe(200);
+});
+
+test('a room ends ten minutes after the last person leaves, not before', async () => {
   stopClock();
   const address = await startRooms({ ROOMS_MOST_ROOMS: '1' });
   const ada = await makeRoom(address);
+  await openStream(address, ada);
+  vi.advanceTimersByTime(10 * MINUTE_MS);
   await callAs(address, ada, 'leave');
 
   vi.advanceTimersByTime(10 * MINUTE_MS - 5 * SECOND_MS);

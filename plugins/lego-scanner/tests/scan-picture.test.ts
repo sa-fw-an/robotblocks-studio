@@ -38,15 +38,19 @@ test('bricks on a green base plate are on, and the plate is off', () => {
   ]);
 });
 
-test('on white paper the white is the background, whatever colour the bricks are', () => {
+test('the colour most cells have is the background, unless one is picked with the eye dropper', () => {
   const picture = paint([
     [WHITE_PAPER, WHITE_PAPER, GREEN_PLATE],
     [WHITE_PAPER, RED_BRICK, WHITE_PAPER],
   ]);
-
-  expect(scanPicture(picture, { rows: 2, columns: 3 })).toEqual([
+  const size = { rows: 2, columns: 3 };
+  expect(scanPicture(picture, size)).toEqual([
     [false, false, true],
     [false, true, false],
+  ]);
+  expect(scanPicture(picture, size, cellFamily(picture, size, 0, 2))).toEqual([
+    [true, true, false],
+    [true, true, true],
   ]);
 });
 
@@ -73,19 +77,6 @@ test('two shades of one colour are one family, and greys go by how light they ar
   expect(colorFamily({ red: 250, green: 240, blue: 225 })).toBe('white');
   expect(colorFamily({ red: 128, green: 128, blue: 130 })).toBe('grey');
   expect(colorFamily({ red: 10, green: 10, blue: 10 })).toBe('black');
-});
-
-test('a background picked with the eye dropper wins over the colour most cells have', () => {
-  const picture = paint([
-    [WHITE_PAPER, WHITE_PAPER, GREEN_PLATE],
-    [WHITE_PAPER, RED_BRICK, WHITE_PAPER],
-  ]);
-  const size = { rows: 2, columns: 3 };
-
-  expect(scanPicture(picture, size, cellFamily(picture, size, 0, 2))).toEqual([
-    [true, true, false],
-    [true, true, true],
-  ]);
 });
 
 test('zoomed in to 200%, the grid reads the middle of the picture', () => {

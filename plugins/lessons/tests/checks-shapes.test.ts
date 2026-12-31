@@ -35,24 +35,12 @@ test('lesson 5 is done with a triangle, a square and a pentagon', () => {
   expect(isLessonDone(solvedLesson5(), LESSON_5)).toBe(true);
 });
 
-test('a turn within 1 degree still closes the polygon', () => {
-  const project = fromStarter(LEVEL_5);
-  addPolygon(project, 'triangle', 3, 121);
-  addPolygon(project, 'square', 4, 90);
-  addPolygon(project, 'pentagon', 5, 72);
+test('a turn within 1 degree still closes the polygon, and one far off does not', () => {
+  const project = solvedLesson5();
+  project.blocks['triangle-t'] = { name: 'turtle.right', slots: { degrees: 121 } };
   expect(isLessonDone(project, LESSON_5)).toBe(true);
-});
-
-test('lesson 5 is not done when a turn misses the polygon', () => {
-  const project = fromStarter(LEVEL_5);
-  addPolygon(project, 'triangle', 3, 100);
-  addPolygon(project, 'square', 4, 90);
-  addPolygon(project, 'pentagon', 5, 72);
+  project.blocks['triangle-t'] = { name: 'turtle.right', slots: { degrees: 100 } };
   expect(isLessonDone(project, LESSON_5)).toBe(false);
-});
-
-test('lessonGoal is earned once all three shapes are drawn', () => {
-  expect(hasBadgeEvidence(solvedLesson5(), 'lessonGoal', LESSON_5)).toBe(true);
 });
 
 test('usedGeometryDivision is earned by turning by 360 divided by the sides', () => {

@@ -16,18 +16,12 @@ test('set value keeps a value under a key, and get value gives it back', () => {
   expect(runBlockToEnd(get, ctx, { name: 'Notes', key: 'first' })).toBe('sol');
 });
 
-test('dictionaries are shared by name between stacks, like variables, whatever the case', () => {
+test('dictionaries are shared by name between stacks, whatever the case and the spaces', () => {
   const run = makeFakeRun();
-  runBlockToEnd(set, makeFakeCtx(run, 's1'), { name: 'Notes', key: 'first', value: 4 });
-
-  expect(runBlockToEnd(get, makeFakeCtx(run, 's2'), { name: ' notes ', key: 'first' })).toBe(4);
-});
-
-test('dictionary names match whatever spaces sit between their words', () => {
-  const run = makeFakeRun();
-  runBlockToEnd(set, makeFakeCtx(run), { name: 'my  notes', key: 'first', value: 4 });
-
-  expect(runBlockToEnd(get, makeFakeCtx(run), { name: 'my\u00a0notes', key: 'first' })).toBe(4);
+  runBlockToEnd(set, makeFakeCtx(run, 's1'), { name: 'My  Notes', key: 'first', value: 4 });
+  expect(
+    runBlockToEnd(get, makeFakeCtx(run, 's2'), { name: ' my\u00a0notes ', key: 'first' }),
+  ).toBe(4);
 });
 
 test('get value gives 0 for a missing dictionary or key', () => {

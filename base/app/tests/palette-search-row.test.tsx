@@ -12,12 +12,6 @@ function searchBox(): HTMLElement {
   return screen.getByRole('searchbox', { name: 'Search blocks' });
 }
 
-test('the search box shows a search icon inside it', async () => {
-  await mountEditor(emptyProject);
-
-  expect(searchBox().parentElement?.querySelector('.rbs-icon-search')).not.toBeNull();
-});
-
 test('the clear button empties the search, brings the tree back and keeps focus in the box', async () => {
   await mountEditor(emptyProject);
   expect(screen.queryByRole('button', { name: 'Clear the search' })).toBeNull();

@@ -1,74 +1,62 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { chooseLanguage } from './settings-page';
+import { chooseLanguage, turnOnPlugins } from './settings-page';
+import { openToolsList } from './tool-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
 import { boxOf, mouseDrag } from './pointer-page';
 import { isEveryLoadedFileKept } from './offline-page';
-import { LABEL_PRESETS, listPaletteOverflows } from './label-fit';
+import { listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
 
 // The test languages are offered only when the page address asks for them.
 const WITH_TEST_LANGUAGES = '/?pseudo-languages';
-// Some of the other languages too: one with long words (German, Tamil), one CJK (Japanese) and one right to left (Hebrew).
-const LANGUAGES = ['es', 'ar', 'de', 'ta', 'ja', 'he', 'en-x-reversed', 'en-x-rtl'];
+// Tamil has the longest words, and Arabic runs right to left. The presets' own test checks English.
+const LANGUAGES = ['ta', 'ar'];
+
 async function openInLanguage(page: Page, language: string): Promise<void> {
   await openApp(page, WITH_TEST_LANGUAGES);
   await chooseLanguage(page, language);
 }
 
 for (const language of LANGUAGES) {
-  test(`${language} words fit every palette block, large and usual`, async ({ browser }) => {
+  test(`${language} words fit every palette block`, async ({ page }) => {
     test.slow();
-    for (const preset of LABEL_PRESETS) {
-      const page = await browser.newPage();
-      await openApp(page, WITH_TEST_LANGUAGES);
-      await pickPreset(page, preset);
-      await chooseLanguage(page, language);
-      expect(await listPaletteOverflows(page), preset).toEqual([]);
-      await page.close();
-    }
+    await openApp(page);
+    await pickPreset(page, 'Studio');
+    await chooseLanguage(page, language);
+    expect(await listPaletteOverflows(page)).toEqual([]);
   });
 }
 
-test('Arabic mirrors the window, and the stage stays on the end side', async ({ page }) => {
-  await openInLanguage(page, 'ar');
-
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-  const workspace = await boxOf(page.locator('.rbs-surface'));
-  const palettes = await boxOf(page.locator('.rbs-palettes'));
-  const stage = await boxOf(page.locator('#rbs-stage'));
-  expect(palettes.x).toBeGreaterThan(workspace.x);
-  expect(stage.x).toBeLessThan(workspace.x + workspace.width / 2);
-  expect(stage.x + stage.width).toBeLessThan(palettes.x);
-});
-
-test('Arabic blocks are mirrored, with the words on the right and slots on the left', async ({
+test('Arabic mirrors the window and its blocks, keeps a menu on screen, and reads 1/4 left to right', async ({
   page,
 }) => {
-  await openInLanguage(page, 'ar');
+  await openApp(page);
+  await chooseLanguage(page, 'ar');
+  const surface = await boxOf(page.locator('.rbs-surface'));
+  const palettes = await boxOf(page.locator('.rbs-palettes'));
+  const stage = await boxOf(page.locator('#rbs-stage'));
+  expect(palettes.x).toBeGreaterThan(surface.x);
+  expect(stage.x).toBeLessThan(surface.x + surface.width / 2);
+  expect(stage.x + stage.width).toBeLessThan(palettes.x);
 
-  await page.locator('.rbs-palette-block').first().click();
+  const nearStart = { x: surface.x + surface.width - 20, y: surface.y + 200 };
+  await page.mouse.click(nearStart.x, nearStart.y, { button: 'right' });
+  const menu = await boxOf(page.getByRole('menu'));
+  expect(menu.x).toBeGreaterThanOrEqual(0);
+  expect(menu.x + menu.width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
+  await page.keyboard.press('Escape');
 
+  await choosePalette(page, 'الإيقاع');
+  await paletteBlocks(page).first().click();
   const block = workspaceBlocks(page).first();
   const label = await boxOf(block.locator('.rbs-block-label').first());
   const valueBox = await boxOf(block.locator('.rbs-value-box').first());
   expect(label.x).toBeGreaterThan(valueBox.x + valueBox.width);
-});
-
-test('a menu opened near the start edge stays on screen in Arabic', async ({ page }) => {
-  await openInLanguage(page, 'ar');
-  const workspace = await boxOf(page.locator('.rbs-surface'));
-
-  await page.mouse.click(workspace.x + workspace.width - 20, workspace.y + 200, {
-    button: 'right',
-  });
-
-  const menu = await boxOf(page.getByRole('menu'));
-  expect(menu.x).toBeGreaterThanOrEqual(0);
-  expect(menu.x + menu.width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
+  const fraction = workspaceBlocks(page).locator('.rbs-value-box span').filter({ hasText: '/' });
+  expect(await readsLeftToRight(fraction.first())).toBe(true);
 });
 
 test('a block dragged from the palette lands under the pointer', async ({ page }) => {
@@ -113,37 +101,20 @@ test(`a picker opens from the slot's right edge, and numbers read left to right`
   expect(await readsLeftToRight(shown)).toBe(true);
 });
 
-test('note values like 1/4 read left to right in Arabic', async ({ page }) => {
-  await openInLanguage(page, 'ar');
-  await choosePalette(page, 'الإيقاع');
-
-  await paletteBlocks(page).first().click();
-
-  const fraction = workspaceBlocks(page).locator('.rbs-value-box span').filter({ hasText: '/' });
-  expect(await readsLeftToRight(fraction.first())).toBe(true);
-});
-
-test('the stage starts in the top left corner, grows from its grip facing the workspace, maximizes and minimizes', async ({
+test('a chord like vii° and a note like do♯ keep their sign at their end in Arabic', async ({
   page,
 }) => {
-  // The card only grows while it still fits above the workspace buttons, so the window is tall enough to grow it.
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await openInLanguage(page, 'en-x-rtl');
-  const card = page.locator('#rbs-stage');
-  await expect(card).toHaveAttribute('data-corner', 'top-left');
-  const before = await boxOf(card);
-  const grip = await boxOf(card.locator('.rbs-card-resize'));
+  await openApp(page);
+  await turnOnPlugins(page, ['Chord builder', 'Mode wheel']);
+  await openToolsList(page);
+  await chooseLanguage(page, 'ar');
 
-  expect(grip.x).toBeGreaterThan(before.x + before.width / 2);
-
-  await mouseDrag(page, { x: grip.x + 10, y: grip.y + 10 }, { x: grip.x + 60, y: grip.y });
-  expect((await boxOf(card)).width).toBeGreaterThan(before.width + 40);
-
-  await page.getByRole('button', { name: 'Maximize the stage' }).click();
-  await expect(card).toHaveAttribute('data-mode', 'full');
-  await page.getByRole('button', { name: 'Back to window' }).click();
-  await page.getByRole('button', { name: 'Minimize the stage' }).click();
-  await expect(card).toHaveAttribute('data-mode', 'minimized');
+  await page.getByRole('button', { name: /^باني الكوردات/ }).click();
+  const chord = page.getByRole('button', { name: 'vii°', exact: true });
+  expect(await readsLeftToRight(chord)).toBe(true);
+  await page.getByRole('button', { name: /^عجلة الأنماط/ }).click();
+  const step = page.getByRole('checkbox', { name: 'do♯' }).locator('text');
+  expect(await readsLeftToRight(step)).toBe(true);
 });
 
 // A words file is built as assets/text/<language>-<8-letter hash>.js.

@@ -1,32 +1,38 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock } from './palette-page';
-import { bodyOf, middleOf } from './pointer-page';
+import { bodyOf, boxOf, middleOf } from './pointer-page';
 import { openPalettes } from './phone-page';
-import { TABLET, fingerDrag, fingerTap } from './touch-page';
+import { TABLET, fingerDrag, fingerTap, fingerTapAt } from './touch-page';
 
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
 // Longer than a long press, which is 500 ms.
 const HOLD_MS = 700;
-// Long enough near an edge for the view to pan for many screen frames.
-const AT_EDGE_MS = 500;
-// How far from the workspace's right edge the finger stops, inside its 40 px auto-scroll band.
-const NEAR_EDGE = 10;
+// How far the forward block's top is panned past the workspace's top edge.
+const PAST_TOP_EDGE = 4;
 
-// A start block, dragged sideways out of the drawer, which slides away.
-async function dragOutStart(page: Page): Promise<void> {
+function block(page: Page, name: RegExp): Locator {
+  return workspace(page).getByRole('treeitem', { name });
+}
+
+// "start, forward 100": each block is dragged sideways out of the drawer, which slides away.
+async function buildProgram(page: Page): Promise<void> {
   await openPalettes(page);
   await choosePalette(page, 'Action');
   const from = await middleOf(paletteBlock(page, 'start'));
-  await fingerDrag(page, from, await inWorkspace(page, { x: 300, y: 160 }));
+  await fingerDrag(page, from, await inWorkspace(page, { x: 200, y: 160 }));
   await expect(workspaceBlocks(page)).toHaveCount(1);
-}
-
-function startBlock(page: Page) {
-  return workspace(page).getByRole('treeitem', { name: /^start/ });
+  await openPalettes(page);
+  await choosePalette(page, 'Graphics');
+  const start = await bodyOf(block(page, /^start/));
+  // Held at the drawn block, not its indented row, so the block's corner lands where the start block's is.
+  const forward = await bodyOf(paletteBlock(page, 'forward 100').locator('.rbs-palette-frame'));
+  await fingerDrag(page, forward, { x: start.x + INTO_MOUTH.x, y: start.y + INTO_MOUTH.y });
+  // Inside the start block's mouth, it is one level deeper in the blocks tree.
+  await expect(block(page, /^forward/)).toHaveAttribute('aria-level', '2');
 }
 
 test.beforeEach(async ({ page }) => {
@@ -34,92 +40,38 @@ test.beforeEach(async ({ page }) => {
   await pickPreset(page, 'Studio');
 });
 
-test.describe('on a phone, a block from the palette', () => {
-  test('a block dragged sideways out of the palette lands in the workspace', async ({ page }) => {
-    await dragOutStart(page);
-  });
-
-  test('a block held still in the palette, then dragged down, lands in the workspace', async ({
-    page,
-  }) => {
-    await openPalettes(page);
-    await choosePalette(page, 'Action');
-    const from = await middleOf(paletteBlock(page, 'start'));
-
-    await fingerDrag(
-      page,
-      from,
-      { x: from.x + 20, y: from.y + 200 },
-      { atStart: HOLD_MS, atEnd: 0 },
-    );
-
-    await expect(workspaceBlocks(page)).toHaveCount(1);
-  });
-
-  test('a block dropped under a start block snaps into its mouth', async ({ page }) => {
-    await dragOutStart(page);
-    await openPalettes(page);
-    await choosePalette(page, 'Graphics');
-    const start = await bodyOf(startBlock(page));
-    // Held at the drawn block, not its indented row, so the block's corner lands where the start block's is.
-    const forward = await bodyOf(paletteBlock(page, 'forward 100').locator('.rbs-palette-frame'));
-
-    await fingerDrag(page, forward, { x: start.x + INTO_MOUTH.x, y: start.y + INTO_MOUTH.y });
-
-    await expect(workspaceBlocks(page)).toHaveCount(2);
-    // Inside the start block's mouth, it is one level deeper in the blocks tree.
-    const forwardBlock = workspace(page).getByRole('treeitem', { name: /^forward/ });
-    await expect(forwardBlock).toHaveAttribute('aria-level', '2');
-  });
+test('on a phone a finger drags blocks out, snaps them, edits a value, moves and deletes them', async ({
+  page,
+}) => {
+  await buildProgram(page);
+  await fingerTap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('textbox').fill('200');
+  await fingerTap(page, sheet.getByRole('button', { name: 'OK' }));
+  await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeVisible();
+  const from = await bodyOf(block(page, /^start/));
+  await fingerDrag(page, from, { x: from.x - 60, y: from.y + 150 });
+  const moved = await bodyOf(block(page, /^start/));
+  expect(Math.round(moved.x - from.x)).toBe(-60);
+  expect(Math.round(moved.y - from.y)).toBe(150);
+  const body = await bodyOf(block(page, /^forward/));
+  await fingerDrag(page, body, body, { atStart: HOLD_MS, atEnd: 0 });
+  await fingerTap(page, page.getByRole('menuitem', { name: 'Delete' }));
+  await expect(workspaceBlocks(page)).toHaveCount(1);
+  const trash = await middleOf(page.getByRole('button', { name: 'Trash' }));
+  await fingerDrag(page, moved, trash);
+  await expect(workspaceBlocks(page)).toHaveCount(0);
 });
 
-test.describe('on a phone, a block in the workspace', () => {
-  test('moves where the finger takes it', async ({ page }) => {
-    await dragOutStart(page);
-    const from = await bodyOf(startBlock(page));
-
-    await fingerDrag(page, from, { x: from.x - 100, y: from.y + 200 });
-
-    const moved = await bodyOf(startBlock(page));
-    expect({ x: Math.round(moved.x - from.x), y: Math.round(moved.y - from.y) }).toEqual({
-      x: -100,
-      y: 200,
-    });
-  });
-
-  test('a block dragged onto the trash button is deleted', async ({ page }) => {
-    await dragOutStart(page);
-    const trash = await middleOf(page.getByRole('button', { name: 'Trash' }));
-
-    await fingerDrag(page, await bodyOf(startBlock(page)), trash);
-
-    await expect(workspaceBlocks(page)).toHaveCount(0);
-  });
-
-  test('a finger held on a block opens its menu', async ({ page }) => {
-    await dragOutStart(page);
-    const body = await bodyOf(startBlock(page));
-
-    await fingerDrag(page, body, body, { atStart: HOLD_MS, atEnd: 0 });
-
-    await expect(page.getByRole('menu')).toBeVisible();
-    await fingerTap(page, page.getByRole('menuitem', { name: 'Delete' }));
-    await expect(workspaceBlocks(page)).toHaveCount(0);
-  });
-
-  test('a tap on a value box opens its picker, and a tap on a choice sets it', async ({ page }) => {
-    await openPalettes(page);
-    await choosePalette(page, 'Graphics');
-    const from = await bodyOf(paletteBlock(page, 'forward 100'));
-    await fingerDrag(page, from, await inWorkspace(page, { x: 200, y: 200 }));
-
-    await fingerTap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
-    const sheet = page.getByRole('dialog');
-    await sheet.getByRole('textbox').fill('200');
-    await fingerTap(page, sheet.getByRole('button', { name: 'OK' }));
-
-    await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeVisible();
-  });
+test('a block held still in the palette, then dragged down, lands in the workspace', async ({
+  page,
+}) => {
+  await openPalettes(page);
+  await choosePalette(page, 'Action');
+  const from = await middleOf(paletteBlock(page, 'start'));
+  const to = { x: from.x + 20, y: from.y + 200 };
+  await fingerDrag(page, from, to, { atStart: HOLD_MS, atEnd: 0 });
+  await expect(workspaceBlocks(page)).toHaveCount(1);
 });
 
 test.describe('on a tablet, where the palette stays open', () => {
@@ -127,34 +79,40 @@ test.describe('on a tablet, where the palette stays open', () => {
 
   test('a block dragged back onto the palette is deleted', async ({ page }) => {
     await choosePalette(page, 'Action');
-    await fingerDrag(
-      page,
-      await middleOf(paletteBlock(page, 'start')),
-      await inWorkspace(page, { x: 120, y: 200 }),
-    );
+    const palette = await middleOf(paletteBlock(page, 'start'));
+    await fingerDrag(page, palette, await inWorkspace(page, { x: 120, y: 200 }));
     await expect(workspaceBlocks(page)).toHaveCount(1);
 
-    await fingerDrag(
-      page,
-      await bodyOf(startBlock(page)),
-      await middleOf(paletteBlock(page, 'start')),
-    );
+    await fingerDrag(page, await bodyOf(block(page, /^start/)), palette);
 
     await expect(workspaceBlocks(page)).toHaveCount(0);
   });
 });
 
-test.describe('on a phone, a block dragged near an edge', () => {
-  test('held near the right edge, it pans the view that way', async ({ page }) => {
-    await dragOutStart(page);
-    const world = page.locator('.rbs-world');
-    const before = await world.getAttribute('style');
-    const area = await workspace(page).boundingBox();
-    if (area === null) throw new Error('The workspace is not on the page');
-    const edge = { x: area.x + area.width - NEAR_EDGE, y: area.y + area.height / 2 };
+// Where the box is once it has stopped moving: a pan shows on the next screen frame, and a tap
+// at a place, unlike a tap on a locator, doesn't wait for that.
+async function settledBox(page: Page, target: Locator) {
+  let before = await boxOf(target);
+  for (;;) {
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    const now = await boxOf(target);
+    if (now.x === before.x && now.y === before.y) return now;
+    before = now;
+  }
+}
 
-    await fingerDrag(page, await bodyOf(startBlock(page)), edge, { atStart: 0, atEnd: AT_EDGE_MS });
-
-    expect(await world.getAttribute('style')).not.toBe(before);
-  });
+test('a finger pans the view, and a value box cut by the top edge still opens its picker', async ({
+  page,
+}) => {
+  await buildProgram(page);
+  const area = await boxOf(workspace(page));
+  const from = { x: area.x + 20, y: area.y + area.height * 0.75 };
+  const upBy = (await boxOf(block(page, /^forward/))).y - area.y + PAST_TOP_EDGE;
+  await fingerDrag(page, from, { x: from.x, y: from.y - upBy });
+  await expect.poll(async () => (await boxOf(block(page, /^forward/))).y).toBeLessThan(area.y);
+  // Only the lower half of the value box is on screen, so a finger taps there.
+  const steps = workspace(page).getByRole('button', { name: 'steps: 100' });
+  const box = await settledBox(page, steps);
+  await fingerTapAt(page, { x: box.x + box.width / 2, y: box.y + (box.height * 3) / 4 });
+  await expect(page.getByRole('dialog')).toBeVisible();
 });

@@ -10,19 +10,10 @@ function receives(block: BlockDefinition, name: string, data: PlainValue): boole
   return block.trigger.matches?.({ name }, data) ?? true;
 }
 
-test('broadcast reports the logic.broadcast trigger with its name', () => {
+test('broadcast reports the logic.broadcast trigger with its name, and carries on at once', () => {
   const world = makeFakeWorld({ startedThreads: [2] });
-
   runBlock(broadcast, world, { name: 'chorus' });
-
   expect(world.triggered).toEqual([{ name: 'logic.broadcast', data: { name: 'chorus' } }]);
-});
-
-test('broadcast with no receivers does nothing, with no error', () => {
-  const world = makeFakeWorld({ startedThreads: [] });
-
-  runBlock(broadcast, world, { name: 'chorus' });
-
   expect(world.waits).toEqual([]);
 });
 
@@ -34,31 +25,18 @@ test('broadcasting thousands of times at one moment does not slow the next one d
   expect(world.triggered).toHaveLength(100_000);
 });
 
-test('broadcast-and-wait waits until every thread it started has ended', () => {
+test('broadcast-and-wait waits until every thread it started has ended, and not when it started none', () => {
   const world = makeFakeWorld({ startedThreads: [2, 3] });
-
   runBlock(broadcastAndWait, world, { name: 'chorus' });
-
   expect(world.triggered).toEqual([{ name: 'logic.broadcast', data: { name: 'chorus' } }]);
   expect(world.waits).toEqual([{ kind: 'threads', ids: [2, 3] }]);
+  const quiet = makeFakeWorld({ startedThreads: [] });
+  runBlock(broadcastAndWait, quiet, { name: 'chorus' });
+  expect(quiet.waits).toEqual([]);
 });
 
-test('broadcast-and-wait with no receivers carries on at once', () => {
-  const world = makeFakeWorld({ startedThreads: [] });
-
-  runBlock(broadcastAndWait, world, { name: 'chorus' });
-
-  expect(world.waits).toEqual([]);
-});
-
-test('when-i-receive starts on a broadcast of its name, whatever the case and outer spaces', () => {
+test('when-i-receive starts only on a broadcast of its name, whatever the case and outer spaces', () => {
   expect(receives(whenIReceive, 'Chorus', { name: ' chorus' })).toBe(true);
-});
-
-test('when-i-receive does not start on a broadcast of another name', () => {
   expect(receives(whenIReceive, 'chorus', { name: 'verse' })).toBe(false);
-});
-
-test('when-i-receive does not start on trigger data without a name', () => {
   expect(receives(whenIReceive, 'chorus', 'chorus')).toBe(false);
 });

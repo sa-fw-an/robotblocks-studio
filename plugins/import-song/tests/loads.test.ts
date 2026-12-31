@@ -23,6 +23,10 @@ const place = { step: 'C', octave: 5, lilypondName: 'snare' };
 const drumsStandIn = makeServicePlugin('drums', {
   'drums.names': {
     listWritten: () => [
+      {
+        instrument: 'drums.high-tom',
+        place: { ...place, step: 'E', head: 'normal', reads: 'any-head', isOnKitStaffOnly: true },
+      },
       { instrument: 'drums.frog', place: { ...place, head: 'diamond', reads: 'own-head' } },
       { instrument: 'drums.snare', place: { ...place, head: 'normal', reads: 'any-head' } },
     ],
@@ -81,4 +85,12 @@ test('a drum the drums plugin adds is read from its staff place, by its own head
 
   expect(service.drumOnStaff('C', 5, 'diamond', false)).toBe('frog');
   expect(service.drumOnStaff('C', 5, '', false)).toBe('snare');
+});
+
+test('a drum only the five-line drum staff has is not read from a one-line staff', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const service = kernel.apiFor(info.name).services.get<ImportSongService>('import-song');
+
+  expect(service.drumOnStaff('E', 5, 'normal', false)).toBe('high-tom');
+  expect(service.drumOnStaff('E', 5, 'normal', true)).toBe('kick');
 });

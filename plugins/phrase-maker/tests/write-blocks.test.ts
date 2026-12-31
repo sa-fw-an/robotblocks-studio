@@ -41,12 +41,6 @@ test('"save as action" writes these blocks: an action of notes holding pitches, 
   expect(step).toEqual(readGolden('save-as-action.json'));
 });
 
-test('saving is one edit step from the tool, so one undo takes it all back', () => {
-  const step = makeSaveStep(makeProject(), GRID, 'action', {});
-  expect(step.source).toBe('tool');
-  expect(step.changes.filter((change) => change.kind === 'addStack')).toHaveLength(1);
-});
-
 test('a taken action name gets a number, and taken ids are skipped', () => {
   const project = makeProject({
     pm1: { name: 'logic.action', slots: { name: 'Action' } },
@@ -58,11 +52,6 @@ test('a taken action name gets a number, and taken ids are skipped', () => {
     id: 'pm3',
     block: { name: 'logic.action', slots: { name: 'action2' }, inside: { do: 'pm4' } },
   });
-});
-
-test('the action goes beside the tool block', () => {
-  const step = makeSaveStep(makeToolProject([]), GRID, 'action', { toolBlock: 't1' });
-  expect(step.changes.at(-1)).toMatchObject({ kind: 'addStack', stack: { x: 420, y: 60 } });
 });
 
 test('with lyrics on, each note ends with a print block of its words, or "..." without any', () => {

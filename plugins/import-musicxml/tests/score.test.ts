@@ -175,26 +175,16 @@ function withImplicitFirst(text: string): string {
   return text.replace('<measure number="1">', '<measure number="0" implicit="yes">');
 }
 
-test('an implicit first measure shorter than a bar is a pickup at the start', () => {
-  const text = withImplicitFirst(onePart([THREE_FOUR + note('G4', 2), note('C5', 6)]));
+test('an implicit first measure shorter than a bar is a pickup; a full, counted or meterless one is not', () => {
+  const pickup = { ...AT_START, kind: 'pickup', length: { top: 1, bottom: 4 } };
+  const starting = (first: string) => onePart([first, note('C5', 6)]);
+  const short = starting(THREE_FOUR + note('G4', 2));
+  const full = starting(THREE_FOUR + note('G4', 6));
+  const meterless = starting(DIVISIONS + note('G4', 2));
+  const isPickup = expect.objectContaining({ kind: 'pickup' }) as unknown;
 
-  expect(changesOf(text)).toContainEqual({
-    ...AT_START,
-    kind: 'pickup',
-    length: { top: 1, bottom: 4 },
-  });
-});
-
-test('a short first measure not marked implicit, or a full implicit one, is no pickup', () => {
-  const short = onePart([THREE_FOUR + note('G4', 2), note('C5', 6)]);
-  const full = withImplicitFirst(onePart([THREE_FOUR + note('G4', 6), note('C5', 6)]));
-
-  expect(changesOf(short)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
-  expect(changesOf(full)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
-});
-
-test('an implicit first measure with no time signature is no pickup', () => {
-  const text = withImplicitFirst(onePart([DIVISIONS + note('G4', 2), note('C5', 6)]));
-
-  expect(changesOf(text)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
+  expect(changesOf(withImplicitFirst(short))).toContainEqual(pickup);
+  expect(changesOf(short)).not.toContainEqual(isPickup);
+  expect(changesOf(withImplicitFirst(full))).not.toContainEqual(isPickup);
+  expect(changesOf(withImplicitFirst(meterless))).not.toContainEqual(isPickup);
 });

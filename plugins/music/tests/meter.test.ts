@@ -12,7 +12,12 @@ import setTempo from '../blocks/set-tempo';
 import wholeNotesPlayed from '../blocks/whole-notes-played';
 import { makeFakeWorld, runBlock } from './fake-world';
 
-const ACTIONS = { 'logic.action': [{ id: 'act1', slots: { name: 'Clap' } }] };
+const ACTIONS = {
+  'logic.action': [
+    { id: 'act1', slots: { name: 'Clap' } },
+    { id: 'act2', slots: { name: 'Stomp' } },
+  ],
+};
 
 test('set tempo changes this thread from its next note on, and says so', () => {
   const world = makeFakeWorld();
@@ -108,6 +113,15 @@ test('on every beat starts the action as a helper thread at the exact time of ea
     { top: 'act1', runTime: 2 / 3, isHelper: true },
     { top: 'act1', runTime: 4 / 3, isHelper: true },
   ]);
+});
+
+test('two actions on every beat both start, and the same one twice starts once', () => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+
+  for (const action of ['clap', 'stomp', 'clap']) runBlock(onEveryBeat, world, { action });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.started.map((helper) => helper.top).sort()).toEqual(['act1', 'act2']);
 });
 
 test('on every note runs the action inside this thread at the start of each note', () => {

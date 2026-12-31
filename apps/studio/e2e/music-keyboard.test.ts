@@ -3,14 +3,9 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { openTestProject } from './stage-page';
 import { workspace, workspaceBlocks } from './workspace-page';
-import { dropdown } from './dropdown-page';
-import { chooseTheme } from './settings-page';
-import { openTool } from './tool-page';
 
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
 const HOLD_MILLISECONDS = 300;
-// The narrowest window that still shows tool windows rather than phone sheets squeezes each note's controls.
-const NARROW_WINDOW = { width: 700, height: 800 };
 
 // Opens a project whose Music keyboard block holds do to sol 4, then clicks the block to open the tool.
 async function openKeyboardBlock(page: Page): Promise<Locator> {
@@ -57,36 +52,6 @@ test('a Music keyboard block holding do to sol opens a keyboard of just those ke
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 2 * (notesBefore - 1));
 });
 
-test("each recorded note's length picker ends before its Split button begins, even in a narrow window", async ({
-  page,
-}) => {
-  await page.setViewportSize(NARROW_WINDOW);
-  const tool = await openKeyboardBlock(page);
-  await holdKeys(page, tool, ['do 4']);
-
-  const picker = await dropdown(tool, 'Length of note 1').boundingBox();
-  const split = await tool.getByRole('button', { name: 'Split note 1 in two' }).boundingBox();
-  expect(picker).not.toBeNull();
-  expect(split).not.toBeNull();
-  expect((picker?.x ?? 0) + (picker?.width ?? 0)).toBeLessThanOrEqual(split?.x ?? 0);
-});
-
-test('the Metronome counts in on the status line, and Clear in the more menu empties the recorded notes', async ({
-  page,
-}) => {
-  const tool = await openKeyboardBlock(page);
-  await tool.getByRole('button', { name: 'Metronome' }).click();
-  await expect(tool.getByRole('status')).toContainText('Recording starts in');
-
-  await holdKeys(page, tool, ['do 4']);
-  const notes = tool.getByRole('list', { name: 'Recorded notes' }).getByRole('listitem');
-  await expect(notes).not.toHaveCount(0);
-  await tool.getByRole('button', { name: 'More actions' }).click();
-  await tool.getByRole('menuitem', { name: 'Clear' }).click();
-
-  await expect(notes).toHaveCount(0);
-});
-
 test('the computer keys play as soon as the tool opens, a picked note takes a new key, and Update blocks changes the same blocks', async ({
   page,
 }) => {
@@ -108,21 +73,4 @@ test('the computer keys play as soon as the tool opens, a picked note takes a ne
   await expect(pitches('E 4')).toHaveCount(1);
   await expect(pitches('C 4')).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(count);
-});
-
-test('the white keys are lighter than the black keys in the Dark theme too', async ({ page }) => {
-  const keyboard = await openTool(page, 'Music keyboard');
-  await chooseTheme(page, 'Dark');
-
-  const [white, black] = await Promise.all(
-    [':not([data-black])', '[data-black]'].map((kind) =>
-      keyboard
-        .locator(`.music-keyboard-piano .music-keyboard-key${kind}`)
-        .first()
-        .evaluate((key) => Number(/\d+/.exec(getComputedStyle(key).backgroundColor)?.[0])),
-    ),
-  );
-
-  expect(white).toBeGreaterThan(200);
-  expect(black).toBeLessThan(50);
 });

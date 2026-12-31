@@ -73,18 +73,13 @@ function swatchColor(): string {
   return screen.getByRole('img').style.background;
 }
 
-test('the box starts with the slot’s colour as text', async () => {
-  await showPicker({ hue: 70, shade: 25, grey: 100 });
-
-  expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('70, 25, 100');
-});
-
-test('the rings show the hue, shade and grey of the slot’s colour as picked', async () => {
+test('the box and the rings start at the slot’s colour', async () => {
   await showPicker(70);
-
   const pressed = screen
     .getAllByRole('button', { pressed: true })
     .map((button) => button.getAttribute('aria-label'));
+
+  expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('70');
   expect(pressed).toEqual([
     'stage.picker.hue stage.picker.colors.blue',
     'stage.picker.shade 50',
@@ -119,48 +114,27 @@ test('the swatch shows each previewed colour, picked or typed', async () => {
   expect(swatchColor()).toBe(colorToCss({ hue: 0, shade: 0, grey: 0 }));
 });
 
-test('typed text that is not a colour is not previewed', async () => {
+test('typed text that is not a colour is not previewed, and the swatch goes back to the slot’s colour', async () => {
   const { previews } = await showPicker(70);
-
-  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'blue-ish' } });
-
-  expect(previews).toEqual([]);
-});
-
-test('the swatch goes back to the slot’s colour while the typed text is not one', async () => {
-  await showPicker(70);
   const before = swatchColor();
 
   fireEvent.change(screen.getByRole('textbox'), { target: { value: '0' } });
   fireEvent.change(screen.getByRole('textbox'), { target: { value: '0, 5' } });
 
+  expect(previews).toHaveLength(1);
   expect(swatchColor()).toBe(before);
 });
 
-test('the named colours each have a button, named by its colour', async () => {
-  await showPicker(70);
-
-  const names = within(screen.getByRole('group', { name: 'stage.picker.namedColors' }))
-    .getAllByRole('button')
-    .map((button) => button.getAttribute('aria-label'));
-  expect(names).toEqual(
-    Object.keys(NAMED_COLORS).map((name) => `stage.settings.background.${name}`),
-  );
-});
-
-test('picking a named colour sets the slot to it in one commit', async () => {
+test('each named colour has a button in its colour, which sets the slot in one commit', async () => {
   const { previews, commits } = await showPicker(70);
+  const group = screen.getByRole('group', { name: 'stage.picker.namedColors' });
+  const buttons = within(group).getAllByRole('button');
 
-  fireEvent.click(screen.getByLabelText('stage.settings.background.red'));
+  buttons.forEach((button) => fireEvent.click(button));
 
-  expect(commits).toEqual([NAMED_COLORS.red]);
+  expect(buttons.map((button) => button.style.background)).toEqual(
+    Object.values(NAMED_COLORS).map((color) => colorToCss(color)),
+  );
+  expect(commits).toEqual(Object.values(NAMED_COLORS));
   expect(previews).toEqual([]);
-});
-
-test('each named colour button shows its own colour', async () => {
-  await showPicker(70);
-
-  const black = screen.getByLabelText('stage.settings.background.black');
-
-  expect(black.style.background).toBe(colorToCss(NAMED_COLORS.black));
 });

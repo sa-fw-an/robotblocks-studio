@@ -26,9 +26,11 @@ const preset = readPresetFile(
   }),
 );
 
-test('turning a plugin on lists its needs that are off, and their needs', () => {
+test('turning a plugin on lists its needs that are off, and their needs, each once', () => {
   expect(findNeedsThatAreOff(catalog, ['paint'], 'rhymes')).toEqual(['poems', 'speaker']);
   expect(findNeedsThatAreOff(catalog, ['speaker'], 'rhymes')).toEqual(['poems']);
+  const verses = makePlugin('verses', { needs: ['speaker', 'poems'] }).info;
+  expect(findNeedsThatAreOff([...catalog, verses], [], 'verses')).toEqual(['speaker', 'poems']);
 });
 
 test('turning a plugin off lists the plugins that are on and need it', () => {

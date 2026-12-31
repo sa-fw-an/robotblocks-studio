@@ -58,6 +58,17 @@ test('a picked note takes the next key played, for the same length', async () =>
   expect(recordedNotes()).toEqual(['sol 4 · 1/4']);
 });
 
+test('Rest makes a picked note a rest, and the next key is a new note', async () => {
+  await showKeyboard();
+  pressAQuarterNote('do 4');
+  fireEvent.click(screen.getByRole('button', { name: 'do 4, play new keys for note 1' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add a rest' }));
+  pressAQuarterNote('re 4');
+
+  expect(recordedNotes()).toEqual(['rest · 1/4', 're 4 · 1/4']);
+});
+
 test('Escape leaves a picked note as it is, and the next key is a new note', async () => {
   await showKeyboard();
   pressAQuarterNote('do 4');
@@ -103,7 +114,7 @@ test('the arrows move from key to key, and only one key of the row is a Tab stop
   const second = document.activeElement;
   fireEvent.keyDown(second ?? document.body, { key: 'End' });
 
-  expect(second).not.toBe(pianoKey('do 4'));
+  expect(second).toBe(pianoKey('re♭ 4'));
   expect(document.activeElement).toBe(pianoKey('ti 5'));
   const keys = screen.getByRole('group', { name: 'Piano keys' }).querySelectorAll('button');
   expect([...keys].filter((key) => key.tabIndex === 0)).toEqual([pianoKey('ti 5')]);

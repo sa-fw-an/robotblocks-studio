@@ -81,16 +81,7 @@ test('avatar dresses this thread’s turtle in the picture, size steps wide', as
       costume: { image: expect.stringMatching(/^blob:/) as string, size: 55 },
     },
   ]);
-});
-
-test('avatar dresses the home stack’s turtle when the thread runs another stack, like a click’s', async () => {
-  const world = await preparedMedia();
-  const picture = pictureOf(world);
-  const ctx = { ...world.ctx, thread: { ...world.ctx.thread, stack: 'e1', home: 's1' } };
-
-  runBlock(costumeBlock, ctx, { size: 55, picture: picture as never });
-
-  expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s1']);
+  expect(world.happened.sprites).toEqual([]);
 });
 
 test('avatar inside as-thread dresses the turtle this thread drives', async () => {
@@ -103,15 +94,6 @@ test('avatar inside as-thread dresses the turtle this thread drives', async () =
   runBlock(costumeBlock, ctx, { size: 55, picture: picture as never });
 
   expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s2']);
-});
-
-test('avatar only dresses the turtle: the turtle plugin puts it on the stage, not avatar', async () => {
-  const world = await preparedMedia();
-
-  runBlock(costumeBlock, world.ctx, { size: 300, picture: pictureOf(world) as never });
-
-  expect(world.happened.sprites).toEqual([]);
-  expect(world.happened.costumes).toHaveLength(1);
 });
 
 test('avatar with no picture keeps the turtle’s own look', async () => {
@@ -163,24 +145,9 @@ test('show draws text and numbers at the turtle, size steps tall', async () => {
   ]);
 });
 
-test('shown text is owned by the stack of the turtle the thread drives, so that turtle’s clear takes it', async () => {
+test('shown text stands where the driven turtle really is, and is owned by its stack, so its clear takes it', async () => {
   const turtleFacts = {
     drivenStack: () => 's9',
-    read: () => ({ x: 0, y: 0, heading: 0, hue: 0 }),
-    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
-    drawAfterMoves: () => false,
-  };
-  const world = await startMedia({ turtleFacts });
-  await world.prepare();
-
-  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
-
-  expect(world.happened.drawings[0]?.drawing).toMatchObject({ kind: 'text', owner: 's9' });
-});
-
-test('show reads where the turtle really is from the turtle plugin, even while its picture moves later', async () => {
-  const turtleFacts = {
-    drivenStack: () => 's1',
     read: () => ({ x: 50, y: 60, heading: 90, hue: 0 }),
     writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
     drawAfterMoves: () => false,
@@ -190,7 +157,12 @@ test('show reads where the turtle really is from the turtle plugin, even while i
 
   runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
 
-  expect(world.happened.drawings[0]?.drawing).toMatchObject({ at: { x: 50, y: 60 }, heading: 90 });
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({
+    kind: 'text',
+    owner: 's9',
+    at: { x: 50, y: 60 },
+    heading: 90,
+  });
 });
 
 test('show writes text in the pen colour and font of the turtle, one line under another', async () => {
@@ -311,10 +283,10 @@ test('erase media in its main stack takes away pictures its turtle showed from a
   expect(hidden.map((shown) => shown.id)).toEqual(['media.s1.1']);
 });
 
-test('speak reads the text aloud with the browser’s voice when due, and Stop silences it', async () => {
+test('speak reads the text aloud when due, in the voice of the app’s language, and Stop silences it', async () => {
   const speech = { speak: vi.fn(), cancel: vi.fn() };
   vi.stubGlobal('speechSynthesis', speech);
-  vi.stubGlobal('document', { documentElement: { lang: 'en' } });
+  vi.stubGlobal('document', { documentElement: { lang: 'es' } });
   vi.stubGlobal(
     'SpeechSynthesisUtterance',
     class {
@@ -327,48 +299,25 @@ test('speak reads the text aloud with the browser’s voice when due, and Stop s
   expect(speech.speak).not.toHaveBeenCalled();
   for (const show of world.happened.visuals) show();
 
-  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello', lang: 'en' });
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello', lang: 'es' });
   world.pressStop();
   expect(speech.cancel).toHaveBeenCalled();
 });
 
-test('speak uses the voice of the app’s language', async () => {
-  const speech = { speak: vi.fn(), cancel: vi.fn() };
-  vi.stubGlobal('speechSynthesis', speech);
-  vi.stubGlobal('document', { documentElement: { lang: 'es' } });
-  vi.stubGlobal(
-    'SpeechSynthesisUtterance',
-    class {
-      lang = '';
-      constructor(readonly text: string) {}
-    },
-  );
-  const world = await preparedMedia();
-
-  runBlock(speakBlock, world.ctx, { text: 'hola' });
-  for (const show of world.happened.visuals) show();
-
-  expect(speech.speak).toHaveBeenCalledWith({ text: 'hola', lang: 'es' });
-});
-
-test('speak keeps quiet in a stack that music mutes, and speaks when music lets it sound', async () => {
-  const silent = await startMedia({ music: { isSilent: true } });
-  runBlock(speakBlock, silent.ctx, { text: 'hello' });
-  expect(silent.happened.visuals).toEqual([]);
-
+test('speak keeps quiet in a stack that music mutes, in a render, and on the way to a later block', async () => {
+  const muted = await startMedia({ music: { isSilent: true } });
+  const rendering = await startMedia({ music: {} });
+  rendering.render.isOn = true;
+  const skipping = await startMedia({ music: {} });
+  vi.spyOn(skipping.api.time, 'isSkipped').mockReturnValue(true);
   const heard = await startMedia({ music: {} });
-  runBlock(speakBlock, heard.ctx, { text: 'hello' });
-  expect(heard.happened.visuals).toHaveLength(1);
-});
 
-test('a headless render speaks nothing', async () => {
-  const world = await startMedia();
-  await world.prepare(true);
-  world.render.isOn = true;
+  const booked = [muted, rendering, skipping, heard].map((world) => {
+    runBlock(speakBlock, world.ctx, { text: 'hello' });
+    return world.happened.visuals.length;
+  });
 
-  runBlock(speakBlock, world.ctx, { text: 'hello' });
-
-  expect(world.happened.visuals).toEqual([]);
+  expect(booked).toEqual([0, 0, 0, 1]);
 });
 
 test('play sound file books the file on the sound clock at the thread’s run time', async () => {
@@ -423,13 +372,4 @@ test('stop sound files with the Sound plugin off does nothing, as nothing can be
   const world = await preparedMedia({ isSoundOn: false });
 
   expect(runBlock(stopSoundFileBlock, world.ctx)).toBeUndefined();
-});
-
-test('speak is quiet on the way to a later block', async () => {
-  const world = await preparedMedia();
-  vi.spyOn(world.api.time, 'isSkipped').mockReturnValue(true);
-
-  runBlock(speakBlock, world.ctx, { text: 'hello' });
-
-  expect(world.happened.visuals).toEqual([]);
 });

@@ -94,9 +94,9 @@ test('keeping the trash leaves the rest of the view state alone', async () => {
   putInTrash(started.trash, trashItem('b1'));
 
   await vi.waitFor(async () => {
-    expect(await started.storage.appStorage.readViewState(id)).toMatchObject({ zoom: 2 });
     expect(await readKeptTrash(started.storage.appStorage, id)).toHaveLength(1);
   });
+  expect(await started.storage.appStorage.readViewState(id)).toMatchObject({ zoom: 2 });
 });
 
 test('a damaged kept item is left out, and the good ones still load', async () => {

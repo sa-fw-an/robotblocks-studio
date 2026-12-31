@@ -13,57 +13,47 @@ function numeralOf(semitones: number[], key: HarmonyKey): string {
   return romanNumeral(chord, key);
 }
 
-test('in C major, the triads on C, D and G are I, ii and V', () => {
-  expect(numeralOf([48, 52, 55], C_MAJOR)).toBe('I');
-  expect(numeralOf([50, 53, 57], C_MAJOR)).toBe('ii');
-  expect(numeralOf([43, 47, 50], C_MAJOR)).toBe('V');
+test.each([
+  ['C E G', [48, 52, 55], 'I'],
+  ['D F A', [50, 53, 57], 'ii'],
+  ['G B D', [43, 47, 50], 'V'],
+  ['B D F', [47, 50, 53], 'vii°'],
+  ['G B D F', [43, 47, 50, 53], 'V7'],
+  ['C E G B', [48, 52, 55, 59], 'Imaj7'],
+  ['B D F A', [47, 50, 53, 57], 'viiø7'],
+  ['B D F Ab', [47, 50, 53, 56], 'vii°7'],
+  ['Ab C Eb, borrowed from outside the key', [44, 48, 51], '♭VI'],
+  ['Bb D F, borrowed from outside the key', [46, 50, 53], '♭VII'],
+])('in C major, %s has its Roman numeral', (_notes, semitones, numeral) => {
+  expect(numeralOf(semitones, C_MAJOR)).toBe(numeral);
 });
 
-test('in C major, G B D F is V7 and B D F A is viiø7', () => {
-  expect(numeralOf([43, 47, 50, 53], C_MAJOR)).toBe('V7');
-  expect(numeralOf([47, 50, 53, 57], C_MAJOR)).toBe('viiø7');
+test('a chord in inversion shows its figures: 6 and 64 for a triad, 65, 43 and 42 for a seventh', () => {
+  const triads = [
+    [40, 43, 48],
+    [43, 48, 52],
+  ];
+  const sevenths = [
+    [47, 50, 53, 55],
+    [50, 53, 55, 59],
+    [41, 43, 47, 50],
+  ];
+  const figured = [...triads, ...sevenths].map((semitones) => numeralOf(semitones, C_MAJOR));
+
+  expect(figured).toEqual(['I6', 'I64', 'V65', 'V43', 'V42']);
 });
 
-test('in C major, the diminished and major seventh chords show their marks', () => {
-  expect(numeralOf([47, 50, 53], C_MAJOR)).toBe('vii°');
-  expect(numeralOf([48, 52, 55, 59], C_MAJOR)).toBe('Imaj7');
-  expect(numeralOf([47, 50, 53, 56], C_MAJOR)).toBe('vii°7');
-});
-
-test('a triad in inversion shows its figures: 6 and 64', () => {
-  expect(numeralOf([40, 43, 48], C_MAJOR)).toBe('I6');
-  expect(numeralOf([43, 48, 52], C_MAJOR)).toBe('I64');
-});
-
-test('a seventh chord in inversion shows its figures: 65, 43 and 42', () => {
-  expect(numeralOf([47, 50, 53, 55], C_MAJOR)).toBe('V65');
-  expect(numeralOf([50, 53, 55, 59], C_MAJOR)).toBe('V43');
-  expect(numeralOf([41, 43, 47, 50], C_MAJOR)).toBe('V42');
-});
-
-test('a chord borrowed from outside the key is marked with a flat: bVI and bVII in C major', () => {
-  expect(numeralOf([44, 48, 51], C_MAJOR)).toBe('♭VI');
-  expect(numeralOf([46, 50, 53], C_MAJOR)).toBe('♭VII');
-});
-
-test('in A minor, D F A is iv, E G# B is V, and C E G is III', () => {
-  expect(numeralOf([50, 53, 57], A_MINOR)).toBe('iv');
-  expect(numeralOf([52, 56, 59], A_MINOR)).toBe('V');
-  expect(numeralOf([48, 52, 55], A_MINOR)).toBe('III');
-});
-
-test('in A minor, A C E is i and E G# B D is V7', () => {
-  expect(numeralOf([57, 60, 64], A_MINOR)).toBe('i');
-  expect(numeralOf([52, 56, 59, 62], A_MINOR)).toBe('V7');
-});
-
-test('in A minor, the chord on the leading note G# is vii° and vii°7, not a sharp numeral', () => {
-  expect(numeralOf([56, 59, 62], A_MINOR)).toBe('vii°');
-  expect(numeralOf([56, 59, 62, 65], A_MINOR)).toBe('vii°7');
-});
-
-test('in A minor, the major chord on G is VII, the subtonic', () => {
-  expect(numeralOf([55, 59, 62], A_MINOR)).toBe('VII');
+test.each([
+  ['A C E', [57, 60, 64], 'i'],
+  ['D F A', [50, 53, 57], 'iv'],
+  ['C E G', [48, 52, 55], 'III'],
+  ['E G# B', [52, 56, 59], 'V'],
+  ['E G# B D', [52, 56, 59, 62], 'V7'],
+  ['G# B D, on the leading note,', [56, 59, 62], 'vii°'],
+  ['G# B D F, on the leading note,', [56, 59, 62, 65], 'vii°7'],
+  ['G B D, on the subtonic,', [55, 59, 62], 'VII'],
+])('in A minor, %s has its Roman numeral', (_notes, semitones, numeral) => {
+  expect(numeralOf(semitones, A_MINOR)).toBe(numeral);
 });
 
 test('a mode with a minor third and no major third is minor: natural minor and dorian, not major', () => {

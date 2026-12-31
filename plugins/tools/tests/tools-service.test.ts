@@ -27,13 +27,9 @@ function makeProject(): Project {
   };
 }
 
-test('the setup is every block in the tool block, in reading order, inside blocks too', () => {
+test('the setup is every block in the tool block, in reading order, inside blocks too, and none without one', () => {
   const names = listSetup(makeProject(), 'tool1').map((found) => found.id);
-
   expect(names).toEqual(['b2', 'b3', 'b4']);
-});
-
-test('a tool opened from the tools list, with no tool block, has no setup', () => {
   expect(listSetup(makeProject(), undefined)).toEqual([]);
 });
 

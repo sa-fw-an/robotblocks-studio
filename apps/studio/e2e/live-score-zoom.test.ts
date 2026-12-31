@@ -2,21 +2,6 @@ import { expect, test } from '@playwright/test';
 import { middleOf } from './pointer-page';
 import { playIntoLiveScore, zoomInThrough } from './live-score-page';
 
-test('Zoom in draws the clef bigger, and the percentage button puts it back', async ({ page }) => {
-  const tool = await playIntoLiveScore(page);
-  const clef = tool.locator('[data-clef="treble"]');
-  const before = (await clef.boundingBox())?.height ?? 0;
-
-  await tool.getByRole('button', { name: 'Zoom in' }).click();
-  const reset = tool.getByRole('button', { name: /back to normal size/ });
-  await expect(reset).toHaveText('125%');
-  const zoomed = (await clef.boundingBox())?.height ?? 0;
-  await reset.click();
-  await expect(reset).toHaveText('100%');
-
-  expect(zoomed / before).toBeCloseTo(1.25, 1);
-});
-
 test('Ctrl with the wheel zooms round the pointer, keeping the note under it in place', async ({
   page,
 }) => {

@@ -7,13 +7,10 @@ function rangeOf(keys: number[]): [number | undefined, number | undefined] {
   return [piano.keys[0]?.key, piano.keys.at(-1)?.key];
 }
 
-test('the piano reaches from the C or F below the lowest note to the B or E above the highest', () => {
+test('the piano reaches from the C or F below the lowest note to the B or E above the highest, and from middle C with no notes', () => {
   expect(rangeOf([50, 55])).toEqual([48, 59]);
   expect(rangeOf([54, 61])).toEqual([53, 64]);
   expect(rangeOf([48])).toEqual([48, 59]);
-});
-
-test('with no notes the piano is one octave from middle C', () => {
   expect(rangeOf([])).toEqual([48, 59]);
 });
 

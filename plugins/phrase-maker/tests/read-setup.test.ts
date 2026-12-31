@@ -7,25 +7,16 @@ const QUARTER = makeFraction(1, 4);
 const WITH_DRUMS = { hasDrums: true, hasTurtle: false };
 const NO_DRUMS = { hasDrums: false, hasTurtle: false };
 
-test('an empty Phrase Maker starts with five rows: ti, la, sol, mi and re 4 and a snare drum', () => {
+test('an empty Phrase Maker starts with five pitches and a snare, and seven empty notes', () => {
   const grid = readSetup(makeToolProject([]), 't1', WITH_DRUMS);
-  expect(grid.rows.map((row) => (row.kind === 'pitch' ? row.pitch.name : row.kind))).toEqual([
-    'ti',
-    'la',
-    'sol',
-    'mi',
-    're',
-    'drum',
-  ]);
-});
 
-test('an empty Phrase Maker starts with seven columns: six 1/4 notes and a 1/2 note, none marked', () => {
-  const grid = readSetup(makeProject(), undefined, NO_DRUMS);
-  expect(grid.columns.map((column) => column.value)).toEqual([
-    ...Array.from({ length: 6 }, () => QUARTER),
-    makeFraction(1, 2),
+  expect(grid.rows.map((row) => (row.kind === 'pitch' ? row.pitch.name : row.kind))).toEqual([
+    ...['ti', 'la', 'sol', 'mi', 're', 'drum'],
   ]);
-  expect(grid.columns.every((column) => column.marked.length === 0)).toBe(true);
+  expect(grid.columns).toEqual([
+    ...Array.from({ length: 6 }, () => ({ value: QUARTER, marked: [] })),
+    { value: makeFraction(1, 2), marked: [] },
+  ]);
 });
 
 test('the pitch, hertz, drum and rhythm blocks inside the tool block set the rows and columns', () => {

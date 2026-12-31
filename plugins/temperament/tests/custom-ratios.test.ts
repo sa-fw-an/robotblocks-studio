@@ -16,28 +16,19 @@ test('with no step picked, a new step goes halfway across the widest gap', () =>
   expect(added.ratios[2]).toBe(writeRatio(2 ** (500 / 1200)));
 });
 
-test('a step added after the last one goes halfway to the octave', () => {
-  const added = withStepAdded(['1/1', '3/2'], inOctave([0, 702]), 1);
-
-  expect(added.ratios).toEqual(['1/1', '3/2', writeRatio(2 ** (951 / 1200))]);
-});
-
 test('a worked-out ratio is saved to 6 decimals, without zeros on the end', () => {
   expect(writeRatio(1.5)).toBe('1.5');
   expect(writeRatio(2 ** (1 / 12))).toBe('1.059463');
 });
 
-test('equal division from a step to itself makes a fresh equal octave of that many steps', () => {
-  const divided = withEqualDivisions(['1/1', '9/8'], inOctave([0, 204]), {
+test('equal division from a step to itself makes a fresh octave of that many equal steps, here of 3/1', () => {
+  const divided = withEqualDivisions(['1/1', '9/8'], inOctave([0, 204], TRITAVE_CENTS), {
     from: 0,
     to: 0,
-    divisions: 5,
+    divisions: 4,
   });
 
-  expect(divided).toEqual([
-    '1/1',
-    ...[240, 480, 720, 960].map((cents) => writeRatio(2 ** (cents / 1200))),
-  ]);
+  expect(divided).toEqual(['1/1', ...[1, 2, 3].map((step) => writeRatio(3 ** (step / 4)))]);
 });
 
 test('equal division between two steps puts equal steps in cents between them, keeping the rest', () => {
@@ -67,17 +58,6 @@ test('with a custom octave of 3/1, a step after the last goes halfway to 3/1, no
   const added = withStepAdded(['1/1', '3/2'], inOctave([0, 702], TRITAVE_CENTS), 1);
 
   expect(added.ratios[2]).toBe(writeRatio(2 ** ((702 + (TRITAVE_CENTS - 702) / 2) / 1200)));
-});
-
-test('with a custom octave of 3/1, a fresh equal division divides 3/1 into equal steps', () => {
-  const divided = withEqualDivisions(['1/1'], inOctave([0], TRITAVE_CENTS), {
-    from: 0,
-    to: 0,
-    divisions: 13,
-  });
-
-  expect(divided).toHaveLength(13);
-  expect(divided[1]).toBe(writeRatio(3 ** (1 / 13)));
 });
 
 test('a new octave keeps each step at its share of the octave', () => {

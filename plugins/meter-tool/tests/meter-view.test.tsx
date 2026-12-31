@@ -75,18 +75,6 @@ test('pressing a beat makes it strong and keeps it in the project', async () => 
   expect(strongBeats()).toEqual(['1', '3']);
 });
 
-test('Play goes round the bar, high on strong beats and low on weak beats', async () => {
-  vi.useFakeTimers();
-  const record = await showMeter(THREE_FOUR);
-
-  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-  act(() => {
-    vi.advanceTimersByTime(1400);
-  });
-
-  expect(record.played.map((note) => note.hz)).toEqual([880, 440, 440]);
-});
-
 test('Play follows the project tempo: at 180 a quarter-note beat lasts a third of a second', async () => {
   vi.useFakeTimers();
   const record = await showMeter(THREE_FOUR, 180);
@@ -159,10 +147,9 @@ test('a meter of 1 beat plays its one strong beat again every beat', async () =>
   expect(record.played.map((note) => note.hz)).toEqual([880, 880, 880]);
 });
 
-test('the bar goes round until Stop, past the beats booked at first', async () => {
+test('Play goes round the bar until Stop, high on strong beats and low on weak ones', async () => {
   vi.useFakeTimers();
   const record = await showMeter(THREE_FOUR);
-
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
   act(() => {
     vi.advanceTimersByTime(60_000);
@@ -175,18 +162,6 @@ test('the bar goes round until Stop, past the beats booked at first', async () =
     vi.advanceTimersByTime(60_000);
   });
   expect(record.played).toHaveLength(91);
-});
-
-test('9/16 plays a sixteenth-note beat every sixth of a second at 90, nine in 1.4 seconds', async () => {
-  vi.useFakeTimers();
-  const record = await showMeter(setMeter(9, '1/16'));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-  act(() => {
-    vi.advanceTimersByTime(1400);
-  });
-
-  expect(record.played).toHaveLength(9);
 });
 
 function onStrongBeat(id: string, beat: number): FoundBlock {

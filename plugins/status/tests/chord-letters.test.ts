@@ -23,20 +23,13 @@ test('a note name gives its letter, with any sign after it; anything else none',
   expect(letterOf('x')).toBeUndefined();
 });
 
-test('in C major, B♭ D F is spelled B♭, not A♯', () => {
-  expect(lettersOf([46, 50, 53], C_MAJOR).root).toBe('Bb');
-});
-
-test('in C major, the chord on the raised fourth is spelled F♯', () => {
-  expect(lettersOf([54, 57, 60], C_MAJOR).root).toBe('F#');
-});
-
-test('in E♭ major, the tonic chord is E♭, not D♯', () => {
-  expect(lettersOf([51, 55, 58], E_FLAT_MAJOR).root).toBe('Eb');
-});
-
-test('in A minor, the leading-note chord is G♯, not A♭', () => {
-  expect(lettersOf([56, 59, 62], A_MINOR).root).toBe('G#');
+test.each([
+  ['B♭ D F in C major is B♭, not A♯', [46, 50, 53], C_MAJOR, 'Bb'],
+  ['the raised fourth of C major is F♯', [54, 57, 60], C_MAJOR, 'F#'],
+  ['the tonic of E♭ major is E♭, not D♯', [51, 55, 58], E_FLAT_MAJOR, 'Eb'],
+  ['the leading note of A minor is G♯, not A♭', [56, 59, 62], A_MINOR, 'G#'],
+])('a chord is spelled in its key: %s', (_name, semitones, key, root) => {
+  expect(lettersOf(semitones, key).root).toBe(root);
 });
 
 test('the bass is spelled on its chord note: the third of E♭ major is G, the seventh of vii°7 in C minor is A♭', () => {

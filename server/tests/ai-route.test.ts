@@ -57,14 +57,15 @@ test("the route replies with the model's words", async () => {
   expect(reply).toEqual({ status: 200, body: { answer: 'hello' } });
 });
 
-test('a caller over the limit gets 429, and the model is not asked', async () => {
-  const fetchFake = providerSays('hello');
-  const route = makeAiRoute(CONFIG, { ...NO_LIMIT, checkLimit: () => 'too-many' }, REPEAT);
+test('a caller over the limit gets 429 before the body, which may hold a big project, is read', async () => {
+  const toRequest = vi.fn(() => undefined);
+  const limit: AiLimit = { ...NO_LIMIT, checkLimit: () => 'too-many' };
+  const route = makeAiRoute(CONFIG, limit, { ...REPEAT, toRequest });
 
-  const reply = await route({ ...CALL, body: { say: 'hello' } });
+  const reply = await route({ ...CALL, body: {} });
 
   expect(reply.status).toBe(429);
-  expect(fetchFake).not.toHaveBeenCalled();
+  expect(toRequest).not.toHaveBeenCalled();
 });
 
 test('a body that is missing a field, or too long, gets 400', async () => {
@@ -76,16 +77,6 @@ test('a body that is missing a field, or too long, gets 400', async () => {
 
   expect(missing).toEqual({ status: 400, body: { error: 'bad-request' } });
   expect(tooLong.status).toBe(400);
-});
-
-test('a caller over the limit is turned away before the body, which may hold a big project, is read', async () => {
-  const toRequest = vi.fn(() => undefined);
-  const limit: AiLimit = { ...NO_LIMIT, checkLimit: () => 'too-many-today' };
-  const route = makeAiRoute(CONFIG, limit, { ...REPEAT, toRequest });
-
-  await route({ ...CALL, body: {} });
-
-  expect(toRequest).not.toHaveBeenCalled();
 });
 
 test("once everyone's calls for the day are used, an ask gets 429 with the word for it", async () => {

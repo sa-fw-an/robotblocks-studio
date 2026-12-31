@@ -8,35 +8,20 @@ function makeEmptyFolder(): string {
   return mkdtempSync(join(tmpdir(), 'rbs-plugins-'));
 }
 
-test('a lowercase name with dashes is fine', () => {
+test('a plugin name is lowercase with dashes, and not one the base uses', () => {
   expect(findNameProblem('drum-kit')).toBeUndefined();
-});
-
-test('a name with capitals is refused', () => {
   expect(findNameProblem('DrumKit')).toContain('lowercase');
-});
-
-test("a base topic name like 'time' is refused", () => {
   expect(findNameProblem('time')).toContain('taken by the base');
 });
 
-test('a new plugin has its name filled in everywhere', () => {
+test('a new plugin has its name filled in everywhere, a group for Settings, and main.ts', () => {
   const pluginFolder = createPlugin('demo', makeEmptyFolder());
+  const label = readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8');
 
-  expect(readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8')).toContain("name: 'demo'");
+  expect(label).toContain("name: 'demo'");
+  expect(label).toContain("group: 'blocks'");
   expect(readFileSync(join(pluginFolder, 'package.json'), 'utf8')).toContain('@rbs/plugin-demo');
   expect(readFileSync(join(pluginFolder, 'text/en.json'), 'utf8')).not.toContain('__name__');
-});
-
-test('a new plugin names the group Settings lists it under', () => {
-  const pluginFolder = createPlugin('demo', makeEmptyFolder());
-
-  expect(readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8')).toContain("group: 'blocks'");
-});
-
-test('a new plugin comes with main.ts', () => {
-  const pluginFolder = createPlugin('demo', makeEmptyFolder());
-
   expect(existsSync(join(pluginFolder, 'main.ts'))).toBe(true);
 });
 

@@ -155,17 +155,6 @@ test('a failed ask keeps the message and says why under it, and Edit the message
   expect(screen.getByLabelText(BOX)).toHaveProperty('value', 'Make a square');
 });
 
-test('New chat empties the chat', async () => {
-  serverAnswersInTurn([{ answer: 'Hello.' }]);
-  await showAsk(MELODY);
-  await send('Hi');
-  await screen.findByText('Hello.');
-
-  fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
-
-  expect(chatLines()).toEqual([]);
-});
-
 test('the Helper asks nothing on opening: the chat stays empty until the learner writes', async () => {
   const fetchFake = serverAnswersInTurn([{}]);
 

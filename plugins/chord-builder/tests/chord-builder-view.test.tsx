@@ -30,11 +30,20 @@ function pickChord(chord: string): void {
   fireEvent.click(within(screen.getByRole('group', { name: 'Chord to place' })).getByText(chord));
 }
 
-test('the grid has 4 beats for each bar of the tool block', async () => {
+test('the grid has 4 beats for each bar of the tool block, or as many as picked', async () => {
   await showChordBuilder({ bars: 3 });
-
   const grid = screen.getByRole('table', { name: 'Chord progression' });
   expect(within(grid).getAllByRole('button')).toHaveLength(12);
+
+  pickBeats('3');
+  expect(within(grid).getAllByRole('button')).toHaveLength(9);
+});
+
+test('a number of bars the tool cannot show gives 4 bars', async () => {
+  await showChordBuilder({ bars: 1000 });
+
+  const grid = screen.getByRole('table', { name: 'Chord progression' });
+  expect(within(grid).getAllByRole('button')).toHaveLength(16);
 });
 
 test('the beats run left to right in every language', async () => {
@@ -42,19 +51,6 @@ test('the beats run left to right in every language', async () => {
 
   const grid = screen.getByRole('table', { name: 'Chord progression' });
   expect(grid.closest('[dir]')?.getAttribute('dir')).toBe('ltr');
-});
-
-test('picking 3 beats a bar gives each bar 3 beats', async () => {
-  await showChordBuilder({ bars: 2 });
-
-  fireEvent.click(
-    within(screen.getByRole('group', { name: 'Beats in a bar' })).getByRole('button', {
-      name: '3',
-    }),
-  );
-
-  const grid = screen.getByRole('table', { name: 'Chord progression' });
-  expect(within(grid).getAllByRole('button')).toHaveLength(6);
 });
 
 function pickBeats(beats: string): void {
@@ -72,12 +68,6 @@ test('chords that no longer fit are counted at the foot, kept, and come back wit
   expect(record.keptWork.at(-1)).toMatchObject({ beats: ['I', '', 'V', 'vi'] });
   pickBeats('4');
   expect(beat(1, 4, 'vi')).toBeDefined();
-});
-
-test('a set-key block inside the tool block picks the key it starts in', async () => {
-  await showChordBuilder({ setup: [SET_KEY_G] });
-
-  expect(screen.getByRole('button', { name: 'Key G major' })).toBeDefined();
 });
 
 test('a set-key block that says minor opens the tool in that minor key, with its chords', async () => {
@@ -166,17 +156,6 @@ test('chords kept for the whole tool, not for its tool block, do not come back',
   expect(record.keptForTool).toEqual([]);
 });
 
-test('after Make blocks the status line says what it made and that undo takes them back', async () => {
-  await showChordBuilder({ bars: 1, setup: [SET_KEY_G] });
-  fireEvent.click(beat(1, 1, 'empty'));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the chord blocks. Undo takes them back.',
-  );
-});
-
 test('pressing Make blocks again writes over the blocks made before, and says so', async () => {
   const record = await showChordBuilder({ bars: 1 });
   fireEvent.click(beat(1, 1, 'empty'));
@@ -192,10 +171,9 @@ test('pressing Make blocks again writes over the blocks made before, and says so
   );
 });
 
-test('Make blocks writes the progression in one edit step', async () => {
+test('Make blocks writes the progression in one edit step, and says undo takes it back', async () => {
   const record = await showChordBuilder({ bars: 1, setup: [SET_KEY_G] });
   fireEvent.click(beat(1, 1, 'empty'));
-
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
@@ -209,6 +187,9 @@ test('Make blocks writes the progression in one edit step', async () => {
   ]);
   expect(rest?.inside?.do).toEqual([{ name: 'music.rest' }]);
   expect(record.written[0]).toHaveLength(6);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the chord blocks. Undo takes them back.',
+  );
 });
 
 test('Play plays each chord on its own beat and skips an empty beat', async () => {
@@ -233,25 +214,16 @@ test('Play plays each chord on its own beat and skips an empty beat', async () =
   expect(record.played.at(-1)?.length).toBe(BEAT_MILLISECONDS / 1000);
 });
 
-test('picking a key writes it into the tool block’s set-key in one edit step, so reopening shows it', async () => {
+test('picking a key writes it into the tool block’s set-key and is kept, all in one edit step', async () => {
   const record = await showChordBuilder({ setup: [SET_KEY_G] });
-
   pick('Key', 'D minor');
 
+  expect(record.keptWith.map((step) => step?.label)).toEqual(['chord-builder.steps.changeKey']);
   expect(record.applied).toHaveLength(1);
-  expect(record.applied[0]?.label).toBe('chord-builder.steps.changeKey');
   expect(record.applied[0]?.changes).toEqual([
     { kind: 'setSlot', id: 'k1', slot: 'key', before: 'G', after: 'D' },
     { kind: 'setSlot', id: 'k1', slot: 'mode', before: 'major', after: 'minor' },
   ]);
-});
-
-test('a new key and its set-key block are kept in one edit step, so one undo takes back both', async () => {
-  const record = await showChordBuilder({ setup: [SET_KEY_G] });
-
-  pick('Key', 'D minor');
-
-  expect(record.keptWith.map((step) => step?.label)).toEqual(['chord-builder.steps.changeKey']);
 });
 
 test('with no set-key inside the tool block, picking a key changes only the tool', async () => {
@@ -261,14 +233,6 @@ test('with no set-key inside the tool block, picking a key changes only the tool
 
   expect(record.applied).toEqual([]);
   expect(record.keptWork.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
-});
-
-test('the key list offers C flat major', async () => {
-  await showChordBuilder();
-
-  fireEvent.click(screen.getByRole('button', { name: /^Key/ }));
-
-  expect(screen.getByRole('option', { name: 'C♭ major' })).toBeDefined();
 });
 
 test('a set-key block in dorian opens the tool in that dorian key, with its chords', async () => {

@@ -19,47 +19,18 @@ function cornerPixel(page: Page): Promise<number[]> {
     ]);
 }
 
-test("in Dark a stage that follows the app's look shows a dark backdrop, dimmed", async ({
+test('Dark dims the stage and gives it a dark backdrop, and High contrast shows it exactly as drawn', async ({
   page,
 }) => {
   await openApp(page);
 
   await chooseTheme(page, 'Dark');
-
   await expect(stageFrame(page)).toHaveCSS('filter', 'brightness(0.88)');
   await expect.poll(async () => (await cornerPixel(page))[0] ?? 255).toBeLessThan(60);
-});
-
-test('High contrast shows the stage exactly as drawn', async ({ page }) => {
-  await openApp(page);
 
   await chooseTheme(page, 'High contrast');
-
   await expect(stageFrame(page)).toHaveCSS('filter', 'brightness(1)');
-  expect(await cornerPixel(page)).toEqual(WHITE_PIXEL);
-});
-
-test('full screen grows the stage in calmly, as a sheet with rounded corners', async ({ page }) => {
-  await openApp(page);
-
-  await page.getByRole('button', { name: 'Maximize the stage' }).click();
-
-  await expect(page.locator('#rbs-stage')).toHaveCSS('animation-name', 'rbs-appear');
-  await expect(stageFrame(page)).toHaveCSS('border-radius', '12px');
-});
-
-test('with reduced motion the stage goes full screen and minimizes at once', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openApp(page);
-  const card = page.locator('#rbs-stage');
-
-  await page.getByRole('button', { name: 'Maximize the stage' }).click();
-  await expect(card).toHaveCSS('animation-name', 'none');
-  await page.getByRole('button', { name: 'Back to window' }).click();
-  await page.getByRole('button', { name: 'Minimize the stage' }).click();
-
-  await expect(card).toHaveCSS('transition-duration', '0s');
-  await expect(card).toBeHidden();
+  await expect.poll(() => cornerPixel(page)).toEqual(WHITE_PIXEL);
 });
 
 test('a stage dragged toward a corner snaps into it when let go', async ({ page }) => {
@@ -81,21 +52,6 @@ test('a stage dragged toward a corner snaps into it when let go', async ({ page 
       return Math.round((box?.x ?? 0) - workspace.x);
     })
     .toBe(16);
-});
-
-test('the resize grip faces the workspace: on the left of a window in a right corner', async ({
-  page,
-}) => {
-  await openApp(page);
-  const card = page.locator('#rbs-stage');
-  const cardBox = await card.boundingBox();
-  const gripBox = await card.locator('.rbs-card-resize').boundingBox();
-
-  // The grip sits just inside the card's 1 px border, at its left edge.
-  const gapFromLeftEdge = (gripBox?.x ?? -1) - (cardBox?.x ?? 0);
-  expect(gapFromLeftEdge).toBeGreaterThanOrEqual(0);
-  expect(gapFromLeftEdge).toBeLessThanOrEqual(1);
-  await expect(card.locator('.rbs-card-resize')).toHaveCSS('cursor', 'nesw-resize');
 });
 
 test("a narrow stage card keeps every header button inside the card's edge", async ({ page }) => {

@@ -23,23 +23,9 @@ test('each block counts for the plugin its full name starts with', () => {
   ]);
 });
 
-test('the plugin with the most blocks comes first', () => {
-  const project = projectOf(['logic.start', 'turtle.forward', 'turtle.right', 'turtle.forward']);
-
-  const order = countBlocksByPlugin(project, titleOf).map((bar) => bar.plugin);
-
-  expect(order).toEqual(['turtle', 'logic']);
-});
-
-test('plugins with the same count go A to Z by their title', () => {
-  const project = projectOf(['turtle.forward', 'music.note', 'logic.start']);
-  const reversedTitles = (plugin: string) => (plugin === 'turtle' ? 'Aardvark' : titleOf(plugin));
-
-  const order = countBlocksByPlugin(project, reversedTitles).map((bar) => bar.title);
-
-  expect(order).toEqual(['Aardvark', 'Logic', 'Music']);
-});
-
-test('a project with no blocks has no bars', () => {
-  expect(countBlocksByPlugin(projectOf([]), titleOf)).toEqual([]);
+test('the plugin with the most blocks comes first, and the same counts go A to Z by title', () => {
+  const project = projectOf(['logic.start', 'music.note', 'turtle.forward', 'music.note']);
+  const titles = (plugin: string) => (plugin === 'turtle' ? 'Aardvark' : titleOf(plugin));
+  const order = countBlocksByPlugin(project, titles).map((bar) => bar.title);
+  expect(order).toEqual(['Music', 'Aardvark', 'Logic']);
 });

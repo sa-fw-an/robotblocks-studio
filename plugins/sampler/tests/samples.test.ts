@@ -47,29 +47,18 @@ test('a sample pitch is in equal temperament: A4 is 440 Hz and C4 middle C', () 
   expect(centerHz('F#', 5)).toBeCloseTo(739.99, 2);
 });
 
-test('opening a project adds each sample as a sampled instrument, recorded at its pitch', async () => {
-  const { kernel, calls } = await startSampler(samplerProject([VOICE]));
-
+test('opening a project adds each sample as a sampled instrument, recorded at its pitch and cents', async () => {
+  const tuned = { ...VOICE, slots: { ...VOICE.slots, cents: -20 } };
+  const { kernel, calls } = await startSampler(samplerProject([tuned]));
   kernel.messages.send('program.opened', {});
   await settle();
 
   const [name, source] = calls.registered[0] ?? [];
   expect(calls.registered).toHaveLength(1);
   expect(name).toBe('sampler.my-voice');
-  expect(source).toMatchObject({ kind: 'sample', recordings: [{ note: 'A3' }] });
+  expect(source).toMatchObject({ kind: 'sample', recordings: [{ note: 'A3', cents: -20 }] });
   // The sound service fetches the file's bytes from an address made in this page.
   expect(source?.kind === 'sample' && source.recordings[0]?.url.startsWith('blob:')).toBe(true);
-});
-
-test("the sample's cents are saved with its recording, so every note plays it tuned", async () => {
-  const tuned = { ...VOICE, slots: { ...VOICE.slots, cents: -20 } };
-  const { kernel, calls } = await startSampler(samplerProject([tuned]));
-
-  kernel.messages.send('program.opened', {});
-  await settle();
-
-  const [, source] = calls.registered[0] ?? [];
-  expect(source).toMatchObject({ recordings: [{ note: 'A3', cents: -20 }] });
 });
 
 test('a sample with no file adds no instrument, so it plays the simple synth', async () => {

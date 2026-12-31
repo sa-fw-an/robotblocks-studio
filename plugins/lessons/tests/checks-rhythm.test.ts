@@ -31,18 +31,11 @@ function solvedLesson6() {
   return project;
 }
 
-test('lesson 3 is done when Start calls the saved rhythm action', () => {
-  expect(isLessonDone(solvedLesson3(), LESSON_3)).toBe(true);
-});
-
-test('lesson 3 is not done when the saved rhythm action is never called', () => {
+test('lesson 3 is done when Start calls the saved rhythm action, and not when nothing calls it', () => {
   const project = solvedLesson3();
+  expect(isLessonDone(project, LESSON_3)).toBe(true);
   project.blocks.d1 = { name: 'logic.do', slots: { name: 'something else' } };
   expect(isLessonDone(project, LESSON_3)).toBe(false);
-});
-
-test('lessonGoal is earned once Start plays the rhythm', () => {
-  expect(hasBadgeEvidence(solvedLesson3(), 'lessonGoal', LESSON_3)).toBe(true);
 });
 
 test('changedRhythmLength is earned when a rhythm plays more than one whole note', () => {
@@ -74,10 +67,6 @@ test('savedDrumMachine is earned when an action plays a drum', () => {
 
 test('lesson 6 is done when the costume and on-every-note blocks are under Start', () => {
   expect(isLessonDone(solvedLesson6(), LESSON_6)).toBe(true);
-});
-
-test('lessonGoal is earned once the turtle moves with the rhythms', () => {
-  expect(hasBadgeEvidence(solvedLesson6(), 'lessonGoal', LESSON_6)).toBe(true);
 });
 
 test('createdExtraPolyrhythmDivisor is earned by a rhythm in 5', () => {

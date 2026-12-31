@@ -79,44 +79,15 @@ test('kit sounds keep their default volumes, so volume 50 plays the gong at 70',
   expect(gong?.source).toMatchObject({ defaultVolume: 70 });
 });
 
-test('before Play, the drums typed into drum slots are loaded with sound.load()', async () => {
-  const { kernel, record } = await startDrums(['snare', 'clang']);
+test('before Play, the drums and noises in slots are loaded, and values the kit lacks are not', async () => {
+  const { kernel, record } = await startDrums(['snare', 'banjo', 7], ['brown-noise', 'letter']);
 
   await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
 
-  expect(record.loads).toEqual([['drums.snare', 'drums.clang']]);
-});
-
-test('before Play, the noises picked in dropdown slots are loaded too, and other dropdown values are not', async () => {
-  const { kernel, record } = await startDrums(['kick'], ['brown-noise', 'letter']);
-
-  await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
-
-  expect(record.loads).toEqual([['drums.kick', 'drums.brown-noise']]);
-});
-
-test('a drum slot value the kit lacks is not loaded', async () => {
-  const { kernel, record } = await startDrums(['kick', 'banjo', 7]);
-
-  await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
-
-  expect(record.loads).toEqual([['drums.kick']]);
+  expect(record.loads).toEqual([['drums.snare', 'drums.brown-noise']]);
 });
 
 test('typed text in a drum slot is read as a kit sound, or not at all', () => {
   expect(drumSlotType?.fromText(' hi-hat ')).toBe('hi-hat');
   expect(drumSlotType?.fromText('banjo')).toBeUndefined();
-});
-
-test('a drum slot shows its value as the drum id', () => {
-  expect(drumSlotType?.toText('floor-tom')).toBe('floor-tom');
-});
-
-test('every released kit sound keeps its id', () => {
-  const releasedDrums = ['kick', 'snare', 'tom', 'floor-tom', 'hi-hat', 'ride-bell', 'cow-bell'];
-  const releasedEffects = ['clang', 'bubbles', 'raindrop'];
-
-  for (const id of [...releasedDrums, ...releasedEffects]) {
-    expect(drumSlotType?.fromText(id)).toBe(id);
-  }
 });

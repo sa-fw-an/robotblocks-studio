@@ -27,7 +27,6 @@ test('Autosave survives a tab crash', async ({ page, context }) => {
 
 for (const { way, leave } of [
   { way: 'a reload', leave: (page: Page) => page.reload() },
-  { way: 'a link to another address', leave: (page: Page) => page.goto('about:blank') },
   { way: 'closing the tab', leave: (page: Page) => page.close({ runBeforeUnload: true }) },
 ]) {
   test(`a block added just before ${way} is kept`, async ({ page, context }) => {

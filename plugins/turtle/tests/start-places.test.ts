@@ -63,21 +63,12 @@ test('a turtle left from a deleted stack saves nothing when dropped', async () =
   expect(world.program.applied).toEqual([]);
 });
 
-test('Play starts a turtle at its saved place, facing its saved heading', () => {
+test('Play starts a turtle at its saved place, facing its saved heading, and any other at the centre', () => {
   const run = makeFakeRun();
   run.project = projectWith({ turtle: { startPlaces: { s1: { x: 50, y: -20, heading: 90 } } } });
-
   runBlock(forward, makeFakeThread(run, 's1'), { steps: 10 });
-
   expect(lastSpriteOn(run.stage)).toMatchObject({ at: { x: 60, y: -20 }, heading: 90 });
-});
-
-test('a turtle with no saved place starts at the centre', () => {
-  const run = makeFakeRun();
-  run.project = projectWith({ turtle: { startPlaces: { s1: { x: 50, y: -20, heading: 0 } } } });
-
   runBlock(forward, makeFakeThread(run, 's2'), { steps: 10 });
-
   expect(lastSpriteOn(run.stage)?.at).toEqual({ x: 0, y: 10 });
 });
 
