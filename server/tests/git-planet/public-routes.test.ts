@@ -114,6 +114,20 @@ test('search finds published projects by the start of a word, and never hidden o
   expect(body).toMatchObject({ data: [{ repoName: 'drum-loop' }], meta: { total: 1 } });
 });
 
+test.each([
+  ['in-hindi', 'हिन्दी गीत', 'गीत'],
+  ['in-tamil', 'தமிழ் பாடல்', 'பாட'],
+  ['whole-letters', 'Tiếng Việt', 'việt'.normalize('NFD')],
+  ['letters-in-parts', 'Nhạc điện tử'.normalize('NFD'), 'điện'],
+])('search finds words with vowel signs or accents: %s', async (repoName, projectName, typed) => {
+  const address = await startPlanet();
+  addProject(repoName, { projectName });
+
+  const { body } = await send(address, 'GET', `/search?q=${encodeURIComponent(typed)}`);
+
+  expect(body).toMatchObject({ data: [{ repoName }], meta: { total: 1 } });
+});
+
 test('search with only marks in it finds nothing instead of failing', async () => {
   const address = await startPlanet();
 
