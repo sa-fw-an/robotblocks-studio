@@ -4,6 +4,7 @@ import {
   NAME_STEPS,
   readPitchName,
   SOLFEGE,
+  stepOfLetter,
   writePitchName,
 } from './pitch-names';
 import type { PitchName, PitchValue } from './pitch-names';
@@ -68,10 +69,6 @@ export function semitoneFromHertz(hz: number, a4: number): number {
 function spellsWithFlats(tuning: Tuning, naturalSpelling: 'sharp' | 'flat'): boolean {
   const spelling = spellingOf(tuning.key, tuning.scale.offsets);
   return spelling === 'flat' || (spelling === 'natural' && naturalSpelling === 'flat');
-}
-
-function stepOfLetter(name: PitchName): number {
-  return (NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental;
 }
 
 // A note of the key's seven-note scale keeps its letter there; any other is spelled with sharps or flats.
