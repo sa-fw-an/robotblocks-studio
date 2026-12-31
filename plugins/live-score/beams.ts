@@ -1,51 +1,19 @@
-import { divideFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
-import type { Fraction } from '@rbs/plugin-api';
-import type { ScoreMeter } from '../score/services';
 import type { PlannedNote } from './written-notes';
 
-// Eighth notes and shorter are beamed; longer notes have no flag to join.
-const SHORTEST_UNBEAMED_BOTTOM = 4;
-// A compound meter, like 6/8, 12/8 or 6/4, beats in groups of three of its beat value, as the
-// score's rests count it (Gould, "Behind Bars").
-const COMPOUND_GROUP = 3;
-
-/** How long one beat of a meter is, in whole notes: its beat value, or three of them in a compound meter, whose beat is dotted: a dotted quarter in 6/8, a dotted half in 6/4. */
-function beatLength(meter: ScoreMeter): Fraction {
-  const { beatsPerBar, beatValue } = meter;
-  const isCompound = beatsPerBar > COMPOUND_GROUP && beatsPerBar % COMPOUND_GROUP === 0;
-  return isCompound ? multiplyFractions(beatValue, makeFraction(COMPOUND_GROUP, 1)) : beatValue;
-}
-
-function isBeamable(note: PlannedNote): boolean {
-  return note.sounds.length > 0 && note.written.value.bottom > SHORTEST_UNBEAMED_BOTTOM;
-}
-
-function beatOf(note: PlannedNote): number {
-  const beats = divideFractions(note.place, beatLength(note.meter));
-  return Math.floor(beats.top / beats.bottom);
-}
-
-// A tuplet keeps its notes under one beam, even across a beat.
-function isSameGroup(before: PlannedNote, note: PlannedNote): boolean {
-  if (before.bar !== note.bar) return false;
-  const place = note.written.tuplet?.place;
-  const isSameTuplet = place === 'middle' || place === 'last';
-  return isSameTuplet || beatOf(before) === beatOf(note);
-}
-
-/** The beamed groups of a staff: eighth notes and shorter side by side in one beat of their bar, with no rest between. A note alone keeps its flags. */
+/** The beamed groups of a staff: the notes side by side that the score joins, with no rest between. A note alone keeps its flags. */
 export function findBeams(notes: readonly PlannedNote[]): PlannedNote[][] {
   const groups: PlannedNote[][] = [];
   let current: PlannedNote[] = [];
   notes.forEach((note, index) => {
     const before = notes[index - 1];
-    const isJoined = before !== undefined && current.at(-1) === before && isSameGroup(before, note);
-    if (isBeamable(note) && isJoined) {
+    const isSounding = note.sounds.length > 0;
+    const isJoined = before !== undefined && current.at(-1) === before;
+    if (isSounding && isJoined && note.written.canJoinBeam === true) {
       current.push(note);
       return;
     }
     if (current.length > 1) groups.push(current);
-    current = isBeamable(note) ? [note] : [];
+    current = isSounding ? [note] : [];
   });
   if (current.length > 1) groups.push(current);
   return groups;

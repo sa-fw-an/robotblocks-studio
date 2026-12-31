@@ -57,13 +57,16 @@ function hasId(id: string): (element: Element) => boolean {
 }
 
 // Partwise, a part holds its measures. Timewise, each measure holds a piece of every part.
-function partMeasures(root: Element, id: string): (Element | undefined)[] {
+// A part that leaves out its id is the one at its place in the part list.
+function partMeasures(root: Element, id: string, place: number): (Element | undefined)[] {
   if (root.tagName === 'score-timewise') {
     return childrenNamed(root, 'measure').map((measure) =>
       childrenNamed(measure, 'part').find(hasId(id)),
     );
   }
-  const part = childrenNamed(root, 'part').find(hasId(id));
+  const parts = childrenNamed(root, 'part');
+  const partInPlace = parts[place]?.hasAttribute('id') === false ? parts[place] : undefined;
+  const part = parts.find(hasId(id)) ?? partInPlace;
   return part === undefined ? [] : childrenNamed(part, 'measure');
 }
 
@@ -71,9 +74,9 @@ function partMeasures(root: Element, id: string): (Element | undefined)[] {
 export function scoreParts(root: Element): ScorePart[] {
   const partList = childNamed(root, 'part-list');
   const scoreList = partList === undefined ? [] : childrenNamed(partList, 'score-part');
-  return scoreList.map((scorePart) => {
+  return scoreList.map((scorePart, place) => {
     const info = readPartInfo(scorePart);
-    return { info, measures: partMeasures(root, info.id) };
+    return { info, measures: partMeasures(root, info.id, place) };
   });
 }
 

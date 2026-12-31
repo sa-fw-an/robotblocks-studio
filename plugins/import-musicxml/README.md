@@ -18,7 +18,8 @@ None. Import music's tool block is `import-song`'s.
   is fetched, so a DOCTYPE's address is never followed.
 - **The score** (`score-parts.ts`): `score-partwise`, and `score-timewise`, whose measures hold a
   piece of each part, are read the same way. Each `score-part` of the part list is a part, named
-  by its `part-name`. The title is the work title, else the movement title.
+  by its `part-name`. A `<part>` with no id is the one at its place in the
+  list. The title is the work title, else the movement title.
 - **Instruments:** a part's first `midi-instrument` gives its General MIDI program (counted from 1
   in MusicXML), played as our nearest instrument by the `import-song` service's `instrumentOf`.
   A part with none plays the piano.
@@ -31,8 +32,9 @@ None. Import music's tool block is `import-song`'s.
   and it starts after them and plays the rest, so the measure keeps its length. `slash="yes"` is an
   acciaccatura, else an appoggiatura, which plays its written `<type>` (and dots). How long they
   play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
-  before it. Grace notes before a rest, a backup or a forward are left out, and so are
-  `steal-time` and `make-time`.
+  before it. Grace notes that end a measure, or a voice before a backup, play at the end of the
+  note before them, in its time, as MuseScore reads them. Grace notes before a rest or a forward,
+  and after a rest at the end, are left out, and so are `steal-time` and `make-time`.
 - **Staccato, accents, dynamics and hairpins** (`note-marks.ts`): a note whose `<articulations>`
   hold `<staccato/>` is staccato, and one with `<accent/>` accented. A dynamics mark (ppp, pp, p,
   mp, mf, f, ff or fff), in a `<direction>` or in a note's `<notations>`, gives the volume the
@@ -57,17 +59,19 @@ None. Import music's tool block is `import-song`'s.
   `diatonic`, the letters are the nearest to the semitones.
 - **Tempo, meter and key** (`part-reading.ts`): `<sound tempo>` gives the tempo; a metronome mark
   (`beat-unit`, its dots, `per-minute`) gives it when there is no `<sound>`. A score with no tempo
-  plays at 120 quarter notes a minute. `<time>` gives the meter (`3+2` beats add up; `senza-misura`
-  is left out). `<key>` gives the key by its `fifths` and `mode` (major, minor, ionian, dorian,
-  phrygian, lydian, mixolydian, aeolian, locrian; any other is major). Every part's changes hold
-  for the whole song; a drum part has no key.
+  plays at 120 quarter notes a minute. `<time>` gives the meter (`3+2` beats add up, and so do
+  several pairs, like 3/8 + 3/4, in the shortest beat; `senza-misura` is left out). `<key>` gives
+  the key by its `fifths` and `mode` (major, minor, ionian, dorian, phrygian, lydian, mixolydian,
+  aeolian, locrian; any other is major); a key of a lower staff alone is left out. Every part's
+  changes hold for the whole song; a drum part has no key.
 - **Measures:** in each measure, every part lasts as long as its longest part, so a part with an
   empty measure keeps in time with the others.
 - **A pickup** (`pickup.ts`): a first measure marked `implicit="yes"` (not counted) that is
   shorter than the bar its time signature says becomes a `pickup` change, so bar lines fall where
   the file has them. With no time signature it is no pickup.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
-  endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
+  endings (`<ending number="1, 2">`, from start to stop or discontinue; one with no number comes
+  after the ending before it), from the first part. The
   `import-song` service's `playOrder` plays the measures in order. A backward repeat with
   `after-jump="yes"` is repeated after a D.C. or D.S. jump too; others play once after it.
 - **Jumps** (`measure-jumps.ts`): a `<sound>`, in a `<direction>` or on its own in the measure,

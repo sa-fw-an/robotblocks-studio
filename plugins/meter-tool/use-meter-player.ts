@@ -13,8 +13,10 @@ const CLICK_SECONDS = 0.08;
 const CLICK_VOLUME = 50;
 const CLICK_INSTRUMENT = 'sound.electronic-synth';
 const CLICK_CHANNEL = 'meter-tool';
-// At least this many beats are booked at a time, and the next lot as the last one ends, so it plays until stopped.
+// At least this many beats are booked at a time, so a busy page never makes them late.
 const FEWEST_BEATS_BOOKED = 64;
+// A beat value like 1/10000 would book beats faster than the page can. 1/256 at the fastest tempo lasts longer.
+const SHORTEST_BEAT_SECONDS = 0.0005;
 
 function beatStep(seconds: number, isStrong: boolean): PreviewStep {
   const note = {
@@ -29,7 +31,8 @@ function beatStep(seconds: number, isStrong: boolean): PreviewStep {
 
 /** Whole bars of the meter at the project's tempo: a 3/8 beat lasts a dotted quarter note. */
 export function barSteps(meter: ToolMeter, tempo: MusicTempoService): PreviewStep[] {
-  const seconds = tempo.secondsOf(fractionToNumber(meter.beatValue) * QUARTERS_PER_WHOLE_NOTE);
+  const beatSeconds = tempo.secondsOf(fractionToNumber(meter.beatValue) * QUARTERS_PER_WHOLE_NOTE);
+  const seconds = Math.max(SHORTEST_BEAT_SECONDS, beatSeconds);
   const bars = Math.ceil(FEWEST_BEATS_BOOKED / meter.beats);
   return Array.from({ length: bars * meter.beats }, (_unused, place) =>
     beatStep(seconds, meter.strongBeats.includes((place % meter.beats) + 1)),
@@ -42,21 +45,13 @@ export function useMeterPlayer(api: PluginApi, meter: ToolMeter, isPlaying: bool
   useEffect(() => {
     if (!isPlaying) return;
     const steps = barSteps(meter, api.services.get<MusicTempoService>('music.tempo'));
-    // Stopping a preview also tells it ended, so only a meter still playing books more bars.
-    let isStopped = false;
-    let stopBooked: () => void = () => undefined;
-    const bookBars = () => {
-      stopBooked = api.services.get<SoundService>('sound').playPreview(steps, (step) => {
-        if (step !== undefined) setPlayingBeat((step % meter.beats) + 1);
-        else if (isStopped) setPlayingBeat(undefined);
-        else bookBars();
-      });
-    };
-    bookBars();
-    return () => {
-      isStopped = true;
-      stopBooked();
-    };
+    return api.services.get<SoundService>('sound').playPreview(
+      steps,
+      (step) => {
+        setPlayingBeat(step === undefined ? undefined : (step % meter.beats) + 1);
+      },
+      () => steps,
+    );
   }, [api, meter, isPlaying]);
   return playingBeat;
 }

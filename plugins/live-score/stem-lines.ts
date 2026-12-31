@@ -1,10 +1,9 @@
+import { HEAD_RADIUS_X } from './chord-places';
 import { STEP_PIXELS, stepY } from './staff-layout';
 import type { StaffRange } from './staff-layout';
 import { timeX } from './timeline';
 import type { PlannedNote } from './written-notes';
 
-/** Half the width of a note head, where its stem stands, in pixels. */
-const STEM_SIDE = 4.5;
 // A stem is an octave long, from the note nearest its tip (Gould, "Behind Bars").
 const STEM_STEPS = 7;
 // A beam slants at most this much from its first stem to its last, so it never looks steep.
@@ -32,7 +31,7 @@ export function plainStem(note: PlannedNote, isUp: boolean, range: StaffRange): 
   const far = isUp ? Math.min(...steps) : Math.max(...steps);
   const near = isUp ? Math.max(...steps) : Math.min(...steps);
   return {
-    x: timeX(note.at) + direction * STEM_SIDE,
+    x: timeX(note.at) + direction * HEAD_RADIUS_X,
     fromY: stepY(range, far),
     // Counted in pixels from the near head, so a stem never stretches over a grand staff's gap.
     tipY: stepY(range, near) - direction * STEM_STEPS * STEP_PIXELS,

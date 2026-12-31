@@ -20,16 +20,17 @@ const TUPLET_REACH = 5;
 function Tie({ from, to, plan }: { from: PlannedNote; to: PlannedNote; plan: WrittenStaffPlan }) {
   // A tie curves away from the stems: under the heads when they point up.
   const away = (plan.stemUp.get(from) ?? true) ? 1 : -1;
-  const x1 = timeX(from.at) + TIE_GAP;
-  const x2 = timeX(to.at) - TIE_GAP;
+  // Clear of the outer heads of both chords.
+  const x1 = timeX(from.at) + (from.sounds[0]?.reach?.right ?? 0) + TIE_GAP;
+  const x2 = timeX(to.at) + (to.sounds[0]?.reach?.left ?? 0) - TIE_GAP;
   return from.sounds
     .filter((sound) => sound.isTiedOn)
-    .map((sound) => {
+    .map((sound, index) => {
       const y = stepY(plan.range, sound.step) + away * TIE_FROM_HEAD;
       const middleX = (x1 + x2) / 2;
       return (
         <path
-          key={sound.step}
+          key={index}
           className="live-score-tie"
           d={`M ${String(x1)} ${String(y)} Q ${String(middleX)} ${String(y + away * TIE_CURVE)} ${String(x2)} ${String(y)}`}
         />

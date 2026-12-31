@@ -1,6 +1,7 @@
 import type { ScoreKey, ScoreMeter, ScorePart } from '../score/services';
 import { markAccidentals } from './accidentals';
 import { findBeams, isStemUp, stemDirections } from './beams';
+import { placeChord } from './chord-places';
 import {
   BASS_MIDDLE,
   chooseClef,
@@ -59,13 +60,20 @@ export function planWrittenStaff(
   const beams = findBeams(notes);
   // Drums in one voice have every stem up (Gould).
   const isUpFor = (group: number[]) => kind !== 'pitch' || isStemUp(group, middleOf(clef, group));
+  const range = { ...plain, top: plain.top + MARKS_ABOVE_STEPS };
+  const stemUp = stemDirections(notes, beams, isUpFor);
+  if (kind === 'pitch') {
+    for (const note of notes) {
+      placeChord([{ sounds: note.sounds, isUp: stemUp.get(note) ?? true, shift: 0 }], range);
+    }
+  }
   return {
     kind,
     clef,
-    range: { ...plain, top: plain.top + MARKS_ABOVE_STEPS },
+    range,
     notes,
     beams,
-    stemUp: stemDirections(notes, beams, isUpFor),
+    stemUp,
     ties: findTies(notes),
     tuplets: findTuplets(notes),
     start: { key: part.key, meter: part.meter, tempo },

@@ -108,3 +108,21 @@ test('two fingers moving apart zoom the score in', async () => {
 
   expect(shownZoom()).toBeCloseTo(2);
 });
+
+test('a finger whose lift was never heard makes no pinch with the next one, but two real fingers do', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(NOTE);
+  const first = { pointerType: 'touch', isPrimary: true, clientY: 50 };
+  const second = { ...first, isPrimary: false };
+  fireEvent.pointerDown(scroller(), { ...first, pointerId: 5, clientX: 300 });
+
+  fireEvent.pointerDown(scroller(), { ...first, pointerId: 7, clientX: 100 });
+  fireEvent.pointerMove(scroller(), { ...first, pointerId: 7, clientX: 200 });
+  await liveScore.send();
+  expect(shownZoom()).toBe(1);
+
+  fireEvent.pointerDown(scroller(), { ...second, pointerId: 8, clientX: 240 });
+  fireEvent.pointerMove(scroller(), { ...second, pointerId: 8, clientX: 280 });
+  await liveScore.send();
+  expect(shownZoom()).toBeCloseTo(2);
+});

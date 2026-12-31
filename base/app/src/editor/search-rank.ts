@@ -1,3 +1,5 @@
+import { withoutAccents } from '../without-accents';
+
 // How well some words match a search: a smaller rank shows first.
 const EXACT = 0;
 const EXACT_SEARCH_WORD = 1;
@@ -9,8 +11,11 @@ const SEARCH_WORD_STARTS = 5;
 /** The rank of a match found only in a block's slot names: after every other match. */
 export const SLOT_NAME = 6;
 
-// The rank of a match on every typed word, each in a different place: last of all.
+// The rank of a match on every typed word, each in a different place: after the others.
 const EVERY_WORD = 7;
+
+// Added to the rank of a match found only without accents: after every match on the words as typed.
+const WITHOUT_ACCENTS = EVERY_WORD + 1;
 
 /** Something a search found, with how well it matched. */
 export type Ranked<Item> = { item: Item; rank: number };
@@ -49,6 +54,16 @@ export function rankEveryWord(known: readonly string[], words: string): number |
   const knownWords = known.flatMap((text) => text.toLowerCase().split(/[\s,./]+/));
   const isKnown = typed.every((word) => knownWords.some((other) => other.startsWith(word)));
   return isKnown ? EVERY_WORD : undefined;
+}
+
+/** The rank `rankWith` gives the words as they are or, when nothing matches, without their accents. */
+export function rankAccentsLast(
+  rankWith: (read: (text: string) => string) => number | undefined,
+): number | undefined {
+  const rank = rankWith((text) => text);
+  if (rank !== undefined) return rank;
+  const plainRank = rankWith(withoutAccents);
+  return plainRank === undefined ? undefined : WITHOUT_ACCENTS + plainRank;
 }
 
 /** The best of some ranks, or undefined when none matched. */

@@ -78,3 +78,23 @@ test('a file that is not a .scl file gives a clear problem, never a broken tempe
 test('pitches must rise', () => {
   expect(readScala('Name\n3\n5/4\n9/8\n2/1\n')).toEqual({ problem: 'notRising' });
 });
+
+test('a file is read by its count: text after the last pitch is left out, but no pitch may be missing or broken', () => {
+  const scale = { ratios: ['1/1', '9/8'], octave: '2/1' };
+
+  expect(readScala('Name\n2\n9/8\n2/1\n\nMade by ear, 3 of them\n')).toEqual(scale);
+  expect(readScala('! Name\r\n!\r\nName\r\n 2\r\n 9/8\r\n 2/1\r\n')).toEqual(scale);
+  // The blank line is no pitch, so one is missing.
+  expect(readScala('Name\n3\n9/8\n\n2/1\n')).toMatchObject({ problem: 'wrongCount' });
+  expect(readScala('Name\n3\n9/8\nWhat is this\n2/1\n')).toMatchObject({ problem: 'badPitch' });
+});
+
+test('a description of only digits is not the count, and a file with no description still reads', () => {
+  const scale = { ratios: ['1/1', '9/8'], octave: '2/1' };
+
+  for (const description of ['12', '2024', '3', '1', '2']) {
+    expect(readScala(`${description}\n2\n9/8\n2/1\n`), description).toEqual(scale);
+  }
+  expect(readScala('2\n9/8\n2/1\n')).toEqual(scale);
+  expect(readScala('1\n2\n')).toEqual({ ratios: ['1/1'], octave: '2/1' });
+});

@@ -75,25 +75,26 @@ function playInTime(
   record: ToolRecord,
   steps: readonly PreviewStep[],
   showStep: (step: number | undefined) => void,
+  nextSteps: () => readonly PreviewStep[],
 ): () => void {
-  const timers: ReturnType<typeof setTimeout>[] = [];
-  let milliseconds = 0;
-  steps.forEach((step, place) => {
-    const sound = () => {
-      record.played.push(...step.notes);
-      showStep(place);
-    };
-    if (place === 0) sound();
-    else timers.push(setTimeout(sound, milliseconds));
-    milliseconds += step.seconds * 1000;
-  });
-  timers.push(
-    setTimeout(() => {
-      showStep(undefined);
-    }, milliseconds),
-  );
+  let lot = steps;
+  let before = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  const sound = (place: number) => {
+    if (place === lot.length) {
+      before += lot.length;
+      lot = nextSteps();
+      sound(0);
+      return;
+    }
+    const step = lot[place];
+    record.played.push(...(step?.notes ?? []));
+    showStep(before + place);
+    timer = setTimeout(sound, (step?.seconds ?? 0) * 1000, place + 1);
+  };
+  sound(0);
   return () => {
-    for (const timer of timers) clearTimeout(timer);
+    clearTimeout(timer);
     showStep(undefined);
   };
 }
@@ -110,7 +111,8 @@ function startTool(
   };
   base.tools.showBlock = (id) => record.shown.push(id);
   const sound: Pick<SoundService, 'playPreview'> = {
-    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+    playPreview: (steps, showStep, nextSteps = () => []) =>
+      playInTime(record, steps, showStep, nextSteps),
   };
   return startWithBase(
     [

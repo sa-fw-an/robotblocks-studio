@@ -12,6 +12,7 @@ import { everyOpeningRow, PaletteTree } from './palette-tree';
 import {
   bestRank,
   byRank,
+  rankAccentsLast,
   rankEveryWord,
   rankFullName,
   rankLabel,
@@ -61,22 +62,26 @@ function shownWords(look: BlockLook | undefined): string[] {
   return [...Object.values(text.slots), ...Object.values(text.mouths), ...typedValues.map(String)];
 }
 
-// Search matches the label and search words in the current language and the full name, like
-// `logic.repeat`, then the names of the top block's slots, then, last of all, each typed word on its own.
+// Search matches the label, the search words and the full name, like `logic.repeat`, then the names of the
+// top block's slots, then each typed word on its own. What matches only without accents comes last.
 function rankEntry(editor: BlockEditor, entry: PaletteEntry, words: string): number | undefined {
   const topBlock = topBlockName(editor, entry);
   const labels = entryLabels(editor, entry);
   const searchWords = findSearchWords(editor, topBlock);
-  const rank = bestRank([
-    ...labels.map((label) => rankLabel(label, words)),
-    rankSearchWords(searchWords, words),
-    rankFullName(entry.fullName, words),
-  ]);
-  if (rank !== undefined) return rank;
   const look = editor.findLook(topBlock);
   const slots = Object.values(look?.text.slots ?? {});
-  if (slots.some((slot) => slot.toLowerCase().includes(words))) return SLOT_NAME;
-  return rankEveryWord([...labels, searchWords, entry.fullName, ...shownWords(look)], words);
+  const known = [...labels, searchWords, entry.fullName, ...shownWords(look)];
+  return rankAccentsLast((read) => {
+    const typed = read(words);
+    const rank = bestRank([
+      ...labels.map((label) => rankLabel(read(label), typed)),
+      rankSearchWords(read(searchWords), typed),
+      rankFullName(entry.fullName, typed),
+    ]);
+    if (rank !== undefined) return rank;
+    if (slots.some((slot) => read(slot).toLowerCase().includes(typed))) return SLOT_NAME;
+    return rankEveryWord(known.map(read), typed);
+  });
 }
 
 // A palette with only its matching entries, best first, ranked by its best entry.
@@ -101,7 +106,7 @@ function rankGroup(editor: BlockEditor, group: PaletteGroup, words: string) {
 function rankMyBlocks(myBlocks: readonly NumberedMyBlock[], words: string): NumberedMyBlock[] {
   return byRank(
     myBlocks.flatMap((numbered) => {
-      const rank = rankLabel(numbered.myBlock.name, words);
+      const rank = rankAccentsLast((read) => rankLabel(read(numbered.myBlock.name), read(words)));
       return rank === undefined ? [] : [{ item: numbered, rank }];
     }),
   );

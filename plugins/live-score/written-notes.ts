@@ -19,6 +19,16 @@ import { LETTERS } from './read-pitch';
 
 const LETTERS_PER_OCTAVE = 7;
 
+/** Where a chord's sound is drawn when it is not alone, in pixels from the note's x: its head, its accidental, its dots and the step they are on.
+ * `reach` is the whole chord's: its outer heads, and how much further left than usual its accidentals go. */
+type ChordPlace = {
+  headX?: number;
+  signX?: number;
+  dotX?: number;
+  dotStep?: number;
+  reach?: { left: number; right: number; signs: number };
+};
+
 /** One sound of a written note on its staff: its step (C4 is 28), the block that gave it, whether it is tied to the next note,
  * its pitch or drum, and the accidental drawn before it, if any. */
 export type PlannedSound = {
@@ -28,7 +38,7 @@ export type PlannedSound = {
   pitch?: ScorePitch;
   drum?: ScoreDrum;
   sign?: number;
-};
+} & ChordPlace;
 
 /** One written note or rest, at its run time: its bar (from 1), where it starts in that bar in whole notes, the key and meter it is in, and its sounds (none for a rest). */
 export type PlannedNote = {

@@ -1,4 +1,6 @@
+import { memo } from 'react';
 import type { ReactNode } from 'react';
+import { isSameData } from '../same-data';
 import { beamCount, beamedStems, hasStem, plainStem } from '../stem-lines';
 import type { StemLine } from '../stem-lines';
 import type { WrittenStaffPlan } from '../written-staff-plan';
@@ -76,21 +78,32 @@ function Beam({ segment, isUp }: { segment: Segment; isUp: boolean }) {
   );
 }
 
-function BeamedGroup({ group, plan }: { group: PlannedNote[]; plan: WrittenStaffPlan }) {
-  const first = group[0];
-  const isUp = first === undefined || (plan.stemUp.get(first) ?? true);
-  const stems = beamedStems(group, isUp, plan.range);
+type LoneStemProps = { stem: StemLine; count: number; isUp: boolean };
+
+// Like a head, a stem or beam is drawn again only when it differs from the draw before.
+const LoneStem = memo(function LoneStem(props: LoneStemProps) {
+  return (
+    <g>
+      <Stem stem={props.stem} />
+      <Flags {...props} />
+    </g>
+  );
+}, isSameData);
+
+type BeamedGroupProps = { stems: StemLine[]; segments: Segment[]; isUp: boolean };
+
+const BeamedGroup = memo(function BeamedGroup({ stems, segments, isUp }: BeamedGroupProps) {
   return (
     <>
       {stems.map((stem, index) => (
         <Stem key={index} stem={stem} />
       ))}
-      {beamSegments(group, stems).map((segment, index) => (
+      {segments.map((segment, index) => (
         <Beam key={`beam-${String(index)}`} segment={segment} isUp={isUp} />
       ))}
     </>
   );
-}
+}, isSameData);
 
 /** The stems of a written staff: beamed groups under one beam, other notes with their flags. */
 export function WrittenStems({ plan }: { plan: WrittenStaffPlan }): ReactNode {
@@ -101,16 +114,22 @@ export function WrittenStems({ plan }: { plan: WrittenStaffPlan }): ReactNode {
       {alone.map((note, index) => {
         const isUp = plan.stemUp.get(note) ?? true;
         const stem = plainStem(note, isUp, plan.range);
+        return <LoneStem key={index} stem={stem} count={beamCount(note)} isUp={isUp} />;
+      })}
+      {plan.beams.map((group, index) => {
+        const first = group[0];
+        const isUp = first === undefined || (plan.stemUp.get(first) ?? true);
+        const stems = beamedStems(group, isUp, plan.range);
+        const segments = beamSegments(group, stems);
         return (
-          <g key={index}>
-            <Stem stem={stem} />
-            <Flags stem={stem} count={beamCount(note)} isUp={isUp} />
-          </g>
+          <BeamedGroup
+            key={`group-${String(index)}`}
+            stems={stems}
+            segments={segments}
+            isUp={isUp}
+          />
         );
       })}
-      {plan.beams.map((group, index) => (
-        <BeamedGroup key={`group-${String(index)}`} group={group} plan={plan} />
-      ))}
     </g>
   );
 }

@@ -22,8 +22,8 @@ a stack's pickup and for edits.
   by themselves. Time flows left to right in every language, as sheet music is written.
 - **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
   key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
-  ties, tuplets; accidentals by the bar, beams by the beat, stems by the note farthest from the
-  middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
+  ties, tuplets; accidentals by the bar, beams as the score joins them, stems by the note farthest from the
+  middle line (drum stems up). In a chord, heads a second apart stand either side of the stem, accidentals step left until clear, dots share one column (`chord-places.ts`), and the bar line leaves them room. Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
 - **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a row per key, keys
@@ -31,7 +31,7 @@ a stack's pickup and for edits.
   when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`, against
   the project's A4 and the first meter from `music.settings`, as the staff spells it), so a pitch between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
   sits by its name. The keys sounding now show in the theme's accent, never black.
-- **Condensed:** the Separate parts/Condensed switch puts every thread's pitches on one grand staff, a reduction: from C4 up on the treble staff, lower on the bass. Parts sharing a staff in a bar point their stems up (the higher half) or down (the lower half); parts of one direction and one rhythm merge into chords, otherwise later ones move a head right; a unison of one value shares a head, of two values the lower moves right. Rests are hidden. Bars, key, meter and tempo come from the first part; parts in different meters make it unavailable, and the score says why. Drums keep their own staves. A view only: an edit tried there says "Switch to Separate parts to edit."
+- **Condensed:** the Separate parts/Condensed switch puts every thread's pitches on one grand staff, a reduction: from C4 up on the treble staff, lower on the bass. Parts sharing a staff in a bar point their stems up (the higher half) or down (the lower half); parts of one direction and one rhythm merge into chords, otherwise later ones move a head right; a unison of one value shares a head, of two values, or notes a second apart, the lower moves right until it is clear. Rests are hidden. Bars, key, meter and tempo come from the first part; parts in different meters make it unavailable, and the score says why. Drums keep their own staves. A view only: an edit tried there says "Switch to Separate parts to edit."
 - **Drum staff:** the kit by the score's drum key and heads (× hi-hat, crash, clap; diamond ride
   bell, splash; triangle cowbell). Every other sound is on the one-line **percussion line** under
   it, named where the sound changes; its heads can't be dragged, as the line has one place.
@@ -130,7 +130,7 @@ The parts, each in its own file:
   `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
   `block-links.ts` (a holder put round notes or taken away), `played-note.ts`;
 - `tools/`: the view; `note-edits.ts` turns a drag or key into an edit, `note-actions.tsx`
-  gives the picked note's buttons.
+  gives the picked note's buttons. Every change writes the notes again from bar 1, but a head, stem, beam or bar is drawn again only when it differs (`same-data.ts`).
 
 ## Needs
 

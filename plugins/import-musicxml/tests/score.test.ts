@@ -31,6 +31,25 @@ test('the key, time and sound tempo become changes at their place', () => {
   );
 });
 
+test('a meter of several parts is their sum, counted in the shortest beat', () => {
+  const pair = (beats: string, beatType: number) =>
+    `<beats>${beats}</beats><beat-type>${String(beatType)}</beat-type>`;
+  const meterOf = (pairs: string) =>
+    changesOf(onePart([`<attributes><time>${pairs}</time></attributes>${note('C4', 1)}`]))[1];
+  const eighths = (beats: number) => ({
+    ...AT_START,
+    kind: 'meter',
+    beats,
+    beatValue: { top: 1, bottom: 8 },
+  });
+
+  expect(meterOf(pair('3+2', 8))).toEqual(eighths(5));
+  expect(meterOf(pair('3', 8) + pair('2', 8) + pair('3', 4))).toEqual(eighths(11));
+  expect(meterOf(pair('5', 2) + pair('1', 8))).toEqual(eighths(21));
+  expect(meterOf(pair('0', 4))).toBeUndefined();
+  expect(meterOf('<beats>3</beats>')).toBeUndefined();
+});
+
 test('a metronome mark with no sound tempo gives the tempo: a dotted quarter at 60 is 90 quarters', () => {
   const metronome =
     '<direction><direction-type><metronome><beat-unit>quarter</beat-unit><beat-unit-dot/><per-minute>60</per-minute></metronome></direction-type></direction>';
@@ -50,6 +69,17 @@ test('a mode names its tonic by its signature: no sharps in dorian is D dorian',
     kind: 'key',
     key: { tonic: 'D', mode: 'dorian' },
   });
+});
+
+test('a key of the lower staff alone does not become the key of the song', () => {
+  const key = (staff: number, fifths: number) =>
+    `<attributes><key number="${String(staff)}"><fifths>${String(fifths)}</fifths></key></attributes>`;
+  const backup = '<backup><duration>1</duration></backup>';
+  const measure = key(1, 0) + note('F4', 1) + backup + key(2, 2) + note('B2', 1);
+
+  expect(changesOf(onePart([measure])).slice(1)).toEqual([
+    { ...AT_START, kind: 'key', key: { tonic: 'C', mode: 'major' } },
+  ]);
 });
 
 test('repeat bar lines and endings mark each measure, so the measures can be played in order', () => {
@@ -77,6 +107,17 @@ test('repeat bar lines and endings mark each measure, so the measures can be pla
     { startsRepeat: false, endsRepeat: 0, endings: [2], isRepeatedAfterJump: false, jumps: [] },
     { startsRepeat: false, endsRepeat: 0, endings: [], isRepeatedAfterJump: false, jumps: [] },
   ]);
+});
+
+test('endings with no number play one after the other', () => {
+  handedBars.length = 0;
+  const start = '<barline location="left"><ending number="" type="start"/></barline>';
+  const stop = '<barline location="right"><ending number="" type="stop"/></barline>';
+  const measures = [start + stop, start, stop, '', start + stop];
+
+  notesOf(onePart(measures.map((marks) => marks + note('C4', 1))));
+
+  expect(handedBars[0]?.map((bar) => bar.endings)).toEqual([[1], [2], [2], [], [1]]);
 });
 
 test('unpitched notes make a drum part: a MIDI drum key names the drum, else its staff place and head', () => {
@@ -120,6 +161,14 @@ test('a timewise score, measures holding parts, is read like a partwise one', ()
   </score-timewise>`;
 
   expect(notesOf(timewise)).toEqual(['C4 0 1/4', 'D4 1/4 1/4']);
+});
+
+test('a part that leaves out its id is the one at its place in the part list', () => {
+  const nameless = onePart([DIVISIONS + note('C4', 2)]).replace('<part id="P1">', '<part>');
+  const other = nameless.replace('<part>', '<part id="P9">');
+
+  expect(notesOf(nameless)).toEqual(['C4 0 1/4']);
+  expect(notesOf(other)).toEqual([]);
 });
 
 test('the title is the work title', () => {

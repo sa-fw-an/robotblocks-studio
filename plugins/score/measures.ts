@@ -8,6 +8,7 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { StartingMusic } from '../music/services';
+import { canShareBeam } from './beam-groups';
 import { isPowerOfTwoValue } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
 import {
@@ -51,7 +52,24 @@ function moveOn(bars: Bars, length: Fraction): void {
   }
 }
 
+// Marks each note a beam may go on to from the note before it in its bar.
+function markBeams(bars: Bars, notes: readonly WrittenNote[]): void {
+  let place = bars.position;
+  let before = lastMeasure(bars).notes.at(-1);
+  let beforePlace = before === undefined ? place : subtractFractions(place, before.length);
+  for (const note of notes) {
+    const isJoined =
+      before !== undefined &&
+      canShareBeam({ note: before, place: beforePlace }, { note, place }, bars.meter);
+    if (isJoined) note.canJoinBeam = true;
+    before = note;
+    beforePlace = place;
+    place = addFractions(place, note.length);
+  }
+}
+
 function addNotes(bars: Bars, notes: WrittenNote[], length: Fraction): void {
+  markBeams(bars, notes);
   lastMeasure(bars).notes.push(...notes);
   moveOn(bars, length);
 }

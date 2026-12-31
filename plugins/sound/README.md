@@ -21,8 +21,9 @@ Nothing.
   so a release can never come before the sound.
   A tool's Play uses `playPreview(steps, showStep)`: once the steps' instruments are ready, it
   books every step on the sound clock (`preview.ts`), so the preview keeps time however busy the
-  page is, and a page timer only tells `showStep` which step sounds. Its stop cancels the steps
-  still to come; a sound already started rings out.
+  page is, and a page timer only tells `showStep` which step sounds. With `nextSteps` it goes on
+  until stopped: more steps are booked a second before the last ones end, to follow right after
+  them. Its stop cancels the steps still to come; a sound already started rings out.
 - `sound.mix`: `moveThreads(mixVolumeOf)` slides each thread's gain to its new volume in the mix, over 0.03 s, so a sound that plays follows a slider with no click. Music calls it for the Mixer. A booking brings its thread's volume in the mix as `mixVolume` (0 to 100, left out at 100), after the note's own volume: 50 halves the wave, about 6 dB quieter (`thread-gains.ts`).
 - `sound.clock`: books sounds ahead at exact clock times outside any run (`sound-clock.ts`), for a tool that keeps time with
   a person, like Play along. `now()` less `outputDelay()` is the time heard now, and `cancelBooked(channels)` drops what

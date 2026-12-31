@@ -39,7 +39,7 @@ function useOpenedSongs(showSongs: (songs: NamedSong[]) => void): void {
   });
 }
 
-// A song with no notes has no parts to add, and one with note lengths too odd to write gives none.
+// A song with no notes has no parts to add, and one too odd or too big to write gives none.
 function songMessage(shown: readonly SongPart[] | undefined, song: NamedSong | undefined): string {
   if (shown === undefined) return 'notReadable';
   if (shown.length === 0) return 'noNotes';

@@ -45,10 +45,10 @@ export const BASS_CLEF_OUTLINE = [
 export const BASS_CLEF_DOTS = { x: 5.84, ys: [-1, 1], radius: 0.5 };
 
 // Each accidental is centred on its line or space at y 0, and across at x 0.
-/** A sharp: two upright strokes and two thick bars rising to the right. */
+/** A sharp: two upright strokes and two thick bars rising to the right. Every part is drawn the same way round, or a hole would show where two cross. */
 export const SHARP_OUTLINE = [
   'M -0.6 -2.6 L -0.4 -2.6 L -0.4 3 L -0.6 3 Z M 0.4 -3 L 0.6 -3 L 0.6 2.6 L 0.4 2.6 Z',
-  'M -0.85 -0.3 L 0.85 -0.9 L 0.85 -1.4 L -0.85 -0.8 Z M -0.85 1.4 L 0.85 0.8 L 0.85 0.3 L -0.85 0.9 Z',
+  'M -0.85 -0.8 L 0.85 -1.4 L 0.85 -0.9 L -0.85 -0.3 Z M -0.85 0.9 L 0.85 0.3 L 0.85 0.8 L -0.85 1.4 Z',
 ].join(' ');
 
 /** A flat: a tall stem and a round bowl on the line or space; the hole is drawn the other way round, so it stays empty. */
@@ -58,10 +58,10 @@ export const FLAT_OUTLINE = [
   'M -0.5 0.55 L -0.5 -0.25 C 0 -0.75 0.55 -0.95 0.65 -0.65 C 0.75 -0.3 0.2 0.1 -0.5 0.55 Z',
 ].join(' ');
 
-/** A natural: two upright strokes, one up and one down, joined by two bars. */
+/** A natural: two upright strokes, one up and one down, joined by two bars, all drawn the same way round. */
 export const NATURAL_OUTLINE = [
   'M -0.75 -3 L -0.55 -3 L -0.55 1.3 L -0.75 1.3 Z M 0.55 -1.3 L 0.75 -1.3 L 0.75 3 L 0.55 3 Z',
-  'M -0.75 -0.3 L 0.75 -0.75 L 0.75 -1.3 L -0.75 -0.85 Z M -0.75 1.3 L 0.75 0.85 L 0.75 0.3 L -0.75 0.75 Z',
+  'M -0.75 -0.85 L 0.75 -1.3 L 0.75 -0.75 L -0.75 -0.3 Z M -0.75 0.75 L 0.75 0.3 L 0.75 0.85 L -0.75 1.3 Z',
 ].join(' ');
 
 /** A double sharp: a small thick ×. */

@@ -61,6 +61,8 @@ export function useZoomGestures(scrollRef: RefObject<HTMLDivElement | null>, zoo
     };
     const down = (event: PointerEvent) => {
       if (event.pointerType !== 'touch') return;
+      // A primary finger is the first one down, so any still here is one whose lift was never heard.
+      if (event.isPrimary) pinch.fingers.clear();
       pinch.fingers.set(event.pointerId, inView(scroller, event));
       pinch.startSpread = spreadOf(pinch.fingers);
       pinch.startZoom = zoomRef.current.level;

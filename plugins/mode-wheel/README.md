@@ -54,7 +54,8 @@ inside it are the same.
   the octave at 1200.00. **Save as .json file** writes `{ name, edo, pattern }`, where `edo` is the
   steps to the octave and `pattern` the steps between the notes, plus `temperament` in a tuning
   made of ratios. Both are named after the picked mode, else the name typed.
-- **Import a .scl or .json file** reads a `.scl` or `.json` file, only as text, never run. Its pitches must
+- **Import a .scl or .json file** reads a `.scl` or `.json` file, only as text, never run. What stands in
+  a `.scl` file after the pitches it counts is left out. Its pitches must
   each land on a step (within half a cent), rising to the octave. A `.scl` file doesn't say its
   steps, and a mode on 12 steps fits 24 too, so it lands on the wheel's own steps when it fits there
   (a just .scl file on a wheel in just intonation), else on the fewest equal steps from 5 to 55 that
