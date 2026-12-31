@@ -11,9 +11,14 @@ const SECONDS_PER_MINUTE = 60;
 
 export const DEFAULT_TEMPO = 90;
 
+/** The tempo to click at: one from a project file can be 0 or huge, so it is kept to the limits, as music's blocks do. */
+export function clickTempo(bpm: number): number {
+  return Math.min(HIGHEST_TEMPO, Math.max(LOWEST_TEMPO, bpm));
+}
+
 /** A tempo kept to the limits, in whole beats per minute. */
 export function keepTempo(bpm: number): number {
-  return Math.min(HIGHEST_TEMPO, Math.max(LOWEST_TEMPO, Math.round(bpm)));
+  return clickTempo(Math.round(bpm));
 }
 
 export function fasterTempo(bpm: number): number {

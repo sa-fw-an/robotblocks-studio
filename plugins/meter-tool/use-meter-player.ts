@@ -15,6 +15,8 @@ const CLICK_INSTRUMENT = 'sound.electronic-synth';
 const CLICK_CHANNEL = 'meter-tool';
 // At least this many beats are booked at a time, so a busy page never makes them late.
 const FEWEST_BEATS_BOOKED = 64;
+// A beat value like 1/10000 would book beats faster than the page can. 1/256 at the fastest tempo lasts longer.
+const SHORTEST_BEAT_SECONDS = 0.0005;
 
 function beatStep(seconds: number, isStrong: boolean): PreviewStep {
   const note = {
@@ -29,7 +31,8 @@ function beatStep(seconds: number, isStrong: boolean): PreviewStep {
 
 /** Whole bars of the meter at the project's tempo: a 3/8 beat lasts a dotted quarter note. */
 export function barSteps(meter: ToolMeter, tempo: MusicTempoService): PreviewStep[] {
-  const seconds = tempo.secondsOf(fractionToNumber(meter.beatValue) * QUARTERS_PER_WHOLE_NOTE);
+  const beatSeconds = tempo.secondsOf(fractionToNumber(meter.beatValue) * QUARTERS_PER_WHOLE_NOTE);
+  const seconds = Math.max(SHORTEST_BEAT_SECONDS, beatSeconds);
   const bars = Math.ceil(FEWEST_BEATS_BOOKED / meter.beats);
   return Array.from({ length: bars * meter.beats }, (_unused, place) =>
     beatStep(seconds, meter.strongBeats.includes((place % meter.beats) + 1)),

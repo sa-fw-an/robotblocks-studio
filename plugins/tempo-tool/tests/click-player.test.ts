@@ -103,3 +103,15 @@ test('each metronome clicks on its own beats, and Stop cancels all of them', () 
     expect(heard[index]).toBeCloseTo(at, 6);
   });
 });
+
+test('a tempo from a file outside 30 to 1000 clicks at the nearest of the two', () => {
+  const clicksAt = (bpm: number) => {
+    const player = makeTestPlayer(0.001);
+    player.play(4.1, [bpm]);
+    return player.heard().length;
+  };
+
+  expect(clicksAt(100_000)).toBe(clicksAt(1000));
+  expect(clicksAt(0)).toBe(clicksAt(30));
+  expect(clicksAt(-90)).toBe(clicksAt(30));
+});

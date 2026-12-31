@@ -46,7 +46,7 @@ const TEMPO = {
 };
 
 // Plays the rulers with whole notes of 2 seconds for so many lots of steps. Lists when each instrument sounds, and each piece shown.
-async function playLots(rulers: Ruler[], lots: number) {
+async function playLots(rulers: Ruler[], lots: number, tempo = TEMPO) {
   const steps: PreviewStep[] = [];
   const shown: string[] = [];
   const sound: SoundService = {
@@ -61,7 +61,7 @@ async function playLots(rulers: Ruler[], lots: number) {
   };
   playRulers(
     sound,
-    TEMPO,
+    tempo,
     rulers.map((ruler, index) => ({ index, ruler })),
     (ruler, piece) => shown.push(`${String(ruler)}.${String(piece)}`),
   );
@@ -98,6 +98,25 @@ test('rulers of different lengths each go round on their own length, their piece
     ['drums.kick', 4.5],
   ]);
   expect(shown).toEqual(['0.0', '1.0', '0.1', '1.0', '0.0', '0.1', '1.0', '0.0', '1.0']);
+});
+
+test('a ruler too short to hear books at most 2000 pieces a second', async () => {
+  const value = makeFraction(1, 100_000);
+  const snare = { sound: 'drums.snare', cells: [{ value, isRest: false }] };
+
+  const { sounds } = await playLots([snare], 1);
+
+  expect(sounds).toHaveLength(2000);
+});
+
+test('the shortest piece at the fastest tempo goes round on its own length', async () => {
+  const fastest = { ...TEMPO, secondsOf: (quarters: number) => (quarters * 60) / 1000 };
+  const kick = { sound: 'drums.kick', cells: [{ value: makeFraction(1, 256), isRest: false }] };
+
+  const { sounds } = await playLots([kick], 1, fastest);
+
+  expect(sounds).toHaveLength(1067);
+  expect(sounds[1]?.[1]).toBeCloseTo(0.24 / 256, 9);
 });
 
 test('a preview stopped while its instruments still load never starts', async () => {

@@ -8,6 +8,8 @@ import type { Ruler } from './rulers';
 const QUARTERS_PER_WHOLE_NOTE = 4;
 // About this much is booked at a time.
 const SECONDS_BOOKED = 1;
+// Lengths come from project files, and one near 0 would book pieces without end. 1/256 at the fastest tempo lasts longer.
+const SHORTEST_PIECE_SECONDS = 0.0005;
 const VOLUME = 50;
 const CHANNEL = 'rhythm-maker';
 // An instrument ruler plays middle C, as its saved notes do, in equal temperament from A4 = 440 Hz.
@@ -55,7 +57,8 @@ function makeLoop(index: number, ruler: Ruler, tempo: MusicTempoService): Loop {
     startsAt: starts[piece] ?? 0,
     sounds: cell.isRest ? SILENCE : rulerSounds(ruler, secondsOf(cell.value, tempo)),
   }));
-  return { ruler: index, passSeconds: starts.at(-1) ?? 0, pieces };
+  const passSeconds = Math.max(starts.at(-1) ?? 0, pieces.length * SHORTEST_PIECE_SECONDS);
+  return { ruler: index, passSeconds, pieces };
 }
 
 // Each pass is counted from the shared start, so rulers of different lengths stay together.

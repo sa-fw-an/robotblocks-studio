@@ -1,6 +1,6 @@
 import type { NoteBooking, SoundClockService } from '../sound/services';
 import type { Metronome } from './tempo-blocks';
-import { beatsGoneBy, secondsPerBeat } from './tempo-model';
+import { beatsGoneBy, clickTempo, secondsPerBeat } from './tempo-model';
 
 // A short high synth note ticks, so the tool works without the drums plugin.
 export const CLICK_INSTRUMENT = 'sound.electronic-synth';
@@ -44,9 +44,9 @@ function takeClicks(metronome: PlayingMetronome, now: number): number[] {
   return clicks;
 }
 
-function isChanged(playing: readonly PlayingMetronome[], metronomes: readonly Metronome[]) {
-  if (playing.length !== metronomes.length) return true;
-  return metronomes.some(({ bpm }, index) => playing[index]?.bpm !== bpm);
+function isChanged(playing: readonly PlayingMetronome[], tempos: readonly number[]) {
+  if (playing.length !== tempos.length) return true;
+  return tempos.some((bpm, index) => playing[index]?.bpm !== bpm);
 }
 
 /** Starts a player whose first clicks sound at the first `moveTo`. */
@@ -64,12 +64,13 @@ export function makeClickPlayer(clock: SoundClockService, pageTime: number): Cli
       const gone = now - last;
       last = now;
       for (const each of playing) each.booked = each.booked.filter((at) => at > heard);
+      const tempos = metronomes.map(({ bpm }) => clickTempo(bpm));
       // The clicks still to come are booked again at the new tempo.
-      if (isChanged(playing, metronomes)) {
+      if (isChanged(playing, tempos)) {
         clock.cancelBooked([CLICK_CHANNEL]);
         for (const each of playing) each.nextBeat -= each.booked.splice(0).length;
       }
-      playing = metronomes.map(({ bpm }, index) => {
+      playing = tempos.map((bpm, index) => {
         const before = playing[index];
         if (before === undefined) return { bpm, beats: 0, nextBeat: 0, booked: [] };
         return { ...before, bpm, beats: before.beats + beatsGoneBy(gone, bpm) };
