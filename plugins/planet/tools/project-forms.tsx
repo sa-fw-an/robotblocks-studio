@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { readToken } from '../own-projects';
+import { askAfterSignIn } from './ask-after-sign-in';
 import { CurrentDetails, DetailsForm } from './details-dialog';
 import type { DialogProps } from './planet-dialogs';
 import { ProjectDialog } from './project-dialog';
@@ -43,11 +44,7 @@ function frameOf({ planet, dialog, ask }: FrameParts) {
       ask(null);
     },
     signIn: () => {
-      ask(null);
-      planet.state.askToSignIn(() => {
-        ask(dialog);
-        return Promise.resolve('done.signedIn');
-      });
+      askAfterSignIn(planet, ask, dialog);
     },
   };
 }
