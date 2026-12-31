@@ -121,6 +121,9 @@ async function readAnswer(response: Response | undefined) {
   }
 }
 
+// Some models write their thinking into the answer. Only at its start: later on, a tag may be part of a program's own text.
+const THINKING = /^(?:\s*<think>[\s\S]*?<\/think>)+/;
+
 // The words of a provider's good answer, or why there are none to show.
 function readWords({ style }: AiProvider, answer: unknown): ModelAnswer {
   const isAnthropic = style === 'anthropic';
@@ -128,11 +131,12 @@ function readWords({ style }: AiProvider, answer: unknown): ModelAnswer {
   if (isAnthropic ? isAnthropicCutShort(answer) : isOpenAiCutShort(answer)) {
     return { problem: 'too-long', detail: 'the answer ran out of tokens' };
   }
-  const text = isAnthropic ? readAnthropicText(answer) : readOpenAiText(answer);
-  if (text === undefined || text.trim() === '') {
+  const words = isAnthropic ? readAnthropicText(answer) : readOpenAiText(answer);
+  const text = words?.replace(THINKING, '').trim();
+  if (text === undefined || text === '') {
     return { problem: 'bad-answer', detail: 'no words in the answer' };
   }
-  return { text: text.trim() };
+  return { text };
 }
 
 const OUT_OF_TIME: ModelAnswer = { problem: 'provider-down', detail: 'out of time for this ask' };

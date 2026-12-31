@@ -120,6 +120,32 @@ test('an answer of another shape, or with no words, is a bad answer', async () =
   });
 });
 
+test.each([
+  ['before the answer', '<think>\nA draft: {"a": 1}\n</think>\n\nHi', 'Hi'],
+  ['in two parts', '<think>One</think>\n<think></think>Hi', 'Hi'],
+])('thinking %s is left out', async (_where, content, text) => {
+  providerAnswers({ choices: [{ message: { content } }] });
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toEqual({ text });
+
+  providerAnswers({ content: [{ type: 'text', text: content }] });
+  expect(await askModel([ANTHROPIC], REQUEST, CALLER_STAYS)).toEqual({ text });
+});
+
+test('an answer that is only thinking has no words', async () => {
+  providerAnswers({ choices: [{ message: { content: '<think>Hmm</think>' } }] });
+
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'bad-answer' });
+});
+
+test.each([
+  ["in a program's own text", "mouse.print('<think>Hmm</think>');"],
+  ['with no end', '<think>Use a repeat block.'],
+])('a thinking tag %s stays', async (_where, content) => {
+  providerAnswers({ choices: [{ message: { content } }] });
+
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toEqual({ text: content });
+});
+
 test('an answer cut short by the token limit is too-long, not half a sentence', async () => {
   providerAnswers({
     choices: [
