@@ -63,21 +63,27 @@ test('a refused camera gives one warning and empty pictures', async () => {
   expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
 });
 
-test('stop camera and Stop let go of the camera', async () => {
+type OpenCamera = Awaited<ReturnType<typeof openCamera>>;
+
+test.each([
+  ['stop camera', (world: OpenCamera) => runWithCamera(stopCameraBlock, world.camera)],
+  ['Stop', (world: OpenCamera) => world.pressStop()],
+  [
+    'a run that finishes',
+    (world: OpenCamera) => {
+      world.kernel.messages.send('run.finished', {});
+    },
+  ],
+  [
+    'turning the plugin off',
+    (world: OpenCamera) => {
+      world.kernel.stopPlugins();
+    },
+  ],
+])('%s lets go of the camera', async (_way, end) => {
   const world = await openCamera();
-  runWithCamera(stopCameraBlock, world.camera);
-  expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
-
-  const again = await openCamera();
-  again.pressStop();
-  expect(again.events).toEqual(['asked', 'track stopped', 'video closed']);
-});
-
-test('turning the plugin off lets go of the camera', async () => {
-  const world = await openCamera();
-
-  world.kernel.stopPlugins();
-
+  end(world);
+  await Promise.resolve(); // Messages arrive after the current step.
   expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
 });
 
@@ -146,15 +152,6 @@ test('Stop then Play while the video is starting opens the camera again, and not
   expect(runWithCamera(videoBlock, world.camera)).toEqual({
     picture: 'data:image/jpeg;base64,AAAA',
   });
-});
-
-test('a run that finishes by itself lets go of the camera', async () => {
-  const world = await openCamera();
-
-  world.kernel.messages.send('run.finished', {});
-  await Promise.resolve(); // Messages arrive after the current step.
-
-  expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
 });
 
 test('an open camera gives no picture in a headless render', async () => {
