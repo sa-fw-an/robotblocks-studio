@@ -1,6 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, Project } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
@@ -9,6 +9,7 @@ import {
 } from '../../../base/kernel/tests/test-plugins';
 import type { StageEndPicture, StagePictureService } from '../../stage/services';
 import contents from '../main';
+import type { ExportSvgService } from '../services';
 import info from '../plugin';
 
 const PICTURE_NOW: StageEndPicture = {
@@ -70,4 +71,18 @@ test('"as it is now" saves the stage as it is, with no run', async () => {
   const svg = await exporter?.run(PROJECT, ctx);
 
   expect(svg).toContain('<polyline points="600,450 600,440"');
+});
+
+test('the save SVG block saves nothing while another export runs the project', async () => {
+  const { api } = await startWithStage();
+  const isRendering = vi.spyOn(api.engine, 'isRendering').mockReturnValue(true);
+  const bookVisual = vi.spyOn(api.time, 'bookVisual').mockReturnValue(undefined);
+  const service = api.services.get<ExportSvgService>('export-svg');
+
+  service.saveWhenHeard('drawing.svg', 1, true);
+  expect(bookVisual).not.toHaveBeenCalled();
+
+  isRendering.mockReturnValue(false);
+  service.saveWhenHeard('drawing.svg', 1, true);
+  expect(bookVisual).toHaveBeenCalledOnce();
 });
