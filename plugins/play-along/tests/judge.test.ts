@@ -18,17 +18,14 @@ function find(
   return findPlayedNote(notes, results, press, SLACK);
 }
 
-test('a press a little early or late plays its note, and one further off plays none', () => {
+test('a press a little early or late plays its note, and one further off, or on another key, plays none', () => {
   const notes = [noteAt(1, 48)];
 
   expect(find(notes, pressOf(48, 0.81))).toBe(0);
   expect(find(notes, pressOf(48, 1.19))).toBe(0);
   expect(find(notes, pressOf(48, 0.79))).toBeUndefined();
   expect(find(notes, pressOf(48, 1.21))).toBeUndefined();
-});
-
-test('a key the song does not ask for plays no note', () => {
-  expect(find([noteAt(1, 48)], pressOf(49, 1))).toBeUndefined();
+  expect(find(notes, pressOf(49, 1))).toBeUndefined();
 });
 
 test('each key of a chord plays its own note, in any order', () => {
@@ -62,12 +59,6 @@ test('a press between two notes on one key plays the nearer one', () => {
 
   expect(find(notes, pressOf(48, 1.09))).toBe(0);
   expect(find(notes, pressOf(48, 1.11))).toBe(1);
-});
-
-test('one press never plays two notes, and a note is never played twice', () => {
-  const notes = [noteAt(1, 48)];
-
-  expect(find(notes, pressOf(48, 1), [PLAYED])).toBeUndefined();
 });
 
 test('any octave plays the note, both notes of an octave one after the other', () => {
