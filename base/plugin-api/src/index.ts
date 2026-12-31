@@ -120,6 +120,7 @@ export { useRedrawOnProjectChange } from './redraw-on-change';
 export { useSeen } from './use-seen';
 export { useUnsavedWork } from './unsaved-work';
 export { isMotionReduced } from './motion-reduced';
+export { ownField } from './own-field';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
 export { findParentLink, listBlocksFrom, listChain, readLink } from './project-links';

@@ -18,7 +18,7 @@ export function useShownBlocks(parts: ShownBlockParts): void {
   useEffect(
     () =>
       toolStore.listenForShownBlocks((block) => {
-        if (project.read().blocks[block] === undefined) return;
+        if (!Object.hasOwn(project.read().blocks, block)) return;
         // The Blocks tab must show before the editor can measure where the block is.
         flushSync(showBlocks);
         showBlock(block);

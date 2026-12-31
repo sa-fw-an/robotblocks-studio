@@ -1,4 +1,4 @@
-import { mouthsOf, readLink } from '@rbs/plugin-api';
+import { mouthsOf, ownField, readLink } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -17,7 +17,7 @@ import { withoutField } from './without-field';
 type ChangeOf<Kind extends Change['kind']> = Extract<Change, { kind: Kind }>;
 
 function getBlock(project: Project, id: BlockId): ProjectBlock {
-  const block = project.blocks[id];
+  const block = ownField(project.blocks, id);
   if (block === undefined) throw new Error(`Block ${id} doesn't exist`);
   return block;
 }
@@ -41,7 +41,7 @@ function checkSlotValue(
   slotName: string,
   value: ProjectSlotValue,
 ): void {
-  const slot = definition.slots?.[slotName];
+  const slot = ownField(definition.slots, slotName);
   if (slot === undefined) throw new Error(`Block ${id} has no slot called ${slotName}`);
   if (!fitsBlockSlot(definition, slot, value)) {
     throw new Error(`Slot ${slotName} of block ${id} can't hold ${JSON.stringify(value)}`);
@@ -51,12 +51,16 @@ function checkSlotValue(
 // Only the slots the block knows: one it doesn't know is kept, as opening a project keeps it.
 function checkNewBlockSlots(id: BlockId, block: ProjectBlock, definition: BlockDefinition): void {
   for (const [slotName, value] of Object.entries(block.slots ?? {})) {
-    if (definition.slots?.[slotName] !== undefined) checkSlotValue(id, definition, slotName, value);
+    if (ownField(definition.slots, slotName) !== undefined) {
+      checkSlotValue(id, definition, slotName, value);
+    }
   }
 }
 
 function addBlock(project: Project, change: ChangeOf<'addBlock'>, setup: ProgramSetup): void {
-  if (project.blocks[change.id] !== undefined) throw new Error(`Block ${change.id} already exists`);
+  if (ownField(project.blocks, change.id) !== undefined) {
+    throw new Error(`Block ${change.id} already exists`);
+  }
   const definition = findDefinition(project, change.block, setup);
   if (definition !== undefined) checkNewBlockSlots(change.id, change.block, definition);
   project.blocks[change.id] = structuredClone(change.block);
@@ -90,7 +94,10 @@ function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSe
   if (definition !== undefined && change.after !== undefined) {
     checkSlotValue(change.id, definition, change.slot, change.after);
   }
-  checkBefore(isSameValue(block.slots?.[change.slot], change.before), `Slot ${change.slot}`);
+  checkBefore(
+    isSameValue(ownField(block.slots, change.slot), change.before),
+    `Slot ${change.slot}`,
+  );
   if (change.after !== undefined) {
     block.slots = { ...block.slots, [change.slot]: structuredClone(change.after) };
     return;
@@ -138,7 +145,7 @@ function moveStack(project: Project, change: ChangeOf<'moveStack'>): void {
 }
 
 function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): void {
-  const current = project.pluginData[change.plugin];
+  const current = ownField(project.pluginData, change.plugin);
   checkBefore(isSameValue(current, change.before), `Plugin data of ${change.plugin}`);
   if (change.after === undefined) {
     project.pluginData = withoutField(project.pluginData, change.plugin);
@@ -148,8 +155,11 @@ function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): voi
 }
 
 function setSetting(project: Project, change: ChangeOf<'setSetting'>): void {
-  const owned = project.settings[change.plugin] ?? {};
-  checkBefore(isSameValue(owned[change.setting], change.before), `Setting ${change.setting}`);
+  const owned = ownField(project.settings, change.plugin) ?? {};
+  checkBefore(
+    isSameValue(ownField(owned, change.setting), change.before),
+    `Setting ${change.setting}`,
+  );
   const changed =
     change.after === undefined
       ? withoutField(owned, change.setting)

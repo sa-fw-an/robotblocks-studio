@@ -59,6 +59,42 @@ test("another person's step changes the project, and says which blocks changed",
   });
 });
 
+// `constructor` is in every JavaScript object, so a plain look-up finds it where it was never put.
+test('a block and its unknown parts may be named constructor, and undo puts them back', () => {
+  const { program, sent, shared } = shareSmallProgram();
+  const block = { name: 'gone.box', slots: { constructor: 1 }, inside: { constructor: 'b9' } };
+  const known = { name: 'logic.print', slots: { words: 'x', constructor: 2 } };
+  receiveOne(
+    shared,
+    step(
+      { kind: 'addBlock', id: 'constructor', block },
+      { kind: 'addBlock', id: 'b9', block: known },
+      { kind: 'addStack', index: 0, stack: { top: 'constructor', x: 0, y: 0 } },
+    ),
+  );
+  expect(sent.at(-1)).toMatchObject({ data: { added: ['b9', 'constructor'], changed: [] } });
+  const before = program.read();
+
+  const place = { kind: 'mouth' as const, mouth: 'constructor' };
+  program.apply(
+    step(
+      { kind: 'setLink', parent: 'constructor', place, before: 'b9' },
+      { kind: 'removeBlock', id: 'b9', block: known },
+      { kind: 'setSlot', id: 'constructor', slot: 'constructor', before: 1 },
+    ),
+  );
+  program.apply(
+    step(
+      { kind: 'removeStack', index: 0, stack: { top: 'constructor', x: 0, y: 0 } },
+      { kind: 'removeBlock', id: 'constructor', block: { name: 'gone.box' } },
+    ),
+  );
+  program.undo();
+  program.undo();
+
+  expect(program.read().blocks).toEqual(before.blocks);
+});
+
 test('steps made at the same time end up the same for both people', () => {
   const ana = shareSmallProgram();
   const ben = shareSmallProgram();
@@ -155,12 +191,26 @@ const FAR_MOVE = {
   changes: [{ kind: 'moveStack', top: 'b1', before: { x: 10, y: 20 }, after: { x: 'far' } }],
 };
 
+const LINK_TO_NOTHING = step({
+  kind: 'setLink',
+  parent: 'b3',
+  place: { kind: 'next' },
+  after: 'toString',
+});
+const STACK_OF_NOTHING = step({
+  kind: 'addStack',
+  index: 0,
+  stack: { top: 'constructor', x: 0, y: 0 },
+});
+
 test.each([
   ['nothing', null],
   ['an unknown change', { ...setTimes(4, 5), changes: [{ kind: 'runCode' }] }],
   ['a new block whose name is a number', NAMELESS_BLOCK],
   ['a move to a place that is not a number', FAR_MOVE],
   ['a step on a missing block', setSlot('nope', 'times', 1, 2)],
+  ['a link to a block named like what every object has', LINK_TO_NOTHING],
+  ['a stack of a block named like what every object has', STACK_OF_NOTHING],
   ['a value the slot refuses', setSlot('b2', 'times', 4, 'lots')],
 ])('receiving %s counts it, changes nothing, and lets the next step in', (_what, broken) => {
   const person = shareSmallProgram();

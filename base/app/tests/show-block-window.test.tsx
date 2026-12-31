@@ -27,15 +27,18 @@ test("a plugin's api.tools.showBlock asks the editor to show that block", async 
   expect(shown.shownBlocks).toEqual(['b1']);
 });
 
-test('showing a block that is not in the project does nothing', async () => {
-  const shown = await showWindow();
+test.each(['gone', 'toString'])(
+  'showing %s, a block not in the project, does nothing',
+  async (id) => {
+    const shown = await showWindow();
 
-  act(() => {
-    shown.kernel.apiFor('sea').tools.showBlock('gone');
-  });
+    act(() => {
+      shown.kernel.apiFor('sea').tools.showBlock(id);
+    });
 
-  expect(shown.shownBlocks).toEqual([]);
-});
+    expect(shown.shownBlocks).toEqual([]);
+  },
+);
 
 test('on a phone, showing a block switches to the Blocks tab first', async () => {
   fakePhoneScreen();

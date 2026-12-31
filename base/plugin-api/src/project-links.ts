@@ -1,4 +1,5 @@
 import type { LinkPlace } from './edit-steps';
+import { ownField } from './own-field';
 import type { BlockId, Project, ProjectBlock } from './project';
 
 /** The block another one hangs from, and the place on it where it hangs. */
@@ -26,7 +27,7 @@ export function listBlocksFrom(
 
 /** The block that hangs at a place on `block`, if one does. */
 export function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
-  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
+  return place.kind === 'next' ? block.next : ownField(block.inside, place.mouth);
 }
 
 /** The block this one hangs from by `next` or a mouth, and where; undefined for a stack top or a plugged block. */
