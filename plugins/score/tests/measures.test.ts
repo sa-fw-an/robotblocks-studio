@@ -104,6 +104,7 @@ test('a rest filling a whole bar of 3/4 is one whole-bar rest', () => {
 });
 
 const SIX_EIGHT = scoreMeter({ beatsPerBar: 6, beatValue: makeFraction(1, 8) });
+const NINE_EIGHT = scoreMeter({ beatsPerBar: 9, beatValue: makeFraction(1, 8) });
 const TWELVE_EIGHT = scoreMeter({ beatsPerBar: 12, beatValue: makeFraction(1, 8) });
 
 test('a rest in 6/8 is written so the dotted quarter beats show', () => {
@@ -122,6 +123,12 @@ test('a rest of half a 12/8 bar is one dotted half, but not across the middle of
 
   expect(written(note(3, 4), rest(3, 4))).toBe('c1/2. r1/2.');
   expect(written(note(3, 8), rest(3, 4), note(3, 8))).toBe('c1/4. r1/4. r1/4. c1/4.');
+});
+
+test('a rest of two beats of 9/8 is two dotted quarter rests, as the bar has no half', () => {
+  const measures = layOutMeasures([rest(3, 4), note(3, 8)], NINE_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['r1/4. r1/4. c1/4.']);
 });
 
 test('a note as long as a slip of the finger makes is written for 1000 whole notes only', () => {
