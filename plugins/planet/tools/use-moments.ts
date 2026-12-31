@@ -5,7 +5,7 @@ import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Version } from '../read-versions';
 import { fetchVersions } from '../version-calls';
-import { textToSave } from '../save-text';
+import { readSavedProject } from '../save-text';
 import { isSameWork } from '../same-work';
 import { findHere, listMoments } from './moments';
 import type { Moment } from './moments';
@@ -44,11 +44,8 @@ async function noteIfUnchanged(planet: Planet, target: MyProject, moments: Momen
   if (target.project !== open.id || !state.hasUnsavedChanges(open)) return;
   const here = findHere(target.here, moments);
   if (here === null) return;
-  const save = await saveOf(parts, target, here);
-  const saveFile = save.isOk ? textToSave(save.value) : undefined;
-  if (saveFile === undefined) return;
-  const read = await api.files.readFile(saveFile);
-  if ('project' in read && isSameWork(read.project, open)) state.markSaved(open);
+  const saved = await readSavedProject(api, await saveOf(parts, target, here));
+  if (saved !== null && isSameWork(saved, open)) state.markSaved(open);
 }
 
 /** Loads a project's moments again after each task ends, so a saved moment shows at once. */
