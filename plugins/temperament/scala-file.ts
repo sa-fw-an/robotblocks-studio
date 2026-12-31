@@ -10,6 +10,10 @@ export type ScalaProblem = { problem: string; params?: Record<string, string> };
 export const MOST_PITCHES = 500;
 const CENTS_DECIMALS = 6;
 
+function isCount(line: string): boolean {
+  return /^\d+$/.test(line);
+}
+
 function isComment(line: string): boolean {
   return line.startsWith('!');
 }
@@ -35,12 +39,7 @@ function isRising(ratios: readonly number[]): boolean {
   return ratios.every((ratio, index) => ratio > (ratios[index - 1] ?? 1));
 }
 
-// Each line after the count must be a pitch, and there must be exactly `count` of them.
-function readPitches(lines: readonly string[], count: number): CustomTemperament | ScalaProblem {
-  if (lines.length !== count) {
-    const params = { expected: String(count), found: String(lines.length) };
-    return { problem: 'wrongCount', params };
-  }
+function readPitches(lines: readonly string[]): CustomTemperament | ScalaProblem {
   const read = [];
   for (const line of lines) {
     const pitch = readPitch(line);
@@ -53,20 +52,32 @@ function readPitches(lines: readonly string[], count: number): CustomTemperament
   return { ratios: ['1/1', ...read.slice(0, -1).map((pitch) => pitch.text)], octave };
 }
 
+// The line that gives the count, then one pitch a line. What stands after the last pitch is left out.
+function readCounted([countLine = '', ...rest]: readonly string[]):
+  CustomTemperament | ScalaProblem {
+  const count = Number(countLine);
+  if (!isCount(countLine) || count < 1 || count > MOST_PITCHES) return { problem: 'badCount' };
+  if (rest.length < count) {
+    const params = { expected: String(count), found: String(rest.length) };
+    return { problem: 'wrongCount', params };
+  }
+  return readPitches(rest.slice(0, count));
+}
+
 /** Reads a .scl file's text into the custom temperament, or says why it can't: a description line, a count, then one pitch a line. Lines starting with `!` are comments. */
 export function readScala(text: string): CustomTemperament | ScalaProblem {
   const lines = text
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line.length > 0 && !isComment(line));
-  const [first] = lines;
+  const [first, second = ''] = lines;
   if (first === undefined) return { problem: 'empty' };
-  // A first line of only digits is the count, for a file with no description.
-  const hasDescription = !/^\d+$/.test(first);
-  const [countLine = '', ...pitchLines] = lines.slice(hasDescription ? 1 : 0);
-  const count = Number(countLine);
-  if (!/^\d+$/.test(countLine) || count < 1 || count > MOST_PITCHES) return { problem: 'badCount' };
-  return readPitches(pitchLines, count);
+  if (!isCount(first)) return readCounted(lines.slice(1));
+  // A first line of only digits is the count when the file has no description, else a description like `12`.
+  const withoutDescription = readCounted(lines);
+  if (!isCount(second)) return withoutDescription;
+  const isWhole = lines.length === Number(first) + 1 && !('problem' in withoutDescription);
+  return isWhole ? withoutDescription : readCounted(lines.slice(1));
 }
 
 // A ratio people wrote as a fraction stays one; any other is written in cents, precise enough to read back the same.

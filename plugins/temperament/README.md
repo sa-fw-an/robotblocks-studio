@@ -65,7 +65,8 @@ one it shows equal temperament from C4.
   temperament shown when the tool can change it (custom or named), else into the custom one, and
   shows it, in one edit step. A file is applied at once, even while the preview is on. The file is only read as text, never run: a description line, a
   count, then one pitch a line, as cents (`701.955`, with a dot) or a ratio (`3/2`, or `2` for
-  2/1); lines starting with `!` are comments, and words after a pitch are left out. The last pitch
+  2/1); lines starting with `!` are comments, and words after a pitch, or after the
+  counted pitches, are left out. The last pitch
   is where the scale repeats: it becomes the custom octave, so a file ending in `3/1` loads with
   a custom octave of 3/1, in the same edit step. A file that breaks these rules changes nothing,
   and the tool says what is wrong. The description is not kept.
