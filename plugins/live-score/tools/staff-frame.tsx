@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { BarLine } from '../bars';
 import type { Labels } from '../note-labels';
 import { ledgerSteps, staffLines, stepY } from '../staff-layout';
@@ -34,19 +35,33 @@ function BarNumber({ x, top, bar, title }: { x: number; top: number; bar: number
   );
 }
 
+type StaffBarProps = {
+  x: number;
+  bar: number;
+  top: number;
+  bottom: number;
+  title: string;
+  hasLine: boolean;
+};
+
+const StaffBar = memo(function StaffBar(props: StaffBarProps) {
+  const { x, bar, top, bottom, title, hasLine } = props;
+  return (
+    <g className="live-score-bar">
+      {hasLine && <line x1={x} x2={x} y1={top} y2={bottom} />}
+      {bar > 0 && <BarNumber x={x} top={top} bar={bar} title={title} />}
+    </g>
+  );
+});
+
 type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number; labels: Labels };
 
 /** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A pickup, bar 0, has no number, as sheet music writes it. */
 export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
   return barLines.map(({ at, bar, room }, index) => {
-    const x = barLineX(at, room);
     const title = labels.words('playBar').replace('{bar}', String(bar));
-    return (
-      <g key={bar} className="live-score-bar">
-        {index > 0 && <line x1={x} x2={x} y1={top} y2={bottom} />}
-        {bar > 0 && <BarNumber x={x} top={top} bar={bar} title={title} />}
-      </g>
-    );
+    const place = { x: barLineX(at, room), bar, top, bottom, title };
+    return <StaffBar key={bar} {...place} hasLine={index > 0} />;
   });
 }
 

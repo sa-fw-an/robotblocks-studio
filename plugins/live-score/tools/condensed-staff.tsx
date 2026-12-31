@@ -2,12 +2,12 @@ import type { BarLine } from '../bars';
 import type { CondensedGrandStaff } from '../condensed-score';
 import type { CondensedVoice } from '../condensed-voices';
 import type { Labels } from '../note-labels';
-import { staffHeight, stepY } from '../staff-layout';
+import { staffHeight } from '../staff-layout';
 import type { PlannedNote } from '../written-notes';
 import type { WrittenStaffPlan } from '../written-staff-plan';
-import { NoteTail, StaffFrame } from './staff-frame';
+import { StaffFrame } from './staff-frame';
 import { StaffSignatures } from './staff-signatures';
-import { SoundHead } from './written-heads';
+import { drawnHead, SoundHead } from './written-heads';
 import { WrittenMarks } from './written-marks';
 import { WrittenStems } from './written-stems';
 
@@ -36,22 +36,13 @@ function layerPlan({ grand, voice, isShifted }: LayerProps): WrittenStaffPlan {
 // Each head is its own part's: its thread (for playback and its label) and its block.
 function LayerHeads({ plan, props }: { plan: WrittenStaffPlan; props: LayerProps }) {
   const { voice, labelsOf } = props;
-  return plan.notes.flatMap((note, noteIndex) =>
-    (voice.heads.get(note) ?? []).map((head, index) => (
-      <g key={`${String(noteIndex)}-${String(index)}`} data-thread={head.thread}>
-        <NoteTail
-          start={head.note.at}
-          length={head.note.seconds}
-          y={stepY(plan.range, head.sound.step)}
-        />
-        <SoundHead
-          note={head.note}
-          sound={head.sound}
-          range={plan.range}
-          clef={plan.clef}
-          labels={labelsOf(head.thread)}
-        />
-      </g>
+  const { range, clef } = plan;
+  return plan.notes.flatMap((written, noteIndex) =>
+    (voice.heads.get(written) ?? []).map(({ note, sound, thread }, index) => (
+      <SoundHead
+        key={`${String(noteIndex)}-${String(index)}`}
+        head={drawnHead({ note, sound, range, clef, labels: labelsOf(thread), thread })}
+      />
     )),
   );
 }

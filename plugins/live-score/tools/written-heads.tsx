@@ -1,6 +1,8 @@
+import { memo } from 'react';
 import type { ScoreDrum } from '../../score/services';
 import { writtenLabel, writtenPitchName } from '../note-labels';
 import type { Labels } from '../note-labels';
+import { isSameData } from '../same-data';
 import { stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { dotStep } from '../staff-symbols';
@@ -52,14 +54,53 @@ function DrumHead({ head, x, y }: { head: ScoreDrum['head']; x: number; y: numbe
   return <polygon className="live-score-head" points={points.join(' ')} />;
 }
 
+type SoundProps = {
+  note: PlannedNote;
+  sound: PlannedSound;
+  range: StaffRange;
+  clef: Clef;
+  labels: Labels;
+  // Only in Condensed, where the heads of a staff come from several threads.
+  thread?: number;
+};
+
+// A percussion line has one line, so its sounds can't be dragged to another drum.
+function editOf(sound: PlannedSound): string | undefined {
+  if (sound.pitch !== undefined) return 'pitch';
+  return sound.drum?.staff === 'kit' ? 'drum' : undefined;
+}
+
+/** Everything one sound's head shows, and nothing more, so it is quick to compare with the draw before. */
+export function drawnHead({ note, sound, range, clef, labels, thread }: SoundProps) {
+  const name = sound.pitch === undefined ? (sound.drum?.name ?? '') : writtenPitchName(sound.pitch);
+  return {
+    thread,
+    range,
+    clef,
+    start: note.at,
+    seconds: note.seconds,
+    noteBlock: note.written.source?.block,
+    isHollow: note.written.value.bottom < LONGEST_FILLED_BOTTOM,
+    dots: note.written.dots,
+    step: sound.step,
+    sign: sound.sign,
+    block: sound.block,
+    edit: editOf(sound),
+    drumHead: sound.drum?.head,
+    name,
+    label: writtenLabel(labels, name, note),
+  };
+}
+
+type DrawnHead = ReturnType<typeof drawnHead>;
+
 // A head on a line has its dots in the space above it.
-function OvalHead({ note, x, y, dotY }: { note: PlannedNote; x: number; y: number; dotY: number }) {
-  const isHollow = note.written.value.bottom < LONGEST_FILLED_BOTTOM;
-  const dots = [...Array(note.written.dots).keys()].map((index) => index + 1);
+function OvalHead({ head, x, y }: { head: DrawnHead; x: number; y: number }) {
+  const dots = [...Array(head.dots).keys()].map((index) => index + 1);
   return (
     <>
       <ellipse
-        className={isHollow ? 'live-score-head is-hollow' : 'live-score-head'}
+        className={head.isHollow ? 'live-score-head is-hollow' : 'live-score-head'}
         cx={x}
         cy={y}
         rx={HEAD_RADIUS_X}
@@ -70,7 +111,7 @@ function OvalHead({ note, x, y, dotY }: { note: PlannedNote; x: number; y: numbe
           key={dot}
           className="live-score-head"
           cx={x + HEAD_RADIUS_X + dot * DOT_GAP}
-          cy={dotY}
+          cy={stepY(head.range, dotStep(head.step))}
           r={DOT_RADIUS}
         />
       ))}
@@ -78,59 +119,48 @@ function OvalHead({ note, x, y, dotY }: { note: PlannedNote; x: number; y: numbe
   );
 }
 
-// A percussion line has one line, so its sounds can't be dragged to another drum.
-function editOf(sound: PlannedSound): string | undefined {
-  if (sound.pitch !== undefined) return 'pitch';
-  return sound.drum?.staff === 'kit' ? 'drum' : undefined;
-}
-
-type SoundProps = {
-  note: PlannedNote;
-  sound: PlannedSound;
-  range: StaffRange;
-  clef: Clef;
-  labels: Labels;
-};
-
-/** One sound's head: a button carrying the block that gave it, so it can be found and changed. */
-export function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
-  const x = timeX(note.at);
-  const y = stepY(range, sound.step);
-  const name = sound.pitch === undefined ? (sound.drum?.name ?? '') : writtenPitchName(sound.pitch);
+// Every change writes the notes again from bar 1, so a head is drawn again only when it differs.
+/** One sound's head, with a faint line after it as long as it sounds: a button carrying the block that gave it, so it can be found and changed. */
+export const SoundHead = memo(function SoundHead({ head }: { head: DrawnHead }) {
+  const x = timeX(head.start);
+  const y = stepY(head.range, head.step);
   return (
-    <g
-      role="button"
-      className="live-score-note"
-      data-block={sound.block}
-      data-note={note.written.source?.block}
-      data-edit={editOf(sound)}
-      data-x={x}
-      data-start={note.at}
-      aria-label={writtenLabel(labels, name, note)}
-    >
-      <title>{name}</title>
-      <LedgerLines x={x} step={sound.step} clef={clef} range={range} />
-      {sound.sign !== undefined && (
-        <AccidentalSign alter={sound.sign} x={x - ACCIDENTAL_GAP} y={y} />
-      )}
-      {sound.drum === undefined ? (
-        <OvalHead note={note} x={x} y={y} dotY={stepY(range, dotStep(sound.step))} />
-      ) : (
-        <DrumHead head={sound.drum.head} x={x} y={y} />
-      )}
+    <g data-thread={head.thread}>
+      <NoteTail start={head.start} length={head.seconds} y={y} />
+      <g
+        role="button"
+        className="live-score-note"
+        data-block={head.block}
+        data-note={head.noteBlock}
+        data-edit={head.edit}
+        data-x={x}
+        data-start={head.start}
+        aria-label={head.label}
+      >
+        <title>{head.name}</title>
+        <LedgerLines x={x} step={head.step} clef={head.clef} range={head.range} />
+        {head.sign !== undefined && (
+          <AccidentalSign alter={head.sign} x={x - ACCIDENTAL_GAP} y={y} />
+        )}
+        {head.drumHead === undefined ? (
+          <OvalHead head={head} x={x} y={y} />
+        ) : (
+          <DrumHead head={head.drumHead} x={x} y={y} />
+        )}
+      </g>
     </g>
   );
-}
+}, isSameData);
 
-/** Every head of a written staff, each with a faint line after it as long as it sounds. */
+/** Every head of a written staff. */
 export function WrittenHeads({ plan, labels }: { plan: WrittenStaffPlan; labels: Labels }) {
   const { range, clef } = plan;
   return plan.notes.flatMap((note, noteIndex) =>
     note.sounds.map((sound, index) => (
-      <g key={`${String(noteIndex)}-${String(index)}`}>
-        <NoteTail start={note.at} length={note.seconds} y={stepY(range, sound.step)} />
-        <SoundHead note={note} sound={sound} range={range} clef={clef} labels={labels} />
-      </g>
+      <SoundHead
+        key={`${String(noteIndex)}-${String(index)}`}
+        head={drawnHead({ note, sound, range, clef, labels })}
+      />
     )),
   );
 }

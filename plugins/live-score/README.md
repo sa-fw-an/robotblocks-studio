@@ -130,7 +130,7 @@ The parts, each in its own file:
   `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
   `block-links.ts` (a holder put round notes or taken away), `played-note.ts`;
 - `tools/`: the view; `note-edits.ts` turns a drag or key into an edit, `note-actions.tsx`
-  gives the picked note's buttons.
+  gives the picked note's buttons. Every change writes the notes again from bar 1, but a head, stem, beam or bar is drawn again only when it differs (`same-data.ts`).
 
 ## Needs
 
