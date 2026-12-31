@@ -87,9 +87,9 @@ function statusWords(api: PluginApi, steps: ModeSteps, modeWords: string, isMade
   if (isMade) return api.text.find('made');
   return api.text
     .find('status')
-    .replace('{mode}', modeWords)
     .replace('{count}', String(steps.filter(Boolean).length))
-    .replace('{gaps}', gapsOf(steps).join(' '));
+    .replace('{gaps}', gapsOf(steps).join(' '))
+    .replace('{mode}', () => modeWords);
 }
 
 // Everything the wheel shows: its mode and its undo, the player, the name to write, the named modes, and sharing.

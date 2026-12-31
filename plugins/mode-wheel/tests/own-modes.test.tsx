@@ -90,3 +90,14 @@ test('kept data that is not a mode is left out', async () => {
   expect(screen.getByRole('button', { name: 'Good' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Bad' })).toBeNull();
 });
+
+test('a mode name with dollar signs or marks in it shows as typed', async () => {
+  await showModeWheel();
+  fireEvent.click(screen.getByRole('checkbox', { name: 'do♯' }));
+  saveAs('A$&B {count}');
+
+  expect(screen.getByRole('status').textContent).toContain('A$&B {count}');
+  press('Delete A$&B {count}');
+
+  expect(screen.getByText('Deleted A$&B {count}.')).not.toBeNull();
+});
