@@ -1,4 +1,4 @@
-import { fractionToText, readFraction } from '@rbs/plugin-api';
+import { fractionSlotValue, readFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 
 // The end, like `e+25`, is how a very long number is shown again.
@@ -12,11 +12,9 @@ export function readNumber(text: string): number | undefined {
   return Number.isFinite(number) ? number : undefined;
 }
 
-// A whole fraction is kept as a number and any other as text like `1/3`, as project files save it.
 export function readFractionValue(text: string): PlainValue | undefined {
   const fraction = readFraction(text);
-  if (fraction === undefined) return undefined;
-  return fraction.bottom === 1 ? fraction.top : fractionToText(fraction);
+  return fraction === undefined ? undefined : fractionSlotValue(fraction);
 }
 
 /** An `anything` slot takes typed numbers as numbers and everything else as text. */

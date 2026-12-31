@@ -103,14 +103,13 @@ test('writing nothing opens no transaction, which IndexedDB would refuse', async
 test('a write is committed at once, so a page that is going away keeps it', async () => {
   const { database, request } = stubIndexedDb();
   const steps: string[] = [];
-  const transaction = {
+  const transaction = Object.assign(new EventTarget(), {
     objectStore: () => ({ put: () => steps.push('put') }),
     commit: () => {
       steps.push('commit');
-      transaction.oncomplete?.();
+      transaction.dispatchEvent(new Event('complete'));
     },
-    oncomplete: null as (() => void) | null,
-  };
+  });
   database.transaction.mockReturnValue(transaction);
   const opening = openBrowserDatabase('robotblocks:/');
   request.onsuccess?.();

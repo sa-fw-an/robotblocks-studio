@@ -16,8 +16,7 @@ export function useSungRun(api: PluginApi): SungRun {
 const TIMES_A_SECOND = 5;
 
 function runTimeNow(api: PluginApi): number {
-  const now = api.time.now() - api.time.toClockTime(0);
-  return Math.floor(now * TIMES_A_SECOND) / TIMES_A_SECOND;
+  return Math.floor(api.time.runTimeNow() * TIMES_A_SECOND) / TIMES_A_SECOND;
 }
 
 /** The run time now, a few times a second while the program runs. It stands still while paused, and is 0 when stopped. */

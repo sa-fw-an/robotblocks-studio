@@ -90,8 +90,7 @@ export async function showLiveScore(
   base.findText = findEnglish;
   base.engine = { ...base.engine, status: () => 'stopped' };
   base.program = fakeProgram({}).program;
-  // The sound clock is 4 seconds ahead of run time, and at 10 seconds now.
-  base.time = { ...base.time, now: () => 10, toClockTime: (runTime) => runTime + 4 };
+  base.time = { ...base.time, runTimeNow: () => 6 };
   changeBase(base);
   const played: PlayedSound[] = [];
   const kernel = await startWithBase(

@@ -19,6 +19,7 @@ type FakeApiSetup = {
 const FAKE_TIME: PluginApi['time'] = {
   now: () => CLOCK_NOW,
   toClockTime: (runTime) => runTime + OFFSET,
+  runTimeNow: () => CLOCK_NOW - OFFSET,
   startedAt: () => 0,
   isSkipped: () => false,
   provideClock: () => undefined,

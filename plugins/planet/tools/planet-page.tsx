@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import { Icon, IconButton, trapTab } from '@rbs/plugin-api';
 import type { ListQuery } from '../explore-calls';
 import { leavePlaylist } from '../planet-address';
 import type { ListScreen, PageScreen } from '../shown-screens';
@@ -10,7 +10,6 @@ import { MyProjects } from './my-projects';
 import type { Dialog } from './planet-dialogs';
 import { PlaylistPage } from './playlist-page';
 import { useTakeFocus } from './take-focus';
-import { trapTab } from './trap-tab';
 import type { Planet } from './use-planet';
 
 type PageProps = {

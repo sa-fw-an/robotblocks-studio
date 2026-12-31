@@ -1,4 +1,5 @@
-import type { Change, PluginApi, SettingDefinition } from '@rbs/plugin-api';
+import { settingChange } from '@rbs/plugin-api';
+import type { Change, PluginApi } from '@rbs/plugin-api';
 import {
   findNamedTemperament,
   isTemperamentNameFree,
@@ -28,11 +29,6 @@ function asText({ ratios, octave }: CustomTemperament): CustomTemperamentText {
   return { ratios: ratios.join(' '), octave };
 }
 
-function setSetting(api: PluginApi, setting: SettingDefinition, after: string): Change {
-  const saved = api.program.read().settings[info.name]?.[setting.name];
-  return { kind: 'setSetting', plugin: info.name, setting: setting.name, before: saved, after };
-}
-
 // A saved temperament that can't be read plays as equal temperament, so the tool starts again from the default.
 function readCustom(api: PluginApi): CustomTemperament {
   const saved = readCustomTemperament(api.settings);
@@ -45,10 +41,11 @@ function readCustom(api: PluginApi): CustomTemperament {
 
 // The octave is only written when it changes, so a project that never changes it keeps 2/1 by default.
 function customSettingChanges(api: PluginApi, custom: CustomTemperament): Change[] {
-  const after = asText(custom);
-  const changes = [setSetting(api, CUSTOM_TEMPERAMENT_SETTING, after.ratios)];
+  const project = api.program.read();
+  const { ratios } = asText(custom);
+  const changes = [settingChange(project, info.name, CUSTOM_TEMPERAMENT_SETTING.name, ratios)];
   if (custom.octave !== api.settings.read(CUSTOM_OCTAVE_SETTING)) {
-    changes.push(setSetting(api, CUSTOM_OCTAVE_SETTING, custom.octave));
+    changes.push(settingChange(project, info.name, CUSTOM_OCTAVE_SETTING.name, custom.octave));
   }
   return changes;
 }

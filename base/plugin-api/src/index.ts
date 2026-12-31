@@ -45,7 +45,7 @@ export { downloadFile } from './download-file';
 export { Dropdown } from './dropdown';
 export type { DropdownProps } from './dropdown';
 export type { DropdownOption } from './dropdown-options';
-export { pluginOfName } from './full-name';
+export { fullPaletteName, pluginOfName } from './full-name';
 export { useEnterKeys } from './enter-keys';
 export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';
@@ -57,6 +57,7 @@ export {
   divideFractions,
   exactFraction,
   fractionFromNumber,
+  fractionSlotValue,
   fractionToNumber,
   fractionToText,
   greatestCommonDivisor,
@@ -65,6 +66,7 @@ export {
   multiplyFractions,
   nearestFraction,
   readFraction,
+  readFractionSlot,
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';
@@ -110,6 +112,7 @@ export type {
   PieceSpace,
 } from './pieces';
 export { useKeepFocus } from './keep-focus';
+export { moveMenuFocus } from './menu-keys';
 export { matchKept } from './match-kept';
 export { applyAndShow, showMade } from './show-made';
 export { useRedrawOnProjectChange } from './redraw-on-change';
@@ -149,12 +152,14 @@ export type {
 export { offeredFeatures } from './server';
 export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
+export { settingChange } from './setting-change';
 export { choicesNow } from './settings';
 export type { SettingDefinition, SettingsApi } from './settings';
 export type { HelpPageDefinition, HelpPagePart } from './help-pages';
 export type { ProjectMenuItemDefinition } from './project-menu-items';
 export type { ShortcutDefinition } from './shortcuts';
 export { assetIdOf, pluggedBlockId } from './slot-ids';
+export { defaultSlotValue } from './slots';
 export type {
   AnySlotValues,
   BaseSlotValues,
@@ -179,7 +184,7 @@ export type {
   ThreadStatus,
 } from './thread';
 export type { TemplateBlock, TemplateDefinition } from './templates';
-export { ToolActions, ToolChoices, ToolMoreMenu, ToolStatusLine } from './tool-recipe';
+export { ToolActions, ToolChoices, ToolStatusLine } from './tool-recipe';
 export type {
   ToolAction,
   ToolActionsProps,
@@ -190,6 +195,11 @@ export type {
 } from './tool-recipe';
 export { ToolPlayActions, useIsRunning } from './tool-play-actions';
 export type { ToolPlayActionsProps } from './tool-play-actions';
+export { trapTab } from './trap-tab';
+export { ToolNumberBox } from './tool-number-box';
+export type { ToolNumberBoxProps } from './tool-number-box';
+export { useToolPlayer } from './tool-player';
+export type { StartPreview, ToolPlayer } from './tool-player';
 export { ToolSlider } from './tool-slider';
 export type { ToolSliderProps } from './tool-slider';
 export type { TextApi } from './text';

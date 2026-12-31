@@ -1,4 +1,4 @@
-import { applyAndShow, fractionToText, makeFraction } from '@rbs/plugin-api';
+import { applyAndShow, fractionSlotValue, makeFraction } from '@rbs/plugin-api';
 import type { BlockId, NewBlock, PluginApi, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -29,10 +29,8 @@ function findEdges(notes: readonly GridNote[], columnCount: number): number[] {
   return [...edges].toSorted((first, second) => first - second);
 }
 
-// Saved as a note value slot saves it: a whole value as a number, any other as text like `3/8`.
 function noteValue(columnCount: number): ProjectSlotValue {
-  const value = makeFraction(columnCount, COLUMNS_PER_WHOLE_NOTE);
-  return value.bottom === 1 ? value.top : fractionToText(value);
+  return fractionSlotValue(makeFraction(columnCount, COLUMNS_PER_WHOLE_NOTE));
 }
 
 // The pitches that sound all through these columns and the drums hit at their start, or a rest when there are none.

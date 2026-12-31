@@ -1,3 +1,4 @@
+import { settingChange } from '@rbs/plugin-api';
 import type { Change, PluginApi, SettingDefinition, ThreadStartCtx } from '@rbs/plugin-api';
 import { savedGroove } from './groove';
 import musicMemory from './memory';
@@ -9,16 +10,15 @@ import { HUMAN_TOUCH_SETTING, SWING_SETTING } from './settings';
 /** The `music.groove` service, and how the plugin tells it which program plays. */
 export type MusicGroove = MusicGrooveService & { threadStarted(ctx: ThreadStartCtx): void };
 
-function settingChange(api: PluginApi, setting: SettingDefinition, after: number): Change[] {
+function changeTo(api: PluginApi, setting: SettingDefinition, after: number): Change[] {
   if (api.settings.read(setting) === after) return [];
-  const before = api.program.read().settings[info.name]?.[setting.name];
-  return [{ kind: 'setSetting', plugin: info.name, setting: setting.name, before, after }];
+  return [settingChange(api.program.read(), info.name, setting.name, after)];
 }
 
 function saveGroove(api: PluginApi, groove: Groove): void {
   const changes = [
-    ...settingChange(api, SWING_SETTING, groove.swing),
-    ...settingChange(api, HUMAN_TOUCH_SETTING, groove.humanTouch),
+    ...changeTo(api, SWING_SETTING, groove.swing),
+    ...changeTo(api, HUMAN_TOUCH_SETTING, groove.humanTouch),
   ];
   if (changes.length === 0) return;
   api.program.apply({ label: 'music.groove.change', source: 'user', changes, focus: [] });

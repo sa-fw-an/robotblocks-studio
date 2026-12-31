@@ -121,6 +121,7 @@ function makeTimeApi(live: LiveRun): TimeApi {
   return {
     now: () => live.runClock.now(),
     toClockTime: (runTime) => runTime + live.offset,
+    runTimeNow: () => live.runClock.now() - live.offset,
     startedAt: () => live.part.startAt,
     isSkipped: (runTime = live.state.currentTime) => isSkipped(live.part, runTime),
     provideClock: (clock) => {

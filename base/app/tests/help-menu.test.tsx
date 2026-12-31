@@ -118,3 +118,17 @@ test('a help.menu piece draws its view beside Help, like a dialog its item opens
   expect(screen.getByText('The tide is in')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Tide' })).toBeNull();
 });
+
+test('End goes to the last item, the arrows wrap round, and neither moves the page', async () => {
+  await showWindow();
+  const items = within(openHelpMenu()).getAllByRole('menuitem');
+  const press = (key: string) =>
+    fireEvent.keyDown(document.activeElement ?? document.body, { key });
+
+  const isEndLeftForThePage = press('End');
+  expect(document.activeElement).toBe(items.at(-1));
+  const isArrowLeftForThePage = press('ArrowDown');
+
+  expect(document.activeElement).toBe(items[0]);
+  expect([isEndLeftForThePage, isArrowLeftForThePage]).toEqual([false, false]);
+});

@@ -1,4 +1,4 @@
-import { fitsSlotValue, mouthsOf } from '@rbs/plugin-api';
+import { defaultSlotValue, fitsSlotValue, mouthsOf } from '@rbs/plugin-api';
 import type { BlockDefinition, PlainValue, SlotDefinition } from '@rbs/plugin-api';
 import { JAVASCRIPT_FORMS, methodName } from './method-names';
 import type { JavaScriptForm } from './method-names';
@@ -26,13 +26,6 @@ export type CodeShape = (MethodForm | { form: JavaScriptForm }) & {
   operator: Operator | undefined;
 };
 
-// A slot that grows starts with `count` defaults, as a block from the palette holds it.
-function slotShape(name: string, definition: SlotDefinition): SlotShape {
-  if (definition.many === undefined) return { name, definition, default: definition.default };
-  const items = Array.from({ length: definition.many.count }, () => definition.default);
-  return { name, definition, default: items };
-}
-
 function formOf(
   fullName: string,
   definition: BlockDefinition,
@@ -53,7 +46,11 @@ export function makeCodeShape(
   if (!slots.every(([, slot]) => fitsSlotValue(slot, slot.default, !isPlain))) return undefined;
   return {
     ...formOf(fullName, definition),
-    slots: slots.map(([name, slot]) => slotShape(name, slot)),
+    slots: slots.map(([name, slot]) => ({
+      name,
+      definition: slot,
+      default: defaultSlotValue(slot),
+    })),
     mouths: mouthsOf(definition),
     isStart: definition.shape === 'start',
     isEnd: definition.shape === 'end',

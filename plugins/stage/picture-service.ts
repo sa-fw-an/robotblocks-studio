@@ -64,11 +64,9 @@ export function makePictureService(api: PluginApi): StagePictureService {
     // A still picture shows an animated GIF's frame at the end of the run, as Play leaves it then.
     paint: (bookings, canvas, endTime) => paintOn(canvas, pictureAfter(api, bookings), endTime),
     pictureNow: () => endPictureOf(api, findStage(api).picture),
-    // The run time now, as the stage piece reads it, so a GIF shows the frame the screen shows.
-    paintNow: (canvas) => {
-      const runTimeNow = api.time.now() - api.time.toClockTime(0);
-      return paintOn(canvas, endPictureOf(api, findStage(api).picture), runTimeNow);
-    },
+    // At the run time now, so a GIF shows the frame the screen shows.
+    paintNow: (canvas) =>
+      paintOn(canvas, endPictureOf(api, findStage(api).picture), api.time.runTimeNow()),
     startFilm: (bookings, canvas) => startFilm(api, bookings, canvas),
   };
 }

@@ -1,4 +1,4 @@
-import { isList, listChain, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
+import { defaultSlotValue, isList, listChain, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -96,9 +96,7 @@ function* workOutSlot(
 // A slot with no saved value yet holds its default. An empty slot is saved as null and stays empty.
 function readSlot(block: ProjectBlock, name: string, slot: SlotDefinition): ProjectSlotValue {
   const saved = block.slots?.[name];
-  if (saved !== undefined) return saved;
-  if (slot.many === undefined) return slot.default;
-  return Array.from({ length: slot.many.count }, () => slot.default);
+  return saved === undefined ? defaultSlotValue(slot) : saved;
 }
 
 function hasEmptyItem(saved: ProjectSlotValue): boolean {
@@ -160,7 +158,7 @@ function makeCtx(run: StackRun, id: BlockId, block: ProjectBlock, found: FoundBl
   return makeBlockCtx(
     run.state,
     run.thread,
-    { id, top: run.top, plugin },
+    { id, plugin },
     {
       value: (name) => workOutLazySlot(run, block, definition, name),
       runMouth: (mouth, options) => runMouth(run, id, mouth, options),

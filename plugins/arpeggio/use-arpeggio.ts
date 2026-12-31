@@ -1,17 +1,18 @@
 import { useState } from 'react';
+import { useToolPlayer } from '@rbs/plugin-api';
 import type { ToolProps } from '@rbs/plugin-api';
 import { readArpeggioSetup } from './arpeggio-blocks';
 import type { Marks } from './marks';
 import { soundOf, toggleMark } from './marks';
+import { playSound } from './play-sounds';
 import { marksToSave, restoreMarks } from './saved-marks';
-import { playSound, useArpeggioPlayer } from './use-arpeggio-player';
 
 /** The grid the tool shows: the notes and steps from its tool block, each step's mark, the player, and whether Save made an action since the last change. */
 export function useArpeggio({ api, toolWindow }: ToolProps) {
   const [setup] = useState(() => readArpeggioSetup(api, toolWindow.openedFrom));
   // The window keeps the marks for its tool block, so opening it again from that block brings them back.
   const [marks, setMarks] = useState(() => restoreMarks(toolWindow.savedWork, setup.columnCount));
-  const player = useArpeggioPlayer(api);
+  const player = useToolPlayer();
   const [isMade, setIsMade] = useState(false);
   // Only a change is kept: opening the tool is none.
   const change = (changed: Marks) => {

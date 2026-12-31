@@ -1,3 +1,4 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type { CodeShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
 import { writeExample } from './write-example';
@@ -18,7 +19,7 @@ export function listExamples(shapes: CodeShapes, search: string): ExampleGroup[]
   for (const [fullName, shape] of shapes.byName) {
     const line = writeLine(shape);
     if (!line.toLowerCase().includes(wanted)) continue;
-    const plugin = fullName.split('.')[0] ?? fullName;
+    const plugin = pluginOfName(fullName);
     const group = groups.find((found) => found.plugin === plugin);
     if (group === undefined) groups.push({ plugin, examples: [line] });
     else group.examples.push(line);

@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
 import type { PreviewStep, SoundService } from '../sound/services';
@@ -38,24 +37,12 @@ export function playSound(api: PluginApi, sound: Sound): void {
   }
 }
 
-/** Plays the sounds one after another as a preview on the sound clock and says which is sounding. */
-export function useArpeggioPlayer(api: PluginApi) {
-  const [soundingIndex, setSoundingIndex] = useState<number | undefined>(undefined);
-  // The stop of the preview playing now. Stopping one that ended does nothing.
-  const stopPreview = useRef<() => void>(() => undefined);
-
-  const stop = () => {
-    stopPreview.current();
-  };
-  useEffect(() => stop, []);
-
-  const play = (sounds: readonly Sound[]) => {
-    stop();
-    const steps = sounds.map((sound) => previewStep(api, sound));
-    stopPreview.current = api.services
-      .get<SoundService>('sound')
-      .playPreview(steps, setSoundingIndex);
-  };
-
-  return { isPlaying: soundingIndex !== undefined, soundingIndex, play, stop };
+/** Starts the sounds one after another as a preview on the sound clock, telling `showSound` which one sounds. Gives back its stop. */
+export function startSounds(
+  api: PluginApi,
+  sounds: readonly Sound[],
+  showSound: (index: number | undefined) => void,
+): () => void {
+  const steps = sounds.map((sound) => previewStep(api, sound));
+  return api.services.get<SoundService>('sound').playPreview(steps, showSound);
 }

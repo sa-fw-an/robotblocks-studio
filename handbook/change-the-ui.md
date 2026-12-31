@@ -135,12 +135,16 @@ The parts come from `@rbs/plugin-api`. They take your words as props, so every w
 
 | Part | What it draws |
 |---|---|
-| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
+| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu, where Escape closes and gives the focus back to its button. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
 | `ToolPlayActions` | the action bar of a tool that plays the program: **Play**, which is **Stop** while the program runs, and `others`. The two words are `play` and `stop` in the plugin's text |
 | `ToolSlider` | a slider from 0 to 100 and its number. `onDrag` hears each move, and `onSave` comes once, when the drag ends, so one undo takes it back |
-| `ToolMoreMenu` | the ⋯ button and its menu. Arrows and Home and End move, Escape closes, and focus goes back to the button |
+| `ToolNumberBox` | a box for a typed number. It counts on Enter or when the box is left; `read` turns the text into the number, or refuses it with `undefined` and the old one comes back |
 | `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
 | `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |
+
+A tool that plays a preview of its own, outside the program, keeps it with `useToolPlayer()`. Hand `play` a function that
+starts the preview and gives back its stop, like `player.play((showStep) => sound.playPreview(steps, showStep))`.
+`isPlaying` turns **Play** into **Stop** at once, `step` is what sounds now, and closing the tool stops it.
 
 Lay them out with these classes from `tool-parts.css`:
 
@@ -409,6 +413,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Every button and input has a name a screen reader can say. Icons alone need an `aria-label` from `text/`.
 - Focus is always visible. Use `--ui-focus`.
 - A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
+- A menu you draw yourself moves its focus with `moveMenuFocus(event)` from `@rbs/plugin-api`, in its `onKeyDown`. Then the arrows, Home and End work as in every other menu.
 - Something that changes without a click, like a result, is said out loud with `api.announce('key')`. Its words can name values too: `api.announce('key', 'polite', { name })`.
 - Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`. A piano, a staff and a grid over time stay left to right, as musicians read them: put `dir="ltr"` on them.
 - Touch targets are big enough for a finger on a phone.

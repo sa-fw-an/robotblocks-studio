@@ -33,6 +33,7 @@ export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId
 const STILL_TIME: PluginApi['time'] = {
   now: () => 0,
   toClockTime: (runTime) => runTime,
+  runTimeNow: () => 0,
   startedAt: () => 0,
   isSkipped: () => false,
   provideClock: () => undefined,
