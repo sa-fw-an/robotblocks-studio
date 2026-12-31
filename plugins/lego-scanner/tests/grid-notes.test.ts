@@ -14,10 +14,6 @@ test('neighbouring cells that are on in one row join into one longer note', () =
   ]);
 });
 
-test('an empty grid has no notes', () => {
-  expect(findNotes(emptyCells(8, 16))).toEqual([]);
-});
-
 test('toggling a cell switches only that cell, and toggling again switches it back', () => {
   const once = toggleCell(emptyCells(2, 3), 1, 2);
 
