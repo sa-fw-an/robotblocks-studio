@@ -29,11 +29,6 @@
   margin: 0;
 }
 
-.rbs-dialog .rbs-examples-bar .rbs-tool-choices button[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
-}
-
 .rbs-example-group h3 {
   margin: 1rem 0 0.625rem;
   font-size: var(--rbs-text-md);

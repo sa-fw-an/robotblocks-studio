@@ -76,7 +76,7 @@
 
 .rbs-tool-body .rbs-lessons-hints button[aria-expanded='true'] {
   border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+  background: var(--rbs-surface-selected);
 }
 
 .rbs-lessons-hint h5 {

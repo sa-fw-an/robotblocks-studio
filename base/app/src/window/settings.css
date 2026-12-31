@@ -164,7 +164,7 @@
 
 /* The open section has a soft accent fill, the same as a chosen chip. */
 .rbs-settings-group button[aria-current='true'] {
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--rbs-surface-sunken));
+  background: var(--rbs-surface-selected);
   color: var(--ui-text);
   font-weight: var(--rbs-weight-strong);
 }
