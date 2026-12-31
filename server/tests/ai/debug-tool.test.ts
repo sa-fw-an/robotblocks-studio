@@ -97,6 +97,7 @@ test('a program in a fenced block is split from the words, and words alone stay 
 
 test.each([
   ['with no end', `\`\`\`js\n${PROGRAM}`],
+  ['with a space before js', `\`\`\` js\n${PROGRAM}\n\`\`\``],
   ['with a space after js', `\`\`\`js \n${PROGRAM}\n\`\`\``],
   ['with Windows line ends', `\`\`\`js\n${PROGRAM}\n\`\`\``.replaceAll('\n', '\r\n')],
   ['between ~~~', `~~~js\n${PROGRAM}\n~~~`],
@@ -114,6 +115,18 @@ test.each([
   const words = 'Turn:\n```js\nmouse.right(90)\n```';
 
   expect(splitProgram(`${words}\n${written}`)).toEqual({ answer: words, code: PROGRAM });
+});
+
+test.each([
+  ['after words', 'A square.'],
+  ['after a snippet', 'Turn:\n```js\nmouse.right(90)\n```'],
+])('a program with no end %s stops where the next snippet opens', (_place, words) => {
+  const next = '```js\nmouse.left(90)\n```';
+
+  expect(splitProgram(`${words}\n\`\`\`js\n${PROGRAM}\n${next}`)).toEqual({
+    answer: `${words}\n${next}`,
+    code: PROGRAM,
+  });
 });
 
 test('the reply holds the program only when there is one', () => {
