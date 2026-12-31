@@ -1,9 +1,14 @@
-import { createTestClock, runHeadless } from '@rbs/engine';
+import { runHeadless } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
+import { expect } from 'vitest';
 import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
-import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin, openProject, quietSoundService, readTestFile } from './test-base';
+import {
+  makeTestPlugin,
+  openProject,
+  quietSoundService,
+  readTestFile,
+  startTestBase,
+} from './test-base';
 
 // Ten minutes and a little more, so a 10-minute song is never cut short.
 const MOST_SECONDS = 700;
@@ -33,25 +38,13 @@ export function runMusicProject(fileName: string, extraPlugins: CatalogEntry[] =
 /** Runs project file text the same way, for projects a test builds itself. */
 export async function runMusicText(projectText: string, extraPlugins: CatalogEntry[] = []) {
   const bookings: Bookings = { notes: [], hits: [] };
-  const realPlugins = catalog.filter((entry) => ['logic', 'music'].includes(entry.info.name));
-  const clock = createTestClock();
-  const base = await startBase({
-    catalog: [...realPlugins, makeRecordingSound(bookings), ...extraPlugins],
-    chosen: ['logic', 'music', ...extraPlugins.map((entry) => entry.info.name)],
-    clock,
-    timer: clock,
-    presetSettings: {},
-    ...NO_USER_SETTINGS,
-    ...NO_TOOL_WINDOWS,
-    announce: () => undefined,
-    notify: () => undefined,
-    assets: NO_ASSETS,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const base = await startTestBase(
+    ['logic', 'music', ...extraPlugins.map((entry) => entry.info.name)],
+    [makeRecordingSound(bookings), ...extraPlugins],
+  );
   openProject(base, projectText);
   const result = await runHeadless(base.runParts, { seed: 1, maxTime: MOST_SECONDS });
+  expect(base.errors).toEqual([]);
   return { ...result, bookings };
 }
 
