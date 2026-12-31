@@ -1,7 +1,6 @@
 import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
 import type { ReceivedNotePlayed } from '../music/services';
-import type { ScoreMeter } from '../score/services';
 
 /** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
  * when music said, whether a tie held it on from the note before instead of striking it again, and its block's shift. */
@@ -213,40 +212,6 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
     to: poseIn(data, 'to'),
     isPenDown: data.isPenDown !== false,
   };
-}
-
-/** A `music.meterChanged` message: its thread and the meter. */
-type MeterChanged = { thread: number; meter: ScoreMeter };
-
-/** Reads a `music.meterChanged` message; undefined when a field it needs is missing. */
-export function readMeterChanged(data: PlainValue): MeterChanged | undefined {
-  if (!isPlainObject(data)) return undefined;
-  const thread = numberIn(data, 'thread');
-  const beatsPerBar = numberIn(data, 'beatsPerBar');
-  const beatValue = fractionIn(data, 'beatValue');
-  if (thread === undefined || beatsPerBar === undefined || beatValue === undefined) {
-    return undefined;
-  }
-  return { thread, meter: { beatsPerBar, beatValue } };
-}
-
-/** Reads a `music.keyChanged` message as its thread and key, by music's names, like `Bb` and `major`. */
-export function readKeyChanged(
-  data: PlainValue,
-): { thread: number; key: { tonic: string; mode: string } } | undefined {
-  if (!isPlainObject(data)) return undefined;
-  const thread = numberIn(data, 'thread');
-  const { key, mode } = data;
-  if (thread === undefined || typeof key !== 'string' || typeof mode !== 'string') return undefined;
-  return { thread, key: { tonic: key, mode } };
-}
-
-/** Reads a `music.tempoChanged` message as its thread and tempo, in quarter notes a minute. */
-export function readTempoChanged(data: PlainValue): { thread: number; tempo: number } | undefined {
-  if (!isPlainObject(data)) return undefined;
-  const thread = numberIn(data, 'thread');
-  const tempo = numberIn(data, 'bpm');
-  return thread === undefined || tempo === undefined ? undefined : { thread, tempo };
 }
 
 /** Reads a `logic.passStarted` message: the thread, the loop block, and which pass begins, counting from 1. */

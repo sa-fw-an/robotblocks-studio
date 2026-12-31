@@ -7,8 +7,8 @@ import { TREBLE_MIDDLE } from '../staff-layout';
 import { scoreDrumAt } from './score-drums';
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
-const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
+const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4), top: 3, bottom: 4 };
 
 // A pitch like `C5` or `F#3`.
 function pitch(name: string): ScorePitch {

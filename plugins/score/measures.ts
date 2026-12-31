@@ -7,6 +7,7 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { StartingMusic } from '../music/services';
 import { isPowerOfTwoValue } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
 import {
@@ -76,19 +77,24 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
 }
 
 /** The numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
-export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number } {
+export function meterNumbers(meter: StartingMusic['meter']): { top: number; bottom: number } {
   return { top: meter.beatsPerBar * meter.beatValue.top, bottom: meter.beatValue.bottom };
 }
 
+/** One of music's meters as a part has it, with the numbers its time signature shows. */
+export function scoreMeter(meter: StartingMusic['meter']): ScoreMeter {
+  return { ...meter, ...meterNumbers(meter) };
+}
+
 /** True for a meter sheet music can show: a bar of at least 1/64 and at most 64 whole notes, with a beat like 1/4 or 3/8. */
-export function canWriteMeter(meter: ScoreMeter): boolean {
+export function canWriteMeter(meter: StartingMusic['meter']): boolean {
   if (!isPowerOfTwoValue(makeFraction(1, meter.beatValue.bottom))) return false;
   const barLength = fractionToNumber(barLengthOf(meter));
   return barLength >= SHORTEST_BAR && barLength <= LONGEST_BAR;
 }
 
 /** How long one bar of a meter is, in whole notes. */
-export function barLengthOf(meter: ScoreMeter): Fraction {
+export function barLengthOf(meter: StartingMusic['meter']): Fraction {
   return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
 }
 

@@ -62,6 +62,11 @@ export function addBlock(conversion: Conversion, id: string, block: ProjectBlock
   conversion.blocks[id] = withoutEmptyParts(block);
 }
 
+/** What a block holds in its mouth: the blocks from this one down, or nothing. */
+export function insideOf(first: string | undefined): Record<string, string> {
+  return first === undefined ? {} : { do: first };
+}
+
 /** The turtle name of the start stack being converted, if a "set name" in it gave one. */
 export function startTurtleName(conversion: Conversion): string | undefined {
   const name = conversion.start?.slots?.name;

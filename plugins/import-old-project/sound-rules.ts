@@ -1,5 +1,5 @@
 import type { BlockRule } from './block-rule';
-import { asText, toIntervalId } from './old-values';
+import { asText, withDashes } from './old-values';
 
 // The parts of an instrument made inside a timbre block.
 const TIMBRE_RULES: Record<string, BlockRule> = {
@@ -26,7 +26,7 @@ export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
   intervalname: {
     name: 'music.interval-name',
     ownValue: 'interval',
-    readOwnValue: (value) => toIntervalId(asText(value)),
+    readOwnValue: (value) => withDashes(asText(value)),
     isValue: true,
   },
   settimbre: { name: 'music.set-instrument', slots: ['instrument'], mouths: ['do'] },

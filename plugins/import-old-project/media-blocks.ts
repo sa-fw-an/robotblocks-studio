@@ -1,7 +1,7 @@
 import { isList } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { convertChain, isFileText, placeholder, slotValue } from './convert-blocks';
-import { addBlock, docksOf, findBlock, ourId } from './conversion';
+import { addBlock, docksOf, findBlock, insideOf, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import { literalAt } from './fixed-text';
 import type { OldBlock } from './old-block';
@@ -117,10 +117,9 @@ function samplerInside(conversion: Conversion, insideDock: number | null): strin
 
 function sampler(conversion: Conversion, block: OldBlock): Made {
   const [insideDock = null, nextDock = null] = docksOf(block);
-  const inside = samplerInside(conversion, insideDock);
   addBlock(conversion, ourId(block), {
     name: 'sampler.sampler',
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(samplerInside(conversion, insideDock)),
   });
   return { id: ourId(block), nextDock };
 }

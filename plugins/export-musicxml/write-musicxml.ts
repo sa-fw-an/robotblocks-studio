@@ -1,6 +1,5 @@
 import { greatestCommonDivisor } from '@rbs/plugin-api';
 import type {
-  MeterNumbers,
   Score,
   ScoreChange,
   ScoreKey,
@@ -54,14 +53,14 @@ function keyElement(key: ScoreKey): string {
   return `<key><fifths>${String(key.fifths)}</fifths><mode>${key.mode}</mode></key>`;
 }
 
-function timeElement(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
-  const { top, bottom } = meterNumbers(meter);
+function timeElement(meter: ScoreMeter): string {
+  const { top, bottom } = meter;
   return `<time><beats>${String(top)}</beats><beat-type>${String(bottom)}</beat-type></time>`;
 }
 
-function attributes(part: ScorePart, divisions: number, meterNumbers: MeterNumbers): string {
+function attributes(part: ScorePart, divisions: number): string {
   const key = isDrumPart(part) ? '' : keyElement(part.key);
-  const time = timeElement(part.meter, meterNumbers);
+  const time = timeElement(part.meter);
   return `<attributes><divisions>${String(divisions)}</divisions>${key}${time}${CLEF_ELEMENTS[part.clef]}</attributes>`;
 }
 
@@ -71,23 +70,18 @@ function tempoDirection(tempo: number): string {
 }
 
 // A change in the middle of a part comes just before its note: new attributes, then the tempo.
-function changeElements(
-  change: ScoreChange | undefined,
-  part: ScorePart,
-  meterNumbers: MeterNumbers,
-): string[] {
+function changeElements(change: ScoreChange | undefined, part: ScorePart): string[] {
   if (change === undefined) return [];
   const key = change.key === undefined || isDrumPart(part) ? '' : keyElement(change.key);
-  const time = change.meter === undefined ? '' : timeElement(change.meter, meterNumbers);
+  const time = change.meter === undefined ? '' : timeElement(change.meter);
   const elements = key + time === '' ? [] : [`<attributes>${key}${time}</attributes>`];
   return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
 }
 
-/** What every note of a part is written with: its divisions, drum ids and the score service's meter rule. */
+/** What every note of a part is written with: its divisions and drum ids. */
 type PartWriting = {
   divisions: number;
   drumIds: DrumIds;
-  meterNumbers: MeterNumbers;
 };
 
 function noteLines(
@@ -99,7 +93,7 @@ function noteLines(
   const { divisions, drumIds } = writing;
   return [
     ...soundNameDirections(note),
-    ...changeElements(note.change, part, writing.meterNumbers),
+    ...changeElements(note.change, part),
     ...directionsBefore(note.marks),
     ...noteElements({ note, tiedBefore, divisions, drumIds }),
     ...directionsAfter(note.marks),
@@ -107,18 +101,13 @@ function noteLines(
 }
 
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.
-function partElement(
-  part: ScorePart,
-  index: number,
-  tempo: number,
-  meterNumbers: MeterNumbers,
-): string[] {
+function partElement(part: ScorePart, index: number, tempo: number): string[] {
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
-  const writing: PartWriting = { divisions, drumIds, meterNumbers };
+  const writing: PartWriting = { divisions, drumIds };
   let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
-    const opening = measureIndex === 0 ? [attributes(part, divisions, meterNumbers)] : [];
+    const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
     const notes = measure.notes.flatMap((note) => {
       const elements = noteLines(note, part, tiedBefore, writing);
@@ -148,8 +137,8 @@ function partListEntry(part: ScorePart, index: number): string {
   return `    <score-part id="${id}"><part-name>${xmlText(part.name)}</part-name>${instruments}</score-part>`;
 }
 
-/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open. `meterNumbers` is the score service's. */
-export function writeMusicXml(score: Score, meterNumbers: MeterNumbers): string {
+/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open. */
+export function writeMusicXml(score: Score): string {
   const lines = [
     XML_HEAD,
     // An XML comment may not hold two dashes in a row.
@@ -160,7 +149,7 @@ export function writeMusicXml(score: Score, meterNumbers: MeterNumbers): string 
     '  <part-list>',
     ...score.parts.map(partListEntry),
     '  </part-list>',
-    ...score.parts.flatMap((part, index) => partElement(part, index, score.tempo, meterNumbers)),
+    ...score.parts.flatMap((part, index) => partElement(part, index, score.tempo)),
     '</score-partwise>',
   ];
   return `${lines.join('\n')}\n`;

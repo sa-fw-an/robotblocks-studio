@@ -9,11 +9,10 @@ import type {
 } from '@rbs/plugin-api';
 import type { NotePlayed, ReceivedNotePlayed } from '../music/services';
 import type { SoundBookings } from '../sound/services';
-import type { HairpinKind, NoteSource } from './services';
+import type { HairpinKind, HeardChange, NoteSource } from './services';
 import { findLyrics } from './lyrics';
 import type { LyricsOf } from './lyrics';
 import { readChange } from './played-changes';
-import type { PlayedChange } from './played-changes';
 import { makeWaitCounter } from './waits';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known,
@@ -36,7 +35,7 @@ export type PlayedNote = {
   // The words sung on it, a line for each verse, when it has any.
   lyrics?: string[];
   // What the thread changed since its note before: key, meter or tempo.
-  change?: PlayedChange;
+  change?: HeardChange;
   // Only for the Live score: the time and blocks of what it heard.
   source?: NoteSource;
 };
@@ -207,7 +206,7 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
 /** The notes sheet music can write. What a left-out note changed waits for the next note. */
 export function notesWithLength(notes: readonly PlayedNote[]): PlayedNote[] {
   const kept: PlayedNote[] = [];
-  let waiting: PlayedChange = {};
+  let waiting: HeardChange = {};
   for (const note of notes) {
     const change = { ...waiting, ...note.change };
     waiting = note.value.top === 0 ? change : {};
@@ -227,7 +226,7 @@ export function readPlayedThreads(
   const waitCounters = threads.map((thread) => makeWaitCounter(project, thread.startedAt));
   const volumes = volumeByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.
-  const waiting = new Map<number, PlayedChange>();
+  const waiting = new Map<number, HeardChange>();
   for (const message of render.messages) {
     const changed = readChange(message);
     if (changed !== undefined) {

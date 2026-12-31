@@ -11,8 +11,8 @@ import { exactSteps, FINE_CLOSENESS_STEPS, stepsToWholeNotes, wideStepOf } from 
 import { findParts } from './midi-parts';
 import type { MidiChange, MidiPart } from './midi-parts';
 import { placeNotes } from './note-places';
+import type { NotePlace } from './note-places';
 import { readMidi } from './read-midi';
-import type { MidiFile } from './read-midi';
 
 /** The General MIDI tables of the `import-song` service: programs to our instruments, drum keys to kit sounds. */
 export type GeneralMidi = Pick<ImportSongService, 'instrumentOf' | 'drumOf'>;
@@ -63,8 +63,10 @@ function volumeOf(velocity: number): number {
   return Math.max(volume, 1) * VOLUME_STEP;
 }
 
-function songPart(part: MidiPart, ticksPerQuarter: number, generalMidi: GeneralMidi): ImportedPart {
-  const places = placeNotes(part, ticksPerQuarter);
+/** A part of the file, and where on the grid each of its notes goes. */
+type PlacedPart = { part: MidiPart; places: NotePlace[] };
+
+function songPart({ part, places }: PlacedPart, generalMidi: GeneralMidi): ImportedPart {
   const notes = part.notes.flatMap((note, index): ImportedNote[] => {
     const place = places[index];
     if (place === undefined) return [];
@@ -80,31 +82,25 @@ function songPart(part: MidiPart, ticksPerQuarter: number, generalMidi: GeneralM
   return { name: part.name, instrument, isDrums: part.isDrum, notes };
 }
 
-/** A MIDI file as a song to import: one part for each channel of each track that plays notes,
- * its times on the grid, its programs and drum keys as our instruments and kit sounds. */
-export function midiSong(file: MidiFile, generalMidi: GeneralMidi): ImportedSong {
-  const { ticksPerQuarter, parts, changes } = findParts(file);
-  return {
-    changes: [...MIDI_START, ...changes].flatMap((change) => songChange(change, ticksPerQuarter)),
-    parts: parts.map((part) => songPart(part, ticksPerQuarter, generalMidi)),
-  };
+// Whether a note starts too far from every line of the grid to sound where the file has it.
+function hasMovedNotes({ part, places }: PlacedPart, ticksPerQuarter: number): boolean {
+  return places.some(({ start }, index) => {
+    const played = exactSteps(part.notes[index]?.start ?? 0, ticksPerQuarter);
+    return Math.abs(start - played) > FINE_CLOSENESS_STEPS;
+  });
 }
 
-// Whether a note of the file starts too far from every line of the grid to sound where the file has it.
-function hasMovedNotes(file: MidiFile): boolean {
-  const { ticksPerQuarter, parts } = findParts(file);
-  return parts.some((part) =>
-    placeNotes(part, ticksPerQuarter).some(({ start }, index) => {
-      const played = exactSteps(part.notes[index]?.start ?? 0, ticksPerQuarter);
-      return Math.abs(start - played) > FINE_CLOSENESS_STEPS;
-    }),
-  );
-}
-
-/** Reads a MIDI file's bytes as one song for Import Music, or the text key of what is wrong with the file. */
+/** Reads a MIDI file's bytes as one song for Import Music, or the text key of what is wrong with the file.
+ * It has one part for each channel of each track that plays notes, its times on the grid, its programs and drum keys as our instruments and kit sounds. */
 export function readMidiSongs(bytes: Uint8Array, generalMidi: GeneralMidi): SongsRead {
   const read = readMidi(bytes);
   if ('problem' in read) return read;
-  const song = midiSong(read.file, generalMidi);
-  return { songs: [{ title: '', song, hasMovedNotes: hasMovedNotes(read.file) }] };
+  const { ticksPerQuarter, parts, changes } = findParts(read.file);
+  const placed = parts.map((part) => ({ part, places: placeNotes(part, ticksPerQuarter) }));
+  const song: ImportedSong = {
+    changes: [...MIDI_START, ...changes].flatMap((change) => songChange(change, ticksPerQuarter)),
+    parts: placed.map((part) => songPart(part, generalMidi)),
+  };
+  const isMoved = placed.some((part) => hasMovedNotes(part, ticksPerQuarter));
+  return { songs: [{ title: '', song, hasMovedNotes: isMoved }] };
 }

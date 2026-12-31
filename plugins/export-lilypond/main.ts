@@ -18,11 +18,7 @@ export default definePlugin({
         const scoreService = ctx.api.services.get<ScoreService>('score');
         const score = await scoreService.read(project, ctx);
         if (score === undefined) return undefined;
-        return writeLilypond(
-          score,
-          scoreService.meterNumbers,
-          readLilypondOptions(ctx.api.settings),
-        );
+        return writeLilypond(score, readLilypondOptions(ctx.api.settings));
       },
     },
   ],

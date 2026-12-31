@@ -10,6 +10,7 @@ import { keySignature } from './key-signature';
 import { hasLyrics } from './lyrics';
 import { meterNumbers } from './measures';
 import { pickupOfStack } from './pickup';
+import { readChange } from './played-changes';
 import { readScore } from './read-score';
 import { scoreDrum } from './score-drum';
 import { readSungNotes } from './sung-notes';
@@ -63,6 +64,7 @@ function makeScoreService(api: PluginApi): ScoreService {
       });
     },
     writeHeard: (notes, pickup) => writeHeard(startingMusic(api), notes, pickup, writeDrum),
+    readChange,
     pickupOf: pickupOfStack,
     countWaits: makeWaitCounter,
     hasLyrics,

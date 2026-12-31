@@ -70,10 +70,11 @@ function isTiedOn(pitch: PlayedPitch, next: PlayedNote | undefined): boolean {
   return next.pitches.some((held) => held.isHeld && held.hz === pitch.hz);
 }
 
-// The places, among the pitches the part writes, of those the next note holds on.
-function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undefined) {
+// The pitches of a chord that the next note holds on, by their places. A single pitch held on ties its whole note.
+function tiesOf(written: readonly PlayedPitch[], next: PlayedNote | undefined) {
   const tiedPitches = written.flatMap((pitch, place) => (isTiedOn(pitch, next) ? [place] : []));
-  return tiedPitches.length === 0 ? {} : { tiedPitches };
+  if (tiedPitches.length === 0) return {};
+  return written.length === 1 ? { isTiedToNext: true } : { tiedPitches };
 }
 
 /** A thread's pitches as one part, or undefined when it played none. */
@@ -100,7 +101,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
       ),
       ...(noteMarks === undefined ? {} : { marks: noteMarks }),
       ...(noteLyrics.length === 0 ? {} : { lyrics: noteLyrics }),
-      ...tiedPitchesOf(written, notes[index + 1]),
+      ...tiesOf(written, notes[index + 1]),
     };
   });
   const pitches = events.flatMap((event) => event.pitches);

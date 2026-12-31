@@ -1,5 +1,6 @@
 import type { ExportCtx, Fraction, Project, SentMessage } from '@rbs/plugin-api';
 import type { KitPlace } from '../drums/services';
+import type { StartingMusic } from '../music/services';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
@@ -91,11 +92,11 @@ export type ScoreMeasure = { notes: WrittenNote[]; isCutShort?: boolean };
 /** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). `mode` is `major`, `minor`, `ionian`, `dorian`, `phrygian`, `lydian`, `mixolydian`, `aeolian` or `locrian`; any other mode is written as major or minor. */
 export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; fifths: number };
 
-/** A time signature, like 3 beats of 1/4. */
-export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
+/** A time signature, like 3 beats of 1/4, and the numbers it shows: 2 beats of 3/8 shows 6 over 8. */
+export type ScoreMeter = StartingMusic['meter'] & { top: number; bottom: number };
 
-/** Gives the numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
-export type MeterNumbers = (meter: ScoreMeter) => { top: number; bottom: number };
+/** Gives the numbers a time signature shows for one of music's meters. */
+export type MeterNumbers = (meter: StartingMusic['meter']) => { top: number; bottom: number };
 
 /** The pitches or the drums of one thread, as one staff. */
 export type ScorePart = {
@@ -123,7 +124,7 @@ export type Score = {
   rounded: string[];
 };
 
-/** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. */
+/** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. A later one of the same kind wins. */
 export type HeardChange = {
   key?: { tonic: string; mode: string };
   meter?: ScoreMeter;
@@ -181,6 +182,8 @@ export type ScoreService = {
   readWhenHeard(runTime: number, use: (score: Score) => void, bars?: ScoreBars): void;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
+  /** The thread and change of a `music.keyChanged`, `music.meterChanged` or `music.tempoChanged` message, for the Live score. Undefined for any other message, or a meter no sheet music can show, which leaves the part in the meter it had. */
+  readChange(message: SentMessage): { thread: number; change: HeardChange } | undefined;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
   /** Counts one thread's waits in seconds in this project, from the run time it started at. Give it each note the thread plays, in order: it gives the rest its waits have put before that note, in whole notes, as `read` writes it. */
@@ -196,7 +199,7 @@ export type ScoreService = {
   placeDrum(instrument: string): ScoreDrum;
   /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
   keySignature(tonic: string, mode: string): ScoreKey;
-  /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
+  /** The numbers a time signature shows for one of music's meters, by the same rule as a part's meters, for the MIDI exporter. */
   meterNumbers: MeterNumbers;
   /** The General MIDI program (0 to 127) an instrument plays as, like 40 for `sound.violin`, for the MIDI exporter. */
   programOf(instrument: string): number;

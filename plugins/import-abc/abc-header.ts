@@ -3,7 +3,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import type { SongChange } from '../import-song/services';
 import { defaultUnit, readMeter, readNoteLength, readTempo, readVoiceField } from './abc-fields';
 import type { Meter, VoiceField } from './abc-fields';
-import { readKeyField } from './abc-key';
+import { NO_SIGNATURE, readKeyField } from './abc-key';
 import type { Signature } from './abc-key';
 import { isMidiLine, readMidiLine } from './abc-midi';
 import type { VoiceMidi } from './abc-midi';
@@ -36,8 +36,6 @@ type HeaderFields = {
   midi: VoiceMidi;
   voiceMidi: Map<string, VoiceMidi>;
 };
-
-const NO_SIGNATURE: Signature = { key: undefined, alters: {} };
 
 // A `%%MIDI` line after a `V:` field in the header is that voice's; before any, every voice's.
 function readHeaderMidi(fields: HeaderFields, line: string): void {
