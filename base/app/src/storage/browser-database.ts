@@ -1,34 +1,11 @@
+import { requestResult, writeCommitted } from '@rbs/plugin-api';
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
 // 2 added the appState store; 3 the backups store; 4 the fileHandles store; 5 the deletedProjects store. Old stores are kept as they are.
 const DATABASE_VERSION = 5;
 
-function finished(request: IDBRequest): Promise<unknown> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => {
-      resolve(request.result);
-    };
-    request.onerror = () => {
-      reject(request.error ?? new Error('A browser storage request failed'));
-    };
-  });
-}
-
-function committed(transaction: IDBTransaction): Promise<void> {
-  return new Promise((resolve, reject) => {
-    transaction.oncomplete = () => {
-      resolve();
-    };
-    // A full disk shows up here as a QuotaExceededError.
-    transaction.onerror = () => {
-      reject(transaction.error ?? new Error('A browser storage write failed'));
-    };
-    transaction.onabort = () => {
-      reject(transaction.error ?? new Error('A browser storage write was stopped'));
-    };
-  });
-}
+const REQUEST_FAILED = 'A browser storage request failed';
 
 function makeStores(database: IDBDatabase): void {
   for (const store of STORE_NAMES) {
@@ -39,16 +16,15 @@ function makeStores(database: IDBDatabase): void {
 async function readAll(database: IDBDatabase, store: StoreName): Promise<[string, unknown][]> {
   const objects = database.transaction(store).objectStore(store);
   const [keys, values] = await Promise.all([
-    finished(objects.getAllKeys()),
-    finished(objects.getAll()),
+    requestResult(objects.getAllKeys(), REQUEST_FAILED),
+    requestResult<unknown[]>(objects.getAll(), REQUEST_FAILED),
   ]);
-  if (!Array.isArray(keys) || !Array.isArray(values)) throw new Error('Storage gave back no list');
-  return keys.map((key, index) => [String(key), values[index]]);
+  return keys.map(String).map((key, index) => [key, values[index]]);
 }
 
 async function readKeys(database: IDBDatabase, store: StoreName): Promise<string[]> {
-  const keys = await finished(database.transaction(store).objectStore(store).getAllKeys());
-  if (!Array.isArray(keys)) throw new Error('Storage gave back no list');
+  const request = database.transaction(store).objectStore(store).getAllKeys();
+  const keys = await requestResult(request, REQUEST_FAILED);
   return keys.map(String);
 }
 
@@ -62,7 +38,7 @@ function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
     if ('remove' in entry) objects.delete(entry.key);
     else objects.put(entry.value, entry.key);
   }
-  const committing = committed(transaction);
+  const committing = writeCommitted(transaction, 'A browser storage write failed');
   // At once: a page that is going away never gets to commit by itself, and its last save would be lost.
   transaction.commit();
   return committing;
@@ -95,7 +71,11 @@ export async function openBrowserDatabase(name: string): Promise<Database> {
     database.close();
   };
   return {
-    read: (store, key) => finished(database.transaction(store).objectStore(store).get(key)),
+    read: (store, key) =>
+      requestResult<unknown>(
+        database.transaction(store).objectStore(store).get(key),
+        REQUEST_FAILED,
+      ),
     readAll: (store) => readAll(database, store),
     readKeys: (store) => readKeys(database, store),
     write: (writes) => write(database, writes),
