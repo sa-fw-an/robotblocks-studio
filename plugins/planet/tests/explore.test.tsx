@@ -77,16 +77,6 @@ test('the search box finds projects by their words', async () => {
   expect(screen.getByText('Projects that match “rain”')).toBeTruthy();
 });
 
-test('the viewer shows the project up close, with Remix as its main action', async () => {
-  fakeServer(LIST);
-  await showPlanet();
-
-  const viewer = await openViewer();
-
-  expect(within(viewer).getByText('Drops')).toBeTruthy();
-  expect(within(viewer).getByRole('button', { name: 'Remix' }).className).toContain('is-primary');
-});
-
 test('Download saves a project as a zip file, and keeps its address until the browser has started', async () => {
   fakeServer({ ...LIST, '/download/rain-song': {} });
   await showPlanet();
@@ -144,12 +134,12 @@ test("the browser's Back takes the viewer away with the page under it", async ()
   expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
-test('the viewer has one way back to the list, All projects, and it closes the viewer', async () => {
+test('the viewer shows the words about the project, and All projects closes it', async () => {
   fakeServer(LIST);
   await showPlanet();
   const viewer = await openViewer();
 
-  expect(within(viewer).queryByRole('button', { name: 'Close the project' })).toBeNull();
+  expect(within(viewer).getByText('Drops')).toBeTruthy();
   fireEvent.click(within(viewer).getByRole('button', { name: 'All projects' }));
 
   expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();

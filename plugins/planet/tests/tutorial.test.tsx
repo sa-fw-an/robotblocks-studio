@@ -23,34 +23,23 @@ async function openPlanetFirstTime() {
   return findPlanet(api);
 }
 
-test('the first time Planet opens, How it works shows its first step', async () => {
+test('the first time Planet opens, How it works shows its steps, and Done closes it for good', async () => {
   await openPlanetFirstTime();
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
-  expect(screen.getByRole('dialog', { name: 'How Planet works' })).toBeTruthy();
-  expect(screen.getByText('Step 1 of 4')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Track my project' })).toBeTruthy();
-});
-
-test('Next goes through the steps, from Track my project to Remix, and Done closes it for good', async () => {
-  await openPlanetFirstTime();
-
+  press('Next');
+  expect(screen.getByRole('heading', { name: 'Save this moment' })).toBeTruthy();
+  press('Back');
+  expect(screen.getByText('Step 1 of 4')).toBeTruthy();
   for (const step of ['Save this moment', 'Time travel', 'Remix from Planet']) {
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    press('Next');
     expect(screen.getByRole('heading', { name: step })).toBeTruthy();
   }
-  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+  press('Done');
 
   expect(screen.queryByRole('dialog', { name: 'How Planet works' })).toBeNull();
   expect(storedMemory()).toMatchObject({ hasSeenTutorial: true });
-});
-
-test('Back goes to the step before', async () => {
-  await openPlanetFirstTime();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-
-  expect(screen.getByText('Step 1 of 4')).toBeTruthy();
 });
 
 test('once seen, How it works opens only from its button', async () => {

@@ -35,6 +35,7 @@ test('when the browser refuses the clipboard, the link shows, to copy by hand', 
   fakeServer(LIST);
   await showPlanet();
   const viewer = await openViewer();
+  expect(within(viewer).queryByRole('textbox')).toBeNull();
 
   fireEvent.click(within(viewer).getByRole('button', { name: 'Copy link' }));
 

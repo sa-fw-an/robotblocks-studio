@@ -206,6 +206,20 @@ test('Copy link gives the link that opens the playlist', async () => {
   });
 });
 
+test('Edit changes the name of a playlist, and closes once it is saved', async () => {
+  signIn();
+  const renamed = playlistOf(SONGS, { name: 'Stormy day' });
+  const { routes } = await openPlaylist({ '/playlists/change': renamed });
+  fireEvent.click(await screen.findByRole('button', { name: 'Edit…' }));
+  routes[`/playlists/one/${ID}`] = renamed;
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Stormy day' } });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(await screen.findByRole('heading', { name: 'Stormy day' })).toBeTruthy();
+  expect(screen.queryByLabelText('Name')).toBeNull();
+});
+
 test('deleting a playlist asks first, then leaves it', async () => {
   signIn();
   const { planet, calls } = await openPlaylist({ '/playlists/delete': { success: true } });

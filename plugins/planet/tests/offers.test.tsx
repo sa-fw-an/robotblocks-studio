@@ -56,11 +56,13 @@ test('an offered change can be turned down, and leaves the list', async () => {
 
   const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
   await within(offers).findByText('Louder');
+  expect(within(offers).queryByText('No one has offered changes yet.')).toBeNull();
   answers['/openPR'] = [];
   answers['/closePR'] = { success: true };
   fireEvent.click(within(offers).getByRole('button', { name: 'Turn down' }));
 
   await within(offers).findByText('No one has offered changes yet.');
+  expect(within(offers).queryByText('Louder')).toBeNull();
   expect(calls.find((call) => call.path === '/closePR')?.body).toEqual({
     repoName: 'my-tune',
     number: 4,

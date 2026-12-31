@@ -93,6 +93,16 @@ test('leaving a playlist for the blocks takes its id out of the address', async 
   expect(location.search + location.hash).toBe('');
 });
 
+test('opening the blocks from the Planet page adds an entry, so Back returns to Planet', async () => {
+  const { planet } = await startAt('#planet');
+  const entries = history.length;
+
+  goToBlocks(planet);
+
+  expect(location.hash).toBe('');
+  expect(history.length).toBe(entries + 1);
+});
+
 test('closing the page goes back past every screen that was opened in it', async () => {
   const { planet } = await startAt('');
   const go = vi.spyOn(history, 'go').mockImplementation(() => undefined);
