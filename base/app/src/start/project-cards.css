@@ -14,12 +14,8 @@
   margin: 0;
 }
 
-/* Home's page scrolls as a whole, so the box sits in its row instead of sticking at the top. */
 .rbs-home-projects-head .rbs-list-search-bar {
-  position: static;
   flex: 0 1 18rem;
-  padding: 0;
-  background: none;
 }
 
 .rbs-home-projects {

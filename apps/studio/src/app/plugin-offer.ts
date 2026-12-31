@@ -1,3 +1,4 @@
+import { makeListeners } from '@rbs/app';
 import type { Kernel } from '@rbs/kernel';
 import { pluginOfName } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
@@ -22,10 +23,10 @@ export function makePluginOffer(
   readProject: () => Project,
 ): PluginOffer {
   let used: readonly string[] = [];
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
   function show(plugins: readonly string[]): void {
     used = plugins;
-    for (const listener of listeners) listener();
+    listeners.tell();
   }
   for (const name of ['program.opened', 'program.merged']) {
     messages.on(name, () => {
@@ -34,12 +35,7 @@ export function makePluginOffer(
   }
   return {
     read: () => used,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     dismiss: () => {
       show([]);
     },

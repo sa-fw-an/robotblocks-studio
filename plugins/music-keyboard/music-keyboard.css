@@ -208,5 +208,5 @@
 .rbs-tool-body .music-keyboard-note-keys[aria-pressed='true'] {
   color: var(--ui-text);
   border-color: var(--ui-accent);
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+  background: var(--rbs-surface-selected);
 }

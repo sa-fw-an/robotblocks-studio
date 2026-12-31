@@ -2,7 +2,7 @@ import { ProjectFileError, readProjectFile } from '@rbs/program';
 import type { Project } from '@rbs/plugin-api';
 import type { Database } from './database';
 import { fileNameFor, makeSaveFile, newProjectId } from './project-files';
-import { assetsOf, projectWrites, readProjectText, summaryOf, withField } from './project-store';
+import { projectWrites, readProjectText, summaryOf, withField } from './project-store';
 
 async function storedText(database: Database, id: string): Promise<string> {
   const text = await readProjectText(database, id);
@@ -17,7 +17,7 @@ export async function storedProjectFile(
   untitled: string,
 ): Promise<{ fileName: string; bytes: Uint8Array }> {
   const text = await storedText(database, id);
-  const bytes = await makeSaveFile(database, text, assetsOf(text));
+  const bytes = await makeSaveFile(database, text);
   return { fileName: fileNameFor(summaryOf(text)?.title ?? '', untitled, 'rbs'), bytes };
 }
 

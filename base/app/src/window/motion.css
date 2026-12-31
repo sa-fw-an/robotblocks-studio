@@ -123,6 +123,13 @@
   }
 }
 
+@keyframes rbs-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
 @keyframes rbs-appear {
   from {
     opacity: 0;

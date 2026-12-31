@@ -7,6 +7,7 @@ import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
 import { PresetFiles } from './PresetFiles';
 import { fillWords } from '../window/language-files';
+import { ListSearch } from '../window/ListSearch';
 import type { PresetActions } from '../window/PresetForms';
 import { askBeforeTurningAllOff, askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
 import type { PluginState, ToggleQuestion } from './toggle-question';
@@ -99,15 +100,7 @@ function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): R
   const { findText, on } = props;
   return (
     <div className="rbs-plugin-tools">
-      <input
-        type="search"
-        aria-label={findText('plugins.search')}
-        placeholder={findText('plugins.search')}
-        value={search}
-        onChange={(event) => {
-          setSearch(event.target.value);
-        }}
-      />
+      <ListSearch label={findText('plugins.search')} search={search} setSearch={setSearch} />
       <div className="rbs-plugin-tool-buttons">
         <ToolButton icon="undo" words={findText('plugins.reset')} onClick={props.resetToPreset} />
         {props.beyondPreset > 0 && (

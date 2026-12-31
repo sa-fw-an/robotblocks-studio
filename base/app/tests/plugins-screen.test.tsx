@@ -275,6 +275,18 @@ test('a search that matches no plugin says so under the plugin icon', () => {
   expect(empty.querySelector('svg.rbs-icon-puzzle')).not.toBeNull();
 });
 
+test('Escape in the plugin search empties it first, and an empty box leaves the key to Settings', () => {
+  showScreen([]);
+  const box = screen.getByRole('searchbox');
+  fireEvent.change(box, { target: { value: 'rhyme' } });
+
+  const isFirstLeft = fireEvent.keyDown(box, { key: 'Escape' });
+  const isSecondLeft = fireEvent.keyDown(box, { key: 'Escape' });
+
+  expect(box).toHaveProperty('value', '');
+  expect([isFirstLeft, isSecondLeft]).toEqual([false, true]);
+});
+
 test('Reset to preset asks the App to clear the changes', () => {
   const calls = showScreen([]);
 

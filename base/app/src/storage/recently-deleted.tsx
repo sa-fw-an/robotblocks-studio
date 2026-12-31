@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { shownTitle } from '../shown-title';
 import { sayWhenDeleted } from '../start/saved-when';
 import { fillWords } from '../window/language-files';
 import { DAYS_KEPT } from './deleted-projects';
@@ -109,7 +110,7 @@ function DeletedList(props: RecentlyDeletedProps & { focusHeading: () => void })
     <ul className="rbs-project-list">
       {deleted.map((each) => {
         const { id } = each.project;
-        const title = each.project.title || findText('window.untitled');
+        const title = shownTitle(each.project.title, findText);
         return (
           <DeletedRow
             key={id}

@@ -30,11 +30,7 @@ export async function exportAll(database: Database, unsaved?: UnsavedProject): P
     const text =
       summary.id === unsaved?.id ? unsaved.text : await readProjectText(database, summary.id);
     if (text === undefined) continue;
-    entries[`${PROJECTS_FOLDER}${summary.id}.rbs`] = await makeSaveFile(
-      database,
-      text,
-      assetsOf(text),
-    );
+    entries[`${PROJECTS_FOLDER}${summary.id}.rbs`] = await makeSaveFile(database, text);
   }
   const settings = Object.fromEntries(await database.readAll('settings'));
   entries[SETTINGS_ENTRY] = strToU8(JSON.stringify(settings));

@@ -191,6 +191,19 @@ test('Examples lists the examples A to Z, and its search box keeps only the matc
   expect(titles()).toEqual(['Swim']);
 });
 
+test('Escape empties the search box in Examples first, and the next one closes the dialog', async () => {
+  await showWindow({ examples: [makeExample('Swim', false)] });
+  const box = within(openExamples()).getByRole('searchbox', { name: 'Find an example' });
+  fireEvent.change(box, { target: { value: 'zzz' } });
+
+  fireEvent.keyDown(box, { key: 'Escape' });
+  expect(box).toHaveProperty('value', '');
+  expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
+
+  fireEvent.keyDown(box, { key: 'Escape' });
+  expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
+});
+
 test('Escape while renaming in My Projects stops the renaming and leaves the dialog open', async () => {
   const { projectStorage } = await showWindow();
   await projectStorage.openLastProject();

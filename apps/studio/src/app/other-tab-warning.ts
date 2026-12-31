@@ -1,3 +1,5 @@
+import { makeListeners } from '@rbs/app';
+
 /** Whether this project is open in another tab too: storage sets it, the window shows it. */
 export type OtherTabWarning = {
   show: (isOpenElsewhere: boolean) => void;
@@ -7,18 +9,13 @@ export type OtherTabWarning = {
 
 export function makeOtherTabWarning(): OtherTabWarning {
   let isShown = false;
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
   return {
     show: (isOpenElsewhere) => {
       isShown = isOpenElsewhere;
-      for (const listener of listeners) listener();
+      listeners.tell();
     },
     read: () => isShown,
-    subscribe: (listener) => {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
   };
 }

@@ -11,10 +11,9 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import { startNewProject } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
-import { ExamplesList } from '../window/ExamplesList';
 import type { ExampleProject } from '../window/example-groups';
+import { ExamplesDialog } from '../window/ProjectDialogs';
 import { WindowCover } from '../window/WindowCover';
-import { WindowDialog } from '../window/WindowDialog';
 import { StartBrand } from './StartBrand';
 import { ContinueCard } from './ContinueCard';
 import { HomeTile, PluginTiles } from './HomeTiles';
@@ -39,28 +38,6 @@ type HomeScreenProps = {
   openExamples: () => void;
   closeExamples: () => void;
 };
-
-// Examples opens over Home; opening one closes both, so the example is in view.
-function ExamplesOverHome(props: HomeScreenProps): ReactNode {
-  const { findText } = props;
-  return (
-    <WindowDialog
-      className="rbs-examples"
-      title={findText('window.examples.title')}
-      closeLabel={findText('window.examples.close')}
-      close={props.closeExamples}
-    >
-      <ExamplesList
-        examples={props.examples}
-        storage={props.projectStorage}
-        findText={findText}
-        announcer={props.announcer}
-        onOpened={props.close}
-        mergeSpot={props.mergeSpot}
-      />
-    </WindowDialog>
-  );
-}
 
 // Home closes on the new project, so its address is the new project's. It stays when there is no room for one.
 async function openNewProject({ projectStorage, close, ...parts }: HomeScreenProps): Promise<void> {
@@ -167,7 +144,15 @@ export function HomeScreen(props: HomeScreenProps): ReactNode {
         <HomePanel {...props} />
       </WindowCover>
       {/* After Home, not inside it, so Examples is always the cover on top, even when both open at once. */}
-      {props.isExamplesOpen && <ExamplesOverHome {...props} />}
+      {props.isExamplesOpen && (
+        // Opening an example closes Home too, so the example is in view.
+        <ExamplesDialog
+          {...props}
+          storage={props.projectStorage}
+          close={props.closeExamples}
+          onOpened={props.close}
+        />
+      )}
     </>
   );
 }

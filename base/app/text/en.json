@@ -171,7 +171,6 @@
     "spaceWithBlocks": "{space}, {count} blocks",
     "spaces": {
       "toolbar": "Toolbar",
-      "palettes": "Palettes",
       "workspace": "Workspace",
       "stage": "Stage",
       "tools": "Tools",
