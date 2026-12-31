@@ -17,9 +17,7 @@
 }
 
 .rbs-examples-bar .rbs-list-search-bar {
-  position: static;
   flex: 1 1 14rem;
-  padding: 0;
 }
 
 .rbs-examples-bar p {
