@@ -143,6 +143,10 @@ The parts come from `@rbs/plugin-api`. They take your words as props, so every w
 | `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
 | `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |
 
+A tool that plays a preview of its own, outside the program, keeps it with `useToolPlayer()`. Hand `play` a function that
+starts the preview and gives back its stop, like `player.play((showStep) => sound.playPreview(steps, showStep))`.
+`isPlaying` turns **Play** into **Stop** at once, `step` is what sounds now, and closing the tool stops it.
+
 Lay them out with these classes from `tool-parts.css`:
 
 | Class | Use it for |

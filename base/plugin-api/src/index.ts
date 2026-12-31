@@ -196,6 +196,8 @@ export type {
 export { ToolPlayActions, useIsRunning } from './tool-play-actions';
 export type { ToolPlayActionsProps } from './tool-play-actions';
 export { trapTab } from './trap-tab';
+export { useToolPlayer } from './tool-player';
+export type { StartPreview, ToolPlayer } from './tool-player';
 export { ToolSlider } from './tool-slider';
 export type { ToolSliderProps } from './tool-slider';
 export type { TextApi } from './text';
