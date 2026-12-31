@@ -44,7 +44,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **`ctx`** | The object a block's `run` gets. | context |
 | **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `rehearse`, `threadStarted`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
-| **plugin group** | A heading Settings › Blocks and tools lists plugins under: Blocks, Tools, Files, The app, or Other. A plugin names its own in `plugin.ts`. | category |
+| **plugin group** | A heading Settings › Blocks and tools lists plugins under: Blocks, Tools, Files or The app. A plugin names its own in `plugin.ts`. | category |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
 | **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |
 | **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
