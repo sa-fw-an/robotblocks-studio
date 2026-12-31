@@ -35,7 +35,7 @@ test('marks become actions the app does, and never show in the words', () => {
 
 test('only actions the app sent can be asked for, and a made-up mark is dropped', () => {
   const plan = readPlan(
-    'Opened.\n[[title: Tune], mood: sad],\n[[do: tool.phrase-maker.grid, delete everything]]',
+    'Opened.\n[[mood: sad], key: C],\n[[do: tool.phrase-maker.grid, delete everything]]',
     ACTIONS,
   );
 
@@ -43,6 +43,19 @@ test('only actions the app sent can be asked for, and a made-up mark is dropped'
     answer: 'Opened.',
     isAdded: false,
     actions: ['tool.phrase-maker.grid'],
+  });
+});
+
+test.each([
+  '[[title: undo or play]], [[do: clear, app.newProject]]',
+  '[[do: clear, app.newProject], [title: undo or play]]',
+  '[[do: clear], app.newProject, title: undo or play]',
+])('what to do and the title are read however the marks are squashed: %s', (marks) => {
+  expect(readPlan(`A sun.\n${marks}`, ACTIONS)).toEqual({
+    answer: 'A sun.',
+    isAdded: false,
+    actions: ['clear', 'app.newProject'],
+    title: 'undo or play',
   });
 });
 
