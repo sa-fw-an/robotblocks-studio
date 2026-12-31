@@ -57,20 +57,11 @@ test('load heap fills the heap from the list in the file', () => {
   expect(runBlockToEnd(heap, ctx)).toBe('[7,"sol",3]');
 });
 
-test('load heap with no file to read stops with "missing file"', () => {
-  const ctx = makeFakeCtx(makeFakeRun());
-
-  expect(() => runBlockToEnd(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
-    new FakeFailure('missingFile'),
-  );
-});
-
-test('load heap from a file that holds no list stops kindly', () => {
+test('load heap stops kindly with no file to read, or a file that holds no list', () => {
   const ctx = makeFakeCtx(makeFakeRun({ a1: '{"a": 1}' }));
-
-  expect(() => runBlockToEnd(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
-    new FakeFailure('notAHeap'),
-  );
+  const load = (asset: string) => () => runBlockToEnd(loadHeap, ctx, { file: { asset } });
+  expect(load('missing')).toThrow(new FakeFailure('missingFile'));
+  expect(load('a1')).toThrow(new FakeFailure('notAHeap'));
 });
 
 test('load dictionary fills the named dictionary from the object in the file', () => {
