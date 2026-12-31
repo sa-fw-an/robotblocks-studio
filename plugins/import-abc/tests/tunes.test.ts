@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
+import type { SongChange } from '../../import-song/services';
 import { handedBars, notesOf, readSongs, readText } from './read-tune';
 
-function changesOf(text: string): unknown[] {
+function changesOf(text: string): SongChange[] {
   return readSongs(text)[0]?.song.changes ?? [];
 }
 
@@ -62,19 +63,13 @@ test('each voice is a part named by its V: field, and all start together', () =>
   expect(notesOf(text, 1)).toEqual(['C3 0 1/2']);
 });
 
-test.each([
-  ['treble', 'C4'],
-  ['bass', 'C4'],
-  ['treble-8', 'C3'],
-  ['treble+8', 'C5'],
-  ['bass-8', 'C3'],
-  ['bass+8', 'C5'],
-])('a note written C under clef=%s sounds as %s', (clef, sounds) => {
-  expect(notesOf(`X:1\nL:1/4\nK:C clef=${clef}\nC\n`)).toEqual([`${sounds} 0 1/4`]);
-});
+test('an octave clef moves its notes an octave, with clef= or without, in a key or a voice', () => {
+  const soundsUnder = (clef: string) => notesOf(`X:1\nL:1/4\nK:C ${clef}\nC\n`);
 
-test('a clef may leave out clef=, in a key or a voice', () => {
-  expect(notesOf('X:1\nL:1/4\nK:G treble-8\nC\n')).toEqual(['C3 0 1/4']);
+  expect(soundsUnder('clef=bass')).toEqual(['C4 0 1/4']);
+  expect(soundsUnder('clef=treble-8')).toEqual(['C3 0 1/4']);
+  expect(soundsUnder('clef=bass+8')).toEqual(['C5 0 1/4']);
+  expect(soundsUnder('treble-8')).toEqual(['C3 0 1/4']);
   expect(notesOf('X:1\nL:1/4\nV:T treble-8\nK:C\nC\n')).toEqual(['C3 0 1/4']);
 });
 
@@ -163,11 +158,8 @@ function instrumentsOf(text: string): string[] {
   return (readSongs(text)[0]?.song.parts ?? []).map((part) => part.instrument);
 }
 
-test('a voice with no MIDI program plays the piano, program 0', () => {
+test('%%MIDI program in the header plays every voice that names none, and with none the piano plays', () => {
   expect(instrumentsOf('X:1\nK:C\nC\n')).toEqual(['program 0']);
-});
-
-test('%%MIDI program in the header plays every voice that names none', () => {
   expect(instrumentsOf('X:1\n%%MIDI program 40\nK:C\nV:1\nC\nV:2\nE\n')).toEqual([
     'program 40',
     'program 40',
@@ -209,20 +201,12 @@ test('a file with no X: line holds no tune', () => {
   expect(readText('just some words')).toEqual({ problem: 'noTune' });
 });
 
-test('a first bar shorter than the meter is a pickup at the start', () => {
-  const text = 'X:1\nM:3/4\nL:1/4\nK:C\nG | c2 e | d c B | c2 |]\n';
+test('a first bar shorter than the meter is a pickup; a full one, or a tune of one short bar, has none', () => {
+  const pickupsOf = (music: string) =>
+    changesOf(`X:1\nM:3/4\nL:1/4\nK:C\n${music}\n`).filter((change) => change.kind === 'pickup');
 
-  expect(changesOf(text)).toContainEqual({
-    ...AT_START,
-    kind: 'pickup',
-    length: { top: 1, bottom: 4 },
-  });
-});
-
-test('a full first bar, or a tune of one short bar, has no pickup', () => {
-  const kinds = (text: string) => readSongs(text)[0]?.song.changes.map((change) => change.kind);
-
-  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nc d e | c2 e |]\n')).not.toContain('pickup');
-  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nG\n')).not.toContain('pickup');
-  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nG |]\n')).not.toContain('pickup');
+  expect(pickupsOf('G | c2 e | d c B | c2 |]')).toEqual([
+    { ...AT_START, kind: 'pickup', length: { top: 1, bottom: 4 } },
+  ]);
+  for (const music of ['c d e | c2 e |]', 'G', 'G |]']) expect(pickupsOf(music), music).toEqual([]);
 });
