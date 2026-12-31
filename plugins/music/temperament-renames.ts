@@ -1,4 +1,4 @@
-import { pluggedBlockId } from '@rbs/plugin-api';
+import { pluggedBlockId, settingChange } from '@rbs/plugin-api';
 import type { Change, Project } from '@rbs/plugin-api';
 import { TEMPERAMENT_SETTING } from './settings';
 
@@ -30,13 +30,7 @@ export function renamedUses(project: Project, name: string, newName: string): Ch
   }
   const setting = TEMPERAMENT_SETTING.name;
   if (project.settings.music?.[setting] === name) {
-    changes.push({
-      kind: 'setSetting',
-      plugin: 'music',
-      setting,
-      before: name,
-      after: newName,
-    });
+    changes.push(settingChange(project, 'music', setting, newName));
   }
   return changes;
 }

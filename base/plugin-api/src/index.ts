@@ -152,6 +152,7 @@ export type {
 export { offeredFeatures } from './server';
 export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
+export { settingChange } from './setting-change';
 export { choicesNow } from './settings';
 export type { SettingDefinition, SettingsApi } from './settings';
 export type { HelpPageDefinition, HelpPagePart } from './help-pages';

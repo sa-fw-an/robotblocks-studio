@@ -19,6 +19,7 @@ It imports nothing from the other layers.
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `clear-project.ts` | `clearProjectChanges`: the changes that take away every stack and block, for a step that puts new ones in their place |
+| `setting-change.ts` | `settingChange`: the change that sets a plugin's project setting, for an edit step |
 | `project-links.ts` | `listChain`, `listBlocksFrom` and `findParentLink`: read how a project's blocks hang together |
 | `match-kept.ts` | `matchKept`: finds which kept work still belongs to a tool block after its blocks changed |
 | `show-made.ts` | `applyAndShow` and `showMade`: show the blocks a tool made, as they may land out of view |
