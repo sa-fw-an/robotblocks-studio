@@ -38,9 +38,13 @@ export function useBlockBehindDialog(dialog: RefObject<HTMLElement | null>): voi
     if (layer === null) return;
     openDialogs.push(layer);
     blockBehindNewest();
-    // What is drawn while the question waits, like a banner, is blocked too.
+    // What is drawn while the question waits, like a banner, is blocked too, and so is Stop once it is Play again.
     const watch = new MutationObserver(blockBehindNewest);
-    watch.observe(document.body, { childList: true, subtree: true });
+    watch.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ['data-works-behind-dialog'],
+    });
     return () => {
       watch.disconnect();
       openDialogs.splice(openDialogs.indexOf(layer), 1);

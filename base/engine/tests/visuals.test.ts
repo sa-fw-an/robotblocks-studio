@@ -199,7 +199,6 @@ test.each(OUTPUT_DELAYS)(
   'each Step lights its block at once, the last one too, with an output delay of %s s',
   async (outputDelay) => {
     const { engine } = makeDelayedEngine(sayWaitSay, outputDelay);
-    await engine.step(1);
 
     const lit = [];
     for (let press = 0; press < 4; press++) {

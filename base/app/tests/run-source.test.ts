@@ -133,6 +133,22 @@ test('listeners hear every change of the run', async () => {
   expect(heard.slice(-2)).toEqual(['running', 'stopped']);
 });
 
+test('Stop with nothing to stop tells no one, so the window never draws in the middle of a plugin rebuild', () => {
+  const { engine } = makeFakeEngine(makeFakeMessages());
+  const run = connectRun({
+    engine: { ...engine, stop: () => undefined },
+    messages: makeFakeMessages(),
+    readProject: makeStartProject,
+    findBlock: () => undefined,
+  });
+  const hear = vi.fn();
+  run.subscribe(hear);
+
+  run.stop();
+
+  expect(hear).not.toHaveBeenCalled();
+});
+
 test('Step while stopped picks a seed; Step while paused keeps the run going', async () => {
   const { run, calls } = setUp();
 

@@ -7,11 +7,15 @@ import type { Find, PictureRow } from './window-parts';
 // Pictures of the toolbar: its start with Home and the project's name, the run buttons, its end, and the menus
 // its buttons open.
 
-type RunButtonName = 'play' | 'stop' | 'step' | 'slow';
+type RunButtonName = 'play' | 'step' | 'slow';
 
 /** The toolbar's run buttons, drawn with the very buttons the toolbar uses, the ones a slide is about lit. */
-export function RunButtonsPicture(props: { find: Find; lit: RunButtonName[] }): ReactNode {
-  const { find } = props;
+export function RunButtonsPicture(props: {
+  find: Find;
+  lit: RunButtonName[];
+  isRunning?: boolean;
+}): ReactNode {
+  const { find, isRunning = false } = props;
   const words = {
     play: word(find, 'run.play'),
     stop: word(find, 'run.stop'),
@@ -23,15 +27,31 @@ export function RunButtonsPicture(props: { find: Find; lit: RunButtonName[] }): 
     <div className="rbs-run tour-run" data-lit={props.lit.join(' ')}>
       <RunButtons
         words={words}
+        canStop={isRunning}
         isSlow={props.lit.includes('slow')}
         onPlay={IGNORE}
         onStop={IGNORE}
         onStep={IGNORE}
         onSlowChange={IGNORE}
         pauseButton={
-          <IconButton icon="pause" label={word(find, 'run.pause')} onClick={IGNORE} isDisabled />
+          <IconButton
+            icon="pause"
+            label={word(find, 'run.pause')}
+            onClick={IGNORE}
+            isDisabled={!isRunning}
+          />
         }
       />
+    </div>
+  );
+}
+
+/** The run buttons twice, before and during a run, so it shows that Play turns into Stop. */
+export function PlayAndStopPicture({ find }: { find: Find }): ReactNode {
+  return (
+    <div className="tour-play-and-stop">
+      <RunButtonsPicture find={find} lit={['play']} />
+      <RunButtonsPicture find={find} lit={['play']} isRunning />
     </div>
   );
 }

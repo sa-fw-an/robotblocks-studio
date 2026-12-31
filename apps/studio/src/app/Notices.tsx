@@ -156,7 +156,7 @@ export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNo
   const canReload = useCanReload(parts.storage);
   // Stop the run and save any waiting change before the new version loads.
   async function reload(): Promise<void> {
-    parts.pluginSet.read().base.engine.stop();
+    parts.run.stop();
     await parts.storage.saveInBackground();
     if (parts.storage.readSaveState() !== 'failed') await update.reload();
   }

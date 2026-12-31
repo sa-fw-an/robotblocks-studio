@@ -201,9 +201,7 @@ function useHome(props: AppWindowProps) {
   const address = useAppAddress({
     ...props,
     ...stored,
-    onCovered: () => {
-      props.engine.stop();
-    },
+    onCovered: props.run.stop,
     onUncovered: () => {
       props.messages.send('app.homeClosed', {});
     },

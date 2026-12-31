@@ -1,3 +1,4 @@
+import { canStop, connectRun } from '@rbs/app';
 import { runHeadless } from '@rbs/engine';
 import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import type { EditStep, PluginApi } from '@rbs/plugin-api';
@@ -161,4 +162,26 @@ test('a rebuild leaves the saved file as it was, so autosave needs no new save',
   const rebuilt = await base.rebuild(WITHOUT_SNAIL);
 
   expect(rebuilt.program.save()).toBe(savedBefore);
+});
+
+test('a rebuild cancels a run that is still getting ready, and the run controls know', async () => {
+  const neverReady = definePlugin({
+    run: { prepare: () => new Promise<void>(() => undefined) },
+  });
+  const first = await startWithSnailProject([makeTestPlugin('camera', [], neverReady)]);
+  const base = await first.rebuild({ ...WITH_SNAIL, chosen: ['logic', 'snail', 'camera'] });
+  const { engine, kernel } = base;
+  const run = connectRun({
+    engine,
+    messages: kernel.messages,
+    readProject: () => base.program.read(),
+    findBlock: (fullName) => base.programSetup.findBlock(fullName),
+  });
+  base.setRunner({ ...run, resume: () => undefined });
+
+  void run.play();
+  expect(canStop(run.read())).toBe(true);
+  await base.rebuild(WITH_SNAIL);
+
+  expect(canStop(run.read())).toBe(false);
 });

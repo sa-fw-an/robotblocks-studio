@@ -17,7 +17,7 @@ const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
 
 function showControls(project: Project = makeStartProject()) {
   const messages = makeFakeMessages();
-  const { engine, calls } = makeFakeEngine(messages);
+  const { engine, calls, finish } = makeFakeEngine(messages);
   const run = connectRun({
     engine,
     messages,
@@ -39,7 +39,7 @@ function showControls(project: Project = makeStartProject()) {
     );
   }
   render(<Controls />);
-  return { calls, announcer, run };
+  return { calls, announcer, run, engine, finish };
 }
 
 test('Play starts a run, and Pause keeps its place, greyed until then', async () => {
@@ -71,12 +71,53 @@ test('Pause turns into Resume on the same button, so focus stays', async () => {
   expect(document.activeElement).toBe(resume);
 });
 
-test('Stop always works, even when nothing runs', () => {
-  const { calls } = showControls();
+test('Play turns into Stop on the same button while the program runs, and back once it ends', async () => {
+  const { calls, finish } = showControls();
+  const button = screen.getByRole('button', { name: 'Play' });
 
+  await act(async () => {
+    fireEvent.click(button);
+    await Promise.resolve();
+  });
+  expect(screen.getByRole('button', { name: 'Stop' })).toBe(button);
+  act(finish);
+  expect(screen.getByRole('button', { name: 'Play' })).toBe(button);
+
+  await act(async () => {
+    fireEvent.click(button);
+    await Promise.resolve();
+  });
+  fireEvent.click(button);
+  expect(calls.at(-1)).toEqual(['stop']);
+  expect(screen.getByRole('button', { name: 'Play' })).toBe(button);
+});
+
+test('holding Enter on Play presses it once', () => {
+  showControls();
+  const play = screen.getByRole('button', { name: 'Play' });
+
+  expect(fireEvent.keyDown(play, { key: 'Enter' })).toBe(true);
+  expect(fireEvent.keyDown(play, { key: 'Enter', repeat: true })).toBe(false);
+});
+
+test('a paused program shows Stop, with Resume beside it', async () => {
+  showControls();
+  fireEvent.click(screen.getByRole('button', { name: 'Step' }));
+
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+});
+
+test('Play is Stop at once, before a slow start is ready, and pressing it goes back to Play', () => {
+  const { engine } = showControls();
+  // A camera that waits for the person's answer.
+  engine.play = () => new Promise(() => undefined);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
   fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
 
-  expect(calls).toContainEqual(['stop']);
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });
 
 test('Play with no Start block shows a short hint instead of doing nothing', async () => {
@@ -123,23 +164,24 @@ test('the Slow switch says whether it is on, and its tip starts with its name an
 test('Play draws its word beside its icon, and keeps it as its name and tip for when the word has no room', () => {
   showControls();
   const play = screen.getByRole('button', { name: 'Play' });
+  const shown = play.querySelector('.rbs-button-words > :not([hidden])');
 
-  expect([play.getAttribute('aria-label'), play.dataset.tip, play.textContent]).toEqual([
+  expect([play.getAttribute('aria-label'), play.dataset.tip, shown?.textContent]).toEqual([
     'Play',
     'Play',
     'Play',
   ]);
 });
 
-test('Step and Slow are set apart from Play and Stop, as the quieter buttons', () => {
+test('Step and Slow are set apart from Play and Pause, as the quieter buttons', () => {
   showControls();
   const isQuiet = (name: string) =>
     screen.getByRole('button', { name }).closest('.rbs-run-quiet') !== null;
 
-  expect(['Play', 'Stop', 'Step', 'Slow'].filter(isQuiet)).toEqual(['Step', 'Slow']);
+  expect(['Play', 'Pause', 'Step', 'Slow'].filter(isQuiet)).toEqual(['Step', 'Slow']);
 });
 
-test('Step while stopped starts a run held before its first block', async () => {
+test('Step while stopped starts a run and leaves it paused', async () => {
   const { calls } = showControls();
 
   fireEvent.click(screen.getByRole('button', { name: 'Step' }));

@@ -8,7 +8,8 @@ import type { FileActions } from '../storage/index';
 import { fillWords } from './language-files';
 import { useLayoutSize } from './layout-size';
 import type { LayoutSize } from './layout-size';
-import type { RunEngine, RunSource } from './run-source';
+import { canStop } from './run-source';
+import type { RunSource } from './run-source';
 import { togglePaletteBar } from './palette-bar-shown';
 import { focusNextSpace } from './space-focus';
 import { findPluginShortcut } from './plugin-shortcuts';
@@ -22,7 +23,6 @@ import type { WindowKeyAction } from './window-keys';
 export type WindowKeyParts = {
   run: RunSource;
   pressPlay: SharedPlay['pressPlay'];
-  engine: RunEngine;
   project: ProjectSource;
   announcer: Pick<Announcer, 'announce'>;
   findText: FindText;
@@ -48,8 +48,8 @@ function announceSpace(workspace: HTMLElement | undefined, parts: WindowKeyParts
 }
 
 function playOrStop(parts: WindowKeyParts): void {
-  if (parts.run.read().status === 'stopped') void parts.pressPlay();
-  else parts.engine.stop();
+  if (canStop(parts.run.read())) parts.run.stop();
+  else void parts.pressPlay();
 }
 
 // The stage remembers its size for each layout, so Shift Space changes the one shown now.
@@ -61,11 +61,11 @@ const ACTIONS: Record<WindowKeyAction, (parts: KeyParts, root: HTMLElement) => v
     void parts.pressPlay();
   },
   stop(parts) {
-    parts.engine.stop();
+    parts.run.stop();
   },
   // Escape leaves a full-screen stage first, wherever focus is, as the stage's own Escape does.
   escape(parts) {
-    if (!leaveFullStage(parts.userSettings, parts.layoutSize)) parts.engine.stop();
+    if (!leaveFullStage(parts.userSettings, parts.layoutSize)) parts.run.stop();
   },
   undo(parts) {
     parts.project.undo();
@@ -121,7 +121,7 @@ function hearPluginKey(event: KeyboardEvent, parts: KeyParts): void {
 function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void {
   if (isSpaceForProgram(event, parts.run.isReadingKeys)) {
     tellPlugins(event, parts, 'app.keyPressed');
-    // Also keeps a focused Play button from pressing, which would start the run again.
+    // Also keeps a focused Stop button from pressing, which would end the run.
     event.preventDefault();
     return;
   }
@@ -144,7 +144,7 @@ function isDialogBoxOpen(): boolean {
 function stopOnly(event: KeyboardEvent, parts: KeyParts): void {
   if (findWindowKeyAction(event) !== 'stop') return;
   event.preventDefault();
-  parts.engine.stop();
+  parts.run.stop();
 }
 
 /** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused, but not from behind Settings or a
