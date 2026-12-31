@@ -178,6 +178,16 @@ test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cann
   expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
 });
 
+test('a meter of more than 255 beats, which MIDI cannot write, is left out', () => {
+  const file = readWritten(
+    [note()],
+    [message('music.meterChanged', 0.5, { thread: 1, beatsPerBar: 300, beatValue: '1/4' })],
+  );
+
+  const meters = file.tracks[0]?.filter((event) => event.bytes[1] === 0x58);
+  expect(meters).toEqual([{ tick: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] }]);
+});
+
 test('a run whose notes are all silent or out of range writes no file', () => {
   const silent = note({ volume: 0 });
   const tooHigh = note({ hz: 20_000, at: 1 });
