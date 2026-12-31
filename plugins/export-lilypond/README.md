@@ -32,8 +32,9 @@ Settings, or else the project title.
   where the sound changes; LilyPond has no drum names for most of them, so they share
   `hiwoodblock`.
 - A `\score` block with a staff for each part, named after its thread, and `\midi`. When the parts'
-  bars differ, by a meter, a pickup or a bar cut short, `\enablePolymeter` gives each staff its own
-  bar lines (`lilypond-bars.ts`). LilyPond has it from 2.24, the version the file names.
+  bars differ, by a meter, a pickup or a bar cut short, `\layout` and `\midi` move LilyPond's
+  `Timing_translator` from the score to each kind of staff in the file, so each staff has its own bar
+  lines. The one command for this has another name from LilyPond 2.25.30 on, so it is written out.
 - With guitar tablature on, a tab staff under the others, with a voice for each pitch part, or
   a tab staff for each when the pitch parts' bars differ. Drum parts have no tablature.
 

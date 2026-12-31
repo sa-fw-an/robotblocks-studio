@@ -25,17 +25,20 @@ const CLEF_NAMES: Record<ScorePart['clef'], string> = {
   'percussion-line': 'percussion',
 };
 
+function staffKind(part: ScorePart): string {
+  return isDrumPart(part) ? 'DrumStaff' : 'Staff';
+}
+
 // The clef is set on the staff, not in the part's music, so the tablature staff can show the same
 // music under its own tab clef.
 function staffLines(part: ScorePart, index: number): string[] {
-  const staff = isDrumPart(part) ? 'DrumStaff' : 'Staff';
   const name = part.name === '' ? [] : [`instrumentName = ${lilypondString(part.name)}`];
   const settings = [...name, ...(isDrumPart(part) ? drumStaffSettings(part) : [])];
   const withBlock = settings.length === 0 ? '' : `\\with { ${settings.join(' ')} } `;
   const partMusic = `\\${partIdentifier(index)}`;
   const pitched = verseCount(part) === 0 ? partMusic : sungMusic(index);
   const music = isDrumPart(part) ? partMusic : `{ \\clef "${CLEF_NAMES[part.clef]}" ${pitched} }`;
-  return [`    \\new ${staff} ${withBlock}${music}`, ...lyricStaffs(part, index)];
+  return [`    \\new ${staffKind(part)} ${withBlock}${music}`, ...lyricStaffs(part, index)];
 }
 
 // A tablature staff with a voice for each of these parts.
@@ -56,18 +59,32 @@ function tablatureStaffs(parts: readonly ScorePart[]): string[] {
   return indexes.flatMap((index) => tablatureStaff([index]));
 }
 
+// LilyPond has one set of bar lines for the whole score, unless each kind of staff keeps the time itself.
+// Written out, since the command for it has another name from LilyPond 2.25.30 on.
+function timingForEachStaff(parts: readonly ScorePart[], options: LilypondOptions): string[] {
+  const kinds = new Set(parts.map(staffKind));
+  if (options.includesTablature && kinds.has('Staff')) kinds.add('TabStaff');
+  return [
+    '    \\context { \\Score \\remove "Timing_translator" }',
+    ...[...kinds].map((kind) => `    \\context { \\${kind} \\consists "Timing_translator" }`),
+  ];
+}
+
+function outputBlock(name: string, lines: readonly string[]): string[] {
+  return lines.length === 0 ? [`  \\${name} { }`] : [`  \\${name} {`, ...lines, '  }'];
+}
+
 /** The `\score` block: a staff for each part, then guitar tablature and `\midi` when the options ask for them. */
 export function scoreBlock(parts: readonly ScorePart[], options: LilypondOptions): string {
-  // LilyPond has one set of bar lines for the whole score, unless told that each staff has its own.
-  const timing = haveSameBars(parts) ? '' : '\\enablePolymeter ';
+  const timing = haveSameBars(parts) ? [] : timingForEachStaff(parts, options);
   const lines = [
     '\\score {',
     '  <<',
     ...parts.flatMap(staffLines),
     ...(options.includesTablature ? tablatureStaffs(parts) : []),
     '  >>',
-    `  \\layout { ${timing}}`,
-    ...(options.includesMidi ? [`  \\midi { ${timing}}`] : []),
+    ...outputBlock('layout', timing),
+    ...(options.includesMidi ? outputBlock('midi', timing) : []),
     '}',
   ];
   return lines.join('\n');

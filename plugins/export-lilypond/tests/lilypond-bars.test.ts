@@ -31,10 +31,29 @@ function write(parts: ScorePart[], includesTablature = false): string {
   return writeLilypond(score, { ...DEFAULT_OPTIONS, includesTablature });
 }
 
-test('parts in different meters each get bar lines of their own, on paper and in the MIDI file', () => {
-  const text = write([part(FOUR_FOUR, [FOUR, FOUR]), part(THREE_FOUR, [THREE, THREE])]);
+// The block that gives each of these kinds of staff bar lines of its own.
+function ownBarLines(block: string, kinds: string[]): string {
+  return [
+    `  \\${block} {`,
+    '    \\context { \\Score \\remove "Timing_translator" }',
+    ...kinds.map((kind) => `    \\context { \\${kind} \\consists "Timing_translator" }`),
+    '  }',
+  ].join('\n');
+}
 
-  expect(text).toContain('  \\layout { \\enablePolymeter }\n  \\midi { \\enablePolymeter }\n}');
+test('parts in different meters each get bar lines of their own, on paper and in the MIDI file', () => {
+  const four = part(FOUR_FOUR, [FOUR, FOUR]);
+  const three = part(THREE_FOUR, [THREE, THREE]);
+  const drums = part(THREE_FOUR, [THREE], { clef: 'percussion' });
+
+  const pitched = write([four, three]);
+  expect(pitched).toContain(
+    `${ownBarLines('layout', ['Staff'])}\n${ownBarLines('midi', ['Staff'])}\n}`,
+  );
+  // Each kind of staff in the file once, and no other.
+  expect(write([four, three, drums], true)).toContain(
+    ownBarLines('layout', ['Staff', 'DrumStaff', 'TabStaff']),
+  );
 });
 
 const CUT_SHORT = { ...bar(makeFraction(2, 4)), isCutShort: true };
@@ -57,7 +76,7 @@ test.each<[string, ScorePart, ScorePart]>([
     part(FOUR_FOUR, [FOUR, FOUR]),
   ],
 ])('bars differ with %s', (_what, one, other) => {
-  expect(write([one, other])).toContain('\\enablePolymeter');
+  expect(write([one, other])).toContain('\\remove "Timing_translator"');
 });
 
 test('parts whose bars are the same share them, also when one ends sooner', () => {
