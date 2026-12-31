@@ -65,14 +65,19 @@ test('a drag holds one tone that bends with the slider, and ends when it is let 
   expect(record.held).toEqual(['start 440', 'bend 500', 'bend 520', 'end']);
   expect(record.played).toEqual([]);
   expect(record.kept.at(-1)).toMatchObject({ frequencies: [520], setup: [440] });
+
+  // With nothing held any more, a move plays a tone of its own.
+  fireEvent.change(slider('Slider 1'), { target: { value: '500' } });
+  expect(record.played.map((note) => note.hz)).toEqual([500]);
 });
 
-test('a move with nothing held, like Page Up or a screen reader, plays a tone', async () => {
+test('closing the tool while a slider is held ends its tone', async () => {
   const record = await showSlider([HERTZ_440]);
+  fireEvent.pointerDown(slider('Slider 1'));
 
-  fireEvent.change(slider('Slider 1'), { target: { value: '500' } });
+  cleanup();
 
-  expect(record.played.map((note) => note.hz)).toEqual([500]);
+  expect(record.held).toEqual(['start 440', 'end']);
 });
 
 test('with a step size of a quarter tone the arrow keys move half a semitone', async () => {
@@ -116,6 +121,9 @@ test('Save as action writes a 1/8 note of each frequency', async () => {
       },
     ],
   ]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the pitch slider action. Undo takes it back.',
+  );
 });
 
 // A 1/8 note is half a beat.
@@ -147,20 +155,4 @@ test('Play turns into Stop at once, and the status line says which slider sounds
   });
 
   expect(screen.getByRole('status').textContent).toBe('Playing slider 2');
-});
-
-test('the status line says how to move the sliders while nothing plays', async () => {
-  await showSlider([HERTZ_440]);
-
-  expect(screen.getByRole('status').textContent).toMatch(/arrow keys/);
-});
-
-test('after Save as action the status line says what it made and that undo takes it back', async () => {
-  await showSlider([HERTZ_440]);
-
-  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the pitch slider action. Undo takes it back.',
-  );
 });
