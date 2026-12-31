@@ -57,6 +57,24 @@ test('search finds a block by another word for it, in the language on screen', a
   expect(screen.getByText('No blocks match')).toBeDefined();
 });
 
+test('a word typed without its accents finds the block, after every block that has it as typed', async () => {
+  const words = {
+    stop: { label: 'atrás' },
+    repeat: { label: 'répéter' },
+    tag: { label: 'atrasar' },
+  };
+  await mountEditor(emptyProject, { toy: words });
+
+  search('atras');
+  expect(foundBlocks()).toEqual(['atrasar', 'atrás']);
+
+  search('atrás');
+  expect(foundBlocks()).toEqual(['atrás', 'atrasar']);
+
+  search('repeter');
+  expect(foundBlocks()[0]).toBe('répéter 4');
+});
+
 test('search shows an exact label first, then a block with exactly that search word', async () => {
   await mountEditor(emptyProject);
 
