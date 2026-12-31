@@ -29,8 +29,10 @@ import type { ModelMessage, ModelRequest } from './model-types.ts';
 import { asData } from './prompt-text.ts';
 import { takeLinks } from './take-links.ts';
 
-// The first fenced code block in the answer, like ```js … ```.
-const CODE_BLOCK = /```[a-z]*\n([\s\S]*?)```/i;
+// The first fenced code block in the answer, like ```js … ```. Models also forget its end, or use ~~~.
+const CODE_BLOCK = /(?:```|~~~)[a-z]*\s([\s\S]*?)(?:```|~~~|(?=\[\[\s*(?:do|title):)|$)/i;
+// A program with no fence around it: from its first stack to the last line that ends one.
+const BARE_PROGRAM = /^[ \t]*(async function[\s\S]*^\})/m;
 // Models often leave out the empty list of inputs, and the app can't read the call without it.
 const BARE_DO_ACTION = /\.doAction\(('[^'\n]*')\)/g;
 
@@ -38,15 +40,15 @@ const BARE_DO_ACTION = /\.doAction\(('[^'\n]*')\)/g;
 const BAR_MARK = /^[ \t]*\/\/ bar \d+[ \t]*\n/gim;
 
 /** The model's words split into the words to show and the program, when it wrote one. */
-export function splitProgram(text: string): { answer: string; code?: string } {
-  const found = CODE_BLOCK.exec(text);
+export function splitProgram(words: string): { answer: string; code?: string } {
+  const text = words.replaceAll('\r\n', '\n');
+  const fenced = CODE_BLOCK.exec(text);
+  const found = fenced?.[1]?.includes('async function') ? fenced : BARE_PROGRAM.exec(text);
   const code = found?.[1]
     ?.trim()
     .replace(BARE_DO_ACTION, '.doAction($1, [])')
     .replace(BAR_MARK, '');
-  if (found === null || code === undefined || !code.includes('async function')) {
-    return { answer: text };
-  }
+  if (found === null || code === undefined) return { answer: text };
   const answer = text.replace(found[0], '').trim();
   return { answer, code };
 }

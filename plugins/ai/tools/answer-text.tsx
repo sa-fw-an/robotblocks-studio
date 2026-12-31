@@ -32,6 +32,13 @@ function Part({ part, ...links }: PartProps) {
       </p>
     );
   }
+  if (part.kind === 'code') {
+    return (
+      <pre className="ai-made-text" tabIndex={0}>
+        {part.text}
+      </pre>
+    );
+  }
   const items = part.items.map((item, index) => (
     <li key={index}>
       <Words words={item} {...links} />
@@ -42,7 +49,7 @@ function Part({ part, ...links }: PartProps) {
 
 type AnswerTextProps = { text: string; linkBlocks: LinkBlocks; linkTip: string };
 
-/** A model's answer as paragraphs and lists. React writes it as text, so nothing in it can run. */
+/** A model's answer as paragraphs, lists and code blocks. React writes it as text, so nothing in it can run. */
 export function AnswerText({ text, linkBlocks, linkTip }: AnswerTextProps): ReactNode {
   return (
     <div className="ai-answer">
