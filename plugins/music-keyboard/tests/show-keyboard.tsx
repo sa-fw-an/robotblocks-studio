@@ -70,22 +70,27 @@ function playInTime(
   record: ToolRecord,
   steps: readonly PreviewStep[],
   showStep: (step: number | undefined) => void,
+  nextSteps?: () => readonly PreviewStep[],
 ): () => void {
-  let milliseconds = 0;
-  const timers = steps.map((step, place) => {
-    const timer = setTimeout(() => {
-      record.played.push(...step.notes);
-      record.hits.push(...step.hits);
-      showStep(place);
-    }, milliseconds);
-    milliseconds += step.seconds * 1000;
-    return timer;
-  });
-  timers.push(
-    setTimeout(() => {
-      showStep(undefined);
-    }, milliseconds),
-  );
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  const playFrom = (lot: readonly PreviewStep[], before: number) => {
+    let milliseconds = 0;
+    for (const [place, step] of lot.entries()) {
+      const sound = () => {
+        record.played.push(...step.notes);
+        record.hits.push(...step.hits);
+        showStep(before + place);
+      };
+      timers.push(setTimeout(sound, milliseconds));
+      milliseconds += step.seconds * 1000;
+    }
+    const end = () => {
+      if (nextSteps === undefined) showStep(undefined);
+      else playFrom(nextSteps(), before + lot.length);
+    };
+    timers.push(setTimeout(end, milliseconds));
+  };
+  playFrom(steps, 0);
   return () => {
     for (const timer of timers) clearTimeout(timer);
     showStep(undefined);
@@ -100,8 +105,11 @@ function fakeSound(record: ToolRecord, drums: string[]) {
     releaseNow: (channel: string) => record.released.push(channel),
     listTunedInstruments: () => ['sound.electronic-synth', 'sound.piano'],
     listInstruments: () => ['sound.piano', ...drums],
-    playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
-      playInTime(record, steps, showStep),
+    playPreview: (
+      steps: readonly PreviewStep[],
+      showStep: (step: number | undefined) => void,
+      nextSteps?: () => readonly PreviewStep[],
+    ) => playInTime(record, steps, showStep, nextSteps),
   };
 }
 

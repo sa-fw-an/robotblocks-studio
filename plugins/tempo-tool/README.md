@@ -16,7 +16,8 @@ at the project's tempo, from music's `music.tempo` service.
 ## The tool
 
 - **Play**, first in the bar, starts every metronome; each clicks on its beats and its ball crosses once a
-  beat. The click is a short electronic synth note, a preview in page time.
+  beat. The click is a short electronic synth note, booked half a second ahead on the sound clock, so a
+  busy page never makes it late. A new tempo books the clicks still to come again, and Stop cancels them (`click-player.ts`).
 - Each metronome is a card: its tempo drawn big between **Slower** and **Faster**, the tempo's
   Italian name (Largo up to Presto), a slider from 30 to 240, the ball, and **Tap**. Cards sit
   side by side when the window is wide. The status line says what to do next, or that the blocks are made.

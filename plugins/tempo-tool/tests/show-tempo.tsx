@@ -4,19 +4,20 @@ import type { BlockId, EditStep, NewBlock, PlainValue, Project, ToolWindow } fro
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
-import type { NoteBooking } from '../../sound/services';
+import type { SoundClockService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { TempoView } from '../tempo-view';
 import english from '../text/en.json' with { type: 'json' };
 
-/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and the clicks it booked. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   writtenOver: string[][];
-  played: Omit<NoteBooking, 'at'>[];
+  // When each click sounds, in seconds.
+  clicks: number[];
   kept: PlainValue[];
   shown: BlockId[];
   /** Sends `program.changed`, as the Program does after each edit step. */
@@ -79,7 +80,16 @@ function startTool(shown: Shown, record: ToolRecord) {
     read: () => ({ ...PROJECT, blocks: shown.blocks ?? {} }),
   };
   base.tools.showBlock = (id) => record.shown.push(id);
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  // The clicks booked and not cancelled, by the page's own clock.
+  const now = () => performance.now() / 1000;
+  const clock: Pick<SoundClockService, 'now' | 'book' | 'cancelBooked'> = {
+    now,
+    book: ({ notes }, at) => record.clicks.push(...notes.map(() => at)),
+    cancelBooked: () => {
+      record.clicks = record.clicks.filter((at) => at <= now());
+    },
+  };
+  const sound = { load: () => Promise.resolve({ failed: [] }) };
   return startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
@@ -87,7 +97,7 @@ function startTool(shown: Shown, record: ToolRecord) {
       makeServicePlugin('music', {
         'music.tempo': { projectTempo: () => shown.projectTempo ?? 90 },
       }),
-      makeServicePlugin('sound', { sound }),
+      makeServicePlugin('sound', { sound, 'sound.clock': clock }),
     ],
     [info.name],
     base,
@@ -106,7 +116,7 @@ type Shown = {
 /** Shows the Tempo tool with only its needs as stand-ins. */
 export async function showTempoIn(shown: Shown) {
   const record: ToolRecord = {
-    ...{ applied: [], written: [], writtenOver: [], played: [], kept: [], shown: [] },
+    ...{ applied: [], written: [], writtenOver: [], clicks: [], kept: [], shown: [] },
     tellProjectChanged: () => {
       kernel.messages.send('program.changed', null);
     },

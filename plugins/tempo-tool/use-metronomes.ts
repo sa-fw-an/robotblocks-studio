@@ -1,27 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { SoundService } from '../sound/services';
+import type { SoundClockService, SoundService } from '../sound/services';
+import { CLICK_INSTRUMENT, makeClickPlayer } from './click-player';
 import type { Metronome } from './tempo-blocks';
-import { beatsGoneBy } from './tempo-model';
 
-// A short high synth note ticks, so the tool works without the drums plugin.
-const CLICK_HZ = 1760;
-const CLICK_SECONDS = 0.05;
-const CLICK_VOLUME = 40;
-const CLICK_INSTRUMENT = 'sound.electronic-synth';
-const CLICK_CHANNEL = 'tempo-tool';
+const MILLISECONDS_PER_SECOND = 1000;
 
-function playClick(api: PluginApi): void {
-  api.services.get<SoundService>('sound').playNow({
-    channel: CLICK_CHANNEL,
-    instrument: CLICK_INSTRUMENT,
-    hz: CLICK_HZ,
-    length: CLICK_SECONDS,
-    volume: CLICK_VOLUME,
-  });
-}
-
-/** While playing, gives the beats each metronome has played on every screen frame, and clicks on each beat. A preview, so page time is fine. */
+/** While playing, gives the beats each metronome has played on every screen frame, and clicks on each beat. */
 export function useMetronomes(
   api: PluginApi,
   metronomes: readonly Metronome[],
@@ -32,25 +17,20 @@ export function useMetronomes(
   metronomesNow.current = metronomes;
   useEffect(() => {
     if (!isPlaying) return;
-    let lastFrame = performance.now();
-    let counts: readonly number[] = [];
+    // A synth has no files, so it is ready at once.
+    void api.services.get<SoundService>('sound').load([CLICK_INSTRUMENT]);
+    const clock = api.services.get<SoundClockService>('sound.clock');
+    const pageTime = () => performance.now() / MILLISECONDS_PER_SECOND;
+    const player = makeClickPlayer(clock, pageTime());
     let frame = 0;
-    const showFrame = (now: number) => {
-      const gone = now - lastFrame;
-      lastFrame = now;
-      // Each frame adds its own beats, so a changed tempo counts only from now on.
-      counts = metronomesNow.current.map(({ bpm }, index) => {
-        const before = counts[index];
-        const count = before === undefined ? 0 : before + beatsGoneBy(gone, bpm);
-        if (before === undefined || Math.floor(count) > Math.floor(before)) playClick(api);
-        return count;
-      });
-      setBeatsPlayed(counts);
+    const showFrame = () => {
+      setBeatsPlayed(player.moveTo(pageTime(), metronomesNow.current));
       frame = requestAnimationFrame(showFrame);
     };
     frame = requestAnimationFrame(showFrame);
     return () => {
       cancelAnimationFrame(frame);
+      player.stop();
     };
   }, [api, isPlaying]);
   return beatsPlayed;

@@ -30,7 +30,8 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
 - The status line names the time signature and its strong beats, or says the blocks are made.
 - **Reset**, in the ⋯ menu, puts back the meter the tool block holds.
 - **Play**, first in the bar, goes round the bar at the project's tempo (from music's `music.tempo` service): a high note on
-  strong beats, a low one on weak beats, each beat lasting its beat value. The beats are booked on the sound clock.
+  strong beats, a low one on weak beats, each beat lasting its beat value. The beats are booked
+  ahead on the sound clock, so a busy page never makes them late.
 - **Make blocks** writes `music.set-meter` (a whole beat value as a number, any other as text
   like `3/8`, as a note value slot saves it) in one edit step, and shows it: one undo takes it back.
   Under it goes one `music.on-strong-beat` for each strong beat, when there is an action for it to

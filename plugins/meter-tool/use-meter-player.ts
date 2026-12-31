@@ -13,7 +13,7 @@ const CLICK_SECONDS = 0.08;
 const CLICK_VOLUME = 50;
 const CLICK_INSTRUMENT = 'sound.electronic-synth';
 const CLICK_CHANNEL = 'meter-tool';
-// At least this many beats are booked at a time, and the next lot as the last one ends, so it plays until stopped.
+// At least this many beats are booked at a time, so a busy page never makes them late.
 const FEWEST_BEATS_BOOKED = 64;
 
 function beatStep(seconds: number, isStrong: boolean): PreviewStep {
@@ -42,21 +42,13 @@ export function useMeterPlayer(api: PluginApi, meter: ToolMeter, isPlaying: bool
   useEffect(() => {
     if (!isPlaying) return;
     const steps = barSteps(meter, api.services.get<MusicTempoService>('music.tempo'));
-    // Stopping a preview also tells it ended, so only a meter still playing books more bars.
-    let isStopped = false;
-    let stopBooked: () => void = () => undefined;
-    const bookBars = () => {
-      stopBooked = api.services.get<SoundService>('sound').playPreview(steps, (step) => {
-        if (step !== undefined) setPlayingBeat((step % meter.beats) + 1);
-        else if (isStopped) setPlayingBeat(undefined);
-        else bookBars();
-      });
-    };
-    bookBars();
-    return () => {
-      isStopped = true;
-      stopBooked();
-    };
+    return api.services.get<SoundService>('sound').playPreview(
+      steps,
+      (step) => {
+        setPlayingBeat(step === undefined ? undefined : (step % meter.beats) + 1);
+      },
+      () => steps,
+    );
   }, [api, meter, isPlaying]);
   return playingBeat;
 }

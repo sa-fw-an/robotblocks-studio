@@ -83,7 +83,7 @@ keys from C4 to C5.
 - **Metronome** is a toggle. Turning it on counts in 3, 2, 1 (lower clicks, and "Recording starts
   in 3" in the status line, which screen readers say), then clicks on each beat at the tempo in
   the box until it is turned off or the tool closes. The clicks are booked on the sound clock with
-  `playPreview`, 16 beats at a time, each lot booked as the last one ends. Keys are recorded all
+  `playPreview`, 16 beats at a time, each lot booked a second before the last one ends. Keys are recorded all
   the time, with or without it.
 - Each recorded note's **Add** puts a copy of the note just after it, to change from there.
 

@@ -148,10 +148,11 @@ export type SoundService = {
   bendNow(channel: string, hz: number): void;
   /** Fades out every preview on this channel that sounds now, like a key let go. */
   releaseNow(channel: string): void;
-  /** Plays a tool's preview outside any run: the steps one after another, booked on the sound clock, telling `showStep` each step's place as it sounds, then undefined after the last. Gives back a stop, which cancels the steps still to come. */
+  /** Plays a tool's preview outside any run: the steps one after another, booked on the sound clock, telling `showStep` each step's place as it sounds, then undefined after the last. With `nextSteps` it goes on until stopped: each time the steps run out, those it gives follow without a gap, and their places count on. Load the instruments of later steps first. Gives back a stop, which cancels the steps still to come. */
   playPreview(
     steps: readonly PreviewStep[],
     showStep: (step: number | undefined) => void,
+    nextSteps?: () => readonly PreviewStep[],
   ): () => void;
   /** Fades out every voice of this instrument that sounds at run time `at`. A voice booked to start later still plays. */
   stopInstrument(instrument: string, at: number): void;

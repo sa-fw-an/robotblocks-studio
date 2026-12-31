@@ -147,6 +147,20 @@ test('a meter of 1 beat plays its one strong beat again every beat', async () =>
   expect(record.played.map((note) => note.hz)).toEqual([880, 880, 880]);
 });
 
+test('Play goes on in the same bars past the beats booked at first', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(THREE_FOUR, 60);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(70_500);
+  });
+
+  const strong = record.played.flatMap((note, beat) => (note.hz === 880 ? [beat] : []));
+  expect(record.played).toHaveLength(71);
+  expect(strong).toEqual(Array.from({ length: 24 }, (_unused, bar) => bar * 3));
+});
+
 test('Play goes round the bar until Stop, high on strong beats and low on weak ones', async () => {
   vi.useFakeTimers();
   const record = await showMeter(THREE_FOUR);
