@@ -1,25 +1,13 @@
-import { isPlainObject } from '@rbs/plugin-api';
-import type { ProjectBlock } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
 import type { Pitch, Row } from './write-blocks';
 
-// A pitch slot saves `{ name, octave }`; a plugged block gives no row.
-function pitchOf(block: ProjectBlock): Pitch | undefined {
-  const slot = block.slots?.pitch;
-  if (block.name !== 'music.pitch' || !isPlainObject(slot)) return undefined;
-  if (!('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
-  return { name, octave };
-}
-
-// A row for each pitch, highest at the top, each pitch once.
+// A row for each pitch, highest at the top, each pitch once. A plugged block gives no row.
 function readPitchRows(setup: readonly FoundBlock[], pitches: MusicPitchesService): Pitch[] {
   const rows: { pitch: Pitch; semitones: number }[] = [];
   for (const { block } of setup) {
-    const pitch = pitchOf(block);
-    const semitones = pitch === undefined ? undefined : pitches.semitonesOf(pitch);
+    const pitch = block.name === 'music.pitch' ? pitches.readPitch(block.slots?.pitch) : undefined;
+    const semitones = pitch && pitches.semitonesOf(pitch);
     if (pitch === undefined || semitones === undefined) continue;
     if (rows.some((row) => row.semitones === semitones)) continue;
     rows.push({ pitch, semitones });

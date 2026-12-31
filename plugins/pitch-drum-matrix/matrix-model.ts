@@ -1,5 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
-import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { NewBlock } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
 
@@ -17,17 +16,11 @@ export const DEFAULT_PITCHES: MatrixPitch[] = [
 ];
 export const DEFAULT_DRUMS = ['kick', 'snare', 'ride-bell'];
 
-function readPitch(value: ProjectSlotValue | undefined): MatrixPitch[] {
-  const pitch: Record<string, unknown> = isPlainObject(value) ? value : {};
-  const { name, octave } = pitch;
-  return typeof name === 'string' && typeof octave === 'number' ? [{ name, octave }] : [];
-}
-
 /** The matrix from the tool block: its `pitch` blocks are the rows and its `play-drum` blocks the columns. */
-export function readMatrix(setup: readonly FoundBlock[]): Matrix {
+export function readMatrix(setup: readonly FoundBlock[], reader: MusicPitchesService): Matrix {
   const pitches = setup
     .filter((found) => found.block.name === 'music.pitch')
-    .flatMap((found) => readPitch(found.block.slots?.pitch));
+    .flatMap((found) => reader.readPitch(found.block.slots?.pitch) ?? []);
   const drums = setup
     .filter((found) => found.block.name === 'drums.play-drum')
     .map((found) => found.block.slots?.drum)

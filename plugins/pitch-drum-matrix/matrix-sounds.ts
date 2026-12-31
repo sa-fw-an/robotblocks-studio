@@ -20,13 +20,9 @@ export function pitchWords(api: PluginApi, pitch: MatrixPitch): string {
 
 // A row sounds its pitch, then its drum a moment later; a name music can't read stays quiet.
 function pitchThenDrum(api: PluginApi, pitch: MatrixPitch, drum: string): PreviewStep[] {
-  const pitches = api.services.get<MusicPitchesService>('music.pitches');
-  const semitones = pitches.semitonesOf(pitch);
+  const hz = api.services.get<MusicPitchesService>('music.pitches').hertzOf(pitch);
   const played = { channel: PREVIEW_CHANNEL, length: PREVIEW_SECONDS, volume: PREVIEW_VOLUME };
-  const notes =
-    semitones === undefined
-      ? []
-      : [{ ...played, instrument: PREVIEW_INSTRUMENT, hz: pitches.hertzOfSemitones(semitones) }];
+  const notes = hz === undefined ? [] : [{ ...played, instrument: PREVIEW_INSTRUMENT, hz }];
   // The drums plugin adds each kit sound to the sound service as `drums.<id>`.
   const hits = [{ ...played, instrument: `drums.${drum}` }];
   return [

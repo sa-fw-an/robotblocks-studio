@@ -22,6 +22,7 @@ const NAME_AND_SIGNS = /^(do|re|mi|fa|sol|la|ti|[A-G])(#*|b*)$/;
 
 /** The `music.pitches` stand-in the tests use. */
 export const PITCHES: MusicPitchesService = {
+  readPitch: () => undefined,
   semitonesOf: ({ name, octave }) => {
     const [, plain = '', signs = ''] = NAME_AND_SIGNS.exec(name) ?? [];
     const step = STEPS[plain];
@@ -30,6 +31,10 @@ export const PITCHES: MusicPitchesService = {
     return octave * 12 + step + accidental;
   },
   hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
+  hertzOf: (pitch) => {
+    const semitones = PITCHES.semitonesOf(pitch);
+    return semitones === undefined ? undefined : PITCHES.hertzOfSemitones(semitones);
+  },
 };
 
 // Music's key speller, with the project in F major: its own flat, B♭, and flats for the other black keys.

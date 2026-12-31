@@ -25,3 +25,16 @@ test('tools hear la 4 at 440 Hz and do 4 at middle C', () => {
   expect(pitches.hertzOfSemitones(57)).toBe(440);
   expect(pitches.hertzOfSemitones(48)).toBeCloseTo(261.63, 2);
 });
+
+test('a pitch slot reads as its saved name and octave, and anything else as nothing', () => {
+  expect(pitches.readPitch({ name: 'tib', octave: 4 })).toEqual({ name: 'tib', octave: 4 });
+  expect(pitches.readPitch({ block: 'b1' })).toBeUndefined();
+  expect(pitches.readPitch({ name: 'sol', octave: '4' })).toBeUndefined();
+  expect(pitches.readPitch('sol 4')).toBeUndefined();
+  expect(pitches.readPitch(undefined)).toBeUndefined();
+});
+
+test('a saved pitch sounds at its hertz, and a name that is not a pitch at none', () => {
+  expect(pitches.hertzOf({ name: 'la', octave: 4 })).toBe(440);
+  expect(pitches.hertzOf({ name: 'hello', octave: 4 })).toBeUndefined();
+});

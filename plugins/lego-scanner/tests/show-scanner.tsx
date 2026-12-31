@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, NewBlock, Project, ToolWindow } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
@@ -100,8 +101,14 @@ export function changingKey() {
 }
 // Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
+  readPitch: (slot) => {
+    if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+    const { name, octave } = slot;
+    return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
+  },
   semitonesOf: ({ name, octave }) => octave * 12 + (NAME_STEPS[C_MAJOR.indexOf(name)] ?? 0),
   hertzOfSemitones: (semitones) => semitones,
+  hertzOf: () => undefined,
 };
 
 const findEnglish = makeFindWords({ [info.name]: english });

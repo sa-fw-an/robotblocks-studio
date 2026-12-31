@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { isPlainObject } from '@rbs/plugin-api';
 import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock } from '../../tools/services';
 import {
@@ -46,12 +45,6 @@ function firstWrittenSlot(written: NewBlock[][]): ProjectSlotValue | undefined {
   return written[0]?.[1]?.inside?.do?.[0]?.slots?.pitch;
 }
 
-function asPitch(slot: ProjectSlotValue | undefined) {
-  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
-}
-
 test('in F major a black key is written as B flat, not A sharp', async () => {
   const record = await showKeyboard();
   pressAQuarterNote('ti♭ 4');
@@ -67,7 +60,7 @@ test('with movable do on, the written pitch plays the hertz the key played', asy
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
-  const pitch = asPitch(firstWrittenSlot(record.written)) ?? { name: '', octave: 0 };
+  const pitch = PITCHES.readPitch(firstWrittenSlot(record.written)) ?? { name: '', octave: 0 };
   const semitones = movableDoSemitones(pitch) ?? 0;
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.held[0]?.hz);
 });

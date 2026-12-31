@@ -22,8 +22,9 @@ import { marksToSave, restoreMarks } from './saved-marks';
 function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
   const [matrix, setMatrix] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
-    const setup = readMatrix(tools.listSetup(api.program.read(), toolWindow.openedFrom));
-    return restoreMarks(toolWindow.savedWork, setup);
+    const setup = tools.listSetup(api.program.read(), toolWindow.openedFrom);
+    const pitches = api.services.get<MusicPitchesService>('music.pitches');
+    return restoreMarks(toolWindow.savedWork, readMatrix(setup, pitches));
   });
   const [isMade, setIsMade] = useState(false);
   // Only a change is kept: opening the tool is none.

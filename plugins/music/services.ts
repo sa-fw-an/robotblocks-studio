@@ -5,6 +5,7 @@ import type {
   Fraction,
   MayPause,
   PlainValue,
+  ProjectSlotValue,
   SentMessage,
   Signal,
   ThreadId,
@@ -207,10 +208,14 @@ export type MusicBarsService = {
 
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
+  /** The pitch a pitch slot saves, like `{ name: 'sol', octave: 4 }`, its name as it is saved. Undefined for anything else, like a plugged block, which needs a run to work out. */
+  readPitch(slot: ProjectSlotValue | undefined): { name: string; octave: number } | undefined;
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
   semitonesOf(pitch: { name: string; octave: number }): number | undefined;
   /** How many hertz a pitch this many semitones above C0 sounds at, in equal temperament with A4 at 440 Hz, as tools preview. */
   hertzOfSemitones(semitones: number): number;
+  /** How many hertz a saved pitch sounds at, as tools preview. Undefined when the name isn't a pitch. */
+  hertzOf(pitch: { name: string; octave: number }): number | undefined;
 };
 
 /** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings. */
