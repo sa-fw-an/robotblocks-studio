@@ -115,6 +115,8 @@ test("a card's More menu renames its project", async () => {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Rename' }));
 
   expect(await screen.findByRole('button', { name: /^Night song/ })).toBeTruthy();
+  const opener = screen.getByRole('button', { name: 'More for Night song' });
+  expect(document.activeElement).toBe(opener);
 });
 
 test("a card's More menu duplicates its project as a copy", async () => {
