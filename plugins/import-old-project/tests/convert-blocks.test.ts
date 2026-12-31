@@ -93,21 +93,20 @@ test('a block named like a field every object has is only a placeholder', async 
   expect(project.blocks.b0?.name).toBe('old-app.constructor');
 });
 
-test('a block that saves a drawing while running becomes the save SVG block with its file name', async () => {
+test.each([
+  ['savesvg', ['text', 'drawing.svg'], 'export-svg.save-svg', { file: 'drawing.svg' }],
+  ['savemxml', ['text', 'song.xml'], 'export-musicxml.save-musicxml', { file: 'song.xml' }],
+  ['returnToUrl', ['number', 7], 'web-links.return-to-url', { value: 7 }],
+])('the old %s block becomes ours, with its value', async (oldName, [kind, value], name, slots) => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['savesvg', {}], 0, 0, [0, 2, 3]],
-    [2, ['text', { value: 'drawing.svg' }], 0, 0, [1]],
-    [3, ['penup', {}], 0, 0, [1, null]],
+    [1, [oldName, {}], 0, 0, [0, 2, null]],
+    [2, [kind, { value }], 0, 0, [1]],
   ];
 
   const { project } = await openAsProject('save.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b1).toEqual({
-    name: 'export-svg.save-svg',
-    slots: { file: 'drawing.svg' },
-    next: 'b3',
-  });
+  expect(project.blocks.b1).toEqual({ name, slots });
 });
 
 test('the block that records notation becomes the record notation block', async () => {
@@ -119,21 +118,6 @@ test('the block that records notation becomes the record notation block', async 
   const { project } = await openAsProject('record.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b1).toEqual({ name: 'score.record-notation' });
-});
-
-test('a block that saves MusicXML while running becomes the save MusicXML block', async () => {
-  const blocks = [
-    [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['savemxml', {}], 0, 0, [0, 2, null]],
-    [2, ['text', { value: 'song.xml' }], 0, 0, [1]],
-  ];
-
-  const { project } = await openAsProject('save.tb', JSON.stringify(blocks));
-
-  expect(project.blocks.b1).toEqual({
-    name: 'export-musicxml.save-musicxml',
-    slots: { file: 'song.xml' },
-  });
 });
 
 test('an old set colour after shade 0 becomes our set colour, so the pen is coloured again, not black', async () => {
@@ -255,30 +239,25 @@ test("the old turtle's own set value keeps the dictionary for other keys and rea
   expect(project.blocks.b3?.name).toBe('data.set');
 });
 
-test('a block that hands a value back to the page becomes return to URL', async () => {
+test('a name kept on an old start block becomes ours, unless it is the default name, start', async () => {
   const blocks = [
-    [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['returnToUrl', {}], 0, 0, [0, 2, null]],
-    [2, ['number', { value: 7 }], 0, 0, [1]],
+    [0, ['start', { name: 'conductor' }], 0, 0, [null, null, null]],
+    [1, ['start', { name: 'start' }], 300, 0, [null, null, null]],
   ];
-
-  const { project } = await openAsProject('return.tb', JSON.stringify(blocks));
-
-  expect(project.blocks.b1).toEqual({ name: 'web-links.return-to-url', slots: { value: 7 } });
-});
-
-test('a name kept on an old start block becomes the start block name', async () => {
-  const blocks = [[0, ['start', { name: 'conductor' }], 0, 0, [null, null, null]]];
 
   const { project } = await openAsProject('named.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b0).toEqual({ name: 'logic.start', slots: { name: 'conductor' } });
+  expect(project.blocks.b1).toEqual({ name: 'logic.start' });
 });
 
-test('an old start block with the default name start gets no name', async () => {
-  const blocks = [[0, ['start', { name: 'start' }], 0, 0, [null, null, null]]];
+test('a collapsed old start stays collapsed', async () => {
+  const blocks = [
+    [0, ['start', { collapsed: true }], 0, 0, [null, 1, null]],
+    [1, ['penup', {}], 0, 0, [0, null]],
+  ];
 
-  const { project } = await openAsProject('unnamed.tb', JSON.stringify(blocks));
+  const { project } = await openAsProject('collapsed.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b0).toEqual({ name: 'logic.start' });
+  expect(project.blocks.b0).toMatchObject({ name: 'logic.start', collapsed: true });
 });

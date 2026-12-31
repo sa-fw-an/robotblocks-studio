@@ -45,28 +45,20 @@ test('an escaped quote or sign inside a text block is read back as it was typed'
   expect(project.blocks.b0?.slots).toEqual({ value: 'Tom & "Jerry" <3' });
 });
 
-test('a page with no project code is not an old project', async () => {
-  const opened = await problemOf('page.html', '<html><body><p>Hello</p></body></html>');
-
-  expect(opened).toEqual({ kind: 'problem', key: 'notOldProject' });
-});
-
-test('our own play-only page is not an old project', async () => {
-  const page = '<script type="application/json" id="rbs-project">{"format":1}</script>';
-
-  const opened = await problemOf('song.html', page);
-
-  expect(opened).toEqual({ kind: 'problem', key: 'notOldProject' });
+test.each([
+  ['a page with no project code', 'page.html', '<html><body><p>Hello</p></body></html>'],
+  [
+    'our own play-only page',
+    'song.html',
+    '<script type="application/json" id="rbs-project">{"format":1}</script>',
+  ],
+  ['JSON that is not a list of blocks', 'project.tb', '{"format": 1, "blocks": {}}'],
+])('%s is not an old project', async (_what, name, text) => {
+  expect(await problemOf(name, text)).toEqual({ kind: 'problem', key: 'notOldProject' });
 });
 
 test('a .tb file that is not JSON is damaged', async () => {
   const opened = await problemOf('broken.tb', '[[0, ["start"');
 
   expect(opened).toEqual({ kind: 'problem', key: 'damaged' });
-});
-
-test('JSON that is not a list of blocks is not an old project', async () => {
-  const opened = await problemOf('project.tb', '{"format": 1, "blocks": {}}');
-
-  expect(opened).toEqual({ kind: 'problem', key: 'notOldProject' });
 });
