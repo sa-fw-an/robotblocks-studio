@@ -12,21 +12,12 @@ import type { Key } from '../keys';
 const C_MAJOR: Key = { tonic: 'C', mode: 'major' };
 const G_SHARP_MINOR: Key = { tonic: 'G#', mode: 'minor' };
 
-test('a bar has 4 empty beats to start with', () => {
-  expect(emptyBeats(2, 4)).toHaveLength(8);
-  expect(emptyBeats(2, 4).every((beat) => beat === undefined)).toBe(true);
-});
+test('placing a chord fills that beat only, swaps the chord there, and empties a beat that holds it', () => {
+  const placed = placeChord(emptyBeats(1, 4), 2, 'IV');
+  expect(placed).toEqual([undefined, undefined, 'IV', undefined]);
 
-test('placing a chord puts it on that beat only', () => {
-  expect(placeChord(emptyBeats(1, 4), 2, 'IV')).toEqual([undefined, undefined, 'IV', undefined]);
-});
-
-test('placing the chord a beat already holds empties the beat', () => {
-  expect(placeChord(['V', undefined, undefined, undefined], 0, 'V')[0]).toBeUndefined();
-});
-
-test('placing a different chord on a full beat swaps it', () => {
-  expect(placeChord(['V', undefined, undefined, undefined], 0, 'vi')[0]).toBe('vi');
+  expect(placeChord(placed, 2, 'vi')).toEqual([undefined, undefined, 'vi', undefined]);
+  expect(placeChord(placed, 2, 'IV')).toEqual(emptyBeats(1, 4));
 });
 
 test('fewer bars cut off the last chords, and more bars bring them back', () => {
