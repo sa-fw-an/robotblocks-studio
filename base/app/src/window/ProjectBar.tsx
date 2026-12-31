@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
+import { shownTitle } from '../shown-title';
 import type { FileActions } from '../storage/index';
 import { Icon, IconButton, useCloseOnBack } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
@@ -32,12 +33,12 @@ function useMenuState() {
 
 type TitleButtonProps = {
   menu: ReturnType<typeof useMenuState>;
-  shownTitle: string;
+  title: string;
   findText: FindText;
 };
 
-function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNode {
-  const label = fillWords(findText('window.projectMenu.button'), { title: shownTitle });
+function TitleButton({ menu, title, findText }: TitleButtonProps): ReactNode {
+  const label = fillWords(findText('window.projectMenu.button'), { title });
   return (
     <button
       ref={menu.button}
@@ -51,7 +52,7 @@ function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNod
       }}
     >
       <span className="rbs-title-words" dir="auto">
-        {shownTitle}
+        {title}
       </span>
       <Icon name="rollDown" />
     </button>
@@ -64,10 +65,9 @@ export function ProjectTitle(props: AppWindowProps & { files: FileActions }): Re
   const { title } = useProject(props.project);
   const menu = useMenuState();
   const parts = actionsFromWindow(props);
-  const shownTitle = title === '' ? findText('window.untitled') : title;
   return (
     <div className="rbs-title">
-      <TitleButton menu={menu} shownTitle={shownTitle} findText={findText} />
+      <TitleButton menu={menu} title={shownTitle(title, findText)} findText={findText} />
       <span className="rbs-title-save">{props.saveStatus}</span>
       {menu.isOpen && (
         <ProjectMenu
