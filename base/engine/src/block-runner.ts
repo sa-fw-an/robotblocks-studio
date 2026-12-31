@@ -158,7 +158,7 @@ function makeCtx(run: StackRun, id: BlockId, block: ProjectBlock, found: FoundBl
   return makeBlockCtx(
     run.state,
     run.thread,
-    { id, top: run.top, plugin },
+    { id, plugin },
     {
       value: (name) => workOutLazySlot(run, block, definition, name),
       runMouth: (mouth, options) => runMouth(run, id, mouth, options),

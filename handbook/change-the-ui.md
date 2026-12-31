@@ -137,10 +137,9 @@ The parts come from `@rbs/plugin-api`. They take your words as props, so every w
 
 | Part | What it draws |
 |---|---|
-| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
+| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu, where Escape closes and gives the focus back to its button. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
 | `ToolPlayActions` | the action bar of a tool that plays the program: **Play**, which is **Stop** while the program runs, and `others`. The two words are `play` and `stop` in the plugin's text |
 | `ToolSlider` | a slider from 0 to 100 and its number. `onDrag` hears each move, and `onSave` comes once, when the drag ends, so one undo takes it back |
-| `ToolMoreMenu` | the ⋯ button and its menu. Arrows and Home and End move, Escape closes, and focus goes back to the button |
 | `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
 | `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |
 

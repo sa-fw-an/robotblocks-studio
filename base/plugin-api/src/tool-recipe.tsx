@@ -70,8 +70,8 @@ function MoreList({ label, items, close }: MoreListProps): ReactNode {
 /** What a tool's ⋯ menu shows: its button's words, and the less used actions inside. */
 export type ToolMoreMenuProps = { label: string; items: ToolAction[] };
 
-/** The ⋯ button and its menu of less used actions. Arrows move, Escape closes, and focus goes back to the button. */
-export function ToolMoreMenu({ label, items }: ToolMoreMenuProps): ReactNode {
+// The ⋯ button and its menu of less used actions. Arrows move, Escape closes, and focus goes back to the button.
+function ToolMoreMenu({ label, items }: ToolMoreMenuProps): ReactNode {
   const [isOpen, setIsOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const closeAndFocusButton = () => {

@@ -181,7 +181,7 @@ export type {
   ThreadStatus,
 } from './thread';
 export type { TemplateBlock, TemplateDefinition } from './templates';
-export { ToolActions, ToolChoices, ToolMoreMenu, ToolStatusLine } from './tool-recipe';
+export { ToolActions, ToolChoices, ToolStatusLine } from './tool-recipe';
 export type {
   ToolAction,
   ToolActionsProps,
