@@ -1,3 +1,4 @@
+import { letGo } from './microphone';
 import type { RecordedClip } from './services';
 
 /** A recording in progress. Stopping it gives back the clip. */
@@ -42,11 +43,6 @@ type RecordingDevices = {
   askForStream(): Promise<MediaStream>;
   startRecorder(stream: MediaStream): ClipRecorder;
 };
-
-/** Lets go of a microphone stream: the browser's recording light goes out. */
-export function letGo(stream: MediaStream | undefined): void {
-  for (const track of stream?.getTracks() ?? []) track.stop();
-}
 
 async function askAndRecord(devices: RecordingDevices, state: RecordingState): Promise<boolean> {
   let stream: MediaStream;

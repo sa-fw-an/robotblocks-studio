@@ -68,4 +68,7 @@ None.
 - Every voice plays into one master volume, then a gentle limiter (at -3 dB) before the speakers, so many loud voices together never clip.
 - The `stopped` run hook fades every sound out in 30 ms.
 - Sound starts on a click or key press on the page, and again after the system stops it.
+- Safari refuses the microphone while the page says it only plays sound, so every part asks for it with `askForMicrophone` and
+  gives it back with `letGo` (`microphone.ts`). While one is asked for or open the audio session is `play-and-record`, else
+  `playback`, which sounds even with the iPhone's silent switch on.
 - Only the `tone-*.ts` files touch Tone.js. Tests use a recorded fake instead, so they never make real sound.

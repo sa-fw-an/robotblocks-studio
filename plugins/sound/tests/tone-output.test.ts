@@ -1,4 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
+import { browserVoiceDevices } from '../follow-voice';
+import { browserMicDevices } from '../mic';
+import { letGo } from '../microphone';
 import { makeToneOutput } from '../tone-output';
 
 // A stand-in for Tone's one shared audio context: it keeps its listeners by event, and its timers.
@@ -212,4 +215,25 @@ test('a preview, which belongs to no thread, plays straight into the master volu
   output.startVoice(SYNTH_VOICE);
 
   expect(output.threadOutputs.size).toBe(0);
+});
+
+test('in Safari, turning sound on leaves room for the microphone, and never takes an open one away', async () => {
+  const audioSession = { type: 'auto' };
+  const getUserMedia = () =>
+    audioSession.type === 'playback'
+      ? Promise.reject(new DOMException('No', 'InvalidStateError'))
+      : Promise.resolve({ getTracks: () => [] });
+  vi.stubGlobal('navigator', { audioSession, mediaDevices: { getUserMedia } });
+  const output = makeToneOutput();
+
+  await output.ready();
+  expect(audioSession.type).toBe('playback');
+  const streams = [await browserMicDevices.askForStream()];
+  await output.ready();
+  streams.push(await browserVoiceDevices.askForStream());
+  expect(audioSession.type).toBe('play-and-record');
+
+  for (const stream of streams) letGo(stream);
+  expect(audioSession.type).toBe('playback');
+  vi.unstubAllGlobals();
 });

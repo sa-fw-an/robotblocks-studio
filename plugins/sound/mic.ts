@@ -1,7 +1,8 @@
 import type { EngineApi } from '@rbs/plugin-api';
 import { findPitch } from './find-pitch';
-import { letGo, makeMicRecording, startBrowserRecorder } from './mic-recording';
+import { makeMicRecording, startBrowserRecorder } from './mic-recording';
 import type { ClipRecorder } from './mic-recording';
+import { askForMicrophone, letGo } from './microphone';
 import type { MicReading, SoundMicService } from './services';
 
 // 2048 samples is about 46 ms at 44.1 kHz: long enough for a low voice, short enough to follow it.
@@ -26,7 +27,7 @@ export type MicDevices = {
 
 /** The real browser parts: a plain Web Audio analyser, outside Tone, as it only listens. */
 export const browserMicDevices: MicDevices = {
-  askForStream: () => navigator.mediaDevices.getUserMedia({ audio: true }),
+  askForStream: () => askForMicrophone(true),
   startRecorder: startBrowserRecorder,
   listen(stream, sampleCount) {
     const context = new AudioContext();

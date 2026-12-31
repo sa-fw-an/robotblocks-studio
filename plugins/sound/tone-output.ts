@@ -1,5 +1,6 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { ThreadId } from '@rbs/plugin-api';
+import { setAudioSession } from './microphone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
 import {
   disposeThreadGains,
@@ -54,16 +55,8 @@ function readOutputDelay(): number {
   return browserDelay() + LIMITER_DELAY_SECONDS;
 }
 
-// Safari's audio session is newer than TypeScript's list of browser parts.
-type AudioSessionNavigator = Navigator & { audioSession: { type: string } };
-
-function hasAudioSession(browser: Navigator): browser is AudioSessionNavigator {
-  return 'audioSession' in browser;
-}
-
 async function unlockSound(): Promise<boolean> {
-  // "Playback" sound plays even with the iPhone silent switch on, where Safari allows it.
-  if (hasAudioSession(navigator)) navigator.audioSession.type = 'playback';
+  setAudioSession();
   await Promise.race([start(), waitSeconds(UNLOCK_WAIT_SECONDS)]);
   return getContext().state === 'running';
 }
