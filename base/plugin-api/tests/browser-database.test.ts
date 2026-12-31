@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { writeCommitted } from '../src/index';
+import { requestResult, writeCommitted } from '../src/index';
 
 class FakeTransaction extends EventTarget {
   error: DOMException | null = null;
@@ -15,4 +15,13 @@ test('a request the full disk refuses fails the write with the quota error', asy
   transaction.dispatchEvent(new Event('abort'));
 
   await expect(writing).rejects.toBe(transaction.error);
+});
+
+test('a read the browser refuses fails, instead of waiting forever', async () => {
+  const request = { error: null, onsuccess: null, onerror: null as (() => void) | null };
+  const reading = requestResult(request as unknown as IDBRequest<string>, 'The read failed');
+
+  request.onerror?.();
+
+  await expect(reading).rejects.toThrow('The read failed');
 });

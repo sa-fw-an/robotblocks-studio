@@ -133,8 +133,8 @@ test('a unique slot takes the first free text by the name rule, among the projec
   const step = newStacksStep(project, {
     label: 'toy.write',
     idStart: 'new',
-    stacks: ['stair', 'stair ', 'song', 'my verse'].map((name) => [group(name)]),
+    stacks: ['stair', 'stair ', 'song', 'song', 'my verse'].map((name) => [group(name)]),
   });
 
-  expect(addedNames(step)).toEqual(['stair2', 'stair 1', 'song', 'my verse1']);
+  expect(addedNames(step)).toEqual(['stair2', 'stair 1', 'song', 'song1', 'my verse1']);
 });
