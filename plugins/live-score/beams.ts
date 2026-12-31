@@ -3,26 +3,35 @@ import type { Fraction } from '@rbs/plugin-api';
 import type { ScoreMeter } from '../score/services';
 import type { PlannedNote } from './written-notes';
 
-// Eighth notes and shorter are beamed; longer notes have no flag to join.
-const SHORTEST_UNBEAMED_BOTTOM = 4;
 // A compound meter, like 6/8, 12/8 or 6/4, beats in groups of three of its beat value, as the
 // score's rests count it (Gould, "Behind Bars").
 const COMPOUND_GROUP = 3;
 
-/** How long one beat of a meter is, in whole notes: its beat value, or three of them in a compound meter, whose beat is dotted: a dotted quarter in 6/8, a dotted half in 6/4. */
-function beatLength(meter: ScoreMeter): Fraction {
-  const { beatsPerBar, beatValue } = meter;
+// Eighth notes and shorter are beamed; longer notes have no flag to join.
+const QUARTER_BOTTOM = 4;
+
+// The short beats of an odd meter join: all three of 3/8, and twos in 5/8, 7/8 and the like, with
+// the last beat on its own.
+function beatsPerGroup({ beatsPerBar, beatValue }: ScoreMeter): number {
   const isCompound = beatsPerBar > COMPOUND_GROUP && beatsPerBar % COMPOUND_GROUP === 0;
-  return isCompound ? multiplyFractions(beatValue, makeFraction(COMPOUND_GROUP, 1)) : beatValue;
+  if (isCompound) return COMPOUND_GROUP;
+  const isShortBeat = beatValue.top === 1 && beatValue.bottom > QUARTER_BOTTOM;
+  if (!isShortBeat || beatsPerBar % 2 === 0) return 1;
+  return beatsPerBar === COMPOUND_GROUP ? COMPOUND_GROUP : 2;
+}
+
+/** How much of a bar one beam may join, in whole notes: a beat, a compound meter's dotted beat, like a dotted quarter in 6/8 or a dotted half in 6/4, or the short beats an odd meter joins. */
+function groupLength(meter: ScoreMeter): Fraction {
+  return multiplyFractions(meter.beatValue, makeFraction(beatsPerGroup(meter), 1));
 }
 
 function isBeamable(note: PlannedNote): boolean {
-  return note.sounds.length > 0 && note.written.value.bottom > SHORTEST_UNBEAMED_BOTTOM;
+  return note.sounds.length > 0 && note.written.value.bottom > QUARTER_BOTTOM;
 }
 
-function beatOf(note: PlannedNote): number {
-  const beats = divideFractions(note.place, beatLength(note.meter));
-  return Math.floor(beats.top / beats.bottom);
+function groupOf(note: PlannedNote): number {
+  const groups = divideFractions(note.place, groupLength(note.meter));
+  return Math.floor(groups.top / groups.bottom);
 }
 
 // A tuplet keeps its notes under one beam, even across a beat.
@@ -30,10 +39,10 @@ function isSameGroup(before: PlannedNote, note: PlannedNote): boolean {
   if (before.bar !== note.bar) return false;
   const place = note.written.tuplet?.place;
   const isSameTuplet = place === 'middle' || place === 'last';
-  return isSameTuplet || beatOf(before) === beatOf(note);
+  return isSameTuplet || groupOf(before) === groupOf(note);
 }
 
-/** The beamed groups of a staff: eighth notes and shorter side by side in one beat of their bar, with no rest between. A note alone keeps its flags. */
+/** The beamed groups of a staff: eighth notes and shorter side by side in one beat of their bar, or in the short beats an odd meter joins, with no rest between. A note alone keeps its flags. */
 export function findBeams(notes: readonly PlannedNote[]): PlannedNote[][] {
   const groups: PlannedNote[][] = [];
   let current: PlannedNote[] = [];
