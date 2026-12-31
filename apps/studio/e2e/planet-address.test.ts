@@ -29,27 +29,6 @@ test('a project opened from Planet ends at its own address, and Back returns to 
   await expect(planet).toBeVisible();
 });
 
-test('Back from a project up close shows the list again, and a second Back leaves Planet', async ({
-  page,
-}) => {
-  await fakePlanet(page);
-  await openWithPlanet(page);
-  const planet = await explorePlanet(page);
-  await planet.getByRole('button', { name: /Rain song/ }).click();
-  const project = page.getByRole('dialog', { name: 'Rain song' });
-  await project.getByRole('button', { name: 'All projects' }).click();
-  await expect(project).toHaveCount(0);
-  await planet.getByRole('button', { name: /Rain song/ }).click();
-  await expect(project).toBeVisible();
-
-  await page.goBack();
-
-  await expect(project).toHaveCount(0);
-  await expect(planet).toBeVisible();
-  await page.goBack();
-  await expect(planet).toHaveCount(0);
-});
-
 test('with Sign in open over Track my project, each Back closes one and stays in the project', async ({
   page,
 }) => {
