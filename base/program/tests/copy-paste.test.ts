@@ -33,6 +33,37 @@ test('pasting into another project gives every block a new id and keeps the link
   expect(target.read().stacks.at(-1)).toEqual({ top: 'n1', x: 500, y: 300 });
 });
 
+test('a paste keeps the blocks below, the plugged blocks and a list of plugged blocks', () => {
+  const { setup } = makeSetup();
+  const number = { name: 'logic.number', slots: { value: 1 } };
+  const source = makeProject(
+    {
+      b1: { name: 'logic.repeat', slots: { times: { block: 'b2' } }, next: 'b5' },
+      b2: { name: 'logic.sum', slots: { items: [{ block: 'b3' }, { block: 'b4' }] } },
+      b3: number,
+      b4: number,
+      b5: { name: 'logic.print', slots: { words: 'after' } },
+    },
+    [{ top: 'b1', x: 0, y: 0 }],
+  );
+  const target = makeProject({ n1: number }, [{ top: 'n1', x: 0, y: 0 }]);
+  const program = createProgram(setup, target);
+
+  const paste = pasteFragment(copyBlocks(source, ['b1'], setup), target, setup, makePasteSetup());
+  if (paste === undefined) throw new Error('Expected a fragment');
+  program.apply(paste.step);
+
+  // The project already has a block n1, so the new ids start at n2.
+  expect(program.read().blocks).toEqual({
+    n1: number,
+    n2: { name: 'logic.repeat', slots: { times: { block: 'n3' } }, next: 'n6' },
+    n3: { name: 'logic.sum', slots: { items: [{ block: 'n4' }, { block: 'n5' }] } },
+    n4: number,
+    n5: number,
+    n6: { name: 'logic.print', slots: { words: 'after' } },
+  });
+});
+
 test('a paste is one edit step that undoes as one', () => {
   const { setup } = makeSetup();
   const { program } = makeSmallProgram();

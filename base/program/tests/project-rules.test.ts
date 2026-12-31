@@ -93,6 +93,39 @@ const BROKEN_STEPS: [string, string, Change[]][] = [
     "Block b3 doesn't match",
     [{ kind: 'removeBlock', id: 'b3', block: { name: 'logic.print', slots: { words: 'other' } } }],
   ],
+  [
+    'a link change whose old child is wrong',
+    "The link on b3 doesn't match",
+    [{ kind: 'setLink', parent: 'b3', place: { kind: 'next' }, before: 'b2' }],
+  ],
+  [
+    'a stack at a place past the end of the list',
+    'There is no stack place 2',
+    [
+      { kind: 'addBlock', id: 'b9', block: { name: 'logic.print' } },
+      { kind: 'addStack', index: 2, stack: { top: 'b9', x: 0, y: 0 } },
+    ],
+  ],
+  [
+    'a second stack with the same top',
+    'Block b1 is the top of two stacks',
+    [{ kind: 'addStack', index: 1, stack: { top: 'b1', x: 0, y: 0 } }],
+  ],
+  [
+    'a removed stack whose saved place is wrong',
+    "Stack 0 doesn't match",
+    [{ kind: 'removeStack', index: 0, stack: { top: 'b1', x: 0, y: 0 } }],
+  ],
+  [
+    'a moved stack whose old place is wrong',
+    "Stack b1 doesn't match",
+    [{ kind: 'moveStack', top: 'b1', before: { x: 0, y: 0 }, after: { x: 5, y: 5 } }],
+  ],
+  [
+    'plugin data whose old value is wrong',
+    "Plugin data of logic doesn't match",
+    [{ kind: 'setPluginData', plugin: 'logic', before: ['old'], after: ['new'] }],
+  ],
 ];
 
 describe('every project rule is enforced; a refused step changes nothing', () => {

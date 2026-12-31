@@ -104,6 +104,34 @@ test('undo still removes a stack after the list of stacks changed', () => {
   expect(program.read().stacks.map((stack) => stack.top)).toEqual(['c1', 'b1']);
 });
 
+test('undo after a redo puts a stack back where the other person had moved it', () => {
+  const { program, shared } = shareSmallProgram();
+  program.apply(addPrint('a1', 1));
+  const block = { name: 'logic.print' };
+  program.apply(
+    step(
+      { kind: 'removeStack', index: 1, stack: { top: 'a1', x: 0, y: 0 } },
+      { kind: 'removeBlock', id: 'a1', block },
+    ),
+  );
+  program.undo();
+  sendAll({ program, shared, sent: [] }, []);
+  const after = { x: 300, y: 400 };
+  receiveOne(shared, step({ kind: 'moveStack', top: 'a1', before: { x: 0, y: 0 }, after }));
+  program.redo();
+  program.undo();
+
+  expect(program.read().stacks.at(-1)).toEqual({ top: 'a1', ...after });
+});
+
+test('each edit of a running program is sent once, though they undo as one step', () => {
+  const { program, shared } = shareSmallProgram();
+  program.apply({ ...setTimes(4, 5), source: 'run' });
+  program.apply({ ...setTimes(5, 6), source: 'run' });
+
+  expect(shared.waiting().map((waiting) => waiting.step.changes.length)).toEqual([1, 1]);
+});
+
 test('an undo that no longer fits changes nothing and says so', () => {
   const ana = shareSmallProgram();
   ana.program.apply(setTimes(4, 5));
@@ -115,9 +143,23 @@ test('an undo that no longer fits changes nothing and says so', () => {
   expect(ana.sent.at(-1)?.name).toBe('program.undoDropped');
 });
 
+const NAMELESS_BLOCK = {
+  ...setTimes(4, 5),
+  changes: [
+    { kind: 'addBlock', id: 'b9', block: { name: 9 } },
+    { kind: 'addStack', index: 0, stack: { top: 'b9', x: 0, y: 0 } },
+  ],
+};
+const FAR_MOVE = {
+  ...setTimes(4, 5),
+  changes: [{ kind: 'moveStack', top: 'b1', before: { x: 10, y: 20 }, after: { x: 'far' } }],
+};
+
 test.each([
   ['nothing', null],
   ['an unknown change', { ...setTimes(4, 5), changes: [{ kind: 'runCode' }] }],
+  ['a new block whose name is a number', NAMELESS_BLOCK],
+  ['a move to a place that is not a number', FAR_MOVE],
   ['a step on a missing block', setSlot('nope', 'times', 1, 2)],
   ['a value the slot refuses', setSlot('b2', 'times', 4, 'lots')],
 ])('receiving %s counts it, changes nothing, and lets the next step in', (_what, broken) => {
