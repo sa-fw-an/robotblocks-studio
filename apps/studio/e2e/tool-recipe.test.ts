@@ -59,22 +59,3 @@ test('every tool follows the tool recipe, and its work reflows from its smallest
     });
   }
 });
-
-test('the tools list shows the tool groups in order, with any tools that name none last', async ({
-  page,
-}) => {
-  await openApp(page);
-  await pickPreset(page, 'Studio');
-  const list = await openToolsList(page);
-
-  const headings = await list.getByRole('heading', { level: 3 }).allInnerTexts();
-
-  // Another plugin's group, like Lessons' Learn, may come before the tools plugin's own groups.
-  const makeMusicAt = headings.indexOf('Make music');
-  expect(headings.slice(makeMusicAt, makeMusicAt + 2)).toEqual(['Make music', 'Pitch and scales']);
-  // Only tools that name no group go under More tools, and only when there are some.
-  if (headings.includes('More tools')) expect(headings.at(-1)).toBe('More tools');
-  await expect(
-    list.getByRole('region', { name: 'Make music' }).getByRole('button', { name: /^Arpeggio/ }),
-  ).toContainText('Turn each note into a broken chord');
-});

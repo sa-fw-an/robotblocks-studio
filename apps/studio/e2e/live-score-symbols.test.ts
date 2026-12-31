@@ -12,61 +12,54 @@ async function lineYs(tool: Locator): Promise<number[]> {
   return boxes.sort((above, below) => above - below);
 }
 
-test('the treble clef spans its staff, from below the bottom line to above the top line', async ({
-  page,
-}) => {
-  const tool = await playIntoLiveScore(page);
+async function checkTrebleClef(tool: Locator): Promise<void> {
   const [top = 0, , , , bottom = 0] = await lineYs(tool);
   const space = (bottom - top) / 4;
-
   const clef = await boxOf(tool.locator('[data-clef="treble"]'));
-
   expect(clef.y).toBeLessThan(top - space);
   expect(clef.y + clef.height).toBeGreaterThan(bottom + space);
   expect(clef.height / space).toBeGreaterThan(6.5);
   expect(clef.height / space).toBeLessThan(7.5);
-});
+}
 
-test('the bass clef starts at its top line and its dots sit either side of the F line', async ({
-  page,
-}) => {
-  const tool = await playIntoLiveScore(page);
-  const ys = await lineYs(tool);
-  const [bassTop = 0, fLine = 0, , , bassBottom = 0] = ys.slice(5);
-  const space = (bassBottom - bassTop) / 4;
-
-  const clef = await boxOf(tool.locator('[data-clef="bass"]'));
-  const dots = await tool.locator('[data-clef="bass"] circle').evaluateAll((found) =>
-    found.map((dot) => {
-      const box = dot.getBoundingClientRect();
+// The middle of each sign found, top edge to bottom edge.
+function middlesOf(signs: Locator): Promise<number[]> {
+  return signs.evaluateAll((found) =>
+    found.map((sign) => {
+      const box = sign.getBoundingClientRect();
       return box.top + box.height / 2;
     }),
   );
+}
 
+async function checkBassClef(tool: Locator): Promise<void> {
+  const [bassTop = 0, fLine = 0, , , bassBottom = 0] = (await lineYs(tool)).slice(5);
+  const space = (bassBottom - bassTop) / 4;
+  const clef = await boxOf(tool.locator('[data-clef="bass"]'));
+  const dots = await middlesOf(tool.locator('[data-clef="bass"] circle'));
   expect(Math.abs(clef.y - bassTop)).toBeLessThan(space / 2);
   expect(clef.y + clef.height).toBeGreaterThan(fLine + 2 * space);
   expect(dots.map((dot) => Math.round(dot - fLine))).toEqual([
     Math.round(-space / 2),
     Math.round(space / 2),
   ]);
-});
+}
 
-test("the key signature's sharps sit on F5 and C5", async ({ page }) => {
-  const tool = await playIntoLiveScore(page);
+async function checkSharps(tool: Locator): Promise<void> {
   const [f5 = 0, , , , e4 = 0] = await lineYs(tool);
   const space = (e4 - f5) / 4;
   const c5 = f5 + 1.5 * space;
-
   const sharps = tool.locator('[data-staff="pitch"] .live-score-sign[data-alter="1"]');
-  const middles = await sharps.evaluateAll((found) =>
-    found.map((sharp) => {
-      const box = sharp.getBoundingClientRect();
-      return box.top + box.height / 2;
-    }),
-  );
+  const [first = 0, second = 0] = await middlesOf(sharps);
+  expect(Math.abs(first - f5)).toBeLessThan(space / 4);
+  expect(Math.abs(second - c5)).toBeLessThan(space / 4);
+}
 
-  expect(Math.abs((middles[0] ?? 0) - f5)).toBeLessThan(space / 4);
-  expect(Math.abs((middles[1] ?? 0) - c5)).toBeLessThan(space / 4);
+test('the clefs and the key’s sharps sit on the right lines of the staff', async ({ page }) => {
+  const tool = await playIntoLiveScore(page);
+  await test.step('the treble clef spans its staff', () => checkTrebleClef(tool));
+  await test.step('the bass clef’s dots are either side of the F line', () => checkBassClef(tool));
+  await test.step('the sharps are on F5 and C5', () => checkSharps(tool));
 });
 
 test('a grand staff, separate or condensed, parts its two staves by two staff heights and braces them', async ({

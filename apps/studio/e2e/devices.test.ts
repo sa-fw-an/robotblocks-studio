@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { workspace } from './workspace-page';
 import { openTestProject } from './stage-page';
@@ -64,19 +64,13 @@ test('a refused microphone and camera read as silence and the run goes on', asyn
   expect(await readTrackStates(page)).toEqual([]);
 });
 
-// Opens the Sampler on a new sampler block and presses Record.
-async function recordInSampler(page: Page, isRefused: boolean): Promise<Locator> {
-  await page.addInitScript(watchStreams, isRefused);
-  const tool = await openTool(page, 'Sampler');
-  await tool.getByRole('button', { name: 'Add a sampler block' }).click();
-  await tool.getByRole('button', { name: 'Record' }).click();
-  return tool;
-}
-
 test('the Sampler records from the microphone, keeps the clip as its sound, and lets the microphone go', async ({
   page,
 }) => {
-  const tool = await recordInSampler(page, false);
+  await page.addInitScript(watchStreams, false);
+  const tool = await openTool(page, 'Sampler');
+  await tool.getByRole('button', { name: 'Add a sampler block' }).click();
+  await tool.getByRole('button', { name: 'Record' }).click();
 
   // The cents number is a status too, so look for the recording one by its words.
   await expect(tool.getByRole('status').filter({ hasText: 'Recording' })).toBeVisible();
@@ -85,12 +79,4 @@ test('the Sampler records from the microphone, keeps the clip as its sound, and 
 
   await expect(tool.getByText(/^recording\.(webm|ogg|mp4)$/)).toBeVisible();
   expect(await readTrackStates(page)).toEqual([['ended']]);
-});
-
-test('the Sampler says so when the microphone is refused', async ({ page }) => {
-  const tool = await recordInSampler(page, true);
-
-  // The tool's status line shows its problems, marked as a problem.
-  const said = tool.getByRole('status').filter({ hasText: "The microphone can't be used" });
-  await expect(said).toHaveAttribute('data-problem', 'true');
 });

@@ -5,13 +5,6 @@ import { workspace } from './workspace-page';
 import { acceptTurnOnPlugins } from './settings-page';
 import { openTestProject } from './stage-page';
 
-/** Turns on Edit in an open Live score, which opens in View. */
-export async function chooseEditMode(tool: Locator): Promise<void> {
-  const edit = tool.getByRole('button', { name: 'Edit', exact: true });
-  await edit.click();
-  await expect(edit).toHaveAttribute('aria-pressed', 'true');
-}
-
 /** Presses Zoom in once for each percentage, waiting for each to show. */
 export async function zoomInThrough(tool: Locator, percents: string[]): Promise<void> {
   for (const percent of percents) {

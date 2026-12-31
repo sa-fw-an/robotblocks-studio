@@ -30,9 +30,8 @@ async function askWhileRunning(page: Page): Promise<void> {
   await expect(dialogBox(page)).toBeVisible();
 }
 
-test('behind a dialog box nothing takes a press but Stop', async ({ page }) => {
-  await askWhileRunning(page);
-  const blocks = await workspaceBlocks(page).count();
+// Playwright's own click refuses a blocked button, so the mouse goes to each middle by hand.
+async function pressBehind(page: Page): Promise<void> {
   const behind = [
     page.getByRole('button', { name: 'Undo', exact: true }),
     page.getByRole('button', { name: 'Help', exact: true }),
@@ -40,36 +39,35 @@ test('behind a dialog box nothing takes a press but Stop', async ({ page }) => {
   ];
   // A press may still put the focus on a whole part of the window, like the toolbar, which does nothing.
   const pressed = page.locator('.rbs-window-parts :is(button, [role="treeitem"]):focus');
-  // Playwright's own click refuses a blocked button, so the mouse goes to each middle by hand.
   for (const spot of await Promise.all(behind.map(middleOf))) {
     await page.mouse.click(spot.x, spot.y);
     await expect(pressed).toHaveCount(0);
   }
   await expect(page.getByRole('menu')).toHaveCount(0);
-  await expect(workspaceBlocks(page)).toHaveCount(blocks);
-  await expect(runControls(page)).not.toHaveAttribute('data-state', 'stopped');
+}
 
-  const stop = await middleOf(page.getByRole('button', { name: 'Stop', exact: true }));
-  await page.mouse.click(stop.x, stop.y);
-
-  await expect(runControls(page)).toHaveAttribute('data-state', 'stopped');
-  await expect(dialogBox(page)).toBeVisible();
-});
-
-test('Tab goes round the dialog box and Stop only, and Escape gives the window back', async ({
+test('behind a dialog box nothing takes a press or Tab but Stop, and Escape gives the window back', async ({
   page,
 }) => {
   await askWhileRunning(page);
-  const behind = page.locator('.rbs-window-parts :focus:not([data-works-behind-dialog])');
+  const blocks = await workspaceBlocks(page).count();
+  await pressBehind(page);
+  await expect(workspaceBlocks(page)).toHaveCount(blocks);
+  await expect(runControls(page)).not.toHaveAttribute('data-state', 'stopped');
 
+  const behind = page.locator('.rbs-window-parts :focus:not([data-works-behind-dialog])');
   for (let press = 0; press < TAB_PRESSES; press += 1) {
     await page.keyboard.press('Tab');
     await expect(behind).toHaveCount(0);
   }
+  const stop = await middleOf(page.getByRole('button', { name: 'Stop', exact: true }));
+  await page.mouse.click(stop.x, stop.y);
+  await expect(runControls(page)).toHaveAttribute('data-state', 'stopped');
+  await expect(dialogBox(page)).toBeVisible();
+
   // A press on the dim takes the focus away, and Escape still answers.
   await page.mouse.click(5, 400);
   await page.keyboard.press('Escape');
-
   await expect(dialogBox(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   await expect(page.getByRole('menu')).toBeVisible();
