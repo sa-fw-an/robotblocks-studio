@@ -1,15 +1,8 @@
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
+import { createServer } from 'node:http';
 import express from 'express';
-import { afterEach, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { limitOpenCalls } from '../open-calls.ts';
-
-let running: Server | undefined;
-
-afterEach(() => {
-  running?.closeAllConnections();
-  running?.close();
-});
+import { listenOnFreePort } from './listen-on-free-port.ts';
 
 test('one caller holds only so many calls open at once, and others still get in', async () => {
   const app = express();
@@ -20,11 +13,7 @@ test('one caller holds only so many calls open at once, and others still get in'
     response.writeHead(200);
     response.write('hello');
   });
-  const server = app.listen(0, '127.0.0.1');
-  running = server;
-  await new Promise((resolve) => server.once('listening', resolve));
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
+  const port = await listenOnFreePort(createServer(app));
   const hangUp = new AbortController();
   const statusFor = async (caller: string) =>
     (

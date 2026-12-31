@@ -1,8 +1,8 @@
-import type { AddressInfo } from 'node:net';
 import { onTestFinished, vi } from 'vitest';
 import { readConfig } from '../../config.ts';
 import { rooms } from '../../routes/rooms.ts';
 import { makeServer } from '../../start-server.ts';
+import { listenOnFreePort } from '../listen-on-free-port.ts';
 
 /** A member as the server gives them back to their own app. */
 export type Me = { room: string; member: string; key: string };
@@ -20,14 +20,7 @@ export function stopClock(): void {
 /** Starts the server with rooms on, on a free port, and gives back the address of the rooms. */
 export async function startRooms(environment: Record<string, string> = {}): Promise<string> {
   const server = makeServer(readConfig({ ROOMS: 'on', ...environment }), [rooms]);
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  onTestFinished(() => {
-    server.closeAllConnections();
-    server.close();
-  });
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
-  return `http://127.0.0.1:${port}/api/rooms`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}/api/rooms`;
 }
 
 async function readAnswer(response: Response): Promise<Answer> {
