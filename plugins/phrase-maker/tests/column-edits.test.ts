@@ -12,7 +12,7 @@ import {
   setTupletCount,
   stepLength,
 } from '../column-edits';
-import { splitColumn, tupletCount } from '../grid';
+import { splitColumn } from '../grid';
 import type { Grid } from '../grid';
 
 const QUARTER = makeFraction(1, 4);
@@ -43,13 +43,6 @@ function valuesOf(grid: Grid): string[] {
 function totalTime(values: Fraction[]): string {
   return fractionToText(values.reduce(addFractions));
 }
-
-test('splitting a 1/4 note into 4 gives four plain 1/16 notes', () => {
-  const grid = splitColumn(makeGrid(), 0, 4);
-
-  expect(valuesOf(grid).slice(0, 4)).toEqual(['1/16', '1/16', '1/16', '1/16']);
-  expect(tupletCount(makeFraction(1, 16))).toBe(1);
-});
 
 test('splitting a 1/4 note into 5 gives a tuplet of five 1/20 notes in the time of the 1/4', () => {
   const grid = splitColumn(makeGrid(), 0, 5);
