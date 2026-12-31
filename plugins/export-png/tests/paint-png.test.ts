@@ -60,7 +60,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('the PNG is the stage painted by the stage service, 1200 by 900 pixels', async () => {
+test('the PNG is the stage at the end of the render, painted by the stage service, 1200 by 900 pixels', async () => {
   vi.stubGlobal('OffscreenCanvas', FakeCanvas);
   const painted: Painted[] = [];
 
@@ -69,17 +69,10 @@ test('the PNG is the stage painted by the stage service, 1200 by 900 pixels', as
   expect(file.type).toBe('image/png');
   expect(painted).toHaveLength(1);
   expect(painted[0]?.bookings).toBe(BOOKINGS);
+  // An animated GIF shows its frame at that time.
+  expect(painted[0]?.endTime).toBe(2.5);
   expect(painted[0]?.canvas).toMatchObject({ width: 1200, height: 900 });
   expect(painted[0]?.canvas.context).toBe(FakeCanvas.made[0]?.context);
-});
-
-test('the PNG shows the stage at the run time the render ended, so an animated GIF shows its frame then', async () => {
-  vi.stubGlobal('OffscreenCanvas', FakeCanvas);
-  const painted: Painted[] = [];
-
-  await paintPng(makeFakeStage(painted), RENDER);
-
-  expect(painted[0]?.endTime).toBe(2.5);
 });
 
 test('the PNG of the stage now is the stage as it is, painted by the stage service, with no render', async () => {
