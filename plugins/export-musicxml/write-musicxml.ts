@@ -16,6 +16,7 @@ import {
 } from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
+import { octaveShiftOf, writtenBelow } from './octave-shift';
 import { xmlText } from './xml-text';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element.
@@ -58,10 +59,16 @@ function timeElement(meter: ScoreMeter): string {
   return `<time><beats>${String(top)}</beats><beat-type>${String(bottom)}</beat-type></time>`;
 }
 
-function attributes(part: ScorePart, divisions: number): string {
+// Tells a reader to play the part this many octaves above its written notes.
+function transposeElement(octaves: number): string {
+  if (octaves === 0) return '';
+  return `<transpose><chromatic>0</chromatic><octave-change>${String(octaves)}</octave-change></transpose>`;
+}
+
+function attributes(part: ScorePart, divisions: number, octaveShift: number): string {
   const key = isDrumPart(part) ? '' : keyElement(part.key);
   const time = timeElement(part.meter);
-  return `<attributes><divisions>${String(divisions)}</divisions>${key}${time}${CLEF_ELEMENTS[part.clef]}</attributes>`;
+  return `<attributes><divisions>${String(divisions)}</divisions>${key}${time}${CLEF_ELEMENTS[part.clef]}${transposeElement(octaveShift)}</attributes>`;
 }
 
 function tempoDirection(tempo: number): string {
@@ -101,13 +108,15 @@ function noteLines(
 }
 
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.
-function partElement(part: ScorePart, index: number, tempo: number): string[] {
+function partElement(sounding: ScorePart, index: number, tempo: number): string[] {
+  const octaveShift = octaveShiftOf(sounding);
+  const part = octaveShift === 0 ? sounding : writtenBelow(sounding, octaveShift);
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
   const writing: PartWriting = { divisions, drumIds };
   let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
-    const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
+    const opening = measureIndex === 0 ? [attributes(part, divisions, octaveShift)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
     const notes = measure.notes.flatMap((note) => {
       const elements = noteLines(note, part, tiedBefore, writing);

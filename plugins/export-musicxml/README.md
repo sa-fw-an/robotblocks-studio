@@ -16,6 +16,8 @@ notation programs like MuseScore open as sheet music.
 - A MusicXML 4.0 partwise score: one `<part>` for each part of the score, named after its thread.
 - An octave clef carries `<clef-octave-change>` (-1 under the bass clef, 1 over the treble), with
   the notes at their sounding pitch.
+- MusicXML allows only octaves 0 to 9. A part that goes past them is written an octave lower (or
+  higher), with a `<transpose>` that says it sounds an octave higher (or lower).
 - The first bar of each part sets the divisions, key, time signature and clef; the first part also
   sets the tempo. The last bar ends with a final bar line.
 - Divisions are the fewest that give every note a whole number of them, so tuplets are exact.
