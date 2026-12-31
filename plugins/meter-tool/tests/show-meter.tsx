@@ -12,7 +12,7 @@ import type {
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
-import type { NoteBooking } from '../../sound/services';
+import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -70,6 +70,34 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
 
 const FOUR_FOUR = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } };
 
+// Sounds each step when its time comes, as the sound service's preview does, but the first at once.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  let milliseconds = 0;
+  steps.forEach((step, place) => {
+    const sound = () => {
+      record.played.push(...step.notes);
+      showStep(place);
+    };
+    if (place === 0) sound();
+    else timers.push(setTimeout(sound, milliseconds));
+    milliseconds += step.seconds * 1000;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
 function startTool(
   { setup = [], bpm = 90, meter = FOUR_FOUR, blocks = {}, toUpdate = [] }: Shown,
   record: ToolRecord,
@@ -81,13 +109,15 @@ function startTool(
     read: () => ({ ...PROJECT, blocks }),
   };
   base.tools.showBlock = (id) => record.shown.push(id);
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound: Pick<SoundService, 'playPreview'> = {
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+  };
   return startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(setup, record, toUpdate) }),
       makeServicePlugin('music', {
-        'music.tempo': { projectTempo: () => bpm },
+        'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / bpm },
         'music.settings': { startingMusic: () => ({ meter }) },
       }),
       makeServicePlugin('sound', { sound }),
