@@ -136,16 +136,23 @@ test('Replace keeps a save point of the old project first, named after the proje
   expect(await namesStoredFor('p1')).toEqual(['Before Ca$$h']);
 });
 
-test('restoring changes nothing when another project opens while the save point is read', async () => {
+test('restoring changes nothing when another project opens while the save point is read, or the work kept', async () => {
   const { open, kernel } = await startSavePoints();
   const apply = vi.fn();
   const api = kernel.apiFor('save-points');
   api.program.apply = apply;
 
-  const restoring = restoreSavePoint(api, new Uint8Array([1]), () => Promise.resolve());
+  const keepWork = vi.fn(() => Promise.resolve());
+  const restoring = restoreSavePoint(api, new Uint8Array([1]), keepWork);
   open.project = projectWithId('p2');
-
   expect(await restoring).toBe('otherOpen');
+  expect(keepWork).not.toHaveBeenCalled();
+
+  const openAnother = () => {
+    open.project = projectWithId('p3');
+    return Promise.resolve();
+  };
+  expect(await restoreSavePoint(api, new Uint8Array([1]), openAnother)).toBe('otherOpen');
   expect(apply).not.toHaveBeenCalled();
 });
 
