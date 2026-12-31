@@ -200,3 +200,23 @@ test('a file says that its notes moved when they fall between the lines of the g
   expect([1, 3, 4, 8, 16].map(hasMoved)).toEqual([false, false, false, false, false]);
   expect([5, 32].map(hasMoved)).toEqual([true, true]);
 });
+
+test('a file that sounds over 1000 notes at once is broken, unless they are drums', () => {
+  const struck = (channel: number) => Array.from({ length: 1001 }, () => noteOn(0, 60, channel));
+  const read = (channel: number) =>
+    readMidiSongs(midiFile(0, [struck(channel).flat()]), GENERAL_MIDI);
+
+  expect(read(0)).toEqual({ problem: 'broken' });
+  expect(read(9)).toHaveProperty('songs');
+});
+
+test('a file that strikes one key 300,000 times before it lets go does not hang', () => {
+  const strikes = 300_000;
+  const events = new Array<number[]>(strikes).fill(noteOn(0, 60, 9)).flat();
+  const ends = new Array<number[]>(strikes).fill(noteOff(0, 60, 9)).flat();
+
+  const started = performance.now();
+  readMidiSongs(midiFile(0, [events.concat(ends)]), GENERAL_MIDI);
+
+  expect(performance.now() - started).toBeLessThan(10_000);
+});

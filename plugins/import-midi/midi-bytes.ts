@@ -1,6 +1,9 @@
 /** Thrown when a file ends too soon or breaks the MIDI rules, so the tool can say the file is broken. */
 export class BrokenMidiError extends Error {}
 
+/** Thrown when the bytes end inside an event, as in a file cut short. */
+export class EndsTooSoonError extends BrokenMidiError {}
+
 const BYTE_VALUES = 256;
 const SEVEN_BITS = 0x7f;
 const MORE_BYTES_FOLLOW = 0x80;
@@ -13,7 +16,7 @@ export function makeByteReader(bytes: Uint8Array, start: number, end: number) {
 
   const byte = (): number => {
     const value = bytes[at];
-    if (at >= end || value === undefined) throw new BrokenMidiError('The file ends too soon');
+    if (at >= end || value === undefined) throw new EndsTooSoonError('The file ends too soon');
     at += 1;
     return value;
   };
@@ -34,7 +37,7 @@ export function makeByteReader(bytes: Uint8Array, start: number, end: number) {
     throw new BrokenMidiError('A number is longer than 4 bytes');
   };
   const take = (length: number): Uint8Array => {
-    if (at + length > end) throw new BrokenMidiError('The file ends too soon');
+    if (at + length > end) throw new EndsTooSoonError('The file ends too soon');
     at += length;
     return bytes.slice(at - length, at);
   };
@@ -45,6 +48,7 @@ export function makeByteReader(bytes: Uint8Array, start: number, end: number) {
     variableLength,
     take,
     text: (length: number): string => new TextDecoder().decode(take(length)),
+    bytesLeft: (): number => end - at,
     isAtEnd: (): boolean => at >= end,
   };
 }

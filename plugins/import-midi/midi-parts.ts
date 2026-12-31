@@ -26,13 +26,14 @@ const DRUM_CHANNEL = 9;
 // A channel with no program change plays program 0, Acoustic Grand Piano.
 const DEFAULT_PROGRAM = 0;
 
-type StartedNote = { start: number; velocity: number };
+/** Every start of one key so far, in order; the first `endedCount` of them have ended. */
+type KeyStarts = { starts: { start: number; velocity: number }[]; endedCount: number };
 
-/** A channel's notes while its track is read: the notes still sounding wait in `started`, by key. */
+/** A channel's notes while its track is read, and the starts of each key. */
 type ChannelNotes = {
   program: number | undefined;
   notes: MidiNote[];
-  started: Map<number, StartedNote[]>;
+  started: Map<number, KeyStarts>;
 };
 
 function channelOf(channels: Map<number, ChannelNotes>, channel: number): ChannelNotes {
@@ -45,20 +46,24 @@ function channelOf(channels: Map<number, ChannelNotes>, channel: number): Channe
 
 // A note off ends the earliest note of its key still sounding, so a key struck twice ends in order.
 function addNoteEvent(notes: ChannelNotes, { key, tick, velocity }: NoteEvent): void {
-  const starts = notes.started.get(key) ?? [];
-  notes.started.set(key, starts);
+  const keyStarts = notes.started.get(key) ?? { starts: [], endedCount: 0 };
+  notes.started.set(key, keyStarts);
   if (velocity > 0) {
-    starts.push({ start: tick, velocity });
+    keyStarts.starts.push({ start: tick, velocity });
     return;
   }
-  const started = starts.shift();
-  if (started !== undefined) notes.notes.push({ key, ...started, end: tick });
+  const started = keyStarts.starts[keyStarts.endedCount];
+  if (started === undefined) return;
+  keyStarts.endedCount += 1;
+  notes.notes.push({ key, ...started, end: tick });
 }
 
 // A note the track never ends lasts to the track's last tick.
 function endHangingNotes(notes: ChannelNotes, lastTick: number): void {
-  for (const [key, starts] of notes.started) {
-    for (const started of starts) notes.notes.push({ key, ...started, end: lastTick });
+  for (const [key, { starts, endedCount }] of notes.started) {
+    for (const started of starts.slice(endedCount)) {
+      notes.notes.push({ key, ...started, end: lastTick });
+    }
   }
 }
 
