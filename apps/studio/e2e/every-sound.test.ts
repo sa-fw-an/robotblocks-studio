@@ -56,15 +56,15 @@ const instruments = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
 const isPureLowSine = (instrument: string, octave: string) =>
   instrument === 'sound.sine' && octave === '2';
 
-test('every instrument is heard on small speakers at octaves 2, 4 and 6', async ({ page }) => {
-  test.setTimeout(EVERY_SOUND_TIMEOUT_MS);
-  await openSoundCheck(page);
-  for (const instrument of instruments) {
-    for (const octave of OCTAVES.filter((each) => !isPureLowSine(instrument, each))) {
+for (const octave of OCTAVES) {
+  test(`every instrument is heard on small speakers at octave ${octave}`, async ({ page }) => {
+    test.setTimeout(EVERY_SOUND_TIMEOUT_MS);
+    await openSoundCheck(page);
+    for (const instrument of instruments.filter((each) => !isPureLowSine(each, octave))) {
       expectHeard(await playAndListen(page, instrument, octave), `${instrument} ${octave}`);
     }
-  }
-});
+  });
+}
 
 test('every drum and noise is heard on small speakers', async ({ page }) => {
   test.setTimeout(EVERY_SOUND_TIMEOUT_MS);
