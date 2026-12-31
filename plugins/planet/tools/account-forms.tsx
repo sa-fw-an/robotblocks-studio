@@ -6,6 +6,7 @@ import { withoutAccount } from '../planet-memory';
 import { SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import { keepSession } from './account-tasks';
+import { askAfterSignIn } from './ask-after-sign-in';
 import { FormStatus } from './form-status';
 import { PasswordBox, checkNewPassword } from './password-box';
 import type { Dialog } from './planet-dialogs';
@@ -29,17 +30,11 @@ type AccountFormProps<Value> = FormProps & {
 // A form about the signed-in account. When the session ended meanwhile, it asks to sign in, then opens again.
 function AccountForm<Value>(props: AccountFormProps<Value>): ReactNode {
   const { planet, ask, kind, words, missing } = props;
-  const { api, state } = planet;
+  const { api } = planet;
   const { problem, isSending, send, setProblem } = useSending();
   const callOrSignIn = async () => {
     const answer = await callSignedIn(planet, props.call);
-    if (!answer.isOk && answer.problem === SIGN_IN) {
-      ask(null);
-      state.askToSignIn(() => {
-        ask({ kind });
-        return Promise.resolve('done.signedIn');
-      });
-    }
+    if (!answer.isOk && answer.problem === SIGN_IN) askAfterSignIn(planet, ask, { kind });
     return answer;
   };
   const take = (value: Value) => {

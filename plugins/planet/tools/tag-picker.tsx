@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { listTags } from '../explore-calls';
 import { splitTags } from '../read-projects';
 import type { Planet } from './use-planet';
+import { usePromised } from './use-promised';
 
 // A few tags say what a project is; many make every search find it.
 const MOST_TAGS = 5;
@@ -15,17 +16,8 @@ type TagPickerProps = { planet: Planet; chosen: string[]; choose: (tags: string[
 
 // The tags others use most, so projects share the same words. The picker works with none.
 function useUsedTags(planet: Planet): string[] {
-  const [tags, setTags] = useState<string[]>([]);
-  useEffect(() => {
-    let isShown = true;
-    void listTags(planet.server).then((answer) => {
-      if (isShown && answer.isOk) setTags(answer.value.slice(0, SHOWN_TAGS).map((tag) => tag.name));
-    });
-    return () => {
-      isShown = false;
-    };
-  }, [planet.server]);
-  return tags;
+  const tags = usePromised(() => listTags(planet.server), 'tags');
+  return tags?.isOk === true ? tags.value.slice(0, SHOWN_TAGS).map((tag) => tag.name) : [];
 }
 
 type ChipsProps = {

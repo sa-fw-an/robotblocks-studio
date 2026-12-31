@@ -1,26 +1,30 @@
-/* The welcome tour's window. Colours come only from the theme's CSS variables. */
+/* The welcome tour's window and the pointer tour's card. Colours come only from the theme's CSS variables. */
 
-.tour-slides {
+.tour-slides,
+.tour-card {
   position: fixed;
-  /* Above tool windows and Home, under the window's dialogs, like the pointer tour's card. */
+  /* Above tool windows and Home, under the window's dialogs, so a dialog is never half covered. */
   z-index: 19;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
   box-sizing: border-box;
-  width: min(32rem, calc(100vw - 32px));
-  height: fit-content;
-  max-height: calc(100dvh - 32px);
-  margin: auto;
-  padding: 1rem 1.25rem 1.25rem;
-  overflow-y: auto;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
   box-shadow: var(--rbs-shadow);
   font-family: var(--rbs-font);
+}
+
+.tour-slides {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(32rem, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
 }
 
 .tour-slides:focus {
@@ -42,8 +46,8 @@
   letter-spacing: 0.02em;
 }
 
-/* The window's own buttons. Its close button, and the buttons in a picture, look as they do in the app. */
-.tour-slides button:not(.rbs-icon-button, .tour-picture-art *) {
+/* The tour's own buttons. The close button, and the buttons in a picture, look as they do in the app. */
+:is(.tour-slides, .tour-card) button:not(.rbs-icon-button, .tour-picture-art *) {
   min-width: var(--rbs-touch);
   min-height: var(--rbs-touch);
   padding: 0 0.875rem;
@@ -54,7 +58,7 @@
   cursor: pointer;
 }
 
-.tour-slides button:hover:not(:disabled, .rbs-icon-button, .tour-picture-art *) {
+:is(.tour-slides, .tour-card) button:hover:not(:disabled, .rbs-icon-button, .tour-picture-art *) {
   border-color: var(--ui-accent);
 }
 
@@ -63,7 +67,7 @@
   cursor: default;
 }
 
-.tour-slides button.is-main {
+:is(.tour-slides, .tour-card) button.is-main {
   border-color: var(--ui-accent);
   background: var(--ui-accent);
   color: var(--ui-textOnColor);
@@ -73,11 +77,6 @@
   display: inline-grid;
   place-items: center;
   padding: 0;
-}
-
-/* The arrows point the way the slides go, so right to left mirrors them. */
-:dir(rtl) .tour-arrow svg {
-  scale: -1 1;
 }
 
 .tour-picture {
@@ -152,6 +151,36 @@
   justify-content: flex-end;
   /* Kept even on a slide with no "Show me", so the arrows don't jump between slides. */
   min-height: var(--rbs-touch);
+}
+
+.tour-card {
+  width: min(20rem, calc(100vw - 32px));
+  padding: 1rem;
+}
+
+.tour-card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tour-card p {
+  margin: 0 0 1rem;
+}
+
+.tour-card .tour-step-count {
+  margin: 0.25rem 0;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.tour-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tour-card-buttons .is-main {
+  margin-inline-start: auto;
 }
 
 /* On a phone the window is a full sheet. */

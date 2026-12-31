@@ -10,7 +10,7 @@ import { DescriptionBox, MOST_TITLE_CHARS } from './project-dialog';
 import { TagPicker } from './tag-picker';
 import { TextBox } from './text-box';
 import type { Planet } from './use-planet';
-import { usePromised } from './use-picture';
+import { usePromised } from './use-promised';
 import { callSignedIn } from './use-sending';
 
 type CurrentProps = {

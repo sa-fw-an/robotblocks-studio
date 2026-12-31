@@ -156,6 +156,8 @@
 /* Icons that point a way flip in right to left; Play and Step don't. */
 [dir='rtl'] .rbs-icon-undo,
 [dir='rtl'] .rbs-icon-redo,
+[dir='rtl'] .rbs-icon-previous,
+[dir='rtl'] .rbs-icon-next,
 [dir='rtl'] .rbs-icon-popOut,
 [dir='rtl'] .rbs-icon-dockIn {
   transform: scaleX(-1);

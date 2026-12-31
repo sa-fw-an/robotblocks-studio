@@ -1,7 +1,7 @@
 import { readSeq } from './read-answers';
 import { rememberRoom } from './remembered';
 import { callRooms, sendSteps } from './room-calls';
-import { filesIn, sendFiles } from './room-files';
+import { filesIn, NO_SPACE_ERRORS, sendFiles } from './room-files';
 import { FIRST_RETRY_MS } from './room-line';
 import type { RoomLine } from './room-line';
 
@@ -40,7 +40,7 @@ export async function sendNext(line: RoomLine): Promise<SendResult> {
   const nextSteps = () => line.shared.waiting().slice(0, line.mostStepsACall);
   const problem = await sendFiles(line, line.seat, filesIn(nextSteps()));
   // A file the server has no space for shows as missing for the others. Any other problem is worth another try.
-  if (problem === 'too-big' || problem === 'server-full') line.events.onTooBig();
+  if (problem !== undefined && NO_SPACE_ERRORS.includes(problem)) line.events.onTooBig();
   else if (problem !== undefined) return handleError(line, problem, line.shared.seq());
   // Read again: steps may have come in while the files went out.
   const steps = nextSteps();

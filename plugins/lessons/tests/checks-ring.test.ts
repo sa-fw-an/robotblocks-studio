@@ -44,8 +44,8 @@ test('lesson 7 is not done when the arc is not in a loop', () => {
   expect(isLessonDone(project, LESSON_7)).toBe(false);
 });
 
-test('completeCircularRhythmRing is earned once the ring plays', () => {
-  expect(hasBadgeEvidence(solvedLesson7(), 'completeCircularRhythmRing', LESSON_7)).toBe(true);
+test('lessonGoal is earned once the ring plays', () => {
+  expect(hasBadgeEvidence(solvedLesson7(), 'lessonGoal', LESSON_7)).toBe(true);
 });
 
 test('usedOneMinusToggle is earned by setting a box to 1 minus itself', () => {

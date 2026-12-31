@@ -1,45 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import { fillCount } from './slide-parts';
 import type { Box, TourStep } from './tour-steps';
 import { useCardPlace, useTargetBox } from './use-placing';
+import './tour-slides.css';
 
 // The ring sits this far outside its target, in CSS pixels.
 const RING_SPACE = 4;
-// Above tool windows and Home, under the window's dialogs, so a dialog is never half covered.
+// The card's own layer, in tour-slides.css.
 const TOUR_LAYER = 19;
-
-const CARD_STYLE: CSSProperties = {
-  position: 'fixed',
-  zIndex: TOUR_LAYER,
-  boxSizing: 'border-box',
-  width: 'min(20rem, calc(100vw - 32px))',
-  padding: '1rem',
-  border: '1px solid var(--ui-border)',
-  borderRadius: 'var(--rbs-radius-panel)',
-  background: 'var(--ui-panel)',
-  color: 'var(--ui-text)',
-  boxShadow: 'var(--rbs-shadow)',
-  fontFamily: 'var(--rbs-font)',
-};
-
-const BUTTON_STYLE: CSSProperties = {
-  minHeight: 'var(--rbs-touch)',
-  padding: '0 0.875rem',
-  border: '1px solid var(--ui-border)',
-  borderRadius: 'var(--rbs-radius-control)',
-  background: 'var(--ui-panel)',
-  color: 'inherit',
-  font: 'inherit',
-  cursor: 'pointer',
-};
-
-const MAIN_BUTTON_STYLE: CSSProperties = {
-  ...BUTTON_STYLE,
-  border: '1px solid var(--ui-accent)',
-  background: 'var(--ui-accent)',
-  color: 'var(--ui-textOnColor)',
-};
 
 /** A ring around the target, so the eye finds it. Screen readers get the card's words instead. */
 export function TargetRing({ box }: { box: Box }): ReactNode {
@@ -79,23 +49,18 @@ function StepButtons({ api, index, count, goTo, end }: StepButtonsProps): ReactN
     if (index === 1) nextRef.current?.focus();
   }
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+    <div className="tour-card-buttons">
       {index > 0 && (
-        <button type="button" style={BUTTON_STYLE} onClick={goBack}>
+        <button type="button" onClick={goBack}>
           {api.text.find('back')}
         </button>
       )}
       {!isLast && (
-        <button type="button" style={BUTTON_STYLE} onClick={end}>
+        <button type="button" onClick={end}>
           {api.text.find('skip')}
         </button>
       )}
-      <button
-        ref={nextRef}
-        type="button"
-        style={{ ...MAIN_BUTTON_STYLE, marginInlineStart: 'auto' }}
-        onClick={isLast ? end : goNext}
-      >
+      <button ref={nextRef} type="button" className="is-main" onClick={isLast ? end : goNext}>
         {api.text.find(isLast ? 'done' : 'next')}
       </button>
     </div>
@@ -114,23 +79,15 @@ type StepWordsProps = {
 
 // The count and the words are read out at each step, as a polite live region.
 function StepWords({ api, titleId, step, number, count }: StepWordsProps): ReactNode {
-  const countWords = api.text
-    .find('stepCount')
-    .replace('{number}', String(number))
-    .replace('{count}', String(count));
   return (
     <>
-      <h2 id={titleId} style={{ margin: 0, fontSize: '1rem' }}>
-        {api.text.find('title')}
-      </h2>
+      <h2 id={titleId}>{api.text.find('title')}</h2>
       <div aria-live="polite">
         {/* A slide's "Show me" points at one part only, so it needs no count. */}
         {count > 1 && (
-          <p style={{ margin: '0.25rem 0', color: 'var(--ui-muted)', fontSize: '0.8125rem' }}>
-            {countWords}
-          </p>
+          <p className="tour-step-count">{fillCount(api.text.find('stepCount'), number, count)}</p>
         )}
-        <p style={{ margin: '0 0 1rem' }}>{api.text.find(step.text)}</p>
+        <p>{api.text.find(step.text)}</p>
       </div>
     </>
   );
@@ -166,7 +123,8 @@ export function TourCard({ api, steps, end }: TourCardProps): ReactNode {
         role="dialog"
         aria-labelledby={titleId}
         tabIndex={-1}
-        style={{ ...CARD_STYLE, ...place, visibility }}
+        className="tour-card"
+        style={{ ...place, visibility }}
         onKeyDown={(event) => {
           endOnEscape(event, end);
         }}

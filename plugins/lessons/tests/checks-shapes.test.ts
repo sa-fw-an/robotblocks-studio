@@ -51,8 +51,8 @@ test('lesson 5 is not done when a turn misses the polygon', () => {
   expect(isLessonDone(project, LESSON_5)).toBe(false);
 });
 
-test('completeBasicShapeSet is earned once all three shapes are drawn', () => {
-  expect(hasBadgeEvidence(solvedLesson5(), 'completeBasicShapeSet', LESSON_5)).toBe(true);
+test('lessonGoal is earned once all three shapes are drawn', () => {
+  expect(hasBadgeEvidence(solvedLesson5(), 'lessonGoal', LESSON_5)).toBe(true);
 });
 
 test('usedGeometryDivision is earned by turning by 360 divided by the sides', () => {
