@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { boxOf, middleOf } from './pointer-page';
+import { boxOf } from './pointer-page';
 
 /** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
@@ -14,12 +14,6 @@ export async function openPalettes(page: Page): Promise<void> {
 
 export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Tools'): Promise<void> {
   await bottomBar(page).getByRole('tab', { name }).tap();
-}
-
-/** Taps the middle of an element, as a finger would. */
-export async function tap(page: Page, target: Locator): Promise<void> {
-  const at = await middleOf(target);
-  await page.touchscreen.tap(at.x, at.y);
 }
 
 /** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name. */
