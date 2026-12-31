@@ -3,12 +3,10 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { toggleTie } from '../edit-tie';
 import { toggleTuplet } from '../edit-tuplet';
 import { findScoreKeeper } from '../score-keeper';
+import { TUPLET_COUNTS } from './note-edits';
 
 /** A note picked on the score, by tap, click or Space: its note block, and the run time of its head. */
 export type PickedNote = { noteBlock: string; at: number };
-
-// How many notes a tuplet takes, as the digit keys offer them.
-const TUPLET_COUNTS = [2, 3, 4, 5, 6, 7, 8, 9];
 
 type TupletCountsProps = { words: (key: string) => string; makeTuplet: (count: number) => void };
 

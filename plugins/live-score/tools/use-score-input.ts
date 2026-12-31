@@ -3,8 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
 import type { ScoreKeeper } from '../score-keeper';
 import { addNote } from '../add-note';
-import { condensedKeyWords } from './condensed-edits';
-import { dropEdit, keyEdit, repeatWords, rollSpotAt } from './note-edits';
+import { dropEdit, isEditKey, keyEdit, repeatWords, rollSpotAt } from './note-edits';
 import type { PickedNote } from './note-actions';
 import { useEditKeys } from './use-edit-keys';
 import { useNoteDrag } from './use-note-drag';
@@ -59,9 +58,12 @@ function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputPa
   const refusal = api.text.find('edit.condensed');
   const sayIfRepeated = (note: Element) =>
     !isCondensed && sayAny(say, repeatWords(api, keeper, note));
+  const editByKey = (note: Element, key: string) => {
+    if (!isCondensed) return keyEdit(api, keeper, note, key);
+    return isEditKey(key) ? refusal : undefined;
+  };
   const editKeys = useEditKeys(
-    (note, key) =>
-      sayAny(say, isCondensed ? condensedKeyWords(refusal, key) : keyEdit(api, keeper, note, key)),
+    (note, key) => sayAny(say, editByKey(note, key)),
     (note) => {
       if (note !== null && isEditing) sayIfRepeated(note);
       onPick(pickedNoteOf(note));
