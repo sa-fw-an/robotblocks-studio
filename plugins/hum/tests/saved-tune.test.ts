@@ -43,7 +43,7 @@ test('lengths are written as note values in their lowest terms', () => {
   expect([1, 2, 4, 6, 16, 20].map(lengthText)).toEqual(['1/16', '1/8', '1/4', '3/8', '1/1', '5/4']);
 });
 
-test('the tune becomes a note block for each note or rest', () => {
+test('the tune becomes a note block for each note or rest, after a tempo of its own', () => {
   expect(tuneBlocks(NOTES, undefined, spell)).toEqual([
     {
       name: 'music.note',
@@ -52,9 +52,6 @@ test('the tune becomes a note block for each note or rest', () => {
     },
     { name: 'music.note', slots: { value: '1/4' }, inside: { do: [{ name: 'music.rest' }] } },
   ]);
-});
-
-test('a tempo of its own comes first', () => {
   expect(tuneBlocks(NOTES, 120, spell)[0]).toEqual({
     name: 'music.set-tempo',
     slots: { bpm: 120, 'beat-value': '1/4' },

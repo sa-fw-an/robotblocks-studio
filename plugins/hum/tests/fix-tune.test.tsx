@@ -129,6 +129,8 @@ test('Make blocks writes the tune spelled for the key, and then the button updat
     ...NOTES.map(() => 'music.note'),
   ]);
   expect(status()).toContain('Made the note blocks');
+  // The tool keeps which blocks it made, so it can update them after a reload too.
+  expect(hum.record.kept.at(-1)).toMatchObject({ notes: NOTES, made: ['new1'] });
   press('Update blocks');
   expect(status()).toContain('Updated the note blocks');
 });
