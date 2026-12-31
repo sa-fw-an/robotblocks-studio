@@ -96,5 +96,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 - [ ] Did you add anything that nothing uses yet? Remove it.
 - [ ] Does any comment say what the code already says? Remove it.
 - [ ] Did you touch anything outside the task? Undo it.
+- [ ] Does a test fail without your change and pass with it?
 - [ ] Is every new word in `handbook/words.md`, and every changed rule in its page?
+- [ ] Does the plugin's README match the code?
 - [ ] Does `pnpm check` pass?
