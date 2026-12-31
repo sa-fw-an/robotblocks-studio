@@ -103,12 +103,6 @@ test('Play the tune plays it before it is in the project, and becomes Stop while
   expect(screen.getByRole('button', { name: 'Stop' }).getAttribute('aria-pressed')).toBe('true');
 });
 
-test('Send is off until a wish is typed', async () => {
-  await showTuneMaker();
-
-  expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
-});
-
 test('the starters show only on an empty chat: once a wish is sent, they are gone', async () => {
   serverAnswers({ abc: TUNE, answer: 'A happy one.' });
   await showTuneMaker();

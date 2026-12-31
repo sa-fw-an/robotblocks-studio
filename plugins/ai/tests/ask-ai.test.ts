@@ -41,12 +41,23 @@ test('when the server has no ai feature, askAi says why and asks nothing', async
   expect(fetchFake).not.toHaveBeenCalled();
 });
 
-test("the server's safe word for a problem becomes this plugin's words", async () => {
-  serverAnswers({ error: 'bad-key' }, 502);
+test("the server's safe word for a problem becomes this plugin's words, and only some can be tried again", async () => {
   const api = await aiApi();
+  const problemOf = async (error: string) => {
+    serverAnswers({ error }, 502);
+    return askAi(api, '/ai/debug', {}, NEVER);
+  };
 
-  expect(await askAi(api, '/ai/debug', {}, NEVER)).toEqual({
+  expect(await problemOf('bad-key')).toEqual({
     words: 'words for ai.problems.badKey',
+    canTryAgain: false,
+  });
+  expect(await problemOf('too-long')).toEqual({
+    words: 'words for ai.problems.tooLong',
+    canTryAgain: false,
+  });
+  expect(await problemOf('no-credit')).toEqual({
+    words: 'words for ai.problems.noCredit',
     canTryAgain: false,
   });
 });
@@ -58,26 +69,6 @@ test('a server that does not answer gives the no-answer words', async () => {
   expect(await askAi(api, '/ai/debug', {}, NEVER)).toEqual({
     words: 'words for ai.problems.noAnswer',
     canTryAgain: true,
-  });
-});
-
-test('an answer cut short by the token limit gets its own words', async () => {
-  serverAnswers({ error: 'too-long' }, 502);
-  const api = await aiApi();
-
-  expect(await askAi(api, '/ai/debug', {}, NEVER)).toEqual({
-    words: 'words for ai.problems.tooLong',
-    canTryAgain: false,
-  });
-});
-
-test('an AI account with no credit left gets its own words, not busy', async () => {
-  serverAnswers({ error: 'no-credit' }, 502);
-  const api = await aiApi();
-
-  expect(await askAi(api, '/ai/debug', {}, NEVER)).toEqual({
-    words: 'words for ai.problems.noCredit',
-    canTryAgain: false,
   });
 });
 
