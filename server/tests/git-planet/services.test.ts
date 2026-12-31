@@ -36,14 +36,14 @@ test('createRepo makes a public repo with the save, metadata and topics', async 
     data: { name: 'my-song', html_url: 'https://github.com/test-org/my-song' },
   });
 
-  const url = await createRepo(
+  const name = await createRepo(
     'my-song',
     'c29uZw==',
     { hashedKey: 'h' },
     { description: 'A song', theme: 'Rock,Hip Hop' },
   );
 
-  expect(url).toBe('https://github.com/test-org/my-song');
+  expect(name).toBe('my-song');
   expect(github.request).toHaveBeenCalledWith(
     'POST /orgs/{org}/repos',
     expect.objectContaining({ name: 'my-song', private: false }),
@@ -69,9 +69,9 @@ test('createRepo adds a random ending when the name is taken', async () => {
       }),
     );
 
-  const url = await createRepo('my-song', 'x', {}, { description: '', theme: 'default' });
+  const name = await createRepo('my-song', 'x', {}, { description: '', theme: 'default' });
 
-  expect(url).toMatch(/\/my-song-[0-9a-f-]{36}$/);
+  expect(name).toMatch(/^my-song-[0-9a-f-]{36}$/);
 });
 
 test('createRepo passes on any other GitHub error', async () => {
