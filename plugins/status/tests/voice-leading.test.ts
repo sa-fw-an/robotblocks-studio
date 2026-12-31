@@ -19,36 +19,24 @@ const E4 = 52;
 const G4 = 55;
 const A4 = 57;
 
-test('two voices moving up from one fifth to another are parallel fifths', () => {
-  expect(findVoiceLeadingWarnings(twoVoices(C3, G3), twoVoices(D3, A4 - 12))).toEqual([
-    'parallelFifths',
-  ]);
+test.each([
+  ['fifths', twoVoices(C3, G3), twoVoices(D3, A4 - 12), 'parallelFifths'],
+  ['compound fifths (twelfths)', twoVoices(C3, G4), twoVoices(D3, A4), 'parallelFifths'],
+  ['octaves', twoVoices(C3, C4), twoVoices(D3, D4), 'parallelOctaves'],
+])('two voices moving up together in %s are parallel', (_name, before, now, warning) => {
+  expect(findVoiceLeadingWarnings(before, now)).toEqual([warning]);
 });
 
-test('a compound fifth (a twelfth) counts as a fifth', () => {
-  expect(findVoiceLeadingWarnings(twoVoices(C3, G4), twoVoices(D3, A4))).toEqual([
-    'parallelFifths',
-  ]);
-});
-
-test('two voices moving from one octave to another are parallel octaves', () => {
-  expect(findVoiceLeadingWarnings(twoVoices(C3, C4), twoVoices(D3, D4))).toEqual([
-    'parallelOctaves',
-  ]);
-});
-
-test('a fifth held by two voices that do not move is no parallel', () => {
-  expect(findVoiceLeadingWarnings(twoVoices(C3, G3), twoVoices(C3, G3))).toEqual([]);
-});
-
-test('fifths reached in contrary motion are not parallel fifths', () => {
-  expect(findVoiceLeadingWarnings(twoVoices(C3, G4), twoVoices(D3, A4 - 12))).toEqual([]);
-});
-
-test('a voice that was not in the chord before is no part of a parallel', () => {
-  const before: Voice[] = [{ voice: 'low', semitones: C3 }];
-
-  expect(findVoiceLeadingWarnings(before, twoVoices(D3, A4 - 12))).toEqual([]);
+test.each([
+  ['held by two voices that do not move', twoVoices(C3, G3), twoVoices(C3, G3)],
+  ['reached in contrary motion', twoVoices(C3, G4), twoVoices(D3, A4 - 12)],
+  [
+    'with a voice that was not in the chord before',
+    twoVoices(C3, G3).slice(0, 1),
+    twoVoices(D3, A4 - 12),
+  ],
+])('a fifth %s is no parallel', (_name, before, now) => {
+  expect(findVoiceLeadingWarnings(before, now)).toEqual([]);
 });
 
 test('outer voices moving the same way into a fifth, the top one leaping, are hidden fifths', () => {

@@ -24,23 +24,18 @@ test('a pitch class counts from C in its octave, below C0 too', () => {
   expect(pitchClass(-1)).toBe(11);
 });
 
-test('C E G is a C major triad in root position', () => {
-  expect(findChord([C4, E4, G4], LEADING_NOTE_OF_C)).toEqual({
-    root: C4,
-    bass: C4,
+test('C E G is a C major triad in root position, in any order and octave, doubled or not', () => {
+  const triad = { root: C4, bass: C4, quality: 'major', inversion: 0, hasSeventh: false };
+  expect(findChord([C4, E4, G4], LEADING_NOTE_OF_C)).toEqual(triad);
+  expect(findChord([G4, C3, E4, C4], LEADING_NOTE_OF_C)).toMatchObject({
     quality: 'major',
     inversion: 0,
-    hasSeventh: false,
   });
 });
 
 test('fewer than three pitch classes make no chord, even with doubled octaves', () => {
   expect(findChord([C4, G4], LEADING_NOTE_OF_C)).toBeUndefined();
   expect(findChord([C3, C4, G4], LEADING_NOTE_OF_C)).toBeUndefined();
-});
-
-test('the pitches may come in any order and any octave, doubled or not', () => {
-  expect(findChord([G4, C3, E4, C4], LEADING_NOTE_OF_C)?.quality).toBe('major');
 });
 
 test('E in the bass makes the first inversion, G the second', () => {
@@ -97,29 +92,17 @@ test('a chord symbol adds its quality to the root, and its bass after a slash wh
   expect(chordSymbol(sixth, 'C', 'E')).toBe('C/E');
 });
 
-test('major and minor triads in root position or first inversion are consonant', () => {
-  expect(isConsonant([C4, E4, G4], findChord([C4, E4, G4], LEADING_NOTE_OF_C))).toBe(true);
-  expect(isConsonant([E3, G3, C4], findChord([E3, G3, C4], LEADING_NOTE_OF_C))).toBe(true);
-});
-
-test('a fourth above the bass makes a second-inversion triad dissonant', () => {
-  expect(isConsonant([G3, C4, E4], findChord([G3, C4, E4], LEADING_NOTE_OF_C))).toBe(false);
-});
-
-test('a fourth between upper voices stays consonant', () => {
-  expect(isConsonant([C3, G4 - 12, C4], undefined)).toBe(true);
-});
-
-test('seconds, sevenths and the tritone are dissonant, so are seventh and diminished chords', () => {
-  expect(isConsonant([C4, D4], undefined)).toBe(false);
-  expect(isConsonant([G3, B3, D4, F4], findChord([G3, B3, D4, F4], LEADING_NOTE_OF_C))).toBe(false);
-  expect(isConsonant([B3, D4, F4], findChord([B3, D4, F4], LEADING_NOTE_OF_C))).toBe(false);
-});
-
-test('the augmented triad is dissonant, though its semitones sound like a minor sixth', () => {
-  expect(isConsonant([C4, E4, GSHARP4], findChord([C4, E4, GSHARP4], LEADING_NOTE_OF_C))).toBe(
-    false,
-  );
+test.each([
+  ['a triad in root position', [C4, E4, G4], true],
+  ['a triad in first inversion', [E3, G3, C4], true],
+  ['a fourth between upper voices', [C3, G3, C4], true],
+  ['a fourth above the bass, as in second inversion', [G3, C4, E4], false],
+  ['a second', [C4, D4], false],
+  ['a seventh chord', [G3, B3, D4, F4], false],
+  ['a diminished triad, for its tritone', [B3, D4, F4], false],
+  ['an augmented triad, though its semitones sound like a minor sixth', [C4, E4, GSHARP4], false],
+])('%s: is it consonant?', (_name, semitones, expected) => {
+  expect(isConsonant(semitones, findChord(semitones, LEADING_NOTE_OF_C))).toBe(expected);
 });
 
 test('a diminished seventh takes its root on the leading note: D F Ab B in C minor is rooted on B, D in the bass', () => {
