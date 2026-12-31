@@ -83,8 +83,8 @@ test('a pattern does not match when two of its names share one action', () => {
   expect(matchesPattern(['x', 'x', 'x', 'x'], ['A', 'A', 'B', 'A'])).toBe(false);
 });
 
-test('completePattern is earned once the pattern plays', () => {
-  expect(hasBadgeEvidence(solvedLesson1(), 'completePattern', LESSON_1)).toBe(true);
+test('lessonGoal is earned once the pattern plays', () => {
+  expect(hasBadgeEvidence(solvedLesson1(), 'lessonGoal', LESSON_1)).toBe(true);
 });
 
 test('renamedChunks is earned when an action gets a new name', () => {

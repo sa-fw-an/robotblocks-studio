@@ -41,8 +41,8 @@ test('lesson 3 is not done when the saved rhythm action is never called', () => 
   expect(isLessonDone(project, LESSON_3)).toBe(false);
 });
 
-test('completeRhythmWorkflow is earned once Start plays the rhythm', () => {
-  expect(hasBadgeEvidence(solvedLesson3(), 'completeRhythmWorkflow', LESSON_3)).toBe(true);
+test('lessonGoal is earned once Start plays the rhythm', () => {
+  expect(hasBadgeEvidence(solvedLesson3(), 'lessonGoal', LESSON_3)).toBe(true);
 });
 
 test('changedRhythmLength is earned when a rhythm plays more than one whole note', () => {
@@ -76,8 +76,8 @@ test('lesson 6 is done when the costume and on-every-note blocks are under Start
   expect(isLessonDone(solvedLesson6(), LESSON_6)).toBe(true);
 });
 
-test('completeAnimatedPolyrhythm is earned once the turtle moves with the rhythms', () => {
-  expect(hasBadgeEvidence(solvedLesson6(), 'completeAnimatedPolyrhythm', LESSON_6)).toBe(true);
+test('lessonGoal is earned once the turtle moves with the rhythms', () => {
+  expect(hasBadgeEvidence(solvedLesson6(), 'lessonGoal', LESSON_6)).toBe(true);
 });
 
 test('createdExtraPolyrhythmDivisor is earned by a rhythm in 5', () => {

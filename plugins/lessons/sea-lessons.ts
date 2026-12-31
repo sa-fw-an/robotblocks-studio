@@ -23,7 +23,7 @@ const SHAPE_REEF: Lesson = {
   ],
   check: { kind: 'shapes' },
   badges: [
-    { name: 'shapeReefBuilder', criterion: 'completeBasicShapeSet' },
+    { name: 'shapeReefBuilder', criterion: 'lessonGoal' },
     { name: 'circleDivider', criterion: 'usedGeometryDivision' },
     { name: 'boxGeometer', criterion: 'usedBoxVariable' },
     { name: 'reefColorist', criterion: 'changedShapeColor' },
@@ -55,7 +55,7 @@ const LAGOON: Lesson = {
   ],
   check: { kind: 'polyrhythm' },
   badges: [
-    { name: 'lagoonConductor', criterion: 'completeAnimatedPolyrhythm' },
+    { name: 'lagoonConductor', criterion: 'lessonGoal' },
     { name: 'extraRippleMaker', criterion: 'createdExtraPolyrhythmDivisor' },
     { name: 'avatarSpark', criterion: 'usedAvatarAnimation' },
     { name: 'noteMotionMapper', criterion: 'usedNoteValueMotion' },
@@ -92,7 +92,7 @@ const SIGNAL_RING: Lesson = {
   ],
   check: { kind: 'signalRing' },
   badges: [
-    { name: 'ringConductor', criterion: 'completeCircularRhythmRing' },
+    { name: 'ringConductor', criterion: 'lessonGoal' },
     { name: 'toggleTrickster', criterion: 'usedOneMinusToggle' },
     { name: 'ringDrummer', criterion: 'playedRingDrum' },
     { name: 'turtleRingmaker', criterion: 'builtTurtleRing' },
@@ -133,7 +133,7 @@ const STARLIGHT: Lesson = {
     actionNames: ['action', 'action1', 'action2', 'action3', 'action4', 'action5'],
   },
   badges: [
-    { name: 'starSongKeeper', criterion: 'completeTwinkleForm' },
+    { name: 'starSongKeeper', criterion: 'lessonGoal' },
     { name: 'sandwichNamer', criterion: 'renamedChunks' },
     { name: 'highStar', criterion: 'changedOctave' },
     { name: 'starVariation', criterion: 'usedTranspose' },
@@ -157,7 +157,7 @@ const LIGHTHOUSE: Lesson = {
   ],
   check: { kind: 'metronome' },
   badges: [
-    { name: 'beaconKeeper', criterion: 'completeMetronome' },
+    { name: 'beaconKeeper', criterion: 'lessonGoal' },
     { name: 'pendulumSwinger', criterion: 'swungThePendulum' },
     { name: 'tempoMaster', criterion: 'changedTempo' },
     { name: 'meterMarker', criterion: 'setTheMeter' },
@@ -180,7 +180,7 @@ const SINGING_STONES: Lesson = {
   ],
   check: { kind: 'pianoKeys' },
   badges: [
-    { name: 'stoneSinger', criterion: 'completePianoKeys' },
+    { name: 'stoneSinger', criterion: 'lessonGoal' },
     { name: 'keyNamer', criterion: 'namedTheKeys' },
     { name: 'keySpacer', criterion: 'spacedTheKeys' },
     { name: 'drumKey', criterion: 'playedRingDrum' },
