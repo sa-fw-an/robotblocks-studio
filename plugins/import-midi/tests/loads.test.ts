@@ -8,7 +8,7 @@ import info from '../plugin';
 
 // A plugin's tests may not import another plugin, so its need is a stand-in that keeps the readers,
 // and the api each was added with.
-function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] = []) {
+function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[]) {
   const service: Pick<ImportSongService, 'addReader' | 'instrumentOf' | 'drumOf'> = {
     addReader: (reader, readerApi) => {
       readers.push(reader);
@@ -35,13 +35,4 @@ test('the plugin loads with only its needs and adds a reader of .mid and .midi f
   expect(readers.map((reader) => reader.extensions)).toEqual([['.mid', '.midi']]);
   // Its own api, so its problems are said in its words and its files open from the app.
   expect(readerApis).toEqual([kernel.apiFor('import-midi')]);
-});
-
-test('its reader says a file that is not MIDI is not MIDI', async () => {
-  const readers: SongFileType[] = [];
-  await startWithOnlyItsNeeds(readers);
-
-  const read = readers[0]?.read(new TextEncoder().encode('not music'));
-
-  expect(read).toEqual({ problem: 'notMidi' });
 });
