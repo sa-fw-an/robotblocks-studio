@@ -169,7 +169,6 @@
     "skipToRunControls": "انتقل إلى أزرار التشغيل",
     "spaces": {
       "toolbar": "شريط الأدوات",
-      "palettes": "اللوحات",
       "workspace": "مساحة العمل",
       "stage": "المسرح",
       "tools": "الأدوات",
@@ -640,7 +639,6 @@
     "mergeIn": "ادمجه في هذا المشروع",
     "rename": "غيّر الاسم",
     "delete": "احذف",
-    "save": "احفظ",
     "cancel": "إلغاء",
     "untitled": "بلا اسم",
     "projectName": "اسم المشروع",

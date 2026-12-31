@@ -2,7 +2,7 @@ import type { Project } from '@rbs/plugin-api';
 import { isFields } from '@rbs/program';
 import type { Database } from './database';
 import { fileNameFor, makeSaveFile } from './project-files';
-import { assetsOf, summaryOf } from './project-store';
+import { summaryOf } from './project-store';
 
 // Upgrade steps change the saved format or a plugin's saved version, so a changed one means they ran.
 function wasUpgraded(storedText: string, opened: Project): boolean {
@@ -43,6 +43,6 @@ export async function upgradeBackupFile(
   const projectText = await database.read('backups', id);
   if (typeof projectText !== 'string') throw new Error(`Project ${id} has no backup`);
   const title = summaryOf(projectText)?.title ?? '';
-  const bytes = await makeSaveFile(database, projectText, assetsOf(projectText));
+  const bytes = await makeSaveFile(database, projectText);
   return { fileName: fileNameFor(title, untitled, 'rbs'), bytes };
 }

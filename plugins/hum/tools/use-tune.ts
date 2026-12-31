@@ -9,9 +9,10 @@ import { tuneBlocks } from '../tune/tune-blocks';
 
 /** The tune the tool holds, kept in the project with each change, and the blocks made from it. */
 export function useTune({ api, toolWindow }: ToolProps) {
-  const projectTempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
+  const tempo = api.services.get<MusicTempoService>('music.tempo');
+  const projectTempo = tempo.projectTempo();
   const [tune, setTune] = useState<Tune>(
-    () => restoreTune(toolWindow.savedWork) ?? { notes: [], bpm: projectTempo },
+    () => restoreTune(toolWindow.savedWork, tempo.isTempo) ?? { notes: [], bpm: projectTempo },
   );
   const [made, setMade] = useState<PlainValue>(() => restoreMade(toolWindow.savedWork));
   // The made blocks may be changed or deleted while the tool is open.

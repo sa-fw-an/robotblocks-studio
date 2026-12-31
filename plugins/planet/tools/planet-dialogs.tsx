@@ -4,21 +4,24 @@ import type { PlaylistSummary, PlaylistWords } from '../read-playlists';
 import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
-import { AskDialog } from './ask-dialog';
+import { removeDraftTask, removeWaitingTask } from './draft-tasks';
 import { reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
 import type { Moment } from './moments';
 import { wordsOf } from './moment-row';
+import { offerTask } from './offer-tasks';
 import { isAboutPlaylist, PlaylistDialog } from './playlist-dialogs';
 import { ProjectForm } from './project-forms';
+import { deleteTask, hideTask } from './project-tasks';
 import { ProjectViewer } from './project-viewer';
+import { QuestionDialog, ReportDialog } from './question-dialogs';
+import type { Question } from './question-dialogs';
 import { TutorialDialog } from './tutorial-dialog';
 import { useFormTask } from './use-form-task';
 import type { Planet } from './use-planet';
-import { goBackTask, saveMomentTask } from './version-tasks';
-import { WordsDialog } from './words-dialog';
+import { clearChangesTask, goBackTask, saveMomentTask } from './version-tasks';
 
 /** One project up close. From a playlist, `among` is all its projects, to go to the next one. */
 type ViewerDialog = {
@@ -89,106 +92,58 @@ function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   );
 }
 
-function GoBackQuestion({ planet, dialog, ask }: OwnProps<'goBack'>): ReactNode {
-  const { target, moment } = dialog;
-  return (
-    <AskDialog
-      api={planet.api}
-      words="goBackDialog"
-      fill={{ message: wordsOf(planet, moment) }}
-      confirm={() => {
-        ask(null);
-        planet.goBack(target, moment);
-      }}
-      other={() => {
-        ask({ kind: 'moment', target, then: moment });
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
+type QuestionKind = 'hide' | 'delete' | 'goBack' | 'clear' | 'offer';
+
+// Without a moment, the whole waiting project goes.
+function removeQuestion(
+  planet: Planet,
+  { target, moment }: OwnProps<'remove'>['dialog'],
+): Question {
+  const { parts } = planet;
+  if (moment === null) {
+    const fill = { message: target.title };
+    return { words: 'removeProjectDialog', fill, task: () => removeWaitingTask(parts, target) };
+  }
+  const fill = { message: wordsOf(planet, moment) };
+  return { words: 'removeDialog', fill, task: () => removeDraftTask(parts, target, idOf(moment)) };
 }
 
-function SimpleQuestion({ planet, dialog, ask }: OwnProps<'clear' | 'offer'>): ReactNode {
-  const isClear = dialog.kind === 'clear';
-  const fill: Record<string, string> = isClear
-    ? { message: wordsOf(planet, dialog.here) }
-    : { title: dialog.target.remixedFrom?.title ?? '' };
-  return (
-    <AskDialog
-      api={planet.api}
-      words={isClear ? 'clearDialog' : 'offerDialog'}
-      isSafe={!isClear}
-      fill={fill}
-      confirm={() => {
-        ask(null);
-        if (dialog.kind === 'clear') planet.clearChanges(dialog.target, dialog.here);
-        else planet.offer(dialog.target);
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
-}
-
-function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode {
-  const { target, moment } = dialog;
-  return (
-    <AskDialog
-      api={planet.api}
-      words={moment === null ? 'removeProjectDialog' : 'removeDialog'}
-      fill={{ message: moment === null ? target.title : wordsOf(planet, moment) }}
-      confirm={() => {
-        ask(null);
-        if (moment === null) planet.removeWaiting(target);
-        else planet.removeDraft(target, idOf(moment));
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
-}
-
-// Before a project is taken off Planet: from everyone else, or for good.
-function TakeOffQuestion({ planet, dialog, ask }: OwnProps<'hide' | 'delete'>): ReactNode {
-  const isHide = dialog.kind === 'hide';
-  return (
-    <AskDialog
-      api={planet.api}
-      words={isHide ? 'hideDialog' : 'deleteProjectDialog'}
-      fill={{ title: dialog.target.title }}
-      confirm={() => {
-        ask(null);
-        if (isHide) planet.hide(dialog.target);
-        else planet.deleteProject(dialog.target);
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
-}
-
-function ReportQuestion({ planet, dialog, ask }: OwnProps<'report'>): ReactNode {
-  const close = () => {
-    ask(null);
-  };
-  const { status, send } = useFormTask(planet, close);
-  return (
-    <WordsDialog
-      api={planet.api}
-      words="reportDialog"
-      title={dialog.project.title}
-      status={status}
-      confirm={(typed) => {
-        send(() => reportTask(planet.parts, dialog.project, typed));
-      }}
-      cancel={close}
-    />
-  );
+function questionOf({ planet, dialog, ask }: OwnProps<QuestionKind>): Question {
+  const { parts } = planet;
+  const { target } = dialog;
+  const { title } = target;
+  switch (dialog.kind) {
+    case 'hide':
+      return { words: 'hideDialog', fill: { title }, task: () => hideTask(parts, target) };
+    case 'delete':
+      return {
+        words: 'deleteProjectDialog',
+        fill: { title },
+        task: () => deleteTask(parts, target),
+      };
+    case 'goBack':
+      return {
+        words: 'goBackDialog',
+        fill: { message: wordsOf(planet, dialog.moment) },
+        task: () => goBackTask(parts, target, dialog.moment),
+        other: () => {
+          ask({ kind: 'moment', target, then: dialog.moment });
+        },
+      };
+    case 'clear':
+      return {
+        words: 'clearDialog',
+        fill: { message: wordsOf(planet, dialog.here) },
+        task: () => clearChangesTask(parts, target, dialog.here),
+      };
+    case 'offer':
+      return {
+        words: 'offerDialog',
+        fill: { title: target.remixedFrom?.title ?? '' },
+        task: () => offerTask(parts, target),
+        isSafe: true,
+      };
+  }
 }
 
 function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
@@ -200,24 +155,28 @@ function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
 }
 
 // The dialogs that ask before one task with a project of mine or someone else's.
-type TaskKind = 'hide' | 'delete' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report';
+type TaskKind = QuestionKind | 'moment' | 'remove' | 'report';
 
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
-    case 'hide':
-    case 'delete':
-      return <TakeOffQuestion planet={planet} dialog={dialog} ask={ask} />;
     case 'moment':
       return <SaveMoment planet={planet} dialog={dialog} ask={ask} />;
-    case 'goBack':
-      return <GoBackQuestion planet={planet} dialog={dialog} ask={ask} />;
+    case 'report':
+      return (
+        <ReportDialog
+          planet={planet}
+          ask={ask}
+          words="reportDialog"
+          title={dialog.project.title}
+          report={(reason) => reportTask(planet.parts, dialog.project, reason)}
+        />
+      );
     case 'remove':
-      return <RemoveQuestion planet={planet} dialog={dialog} ask={ask} />;
-    case 'clear':
-    case 'offer':
-      return <SimpleQuestion planet={planet} dialog={dialog} ask={ask} />;
+      return <QuestionDialog planet={planet} ask={ask} question={removeQuestion(planet, dialog)} />;
     default:
-      return <ReportQuestion planet={planet} dialog={dialog} ask={ask} />;
+      return (
+        <QuestionDialog planet={planet} ask={ask} question={questionOf({ planet, dialog, ask })} />
+      );
   }
 }
 

@@ -1,9 +1,9 @@
 import { fieldOf } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
+import { makeShares } from '../shares.ts';
 import { makeCode, makePublicId, makeSecret, isSameKey } from './codes.ts';
 import { askingEventFor, closeDoor, sweepDoor } from './door.ts';
-import { countBytes, hasSpace } from './memory.ts';
 import { ENDED_EVENT, endStreams, tellMembers } from './member-streams.ts';
 import { chooseColor } from './colors.ts';
 import { readName } from './names.ts';
@@ -29,6 +29,10 @@ import { StepHistory } from './step-history.ts';
 
 // 16 bytes are 128 bits: far too many to guess.
 const ROOM_CODE_BYTES = 16;
+// One caller's rooms may use a quarter of the server's memory for rooms, so no one can fill it alone.
+const CALLER_SHARE = 4;
+
+const shareMemory = (total: number) => makeShares({ perCaller: total / CALLER_SHARE, total });
 
 export function makeRooms(limits: ServerLimits, now: () => number): Rooms {
   return {
@@ -36,7 +40,8 @@ export function makeRooms(limits: ServerLimits, now: () => number): Rooms {
     makers: new Map(),
     limits,
     now,
-    used: { projectBytes: 0, assetBytes: 0 },
+    projectMemory: shareMemory(limits.projectBytes),
+    assetMemory: shareMemory(limits.assetBytes),
     waitingHashes: 0,
   };
 }
@@ -67,7 +72,7 @@ function addRoom(rooms: Rooms, room: Room): void {
   rooms.byCode.set(room.code, room);
   rooms.makers.set(room.maker.caller, room.maker);
   room.maker.roomCount += 1;
-  countBytes(rooms, room, 'projectBytes', room.project.length);
+  rooms.projectMemory.add(room.maker.caller, room.project.length);
 }
 
 function makeEmptyRoom(rooms: Rooms, maker: Maker, entry: Entry, project: Buffer): Room {
@@ -105,15 +110,10 @@ export function makeRoom(rooms: Rooms, caller: string, body: unknown, entry: Ent
   if (name === undefined || typeof text !== 'string' || text === '') return BAD_REQUEST;
   const project = Buffer.from(text);
   if (project.length > MOST_PROJECT_BYTES) return TOO_BIG;
-  const maker = rooms.makers.get(caller) ?? {
-    caller,
-    roomCount: 0,
-    projectBytes: 0,
-    assetBytes: 0,
-  };
+  const maker = rooms.makers.get(caller) ?? { caller, roomCount: 0 };
   if (maker.roomCount >= MOST_ROOMS_A_CALLER) return TOO_MANY;
   if (rooms.byCode.size >= rooms.limits.rooms) return SERVER_FULL;
-  if (!hasSpace(rooms, maker, 'projectBytes', project.length)) return SERVER_FULL;
+  if (!rooms.projectMemory.hasLeft(caller, project.length)) return SERVER_FULL;
   const room = makeEmptyRoom(rooms, maker, entry, project);
   addRoom(rooms, room);
   const { pass, text: passText } = addPass(room, true);
@@ -156,10 +156,11 @@ export function removeMember(
 function endRoom(rooms: Rooms, room: Room): void {
   rooms.byCode.delete(room.code);
   closeDoor(room);
-  countBytes(rooms, room, 'projectBytes', -(room.project.length + room.history.bytes));
-  countBytes(rooms, room, 'assetBytes', -room.assetBytes);
-  room.maker.roomCount -= 1;
-  if (room.maker.roomCount === 0) rooms.makers.delete(room.maker.caller);
+  const { maker } = room;
+  rooms.projectMemory.add(maker.caller, -(room.project.length + room.history.bytes));
+  rooms.assetMemory.add(maker.caller, -room.assetBytes);
+  maker.roomCount -= 1;
+  if (maker.roomCount === 0) rooms.makers.delete(maker.caller);
 }
 
 /** Takes out every member with no open stream and no call for a minute, and ends every room that stayed empty. */

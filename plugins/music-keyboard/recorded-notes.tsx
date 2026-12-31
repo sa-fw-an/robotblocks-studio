@@ -29,9 +29,7 @@ type NoteProps = {
 
 function noteWords(api: PluginApi, note: RecordedNote): string {
   if (note.keys.length === 0) return api.text.find('rest');
-  const hertzWords = api.text.find('hertzKey');
-  const musicKey = api.services.get<MusicKeyService>('music.key');
-  return note.keys.map((key) => keyText(key, hertzWords, musicKey)).join(' + ');
+  return note.keys.map((key) => keyText(api, key)).join(' + ');
 }
 
 /** A note's length, picked from 1/16 to a whole note. */

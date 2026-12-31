@@ -6,36 +6,10 @@ import { withoutLinks } from './take-links.ts';
 // Long enough for any question a learner will read, short enough to catch a model that started lecturing.
 const MOST_TURN_CHARACTERS = 200;
 // Every line break a turn could slip in: a second line in the prompt is where instructions sit.
-const LINE_BREAKS = [
-  '\n',
-  '\r',
-  '\v',
-  '\f',
-  '\u001c',
-  '\u001d',
-  '\u001e',
-  '\u0085',
-  '\u2028',
-  '\u2029',
-];
+const LINE_BREAKS = '\n\r\v\f\u001c\u001d\u001e\u0085\u2028\u2029';
+// Control characters and the two Unicode line breaks: a saved line never needs them.
+const CONTROL = /[\p{Cc}\p{Zl}\p{Zp}]/u;
 const LETTER = /\p{L}/u;
-const SPACE_CODE = 32;
-const DELETE_CODE = 127;
-const LAST_C1_CODE = 159;
-
-function hasCharacter(text: string, isWanted: (character: string) => boolean): boolean {
-  for (const character of text) {
-    if (isWanted(character)) return true;
-  }
-  return false;
-}
-
-// Control characters, DEL and the C1 range, and the two Unicode line breaks: a saved line never needs them.
-function isControl(character: string): boolean {
-  const code = character.codePointAt(0) ?? 0;
-  const isC1 = code >= DELETE_CODE && code <= LAST_C1_CODE;
-  return code < SPACE_CODE || isC1 || character === '\u2028' || character === '\u2029';
-}
 
 /** Why a turn may not reach the learner, or undefined when it may: it needs a letter, and must be short
  * and one line. It reads no words, so it holds in every language; a good question is the model's job. */
@@ -44,7 +18,7 @@ export function turnProblem(text: string): string | undefined {
   if (trimmed === '') return 'empty';
   if (!LETTER.test(trimmed)) return 'no words';
   if (trimmed.length > MOST_TURN_CHARACTERS) return 'too long';
-  if (hasCharacter(trimmed, (character) => LINE_BREAKS.includes(character))) {
+  if (Array.from(trimmed).some((character) => LINE_BREAKS.includes(character))) {
     return 'more than one line';
   }
   return undefined;
@@ -54,7 +28,7 @@ export function turnProblem(text: string): string | undefined {
  * not blank and no control characters. Whether the words fit is the model's call. */
 export function isCarriedLineUsable(text: string): boolean {
   const trimmed = text.trim();
-  return trimmed !== '' && !hasCharacter(trimmed, isControl);
+  return trimmed !== '' && !CONTROL.test(trimmed);
 }
 
 const MODEL_TURN_FIELDS = [

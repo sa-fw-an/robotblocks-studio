@@ -171,7 +171,6 @@
     "spaceWithBlocks": "{space}、ブロック {count}こ",
     "spaces": {
       "toolbar": "ツールバー",
-      "palettes": "パレット",
       "workspace": "ワークスペース",
       "stage": "ステージ",
       "tools": "ツール",
@@ -640,7 +639,6 @@
     "mergeIn": "この プロジェクトに あわせる",
     "rename": "なまえを かえる",
     "delete": "けす",
-    "save": "ほぞん する",
     "cancel": "キャンセル",
     "untitled": "なまえ なし",
     "projectName": "プロジェクトの なまえ",

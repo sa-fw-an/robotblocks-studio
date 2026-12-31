@@ -1,7 +1,5 @@
 import { expect, test } from 'vitest';
-import * as hum from '../../../plugins/hum/tune/saved-tune';
 import { changeBlocks } from '../../../plugins/import-song/change-blocks';
-import * as keyboard from '../../../plugins/music-keyboard/tempo-limits';
 import { TEMPO_SETTING } from '../../../plugins/music/settings';
 import { keepTempo } from '../../../plugins/tempo-tool/tempo-model';
 
@@ -14,9 +12,7 @@ function importedTempo(quartersPerMinute: number) {
   return change?.block.slots?.bpm;
 }
 
-test("each tool that takes a tempo stops at music's own lowest and highest", () => {
-  expect([hum.LOWEST_TEMPO, hum.HIGHEST_TEMPO]).toEqual([min, max]);
-  expect([keyboard.LOWEST_TEMPO, keyboard.HIGHEST_TEMPO]).toEqual([min, max]);
+test("the Tempo tool and the importers stop at music's own lowest and highest", () => {
   expect([keepTempo(min - 1), keepTempo(max + 1)]).toEqual([min, max]);
   expect([importedTempo(min - 1), importedTempo(max + 1)]).toEqual([min, max]);
 });

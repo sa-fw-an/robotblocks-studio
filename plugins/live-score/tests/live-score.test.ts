@@ -1,15 +1,28 @@
-import { readFraction } from '@rbs/plugin-api';
+import { makeFraction, readFraction } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { countPlays, hearMessage, makeScore } from '../live-score';
+import type { HeardChange } from '../../score/services';
+import { countPlays, hearChange, hearMessage, makeScore } from '../live-score';
 import type { LiveScore } from '../live-score';
 import { notePlayed } from './note-played';
 
-function hearAll(messages: SentMessage[]): LiveScore {
+// A change is what the score service reads of music's message, here always of thread 1.
+type Heard = SentMessage | HeardChange;
+
+function hearEach(score: LiveScore, heard: Heard[]): void {
+  for (const each of heard) {
+    if ('name' in each) hearMessage(score, each);
+    else hearChange(score, 1, each);
+  }
+}
+
+function hearAll(heard: Heard[]): LiveScore {
   const score = makeScore();
-  for (const message of messages) hearMessage(score, message);
+  hearEach(score, heard);
   return score;
 }
+
+const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4), top: 3, bottom: 4 };
 
 const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
 
@@ -149,9 +162,9 @@ test('notes count bars of 4/4 from their whole notes played', () => {
 test('a key, meter or tempo set between notes goes on the next note, the later one of a kind winning', () => {
   const score = hearAll([
     notePlayed(),
-    { name: 'music.keyChanged', data: { thread: 1, key: 'Eb', mode: 'major' } },
-    { name: 'music.tempoChanged', data: { thread: 1, bpm: 100 } },
-    { name: 'music.tempoChanged', data: { thread: 1, bpm: 120 } },
+    { key: { tonic: 'Eb', mode: 'major' } },
+    { tempo: 100 },
+    { tempo: 120 },
     notePlayed({ wholeNotesPlayed: '1/4' }),
     notePlayed({ wholeNotesPlayed: '1/2' }),
   ]);
@@ -166,7 +179,7 @@ test('a key, meter or tempo set between notes goes on the next note, the later o
 test('a new meter starts a new bar at the next note and counts bars of its length', () => {
   const score = hearAll([
     notePlayed({ wholeNotesPlayed: '1/4' }),
-    { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+    { meter: THREE_FOUR },
     notePlayed({ wholeNotesPlayed: '1/2' }),
     notePlayed({ wholeNotesPlayed: '5/4' }),
   ]);
@@ -175,10 +188,7 @@ test('a new meter starts a new bar at the next note and counts bars of its lengt
 });
 
 test('setting the same meter again starts no new bar', () => {
-  const meter = {
-    name: 'music.meterChanged',
-    data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' },
-  };
+  const meter = { meter: THREE_FOUR };
   const score = hearAll([
     meter,
     notePlayed(),
@@ -192,11 +202,23 @@ test('setting the same meter again starts no new bar', () => {
   expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 1, 1, 2]);
 });
 
-function hearWithPickup(pickup: string, messages: SentMessage[]): LiveScore {
+test('a meter changed and changed back before the next note starts no new bar', () => {
+  const score = hearAll([
+    { meter: THREE_FOUR },
+    notePlayed(),
+    { meter: { beatsPerBar: 2, beatValue: makeFraction(1, 4), top: 2, bottom: 4 } },
+    { meter: THREE_FOUR },
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 1]);
+});
+
+function hearWithPickup(pickup: string, heard: Heard[]): LiveScore {
   const score = hearAll([{ name: 'run.threadStarted', data: { stack: 's1' } }]);
   const thread = score.threads[0];
   if (thread !== undefined) thread.pickup = readFraction(pickup);
-  for (const message of messages) hearMessage(score, message);
+  hearEach(score, heard);
   return score;
 }
 
@@ -212,7 +234,7 @@ test('notes in a pickup are in bar 0, and bar 1 starts at its end', () => {
 
 test('a meter set before the first note keeps the pickup and counts bars of its length', () => {
   const score = hearWithPickup('1/4', [
-    { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+    { meter: THREE_FOUR },
     notePlayed(),
     notePlayed({ wholeNotesPlayed: '1/4' }),
     notePlayed({ wholeNotesPlayed: '1' }),

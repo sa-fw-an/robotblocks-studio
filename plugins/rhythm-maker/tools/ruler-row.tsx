@@ -1,7 +1,6 @@
 import { fractionToNumber, fractionToText } from '@rbs/plugin-api';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { DragKind } from '../drag-edits';
-import { soundName } from '../rulers';
 import type { Ruler, RulerCell } from '../rulers';
 import { usePieceDrag } from './use-piece-drag';
 
@@ -10,6 +9,8 @@ export type Words = (key: string, values?: Record<string, string | number>) => s
 
 type RulerRowProps = {
   ruler: Ruler;
+  // Its sound's name.
+  name: string;
   index: number;
   // How long this ruler is beside the longest one, from 0 to 1.
   share: number;
@@ -46,7 +47,7 @@ function PieceButton({ props, piece }: { props: RulerRowProps; piece: number }) 
   const cell = props.ruler.cells[piece];
   if (cell === undefined) return null;
   const value = fractionToText(cell.value);
-  const label = { drum: soundName(props.ruler), number: piece + 1, value };
+  const label = { drum: props.name, number: piece + 1, value };
   return (
     <button
       type="button"
@@ -80,10 +81,11 @@ export function RulerRow(props: RulerRowProps): ReactNode {
         type="button"
         dir="auto"
         className="rhythm-maker-play"
+        title={props.name}
         aria-pressed={isPlaying}
         onClick={props.onPlay}
       >
-        {words(isPlaying ? 'stopRuler' : 'playRuler', { drum: soundName(ruler) })}
+        {words(isPlaying ? 'stopRuler' : 'playRuler', { drum: props.name })}
       </button>
       <div
         className="rhythm-maker-pieces"

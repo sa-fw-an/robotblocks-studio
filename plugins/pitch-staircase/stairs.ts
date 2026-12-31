@@ -1,5 +1,5 @@
-import { greatestCommonDivisor, isPlainObject } from '@rbs/plugin-api';
-import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import { greatestCommonDivisor } from '@rbs/plugin-api';
+import type { ProjectBlock } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
 
@@ -17,22 +17,11 @@ const SAME_HZ = 0.001;
 // The pitch staircase block holds sol 3 when nothing else is inside.
 const DEFAULT_PITCH = { name: 'sol', octave: 3 };
 
-function hertzOf(pitch: { name: string; octave: number }, pitches: MusicPitchesService) {
-  const semitones = pitches.semitonesOf(pitch);
-  return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
-}
-
-// A pitch slot saves `{ name, octave }`; a plugged block reads as no stair.
-function readPitchHertz(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
-  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
-  return hertzOf({ name, octave }, pitches);
-}
-
+// A plugged block reads as no stair.
 function readHertz(block: ProjectBlock, pitches: MusicPitchesService): number | undefined {
-  const { pitch, hz } = block.slots ?? {};
-  if (block.name === 'music.pitch') return readPitchHertz(pitch, pitches);
+  const { pitch: slot, hz } = block.slots ?? {};
+  const pitch = block.name === 'music.pitch' ? pitches.readPitch(slot) : undefined;
+  if (pitch !== undefined) return pitches.hertzOf(pitch);
   if (block.name === 'music.hertz' && typeof hz === 'number' && hz > 0) return hz;
   return undefined;
 }
@@ -61,7 +50,7 @@ export function readSetupStairs(
     if (hz !== undefined && !hasStairAt(stairs, hz)) stairs.push(startingStair(hz));
   }
   if (stairs.length > 0) return highestFirst(stairs);
-  return [startingStair(hertzOf(DEFAULT_PITCH, pitches) ?? 0)];
+  return [startingStair(pitches.hertzOf(DEFAULT_PITCH) ?? 0)];
 }
 
 /** The stair the ratio makes from this one, with its ratio in lowest terms. */
@@ -87,8 +76,8 @@ export function addStair(stairs: readonly Stair[], stair: Stair): Stair[] {
   return highestFirst([...stairs, stair]);
 }
 
-/** A typed ratio number: a whole number above 0, or `instead` (3 or 2) when it isn't one. */
-export function readRatioNumber(text: string, instead: number): number {
+/** A typed ratio number: a whole number above 0, or undefined when it isn't one. */
+export function readRatioNumber(text: string): number | undefined {
   const typed = Math.floor(Number(text));
-  return Number.isFinite(typed) && typed > 0 ? typed : instead;
+  return Number.isFinite(typed) && typed > 0 ? typed : undefined;
 }

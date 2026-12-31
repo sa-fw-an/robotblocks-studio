@@ -81,7 +81,8 @@ function fitsSlot(search: SpotSearch, slot: SlotDefinition): boolean {
 }
 
 function slotSpotsOf(search: SpotSearch, id: BlockId, form: BlockForm): SlotSpot[] {
-  if (form.isPlaceholder || form.isPlain) return [];
+  // A Start's slots are read before anything runs, so a Value there would never be worked out.
+  if (form.isPlaceholder || form.isPlain || form.shape === 'start') return [];
   const spots: SlotSpot[] = [];
   for (const [slot, definition] of Object.entries(form.slots)) {
     const saved = search.project.blocks[id]?.slots?.[slot];
@@ -99,7 +100,7 @@ function pluggedAt(search: SpotSearch, spot: SlotSpot): BlockId | undefined {
   return value === undefined ? undefined : pluggedBlockId(value);
 }
 
-// Values can go into the slots of any block, also of Values already in slots, however deep.
+// Values can go into the slots of any block but a Start, also of Values already in slots, however deep.
 function valueSpotsFrom(search: SpotSearch, first: BlockId | undefined): Spot[] {
   return spotsAlongChain(search, first, (id, form) => [
     ...slotSpotsOf(search, id, form).flatMap((spot) => [

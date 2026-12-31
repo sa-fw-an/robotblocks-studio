@@ -145,14 +145,6 @@ No options, flags or layers nothing uses. No unused exports. Copying three lines
 - Don't reformat, rename or tidy code outside your task.
 - Don't add a library. Ask first, with a written reason.
 
-## Done checklist
+## Before you say you're done
 
-Before you say you're done:
-
-- [ ] Is every file you touched easy to follow from top to bottom?
-- [ ] Did you add anything nothing uses yet? Remove it.
-- [ ] Does any comment say what the code already says? Remove it.
-- [ ] Did you touch anything outside the task? Undo it.
-- [ ] Did you use the words in [words.md](words.md)?
-- [ ] Does the plugin's README match the code?
-- [ ] Does `pnpm check` pass?
+Go through the checklist at the end of [AGENTS.md](../AGENTS.md#before-you-say-youre-done).

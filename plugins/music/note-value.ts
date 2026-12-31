@@ -1,10 +1,10 @@
 import {
-  fractionFromNumber,
+  fractionSlotValue,
   fractionToNumber,
-  fractionToText,
   isFraction,
   nearestFraction,
   readFraction,
+  readFractionSlot,
 } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction, PlainValue, Value } from '@rbs/plugin-api';
 
@@ -14,19 +14,13 @@ const LARGEST_LENGTH = 1_000_000_000;
 // A note value comes from a project file or another block, so it is checked here.
 /** Reads a value as an exact note value, like 1/4. Undefined when it isn't a number. */
 export function readNoteValue(value: Value): Fraction | undefined {
-  if (isFraction(value)) return value;
-  if (typeof value === 'number')
-    return Number.isFinite(value) ? fractionFromNumber(value) : undefined;
-  if (typeof value === 'string') return readFraction(value);
-  return undefined;
+  return isFraction(value) ? value : readFractionSlot(value);
 }
 
-// Saved as a fraction slot saves it: a whole value as a number, any other as text like `1/3`.
 /** Reads typed text as a note value to save. Undefined when it isn't a number. */
 export function readTypedNoteValue(text: string): PlainValue | undefined {
   const noteValue = readFraction(text);
-  if (noteValue === undefined) return undefined;
-  return noteValue.bottom === 1 ? noteValue.top : fractionToText(noteValue);
+  return noteValue === undefined ? undefined : fractionSlotValue(noteValue);
 }
 
 /** A length as an exact fraction, or stops the thread with a kind error when it is too big to work with. */

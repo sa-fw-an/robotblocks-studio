@@ -69,7 +69,7 @@ test('switches are menu checkboxes and one-of choices are menu radios, under the
   expect(document.getElementById(headingId)?.textContent).toBe('Lines');
 });
 
-test('the arrows, Home and End move the focus through every group', () => {
+test('the arrows move the focus through every group and wrap round, and Home and End go to the ends', () => {
   showOpenMenu();
   expect(document.activeElement?.textContent).toBe('labels');
 
@@ -79,6 +79,8 @@ test('the arrows, Home and End move the focus through every group', () => {
   expect(document.activeElement?.textContent).toBe('squares');
   pressKey('Home');
   expect(document.activeElement?.textContent).toBe('labels');
+  pressKey('ArrowUp');
+  expect(document.activeElement?.textContent).toBe('squares');
 });
 
 test('choosing a row acts, closes the menu and gives the button its focus back', () => {
@@ -101,4 +103,26 @@ test('Escape closes the menu and gives the button its focus back', () => {
 
   expect(findMenu()).toBeNull();
   expect(document.activeElement).toBe(button);
+});
+
+function moveAndScroll(button: HTMLButtonElement): void {
+  Object.defineProperty(button, 'getBoundingClientRect', { value: () => new DOMRect(0, -40) });
+  act(() => {
+    document.body.dispatchEvent(new Event('scroll'));
+  });
+}
+
+test('a scroll that moves the button closes the menu', () => {
+  moveAndScroll(showOpenMenu());
+
+  expect(findMenu()).toBeNull();
+});
+
+test("on a phone a button that moves leaves the menu open, as it sits at the screen's bottom", () => {
+  document.body.dataset.phoneView = 'stage';
+
+  moveAndScroll(showOpenMenu());
+  delete document.body.dataset.phoneView;
+
+  expect(findMenu()).not.toBeNull();
 });

@@ -1,6 +1,6 @@
 // Changes to the custom temperament's written ratios, each giving a new list. Music checks the list when it is saved.
 
-const CENTS_PER_OCTAVE = 1200;
+export const CENTS_PER_OCTAVE = 1200;
 // Six decimals keep a ratio typed in cents within a thousandth of a cent.
 const SAVED_DECIMALS = 6;
 

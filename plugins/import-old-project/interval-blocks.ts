@@ -1,7 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { convertByRule, convertChain, placeholder, slotValue } from './convert-blocks';
-import { addBlock, docksOf, findBlock, ourId } from './conversion';
+import { addBlock, docksOf, findBlock, insideOf, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import type { OldBlock } from './old-block';
 import { asText, intervalRatio } from './old-values';
@@ -32,11 +32,10 @@ function ratioInterval(conversion: Conversion, block: OldBlock): Made {
   const interval = findBlock(conversion, ratioDock);
   if (interval?.name !== 'intervalname') return convertByRule(conversion, block, true);
   const ratio = intervalRatio(asText(interval.value));
-  const inside = convertChain(conversion, insideDock);
   addBlock(conversion, ourId(block), {
     name: 'music.ratio-interval',
     slots: { ratio },
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(convertChain(conversion, insideDock)),
   });
   return { id: ourId(block), nextDock };
 }
@@ -50,11 +49,10 @@ function invert(conversion: Conversion, block: OldBlock): Made {
   const slots: Record<string, PlainValue> = { pitch };
   const style = slotValue(conversion, styleDock, '');
   if (style !== undefined) slots.style = style;
-  const inside = convertChain(conversion, insideDock);
   addBlock(conversion, ourId(block), {
     name: 'music.invert',
     slots,
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(convertChain(conversion, insideDock)),
   });
   return { id: ourId(block), nextDock };
 }

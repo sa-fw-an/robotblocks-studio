@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { ToolWindowMode } from '@rbs/plugin-api';
-import { useFocusReturn } from '@rbs/plugin-api';
+import { trapTab, useFocusReturn } from '@rbs/plugin-api';
 import type { HeaderActions } from './ToolHeader';
 import type { ToolMemory, ToolPlace } from './tool-place';
 import type { ToolStore } from './tool-store';
-import { trapTab } from './trap-tab';
 import { useToolMoves } from './use-tool-moves';
 
 /** What the frame needs to know to move, size and close its window. */
@@ -104,7 +103,7 @@ export function useToolFrame(setup: FrameSetup) {
   const actions = makeActions(setup, { isMaximized, setIsMaximized }, docking.toggle);
   const isMovable = setup.mode === 'floating' && !isMaximized;
 
-  function hearKey(event: KeyboardEvent): void {
+  function hearKey(event: KeyboardEvent<HTMLElement>): void {
     if (event.defaultPrevented || isFromDialogBox(event)) return;
     if (event.key === 'Escape') {
       // Escape closes this window only; it must not also stop the program.
@@ -113,8 +112,8 @@ export function useToolFrame(setup: FrameSetup) {
     } else if (isMaximizeKey(event)) {
       event.preventDefault();
       actions.toggleMaximized();
-    } else if (setup.mode === 'sheet' && frame !== null) {
-      trapTab(event, frame);
+    } else if (setup.mode === 'sheet') {
+      trapTab(event);
     } else if (isMovable) {
       moves.moveByKey(event);
     }

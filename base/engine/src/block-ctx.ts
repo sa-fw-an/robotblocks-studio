@@ -23,7 +23,7 @@ import { makeThreadStartCtx } from './thread-start-ctx';
 import { endThread, startThread, startTriggeredStacks } from './threads';
 import { waitForThreads, waitUntil, waitUntilTrue } from './waits';
 
-export type BlockPlace = { id: BlockId; top: BlockId; plugin: string };
+export type BlockPlace = { id: BlockId; plugin: string };
 
 // The block runner hands these in, so this file doesn't need to import it.
 export type BlockRunners = {

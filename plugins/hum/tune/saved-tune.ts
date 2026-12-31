@@ -3,17 +3,8 @@ import type { PlainValue } from '@rbs/plugin-api';
 import type { TuneNote } from './snap-lengths';
 import { HIGHEST_KEY } from './tune-edits';
 
-// The same limits as music's tempo blocks.
-export const LOWEST_TEMPO = 30;
-export const HIGHEST_TEMPO = 1000;
-
 /** A tune and its tempo, in quarter notes a minute. */
 export type Tune = { notes: readonly TuneNote[]; bpm: number };
-
-/** Whether the tempo box and the blocks take this tempo. */
-export function isTempo(bpm: number): boolean {
-  return bpm >= LOWEST_TEMPO && bpm <= HIGHEST_TEMPO;
-}
 
 /** The tune as the project keeps it, with the ids of the blocks the tool made from it. */
 export function tuneToSave({ notes, bpm }: Tune, made: PlainValue): PlainValue {
@@ -37,8 +28,11 @@ function readNote(kept: PlainValue): TuneNote | undefined {
   return isWholeFrom(semitone, 0) && semitone <= HIGHEST_KEY ? { semitone, sixteenths } : undefined;
 }
 
-/** The kept tune, or undefined when there is none or a part of it can't be read. */
-export function restoreTune(kept: PlainValue | undefined): Tune | undefined {
+/** The kept tune, or undefined when there is none or a part of it can't be read, like a tempo that isn't one. */
+export function restoreTune(
+  kept: PlainValue | undefined,
+  isTempo: (bpm: number) => boolean,
+): Tune | undefined {
   if (!isPlainObject(kept) || !isList(kept.notes)) return undefined;
   const { bpm } = kept;
   if (typeof bpm !== 'number' || !isTempo(bpm)) return undefined;

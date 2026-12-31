@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
 import { useSeen } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
 import type { MomentLook } from '../planet-state';
-import { textToSave } from '../save-text';
+import { readSavedProject } from '../save-text';
 import { makeThumbnail } from '../thumbnail';
 import type { Moment } from './moments';
 import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
+import { usePromised } from './use-promised';
 import { saveOf } from './version-tasks';
 
 // A look holds a whole project, so only the ones seen last are kept.
@@ -55,33 +55,9 @@ async function drawMoment(
   target: MyProject,
   moment: Moment,
 ): Promise<MomentLook | null> {
-  const save = await saveOf(parts, target, moment);
-  const saveFile = save.isOk ? textToSave(save.value) : undefined;
-  if (saveFile === undefined) return null;
-  const read = await parts.api.files.readFile(saveFile);
-  if (!('project' in read)) return null;
-  return { stage: await makeThumbnail(parts.api, read.project), project: read.project };
-}
-
-/** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
-export function usePromised<Value>(make: () => Promise<Value | null | undefined>, name: string) {
-  const [made, setMade] = useState<Value | null | undefined>(undefined);
-  useEffect(() => {
-    let isShown = true;
-    void make().then(
-      (value) => {
-        if (isShown) setMade(value);
-      },
-      () => {
-        if (isShown) setMade(null);
-      },
-    );
-    return () => {
-      isShown = false;
-    };
-    // The value changes only with its name; `make` is a new function on every draw.
-  }, [name]);
-  return made;
+  const project = await readSavedProject(parts.api, await saveOf(parts, target, moment));
+  if (project === null) return null;
+  return { stage: await makeThumbnail(parts.api, project), project };
 }
 
 /** The name a project's picture is kept under. */

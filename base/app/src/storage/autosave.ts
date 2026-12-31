@@ -1,4 +1,5 @@
 import type { Program } from '@rbs/program';
+import { makeListeners } from '../listeners';
 import type { ProjectSource } from '../project-source';
 import type { SaveState } from '../storage';
 import type { Database } from './database';
@@ -43,20 +44,15 @@ function changeTime(created: string): string {
 }
 
 function makeSaveStates() {
-  const listeners = new Set<(state: SaveState) => void>();
+  const listeners = makeListeners<SaveState>();
   let lastState: SaveState = 'saved';
   return {
     read: () => lastState,
     tell(state: SaveState): void {
       lastState = state;
-      for (const listener of listeners) listener(state);
+      listeners.tell(state);
     },
-    listen(listener: (state: SaveState) => void): () => void {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
   };
 }
 
@@ -205,6 +201,6 @@ export function startAutosave(parts: AutosaveParts): Autosave {
     },
     readSaveState: saveStates.read,
     hasWaitingChange: changes.isWaiting,
-    onSaveState: (listener) => saveStates.listen(listener),
+    onSaveState: saveStates.subscribe,
   };
 }

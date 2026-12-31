@@ -108,6 +108,22 @@ test('Play is the first and only main action, and turns into Stop while it plays
   expect(screen.getByRole('status').textContent).toBe('Playing step 1 of 2');
 });
 
+test('Play turns into Stop at once, before the first step sounds, and a press then stops it', async () => {
+  vi.useFakeTimers();
+  const record = await showArpeggio(QUARTER_OF_LA, 2);
+  fireEvent.click(cell(1, 0));
+  record.played.length = 0;
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  act(() => {
+    vi.advanceTimersByTime(QUARTER_MILLISECONDS);
+  });
+
+  expect(record.played).toEqual([]);
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+});
+
 test('the status line says how many steps are marked', async () => {
   await showArpeggio([], 4);
 

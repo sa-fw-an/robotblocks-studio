@@ -160,7 +160,6 @@
     "spaceWithBlocks": "{space}, {count} bloque",
     "spaces": {
       "toolbar": "Herramienta barra",
-      "palettes": "Paletanaka",
       "workspace": "Irnaqañ chiqa",
       "stage": "Escenario",
       "tools": "Herramientanaka",
@@ -584,7 +583,6 @@
     "open": "Jist'araña",
     "rename": "Suti mayjt'ayaña",
     "delete": "Apsuña",
-    "save": "waqaychay",
     "cancel": "Jaytaña",
     "untitled": "Jan sutini",
     "projectName": "Proyecto suti",

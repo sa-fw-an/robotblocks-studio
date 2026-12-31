@@ -19,16 +19,21 @@ It imports nothing from the other layers.
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `clear-project.ts` | `clearProjectChanges`: the changes that take away every stack and block, for a step that puts new ones in their place |
+| `setting-change.ts` | `settingChange`: the change that sets a plugin's project setting, for an edit step |
 | `project-links.ts` | `listChain`, `listBlocksFrom` and `findParentLink`: read how a project's blocks hang together |
 | `match-kept.ts` | `matchKept`: finds which kept work still belongs to a tool block after its blocks changed |
 | `show-made.ts` | `applyAndShow` and `showMade`: show the blocks a tool made, as they may land out of view |
 | `new-names.ts` | `changesForNewNames`: when a block's name is typed anew, the blocks that pick that name follow |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app. A tool may also name a `description`, a `group` from a plugin's `toolGroups`, a tile `color`, and `opensDocked`. A choice setting may add `moreChoices`, choices worked out from the project as it is now, like names made in it; `choicesNow` gives the fixed choices, then those. A text setting may give `pickFrom`, the values Settings offers in a dropdown, each with its words, or an `isReadable` check for a project's typed text: what fails it is marked wrong and not kept. An exporter may give `fileName`, its file's name without the extension; without one the file is named after the project title |
-| `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar, one main action first), `ToolMoreMenu` (the ⋯ menu), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |
-| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for plugins that keep their own database |
-| `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; with `icon` the button shows only that icon, for a small header; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
+| `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar: one main action first, and a ⋯ menu for the less used ones), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |
+| `tool-number-box.tsx` | `ToolNumberBox`: a box for a typed number, taken on Enter or when the box is left |
+| `tool-player.ts` | `useToolPlayer`: plays one preview at a time for a tool, with the step that sounds now, and stops it when the tool closes |
+| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for the app's own database and a plugin's |
+| `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
 | `choice-menu.tsx` | `ChoiceMenu`: an icon button for a small header that opens a menu of on/off switches and one-of choices, with what is on ticked. It shares the dropdown's look |
+| `menu-keys.ts` | `moveMenuFocus`: moves the focus in an open menu. Every menu uses it, so the arrows wrap round, and Home and End go to the ends |
+| `trap-tab.ts` | `trapTab`: keeps Tab inside a layer that covers the window |
 | `pieces.ts` | buttons, panels, status items and Home tiles (`home`) a plugin puts in the window; buttons in the stage window's header (`stage.buttons`); items of the Help menu (`help.menu`) and of the side panel's Add menu (`add.menu`); a toolbar or stage button can be ready, greyed with a reason, or hidden (`watchButton`); the first-visit intro (`intro` space, `IntroProps`: the base owns Skip, the fade into the next screen, reduced motion and the still fallback) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
 | `project-menu-items.ts` | `ProjectMenuItemDefinition`: items a plugin adds to the project menu. `watchItem` can grey or hide one |

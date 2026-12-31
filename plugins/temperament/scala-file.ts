@@ -1,15 +1,13 @@
 // Scala .scl files, the common file for tunings. A file is only read as text; nothing in it ever runs.
+import type { CustomTemperament } from '../music/services';
 import { ratioOfCents, writeRatio } from './custom-ratios';
 import type { ShownTemperament, TemperamentStep } from './temperament-steps';
-
-/** A temperament read from a .scl file: its description, its step ratios as the custom list writes them, 1/1 first, and its octave. */
-export type ScalaTemperament = { description: string; ratios: string[]; octave: string };
 
 /** Why a .scl file can't be read: the key of its words, and the line or counts the words name. */
 export type ScalaProblem = { problem: string; params?: Record<string, string> };
 
-// A file with more pitches than this is refused, so a broken file can't make a huge table.
-const MOST_PITCHES = 500;
+/** A file with more pitches than this is refused, so a broken file can't make a huge table. */
+export const MOST_PITCHES = 500;
 const CENTS_DECIMALS = 6;
 
 function isComment(line: string): boolean {
@@ -38,10 +36,7 @@ function isRising(ratios: readonly number[]): boolean {
 }
 
 // Each line after the count must be a pitch, and there must be exactly `count` of them.
-function readPitches(
-  lines: readonly string[],
-  count: number,
-): { ratios: string[]; octave: string } | ScalaProblem {
+function readPitches(lines: readonly string[], count: number): CustomTemperament | ScalaProblem {
   if (lines.length !== count) {
     const params = { expected: String(count), found: String(lines.length) };
     return { problem: 'wrongCount', params };
@@ -58,8 +53,8 @@ function readPitches(
   return { ratios: ['1/1', ...read.slice(0, -1).map((pitch) => pitch.text)], octave };
 }
 
-/** Reads a .scl file's text: a description line, a count, then one pitch a line. Lines starting with `!` are comments. */
-export function readScala(text: string): ScalaTemperament | ScalaProblem {
+/** Reads a .scl file's text into the custom temperament, or says why it can't: a description line, a count, then one pitch a line. Lines starting with `!` are comments. */
+export function readScala(text: string): CustomTemperament | ScalaProblem {
   const lines = text
     .split('\n')
     .map((line) => line.trim())
@@ -71,9 +66,7 @@ export function readScala(text: string): ScalaTemperament | ScalaProblem {
   const [countLine = '', ...pitchLines] = lines.slice(hasDescription ? 1 : 0);
   const count = Number(countLine);
   if (!/^\d+$/.test(countLine) || count < 1 || count > MOST_PITCHES) return { problem: 'badCount' };
-  const pitches = readPitches(pitchLines, count);
-  if ('problem' in pitches) return pitches;
-  return { description: hasDescription ? first : '', ...pitches };
+  return readPitches(pitchLines, count);
 }
 
 // A ratio people wrote as a fraction stays one; any other is written in cents, precise enough to read back the same.

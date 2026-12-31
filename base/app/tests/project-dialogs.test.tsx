@@ -191,16 +191,33 @@ test('Examples lists the examples A to Z, and its search box keeps only the matc
   expect(titles()).toEqual(['Swim']);
 });
 
-test('Escape while renaming in My Projects stops the renaming and leaves the dialog open', async () => {
+test('Escape empties the search box in Examples first, and the next one closes the dialog', async () => {
+  await showWindow({ examples: [makeExample('Swim', false)] });
+  const box = within(openExamples()).getByRole('searchbox', { name: 'Find an example' });
+  fireEvent.change(box, { target: { value: 'zzz' } });
+
+  fireEvent.keyDown(box, { key: 'Escape' });
+  expect(box).toHaveProperty('value', '');
+  expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
+
+  fireEvent.keyDown(box, { key: 'Escape' });
+  expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
+});
+
+test('Escape while renaming in My Projects closes only the rename dialog', async () => {
   const { projectStorage } = await showWindow();
   await projectStorage.openLastProject();
   chooseInProjectMenu('Open…');
-  fireEvent.click(await screen.findByRole('button', { name: 'Rename Untitled project' }));
+  const opener = await screen.findByRole('button', { name: 'Rename Untitled project' });
+  opener.focus();
+  fireEvent.click(opener);
 
-  fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+  const rename = screen.getByRole('dialog', { name: 'Rename' });
+  fireEvent.keyDown(within(rename).getByRole('textbox'), { key: 'Escape' });
 
-  expect(screen.queryByLabelText('Project name')).toBeNull();
+  expect(screen.queryByRole('dialog', { name: 'Rename' })).toBeNull();
   expect(screen.getByRole('dialog', { name: 'My Projects' })).toBeTruthy();
+  expect(document.activeElement).toBe(opener);
 });
 
 test('the example that is loading says so on its card', async () => {

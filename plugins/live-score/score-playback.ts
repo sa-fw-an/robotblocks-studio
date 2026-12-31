@@ -52,7 +52,7 @@ function bookNote(sound: SoundService, note: LiveNote, at: number): void {
 /** Plays these notes once, each at its own time after the first, booked on the sound clock: a whole bar of one thread. */
 export function playNotesInTime(
   sound: SoundService,
-  time: Pick<TimeApi, 'now' | 'toClockTime'>,
+  time: Pick<TimeApi, 'runTimeNow'>,
   notes: readonly LiveNote[],
 ): void {
   const first = notes[0];
@@ -63,8 +63,8 @@ export function playNotesInTime(
   ]);
   // Every instrument is ready first, so no booking has to wait for one to load.
   void sound.load([...new Set(instruments)]).then(() => {
-    // Bookings take run times; this is the run time the sound clock is at now.
-    const runNow = time.now() - time.toClockTime(0);
+    // Bookings take run times.
+    const runNow = time.runTimeNow();
     for (const note of notes) {
       bookNote(sound, note, runNow + LEAD_SECONDS + note.start - first.start);
     }

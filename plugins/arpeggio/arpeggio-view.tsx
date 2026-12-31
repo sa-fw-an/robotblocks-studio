@@ -5,6 +5,7 @@ import { saveArpeggio } from './arpeggio-blocks';
 import { ArpeggioGrid } from './arpeggio-grid';
 import './arpeggio.css';
 import { listSounds, shiftMarks } from './marks';
+import { startSounds } from './play-sounds';
 import { useArpeggio } from './use-arpeggio';
 
 // Shift with the up or down arrow moves every mark a row.
@@ -20,7 +21,7 @@ function playAction(api: PluginApi, arpeggio: Arpeggio): ToolAction {
     icon: player.isPlaying ? 'stop' : 'play',
     act: () => {
       if (player.isPlaying) player.stop();
-      else player.play(listSounds(notes, marks));
+      else player.play((showStep) => startSounds(api, listSounds(notes, marks), showStep));
     },
   };
 }
@@ -88,8 +89,7 @@ export function ArpeggioView(props: ToolProps): ReactNode {
     event.preventDefault();
     change(shiftMarks(marks, rows));
   };
-  const sounding =
-    player.soundingIndex === undefined ? undefined : player.soundingIndex % marks.length;
+  const sounding = player.step === undefined ? undefined : player.step % marks.length;
   return (
     <div className="rbs-tool-recipe" onKeyDown={onKeyDown}>
       <ToolActions

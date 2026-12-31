@@ -189,17 +189,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .rbs-project-menu {
-    animation: rbs-project-menu-in var(--rbs-motion-fast) var(--rbs-ease-out);
+    animation: rbs-menu-in var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 
   .rbs-project-menu-item[aria-expanded] > .rbs-icon:last-child {
     transition: transform var(--rbs-motion-fast) var(--rbs-ease-out);
-  }
-}
-
-@keyframes rbs-project-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-0.25rem);
   }
 }

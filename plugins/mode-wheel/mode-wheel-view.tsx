@@ -1,33 +1,23 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
-import type { MusicModesService } from '../music/services';
+import type { MusicModesService, MusicWordsService } from '../music/services';
 import { gapsOf } from './mode-files';
 import { clearSteps, findModeName, toggleStep } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 import { findOwnMode } from './own-modes';
-import { playStep } from './play-mode';
+import { playMode, playStep } from './play-mode';
 import { ModeWheelPicture } from './mode-wheel-picture';
 import { useModeShare } from './mode-share';
 import { ModeWheelSide } from './mode-wheel-side';
 import './mode-wheel.css';
-import { makeModeBlocks, useModeSteps, usePlayMode } from './use-mode-wheel';
+import { makeModeBlocks, useModeSteps } from './use-mode-wheel';
 import { listRatioTunings, modesOf, stepNamesOf, temperamentOf } from './wheel-tunings';
 
 const DEFAULT_NAME = 'custom';
 
 type ModeState = ReturnType<typeof useModeSteps>;
-type Player = ReturnType<typeof usePlayMode>;
-
-function playAction(api: PluginApi, player: Player): ToolAction {
-  return {
-    name: 'play',
-    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
-    icon: player.isPlaying ? 'stop' : 'play',
-    act: player.togglePlay,
-  };
-}
 
 function otherActions(
   props: ToolProps,
@@ -87,21 +77,22 @@ function statusWords(api: PluginApi, steps: ModeSteps, modeWords: string, isMade
   if (isMade) return api.text.find('made');
   return api.text
     .find('status')
-    .replace('{mode}', modeWords)
     .replace('{count}', String(steps.filter(Boolean).length))
-    .replace('{gaps}', gapsOf(steps).join(' '));
+    .replace('{gaps}', gapsOf(steps).join(' '))
+    .replace('{mode}', () => modeWords);
 }
 
 // Everything the wheel shows: its mode and its undo, the player, the name to write, the named modes, and sharing.
 function useModeWheel({ api, toolWindow }: ToolProps) {
   const mode = useModeSteps(api, toolWindow);
-  const player = usePlayMode(api, mode.mode);
+  const player = useToolPlayer();
   const [name, setName] = useState(DEFAULT_NAME);
   const [madeSteps, setMadeSteps] = useState<ModeSteps>();
   const modes = modesOf(api, mode.mode);
   const modeName = findModeName(mode.steps, modes);
   const ownName = findOwnMode(mode.ownModes, mode.mode)?.name ?? api.text.find('custom');
-  const modeWords = modeName === undefined ? ownName : api.text.find(`modes.${modeName}`);
+  const words = api.services.get<MusicWordsService>('music.words');
+  const modeWords = modeName === undefined ? ownName : words.modeWords(modeName);
   const share = useModeShare({
     api,
     name: modeName ?? name,
@@ -111,12 +102,19 @@ function useModeWheel({ api, toolWindow }: ToolProps) {
       setName(file.name);
     },
   });
+  const togglePlay = () => {
+    if (player.isPlaying) player.stop();
+    else player.play((showStep) => playMode(api, mode.mode, showStep));
+  };
   // The made words stay until the steps change, since every change makes a new list of steps.
   const isMade = madeSteps === mode.steps;
   const markMade = () => {
     setMadeSteps(mode.steps);
   };
-  return { mode, player, name, setName, modes, modeName, modeWords, share, isMade, markMade };
+  return {
+    ...{ mode, player, togglePlay, name, setName, modes, modeName, modeWords },
+    ...{ share, isMade, markMade },
+  };
 }
 
 // Music plays a mode only in its own temperaments, so equal steps it has none for can't become blocks.
@@ -127,6 +125,15 @@ function noBlocksWords(api: PluginApi): string {
 }
 
 type Wheel = ReturnType<typeof useModeWheel>;
+
+function playAction(api: PluginApi, { player, togglePlay }: Wheel): ToolAction {
+  return {
+    name: 'play',
+    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
+    icon: player.isPlaying ? 'stop' : 'play',
+    act: togglePlay,
+  };
+}
 
 // What went wrong with a file, and why Make blocks is off when it is.
 function WheelNotes({ api, wheel }: { api: PluginApi; wheel: Wheel }): ReactNode {
@@ -150,7 +157,7 @@ export function ModeWheelView(props: ToolProps): ReactNode {
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
-        main={playAction(api, player)}
+        main={playAction(api, wheel)}
         others={otherActions(props, mode, name, wheel.markMade)}
         more={{ label: api.text.find('more'), items: [clearAction(api, mode), ...share.items] }}
       />
@@ -160,7 +167,7 @@ export function ModeWheelView(props: ToolProps): ReactNode {
         <ModeWheelPicture
           steps={mode.steps}
           stepNames={stepNamesOf(api, mode.mode)}
-          playingStep={player.playingStep}
+          playingStep={player.step}
           label={api.text.find('wheel')}
           modeName={modeWords}
           toggle={(step) => {

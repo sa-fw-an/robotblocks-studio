@@ -1,9 +1,9 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { DialogBox, downloadFile } from '@rbs/plugin-api';
+import { downloadFile } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ProjectSummary } from '../storage/index';
-import { DeleteDialog } from '../storage/project-row';
+import { DeleteDialog, RenameDialog } from '../storage/project-row';
 import type { MenuItem } from '../menu';
 import { MenuButton } from '../window/MenuButton';
 import { fillWords } from '../window/language-files';
@@ -19,35 +19,6 @@ type ProjectCardMenuProps = {
   // Runs an action, then lists the projects again and shows a problem, if any.
   attempt: (action: () => Promise<void>) => Promise<void>;
 };
-
-// Enter or Rename keeps the typed name; Cancel or Escape keeps the old one.
-function RenameDialog(props: ProjectCardMenuProps & { close: () => void }): ReactNode {
-  const { project, findText, storage } = props;
-  const fieldId = useId();
-  const [typed, setTyped] = useState(project.title);
-  function rename(): void {
-    props.close();
-    void props.attempt(() => storage.renameProject(project.id, typed.trim()));
-  }
-  return (
-    <DialogBox
-      role="dialog"
-      title={findText('storage.rename')}
-      confirm={{ words: findText('storage.rename'), press: rename }}
-      cancel={{ words: findText('storage.cancel'), press: props.close }}
-    >
-      <label htmlFor={fieldId}>{findText('storage.projectName')}</label>
-      <input
-        id={fieldId}
-        value={typed}
-        placeholder={findText('window.untitled')}
-        onChange={(event) => {
-          setTyped(event.target.value);
-        }}
-      />
-    </DialogBox>
-  );
-}
 
 function listItems(props: ProjectCardMenuProps, ask: (asking: Asking) => void): MenuItem[] {
   const { project, findText, storage, attempt } = props;
@@ -95,7 +66,17 @@ export function ProjectCardMenu(props: ProjectCardMenuProps): ReactNode {
         label={fillWords(findText('window.start.projectMore'), { title: props.title })}
         items={listItems(props, setAsking)}
       />
-      {asking === 'rename' && <RenameDialog {...props} close={close} />}
+      {asking === 'rename' && (
+        <RenameDialog
+          title={project.title}
+          findText={findText}
+          onDone={(newTitle) => {
+            close();
+            if (newTitle === undefined) return;
+            void props.attempt(() => storage.renameProject(project.id, newTitle));
+          }}
+        />
+      )}
       {asking === 'delete' && (
         <DeleteDialog
           title={props.title}

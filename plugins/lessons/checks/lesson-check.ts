@@ -16,17 +16,9 @@ export type LessonCheck =
   | { kind: 'metronome' }
   | { kind: 'pianoKeys' };
 
-/** What earns one badge. The `complete…` ones are a lesson's goal; the others are hidden discoveries. */
+/** What earns one badge. `lessonGoal` is the lesson's own goal; the others are hidden discoveries. */
 export type Criterion =
-  | 'completePattern'
-  | 'completeRhythmWorkflow'
-  | 'completePhraseWorkflow'
-  | 'completeBasicShapeSet'
-  | 'completeAnimatedPolyrhythm'
-  | 'completeCircularRhythmRing'
-  | 'completeTwinkleForm'
-  | 'completeMetronome'
-  | 'completePianoKeys'
+  | 'lessonGoal'
   | 'completedTwoPartForm'
   | 'usedRepeatLoop'
   | 'changedPhraseDrums'

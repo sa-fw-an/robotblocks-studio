@@ -5,7 +5,6 @@ import type {
   HeardScore,
   ScoreDrum,
   ScoreMeasure,
-  ScoreMeter,
   ScorePart,
   ScorePitch,
   WrittenNote,
@@ -26,7 +25,7 @@ const SOLFEGE: Record<string, string> = {
 };
 const NAMED_PITCH = /^(do|re|mi|fa|sol|la|ti|[A-G])([♯♭]?)\s*(-?\d+)/u;
 const C_MAJOR = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 }, top: 4, bottom: 4 };
 
 function writtenPitch(text: string): ScorePitch {
   const [, name = 'C', sign = '', octave = '4'] = NAMED_PITCH.exec(text) ?? [];
@@ -109,11 +108,6 @@ function partOf(
   const clef = clefs[kind];
   const part: ScorePart = { name: '', clef, key: C_MAJOR, meter: FOUR_FOUR, measures };
   return pickup === undefined ? part : { ...part, pickup };
-}
-
-/** The stand-in's `meterNumbers`, by the score service's rule: 2 beats of 3/8 shows 6 over 8. */
-export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number } {
-  return { top: meter.beatsPerBar * meter.beatValue.top, bottom: meter.beatValue.bottom };
 }
 
 /** The stand-in's `writeHeard`. */

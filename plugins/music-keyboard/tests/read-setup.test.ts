@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { ProjectBlock } from '@rbs/plugin-api';
 import { readKeys, readTempo } from '../read-setup';
+import { isTempo } from './is-tempo';
 import { PITCHES } from './pitches-stand-in';
 
 const C4 = 48;
@@ -62,12 +63,12 @@ test('other blocks, and a pitch slot holding a plugged block, give no key', () =
 test('the tempo is the first set-tempo, in quarter notes: 60 half notes a minute is 120', () => {
   const halfNotes = { bpm: 60, 'beat-value': '1/2' };
 
-  expect(readTempo(setupOf([{ name: 'music.set-tempo', slots: halfNotes }]))).toBe(120);
+  expect(readTempo(setupOf([{ name: 'music.set-tempo', slots: halfNotes }]), isTempo)).toBe(120);
 });
 
 test('no set-tempo, or one holding a plugged block, gives no tempo', () => {
-  expect(readTempo(setupOf([pitch('do', 4)]))).toBeUndefined();
+  expect(readTempo(setupOf([pitch('do', 4)]), isTempo)).toBeUndefined();
   expect(
-    readTempo(setupOf([{ name: 'music.set-tempo', slots: { bpm: { block: 'v1' } } }])),
+    readTempo(setupOf([{ name: 'music.set-tempo', slots: { bpm: { block: 'v1' } } }]), isTempo),
   ).toBeUndefined();
 });

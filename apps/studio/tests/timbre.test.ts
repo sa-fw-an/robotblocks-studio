@@ -1,17 +1,28 @@
-import { createTestClock, runHeadless } from '@rbs/engine';
-import { expect, test, vi } from 'vitest';
+import { runHeadless } from '@rbs/engine';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { InstrumentSource, NoteBooking, SoundService } from '../../../plugins/sound/services';
 import {
   addBlockStep,
   chooseSynthStep,
   setSettingStep,
 } from '../../../plugins/timbre/timbre-edits';
-import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin, openProject, quietSoundService, readTestFile } from './test-base';
+import {
+  makeTestPlugin,
+  openProject,
+  quietSoundService,
+  readTestFile,
+  startTestBase,
+} from './test-base';
+import type { TestBase } from './test-base';
 
-const PLUGINS = ['logic', 'music', 'tools', 'timbre'];
 const SOL_4_HZ = 392;
+
+const started: TestBase[] = [];
+
+afterEach(() => {
+  const errors = started.splice(0).flatMap((base) => base.errors);
+  expect(errors).toEqual([]);
+});
 
 // A stand-in for the sound plugin that writes down each instrument added and each note booked.
 function makeRecordingSound() {
@@ -34,22 +45,8 @@ function makeRecordingSound() {
 
 async function startWithBell(projectText = readTestFile('projects/timbre-bell.json')) {
   const recording = makeRecordingSound();
-  const clock = createTestClock();
-  const base = await startBase({
-    catalog: [...catalog.filter((entry) => PLUGINS.includes(entry.info.name)), recording.plugin],
-    chosen: PLUGINS,
-    clock,
-    timer: clock,
-    presetSettings: {},
-    ...NO_USER_SETTINGS,
-    ...NO_TOOL_WINDOWS,
-    announce: () => undefined,
-    notify: () => undefined,
-    assets: NO_ASSETS,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const base = await startTestBase(['logic', 'music', 'tools', 'timbre'], [recording.plugin]);
+  started.push(base);
   openProject(base, projectText);
   return { base, ...recording };
 }

@@ -1,4 +1,4 @@
-import { fitsSlotValue, isList } from '@rbs/plugin-api';
+import { defaultSlotValue, fitsSlotValue, isList } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -48,11 +48,6 @@ export function fitsBlockSlot(
   return fitsSlot(slot, value, canSlotsBeEmpty(definition));
 }
 
-function defaultValueOf(slot: SlotDefinition): ProjectSlotValue {
-  if (slot.many === undefined) return slot.default;
-  return Array.from({ length: slot.many.count }, () => slot.default);
-}
-
 function repairBlockSlots(
   [id, block]: [BlockId, ProjectBlock],
   findDefinition: DefinitionFinder,
@@ -67,7 +62,7 @@ function repairBlockSlots(
   for (const [slotName, slot] of Object.entries(definition.slots)) {
     const saved = slots[slotName];
     if (saved !== undefined && fitsSlot(slot, saved, canBeEmpty)) continue;
-    slots[slotName] = defaultValueOf(slot);
+    slots[slotName] = defaultSlotValue(slot);
     if (saved !== undefined) {
       problems.push({ kind: 'badSlotValue', block: id, slot: slotName, oldValue: saved });
     }

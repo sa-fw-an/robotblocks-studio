@@ -1,11 +1,12 @@
 import { fifthsAboveC } from './key-spelling';
 import type { Temperament, Tuning } from './pitch-hertz';
-import { LETTERS, NAME_STEPS, SOLFEGE, writePitchName } from './pitch-names';
+import { LETTERS, SOLFEGE, stepOfLetter, writePitchName } from './pitch-names';
 import type { PitchName, PitchValue } from './pitch-names';
 import { FIFTH_SEMITONES, SEMITONES_PER_OCTAVE } from './scales';
 
 const PURE_FIFTH_IN_OCTAVES = Math.log2(3 / 2);
-const EQUAL_PREFIX = 'equal-';
+/** How the name of an equal temperament with other than 12 steps starts, like `equal-19`. */
+export const EQUAL_PREFIX = 'equal-';
 
 /** The steps in one octave of an equal temperament like `equal-19`. Undefined for `equal` (12 steps) and every other tuning. */
 export function edoStepsPerOctave(temperament: Temperament): number | undefined {
@@ -21,7 +22,7 @@ function fifthSteps(stepsPerOctave: number): number {
 /** The steps above C0 of a pitch in an equal temperament, counted by fifths: 19 steps has C♯ 1 and D♭ 2 above C. */
 export function edoStepsOf(name: PitchName, octave: number, stepsPerOctave: number): number {
   const fifths = fifthsAboveC(name);
-  const semitones = (NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental;
+  const semitones = stepOfLetter(name);
   const octavesClimbed = (fifths * FIFTH_SEMITONES - semitones) / SEMITONES_PER_OCTAVE;
   const aboveC = fifths * fifthSteps(stepsPerOctave) - octavesClimbed * stepsPerOctave;
   return octave * stepsPerOctave + aboveC;

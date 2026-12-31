@@ -1,7 +1,7 @@
 import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import type { PlainValue, ProjectBlock } from '@rbs/plugin-api';
 import type { BlockRule } from './block-rule';
-import { addBlock, docksOf, findBlock, ourId } from './conversion';
+import { addBlock, docksOf, findBlock, insideOf, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import { applyRule, convertChain, placeholder, slotValue } from './convert-blocks';
 import { literalAt } from './fixed-text';
@@ -37,7 +37,7 @@ function convertStart(conversion: Conversion, block: OldBlock): Made {
   conversion.start = undefined;
   addBlock(conversion, ourId(block), {
     ...start,
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(inside),
   });
   return { id: ourId(block), nextDock: null };
 }

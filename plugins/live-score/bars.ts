@@ -6,7 +6,7 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { ScoreMeter } from '../score/services';
+import type { StartingMusic } from '../music/services';
 
 /** How a thread counts bars: the whole notes played where its meter began, that bar's number, and how long a bar is. */
 export type BarCount = { from: Fraction; firstBar: number; barLength: Fraction };
@@ -19,7 +19,7 @@ export const FIRST_BAR_COUNT: BarCount = {
 };
 
 /** How long one bar of a meter is, in whole notes. */
-export function barLengthOf(meter: ScoreMeter): Fraction {
+export function barLengthOf(meter: StartingMusic['meter']): Fraction {
   return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
 }
 

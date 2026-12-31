@@ -16,6 +16,7 @@ import {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   localStorage.clear();
 });
@@ -84,6 +85,26 @@ test('the viewer shows the project up close, with Remix as its main action', asy
 
   expect(within(viewer).getByText('Drops')).toBeTruthy();
   expect(within(viewer).getByRole('button', { name: 'Remix' }).className).toContain('is-primary');
+});
+
+test('Download saves a project as a zip file, and keeps its address until the browser has started', async () => {
+  fakeServer({ ...LIST, '/download/rain-song': {} });
+  await showPlanet();
+  const viewer = await openViewer();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:zip');
+  const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  const names: string[] = [];
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    names.push(this.download);
+  });
+
+  fireEvent.click(within(viewer).getByRole('button', { name: 'Download' }));
+  await within(viewer).findByText('Downloaded.');
+
+  expect(names).toEqual(['rain-song.zip']);
+  expect(revoke).not.toHaveBeenCalled();
 });
 
 test('leaving My Projects goes back to every page of Explore, not only the last one', async () => {

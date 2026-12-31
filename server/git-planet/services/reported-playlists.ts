@@ -1,4 +1,4 @@
-import { getDb, numberOf, runInTransaction, textOf } from '../lib/db.ts';
+import { countRows, getDb, numberOf, runInTransaction, textOf } from '../lib/db.ts';
 import { httpError } from '../lib/http-error.ts';
 import type { Report } from './reported-projects.ts';
 
@@ -18,11 +18,6 @@ const MOST_REASON_CHARS = 1_000;
 const MOST_ABOUT_ONE = 20;
 const MOST_REPORTS = 1_000;
 
-function countReports(where = '', ...values: string[]): number {
-  const row = getDb().prepare(`SELECT count(*) AS total FROM playlist_reports ${where}`);
-  return numberOf(row.get(...values) ?? {}, 'total');
-}
-
 /** Keeps a report about a playlist others can see. A new one from the same sender takes the place of their last. */
 export function reportPlaylist(playlistId: string, reason: string, sentBy: string): void {
   if (reason.length > MOST_REASON_CHARS) throw httpError(400, 'too-long');
@@ -34,8 +29,9 @@ export function reportPlaylist(playlistId: string, reason: string, sentBy: strin
       playlistId,
       sentBy,
     );
-    if (countReports('WHERE playlistId = ?', playlistId) >= MOST_ABOUT_ONE) return;
-    if (countReports() >= MOST_REPORTS) throw httpError(507, 'reports-full');
+    const countAbout = countRows('FROM playlist_reports WHERE playlistId = ?', playlistId);
+    if (countAbout >= MOST_ABOUT_ONE) return;
+    if (countRows('FROM playlist_reports') >= MOST_REPORTS) throw httpError(507, 'reports-full');
     db.prepare(
       'INSERT INTO playlist_reports (playlistId, reason, sentBy, sentAt) VALUES (?, ?, ?, ?)',
     ).run(playlistId, reason.trim() || 'No reason provided.', sentBy, new Date().toISOString());

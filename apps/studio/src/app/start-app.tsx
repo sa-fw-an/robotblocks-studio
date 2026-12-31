@@ -121,12 +121,7 @@ async function startStorage(
   if (problem !== undefined) {
     parts.notify({ kind: 'warning', words: `storage.fileProblems.${problem}` });
   }
-  base.setStorage({
-    saveFile: () => storage.saveFile(),
-    readFile: (bytes) => storage.readFile(bytes),
-    openAsNew: (projectText) => storage.openAsNew(projectText),
-    replaceOpen: (projectText) => storage.replaceOpen(projectText),
-  });
+  base.setStorage(storage);
   void keepLoadedFilesOffline();
   // At start, before any edit, no undo step can still need a file the projects no longer use.
   void storage.cleanUp();

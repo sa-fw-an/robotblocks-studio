@@ -171,7 +171,6 @@
     "spaceWithBlocks": "{space}, {count} blocks",
     "spaces": {
       "toolbar": "Toolbar",
-      "palettes": "Palettes",
       "workspace": "Workspace",
       "stage": "Stage",
       "tools": "Tools",
@@ -640,7 +639,6 @@
     "mergeIn": "Merge into this project",
     "rename": "Rename",
     "delete": "Delete",
-    "save": "Save",
     "cancel": "Cancel",
     "untitled": "Untitled",
     "projectName": "Project name",

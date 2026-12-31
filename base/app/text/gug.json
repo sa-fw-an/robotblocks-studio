@@ -130,7 +130,6 @@
     },
     "spaces": {
       "toolbar": "Tembipuru’i ryru",
-      "palettes": "Paleta-kuéra",
       "workspace": "Mba’apoha renda",
       "stage": "Ñehechaukaha",
       "tools": "Tembipuru’i",
@@ -584,7 +583,6 @@
     "open": "Embojuruja",
     "rename": "Emoambue téra",
     "delete": "Embogue",
-    "save": "Eñongatu",
     "cancel": "Heja",
     "untitled": "Héra’ỹva",
     "projectName": "Proyecto réra",

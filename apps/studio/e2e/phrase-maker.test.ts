@@ -76,9 +76,9 @@ test('a picked drum row takes the same accent as a picked pitch row, so its name
 
   await tool.getByRole('button', { name: 'sol 4', exact: true }).click();
   const pickedPitch = await look('sol 4');
-  await tool.getByRole('button', { name: 'snare', exact: true }).click();
+  await tool.getByRole('button', { name: 'snare drum', exact: true }).click();
 
-  expect(await look('snare')).toEqual(pickedPitch);
+  expect(await look('snare drum')).toEqual(pickedPitch);
 });
 
 test('with Lyrics on, the words stay in view under the notes while the grid scrolls', async ({

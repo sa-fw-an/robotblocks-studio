@@ -1,9 +1,8 @@
 import { addFractions, compareFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { keySignature } from './key-signature';
-import type { PlayedChange } from './played-changes';
 import type { PlayedNote } from './played-notes';
-import type { NoteSource, ScoreChange, ScoreKey, ScoreMeter } from './services';
+import type { HeardChange, NoteSource, ScoreChange, ScoreKey, ScoreMeter } from './services';
 import { isRest, tupletSize } from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
@@ -30,7 +29,7 @@ function isSameKey(first: ScoreKey, second: ScoreKey): boolean {
 }
 
 // Moves the state on, and gives back only what really changed, or nothing.
-function writtenChange(state: PartState, played: PlayedChange): ScoreChange | undefined {
+function writtenChange(state: PartState, played: HeardChange): ScoreChange | undefined {
   const key =
     played.key === undefined ? undefined : keySignature(played.key.tonic, played.key.mode);
   const change: ScoreChange = {};

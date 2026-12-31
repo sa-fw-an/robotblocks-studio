@@ -1,7 +1,6 @@
-import { listChain } from '@rbs/plugin-api';
+import { fractionSlotValue, listChain, readFractionSlot } from '@rbs/plugin-api';
 import type { BlockId, Fraction, PluginApi, Project } from '@rbs/plugin-api';
 import { holderOf } from './block-links';
-import { readSavedValue, savedValue } from './edit-length';
 import { addHolder, takeHolderAway } from './holder-edits';
 import type { LiveNote } from './live-score';
 import { findPlayedNote } from './played-note';
@@ -18,7 +17,7 @@ function readValues(api: PluginApi, project: Project, notes: readonly LiveNote[]
     if (isTupletValue(note.noteValue)) return api.text.find('edit.inTuplet');
     const reading = readSlot(project, note.block, 'music.note', 'value');
     if (reading.kind !== 'plain') return cantEditWords(api, reading);
-    const value = readSavedValue(reading.value);
+    const value = readFractionSlot(reading.value);
     if (value === undefined || value.top <= 0) return cantEditWords(api, { kind: 'other' });
     values.push(value);
   }
@@ -61,7 +60,7 @@ export function toggleTuplet(
   if (typeof value === 'string') return value;
   const first = played.noteBlock;
   const last = notes.at(-1)?.block ?? first;
-  const block = { name: TUPLET_BLOCK, slots: { value: savedValue(value) } };
+  const block = { name: TUPLET_BLOCK, slots: { value: fractionSlotValue(value) } };
   addHolder(api, keeper, { first, last }, { block, label: 'live-score.steps.tuplet' });
   return api.text.find('edit.tupletMade').replace('{count}', String(count));
 }

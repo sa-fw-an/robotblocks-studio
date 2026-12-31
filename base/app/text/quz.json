@@ -130,7 +130,6 @@
     },
     "spaces": {
       "toolbar": "Llamk’anakunapa siq’in",
-      "palettes": "Paletakuna",
       "workspace": "Llamkana pampa",
       "stage": "Qhawana pampa",
       "tools": "Llamk’anakuna",
@@ -584,7 +583,6 @@
     "open": "Kichay",
     "rename": "Sutinta t’ikray",
     "delete": "Borrar",
-    "save": "Waqaychay",
     "cancel": "Cancelar",
     "untitled": "Mana sutiyuq",
     "projectName": "Proyectopa sutin",

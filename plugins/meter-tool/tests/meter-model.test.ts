@@ -1,11 +1,22 @@
 import { expect, test } from 'vitest';
 import { meterBlocks } from '../meter-blocks';
 import { makeMeter, readBeatValue, readSetMeter, toggleStrongBeat } from '../meter-model';
-import { beatMilliseconds } from '../use-meter-player';
+import type { Fraction } from '@rbs/plugin-api';
+import { barSteps } from '../use-meter-player';
 
 const QUARTER = { top: 1, bottom: 4 };
 const EIGHTH = { top: 1, bottom: 8 };
 const DOTTED_QUARTER = { top: 3, bottom: 8 };
+
+// How long the preview's first beat of this note value lasts at this tempo.
+function beatMilliseconds(beatValue: Fraction, bpm: number): number {
+  const tempo = {
+    projectTempo: () => bpm,
+    secondsOf: (quarters: number) => (quarters * 60) / bpm,
+    isTempo: () => true,
+  };
+  return (barSteps(makeMeter(4, beatValue), tempo)[0]?.seconds ?? 0) * 1000;
+}
 
 test('a new meter gets strong beats 1 and 3 in 4/4, 1 and 4 in 6/8, else 1', () => {
   expect(makeMeter(4, QUARTER).strongBeats).toEqual([1, 3]);

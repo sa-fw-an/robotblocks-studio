@@ -116,7 +116,7 @@ export function HumView(props: ToolProps): ReactNode {
       <ToolActions {...barActions(parts)} more={moreMenu(parts)} />
       <div className="rbs-tool-recipe-body hum-body">
         <TempoBox
-          label={api.text.find('tempo')}
+          api={api}
           bpm={hum.tune.bpm}
           isDisabled={hum.recording.state !== 'off'}
           setBpm={hum.setBpm}

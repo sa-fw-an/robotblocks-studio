@@ -68,6 +68,16 @@ test('a drum row picks another drum, and a hertz row takes a typed number', asyn
   expect(rows.slice(-2)).toEqual(['440 Hz', 'kick']);
 });
 
+test('a drum row is named as the drum blocks name it, in the grid and its picker', async () => {
+  await showPhraseMaker();
+  fireEvent.click(screen.getByRole('button', { name: 'snare' }));
+
+  pick('Drum', 'hi hat');
+
+  expect(cell('hi hat', 1)).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Row hi hat' })).toBeTruthy();
+});
+
 test('with the turtle on, Drawing adds a forward 100 row, which can turn into an arc and save as one', async () => {
   const { record } = await showWithTurtle();
 

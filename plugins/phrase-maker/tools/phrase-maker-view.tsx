@@ -27,9 +27,9 @@ function PhraseWork({ phrase, words }: WorkProps): ReactNode {
       <GridTable
         grid={grid}
         selection={phrase.selection}
-        playingColumn={phrase.preview.playingColumn}
+        playingColumn={phrase.preview.step}
         words={words}
-        pitchWords={phrase.pitchWords}
+        nameRow={phrase.nameRow}
         onToggle={phrase.toggle}
         onChange={(changed) => {
           phrase.change(changed, phrase.selection);
@@ -46,7 +46,7 @@ function PhraseWork({ phrase, words }: WorkProps): ReactNode {
         drums={phrase.optional.drums}
         music={phrase.music}
         words={words}
-        pitchWords={phrase.pitchWords}
+        nameRow={phrase.nameRow}
         onChange={phrase.change}
         onChangeRows={phrase.changeRows}
       />

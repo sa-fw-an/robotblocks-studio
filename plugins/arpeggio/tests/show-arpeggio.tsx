@@ -122,7 +122,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
       makeServicePlugin('music', {
-        'music.tempo': { projectTempo: () => TEMPO },
+        'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / TEMPO },
         'music.pitches': PITCHES,
         'music.key': F_MAJOR_KEY,
       }),

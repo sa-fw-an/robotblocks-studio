@@ -1,6 +1,6 @@
 import { listTemplateBlocks } from '@rbs/kernel';
 import type { Kernel, Registry } from '@rbs/kernel';
-import { pluginOfName } from '@rbs/plugin-api';
+import { fullPaletteName, pluginOfName } from '@rbs/plugin-api';
 import type { PaletteDefinition, TemplateBlock, TemplateDefinition } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 import { shortNameOf } from './full-name';
@@ -30,12 +30,6 @@ type PaletteParts = { registry: Registry; findText: FindText; isShown: IsBlockSh
 
 type NamedTemplate = [fullName: string, template: TemplateDefinition];
 
-/** The full name of the palette a block sits in: its own plugin's, by short name, or one of its needs', by full name, like `tools.tools`. */
-export function paletteOfBlock(blockFullName: string, palette: string): string {
-  if (palette.includes('.')) return palette;
-  return `${pluginOfName(blockFullName)}.${palette}`;
-}
-
 /** The text key of a template's words, like `logic.templates.switch` for `logic.switch`. */
 export function templateTextKey(templateFullName: string): string {
   return `${pluginOfName(templateFullName)}.templates.${shortNameOf(templateFullName)}`;
@@ -44,7 +38,7 @@ export function templateTextKey(templateFullName: string): string {
 // In load order, so the palette's own blocks come first, then those other plugins add to it.
 function listBlocksIn(parts: PaletteParts, paletteFullName: string): string[] {
   return [...parts.registry.blocks]
-    .filter(([fullName, block]) => paletteOfBlock(fullName, block.palette) === paletteFullName)
+    .filter(([fullName, block]) => fullPaletteName(fullName, block.palette) === paletteFullName)
     .map(([fullName]) => fullName)
     .filter(parts.isShown);
 }
@@ -59,7 +53,7 @@ function isTemplateShown(parts: PaletteParts, template: TemplateDefinition): boo
 function listTemplatesIn(parts: PaletteParts, paletteFullName: string): NamedTemplate[] {
   return [...parts.registry.templates]
     .filter(
-      ([fullName, template]) => paletteOfBlock(fullName, template.palette) === paletteFullName,
+      ([fullName, template]) => fullPaletteName(fullName, template.palette) === paletteFullName,
     )
     .filter(([, template]) => isTemplateShown(parts, template));
 }

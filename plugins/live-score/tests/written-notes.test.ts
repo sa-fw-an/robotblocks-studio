@@ -5,7 +5,7 @@ import type { ScoreKey, ScorePart, WrittenNote } from '../../score/services';
 import { planWrittenNotes } from '../written-notes';
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
 const QUARTER = makeFraction(1, 4);
 const HALF = makeFraction(1, 2);
 
@@ -60,7 +60,7 @@ test('a tuplet one and a half bars long from halfway into bar 1 ends with bar 2,
 });
 
 test('a bar cut short by a meter change still counts as one bar', () => {
-  const threeFour = { beatsPerBar: 3, beatValue: QUARTER };
+  const threeFour = { beatsPerBar: 3, beatValue: QUARTER, top: 3, bottom: 4 };
   const part = partOf([[note(QUARTER)], [note(QUARTER, { change: { meter: threeFour } })]]);
 
   const bars = planWrittenNotes(part).map((planned) => planned.bar);

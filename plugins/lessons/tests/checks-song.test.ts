@@ -109,8 +109,8 @@ test('ti in octave 3 is one semitone below do in octave 4', () => {
   expect(pitchSemitones('do', 4)).toBe(48);
 });
 
-test('completeTwinkleForm is earned once the song plays', () => {
-  expect(hasBadgeEvidence(solvedLesson8(), 'completeTwinkleForm', LESSON_8)).toBe(true);
+test('lessonGoal is earned once the song plays', () => {
+  expect(hasBadgeEvidence(solvedLesson8(), 'lessonGoal', LESSON_8)).toBe(true);
 });
 
 test('renamedChunks is earned by naming a phrase, not by a new default name', () => {

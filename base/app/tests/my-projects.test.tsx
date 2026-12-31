@@ -105,20 +105,22 @@ test('New project says so when the open project can not be saved, and leaves it 
   expect(program.read().blocks.b1).toBeDefined();
 });
 
+function openRename(title: string) {
+  const opener = screen.getByRole('button', { name: `Rename ${title}` });
+  opener.focus();
+  fireEvent.click(opener);
+  return screen.getByRole('textbox', { name: 'Project name' });
+}
+
 test('a project is renamed by typing a name and pressing Enter', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
-  const nameBox = screen.getByLabelText('Project name');
-  fireEvent.change(nameBox, { target: { value: 'Counting' } });
+  const nameBox = openRename('Untitled project');
+  fireEvent.change(nameBox, { target: { value: ' Counting ' } });
   fireEvent.submit(nameBox);
 
-  expect(await screen.findByText('Counting')).toBeDefined();
+  await screen.findByText('Counting');
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Counting' }));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Counting' }));
-  const again = screen.getByLabelText<HTMLInputElement>('Project name');
-  expect([again.selectionStart, again.selectionEnd]).toEqual([0, 'Counting'.length]);
 });
 
 test('Escape stops renaming without changing the name, and goes no further', async () => {
@@ -127,12 +129,11 @@ test('Escape stops renaming without changing the name, and goes no further', asy
   const hearKey = (event: KeyboardEvent) => heard.push(event.key);
   window.addEventListener('keydown', hearKey);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
-  fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+  fireEvent.keyDown(openRename('Untitled project'), { key: 'Escape' });
   window.removeEventListener('keydown', hearKey);
 
   expect(heard).toEqual([]);
-  expect(screen.queryByLabelText('Project name')).toBeNull();
+  expect(screen.queryByRole('dialog', { name: 'Rename' })).toBeNull();
   expect(screen.getByText('Untitled project')).toBeDefined();
 });
 

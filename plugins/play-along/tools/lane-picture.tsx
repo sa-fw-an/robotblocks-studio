@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
+import { isMotionReduced } from '@rbs/plugin-api';
 import { laneView, secondsSeen } from '../lane';
 import type { Piano } from '../piano';
 import { countShown, pause, tick } from '../player';
@@ -34,12 +35,11 @@ function drawPlayer(canvas: HTMLCanvasElement, look: LaneLook, props: LaneProps,
   const pen = fitCanvas(canvas);
   const box = scroller.current;
   if (pen === null || box === null || canvas.clientHeight === 0) return;
-  const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { song, results } = player.practice;
   drawLane(pen, {
     ...{ look, piano, results, nameOf, notes: song.notes, bars: song.bars },
     awaited: player.awaited,
-    view: laneView(canvas.clientHeight, seconds, player.songTime, isStill),
+    view: laneView(canvas.clientHeight, seconds, player.songTime, isMotionReduced()),
     count: countShown(player),
     width: canvas.clientWidth,
     whiteWidth: box.scrollWidth / piano.whiteCount,

@@ -1,8 +1,7 @@
-import type { ProjectAsset } from '@rbs/plugin-api';
 import { writeSaveFile } from '@rbs/program';
 import { readAssetFiles } from './asset-blobs';
 import type { Database } from './database';
-import { summaryOf, withField } from './project-store';
+import { assetsOf, summaryOf, withField } from './project-store';
 
 /** What to do when a project with the same id is already stored: replace it, or keep both, the new one as a copy with this title. */
 export type SameProjectChoice = 'replace' | { copyTitle: string };
@@ -19,12 +18,9 @@ export function fileNameFor(title: string, untitled: string, extension: string):
 }
 
 /** Makes the `.rbs` save file for a project, with its asset files from browser storage. */
-export async function makeSaveFile(
-  database: Database,
-  projectText: string,
-  assets: readonly ProjectAsset[],
-): Promise<Uint8Array> {
-  return writeSaveFile({ projectText, assetFiles: await readAssetFiles(database, assets) });
+export async function makeSaveFile(database: Database, projectText: string): Promise<Uint8Array> {
+  const assetFiles = await readAssetFiles(database, assetsOf(projectText));
+  return writeSaveFile({ projectText, assetFiles });
 }
 
 /** The device file a project was opened from or saved to. Read back from browser storage, so it is checked. */

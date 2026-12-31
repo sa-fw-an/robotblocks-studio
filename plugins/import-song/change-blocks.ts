@@ -1,5 +1,5 @@
 import type { NewBlock } from '@rbs/plugin-api';
-import { fractionToText } from '@rbs/plugin-api';
+import { fractionSlotValue, fractionToText } from '@rbs/plugin-api';
 import type { SongChange } from './services';
 import { toSteps } from './song-steps';
 
@@ -22,8 +22,7 @@ function changeBlock(change: SongChange): NewBlock {
     return { name: 'music.set-tempo', slots: { bpm, 'beat-value': '1/4' } };
   }
   if (change.kind === 'meter') {
-    const value =
-      change.beatValue.bottom === 1 ? change.beatValue.top : fractionToText(change.beatValue);
+    const value = fractionSlotValue(change.beatValue);
     return { name: 'music.set-meter', slots: { beats: change.beats, value } };
   }
   if (change.kind === 'pickup') {

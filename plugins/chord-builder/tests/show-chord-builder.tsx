@@ -41,8 +41,10 @@ export type Opening = {
 
 // Music's pitch reader stand-in: equal temperament with A4 (57 semitones above C0) at 440 Hz.
 const PITCHES: MusicPitchesService = {
+  readPitch: () => undefined,
   semitonesOf: () => undefined,
   hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
+  hertzOf: () => undefined,
 };
 
 const findEnglish = makeFindWords({ [info.name]: english });
@@ -147,7 +149,7 @@ function startTool(opening: Opening, record: ToolRecord) {
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(opening.setup ?? [], record) }),
       makeServicePlugin('music', {
-        'music.tempo': { projectTempo: () => TEMPO },
+        'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / TEMPO },
         'music.pitches': PITCHES,
       }),
       makeServicePlugin('sound', { sound }),

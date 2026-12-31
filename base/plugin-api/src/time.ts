@@ -14,6 +14,8 @@ export type TimeApi = {
   now(): number;
   /** Turns a run time into clock time: clock time = run time + offset. */
   toClockTime(runTime: number): number;
+  /** Clock time now as a run time, in seconds: what sounds now, as blocks book a little ahead. It goes on during a pause. */
+  runTimeNow(): number;
   /** The run time this run is heard from: 0 from Play, later when it starts at a block. */
   startedAt(): number;
   /** Whether the run passes over this run time unheard, as when it starts at a later block or loops one: it books no sound there, saves no file and asks nothing. Drawings still show. Left out, the run time is that of the block running now. */

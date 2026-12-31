@@ -141,7 +141,6 @@
     },
     "spaces": {
       "toolbar": "工具栏",
-      "palettes": "积木面板",
       "workspace": "工作空间",
       "stage": "舞台",
       "tools": "工具",
@@ -640,7 +639,6 @@
     "mergeIn": "合并到这个项目",
     "rename": "重命名",
     "delete": "删除",
-    "save": "保存",
     "cancel": "取消",
     "untitled": "未命名",
     "projectName": "项目名称",

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
+import { addSamplerStep } from '../sampler-edits';
 import { SamplerTool } from '../tools/sampler-tool';
 import { RECORDED_CLIP, samplerProject, startSampler, VOICE_FILE } from './start-sampler';
 
@@ -122,6 +123,19 @@ test('in a project with no sampler block, the tool offers to add one', async () 
     'addStack',
   ]);
   expect(calls.shown).toEqual(calls.steps[0]?.focus);
+});
+
+test('a new sampler block goes beside the stacks already there, else at the top left', () => {
+  const empty = { ...samplerProject(), stacks: [], blocks: {} };
+  const beside = addSamplerStep({
+    ...empty,
+    stacks: [{ top: 's1', x: 40, y: 40 }],
+    blocks: { s1: { name: 'logic.start' } },
+  });
+
+  expect(addSamplerStep(empty).changes.at(-1)).toMatchObject({ stack: { x: 40, y: 40 } });
+  const placed = beside.changes.at(-1);
+  expect(placed?.kind === 'addStack' ? placed.stack.x : 0).toBeGreaterThan(40);
 });
 
 test('after Add a sampler block the status line says it is made and undo takes it back', async () => {

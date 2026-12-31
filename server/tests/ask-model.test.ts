@@ -1,29 +1,9 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { AiProvider } from '../ai/ai-config.ts';
 import { askModel } from '../ai/ask-model.ts';
-import type { ModelRequest } from '../ai/model-types.ts';
+import { CALLER_STAYS, OPENAI, REQUEST } from './ask-model-parts.ts';
 
-const OPENAI: AiProvider = {
-  baseUrl: 'https://provider.test/v1',
-  apiKey: 'secret-key',
-  model: 'small',
-  style: 'openai',
-  tokensField: 'max_tokens',
-  reasoningEffort: undefined,
-};
 const ANTHROPIC: AiProvider = { ...OPENAI, style: 'anthropic' };
-const REQUEST: ModelRequest = {
-  system: 'Be kind.',
-  messages: [{ role: 'user', text: 'Hello' }],
-  maxTokens: 100,
-};
-// The caller waits for the answer, and nothing is used up yet.
-const CALLER_STAYS = {
-  hungUp: new AbortController().signal,
-  timeUp: new AbortController().signal,
-  secondsPerAsk: 360,
-  takeCall: () => true,
-};
 
 afterEach(() => {
   vi.unstubAllGlobals();

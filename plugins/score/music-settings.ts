@@ -1,5 +1,6 @@
 import type { StartingMusic } from '../music/services';
 import { keySignature } from './key-signature';
+import { scoreMeter } from './measures';
 import type { PartState } from './part-events';
 import type { PlayedNote } from './played-notes';
 
@@ -9,7 +10,7 @@ export function startOf(music: StartingMusic, notes: readonly PlayedNote[]): Par
   const key = first?.key ?? music.key;
   return {
     key: keySignature(key.tonic, key.mode),
-    meter: first?.meter ?? music.meter,
+    meter: first?.meter ?? scoreMeter(music.meter),
     tempo: first?.tempo ?? music.tempo,
   };
 }

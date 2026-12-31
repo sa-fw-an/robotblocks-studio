@@ -1,7 +1,6 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { RecordedNote } from './recording';
-import { isTempo } from './tempo-limits';
 import type { ToolKey } from './tool-keys';
 
 /** What the project keeps of the tool for its tool block. */
@@ -72,7 +71,10 @@ export function restoreAddedKeys(kept: PlainValue | undefined): ToolKey[] {
 }
 
 /** The kept tempo, when it is one the tempo box takes. Work from before it was kept has none. */
-export function restoreTempo(kept: PlainValue | undefined): number | undefined {
+export function restoreTempo(
+  kept: PlainValue | undefined,
+  isTempo: (bpm: number) => boolean,
+): number | undefined {
   if (!isPlainObject(kept) || typeof kept.bpm !== 'number') return undefined;
   return isTempo(kept.bpm) ? kept.bpm : undefined;
 }

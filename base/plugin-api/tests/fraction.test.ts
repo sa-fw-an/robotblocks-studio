@@ -5,6 +5,7 @@ import {
   divideFractions,
   exactFraction,
   fractionFromNumber,
+  fractionSlotValue,
   fractionToNumber,
   fractionToText,
   greatestCommonDivisor,
@@ -13,6 +14,7 @@ import {
   multiplyFractions,
   nearestFraction,
   readFraction,
+  readFractionSlot,
   subtractFractions,
 } from '../src/index';
 
@@ -147,4 +149,17 @@ test('the greatest common divisor of 8 and 12 is 4, and of a number and 0 is the
 test('the biggest numbers there are still make a fraction', () => {
   expect(makeFraction(1e308, 1)).toEqual({ top: 1e308, bottom: 1 });
   expect(multiplyFractions(makeFraction(1e200, 1), makeFraction(1e105, 1)).bottom).toBe(1);
+});
+
+test('a fraction slot reads from a number or text, and nothing else reads as one', () => {
+  expect(readFractionSlot(0.5)).toEqual({ top: 1, bottom: 2 });
+  expect(readFractionSlot('3/8')).toEqual({ top: 3, bottom: 8 });
+  expect(readFractionSlot('fast')).toBeUndefined();
+  expect(readFractionSlot(Infinity)).toBeUndefined();
+  expect(readFractionSlot({ block: 'b1' })).toBeUndefined();
+});
+
+test('a fraction slot saves a whole fraction as a number and any other as text', () => {
+  expect(fractionSlotValue(makeFraction(4, 2))).toBe(2);
+  expect(fractionSlotValue(makeFraction(3, 8))).toBe('3/8');
 });

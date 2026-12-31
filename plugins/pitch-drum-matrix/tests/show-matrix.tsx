@@ -3,11 +3,7 @@ import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
-import {
-  makePlugin,
-  makeServicePlugin,
-  startWithBase,
-} from '../../../base/kernel/tests/test-plugins';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MusicKeyService } from '../../music/services';
 import type { HitBooking, NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
@@ -31,6 +27,17 @@ export type ToolRecord = {
 const findEnglish = makeFindWords({ [info.name]: english });
 
 const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
+
+const DRUM_NAMES: Record<string, string> = {
+  'drums.kick': 'kick drum',
+  'drums.snare': 'snare drum',
+  'drums.ride-bell': 'ride bell',
+  'drums.open-hi-hat': 'open hi hat',
+};
+
+function drumName(instrument: string): string {
+  return DRUM_NAMES[instrument] ?? instrument;
+}
 
 function notInThisFake(): never {
   throw new Error('This tool should not need this');
@@ -114,7 +121,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
       makeServicePlugin('music', { 'music.pitches': PITCHES, 'music.key': key }),
-      makePlugin('drums'),
+      makeServicePlugin('drums', { 'drums.names': { nameOf: drumName } }),
       makeServicePlugin('sound', { sound }),
     ],
     [info.name],

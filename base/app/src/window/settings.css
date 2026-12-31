@@ -70,18 +70,6 @@
   background: var(--rbs-surface-sunken);
 }
 
-.rbs-settings-sections input,
-.rbs-list-search {
-  width: 100%;
-  min-height: var(--rbs-touch);
-  box-sizing: border-box;
-  padding: 0 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  font-size: var(--rbs-text-md);
-}
-
 /* Only a phone held upright shows the sections as a dropdown (phone.css). */
 .rbs-settings-picker {
   display: none;
@@ -176,7 +164,7 @@
 
 /* The open section has a soft accent fill, the same as a chosen chip. */
 .rbs-settings-group button[aria-current='true'] {
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--rbs-surface-sunken));
+  background: var(--rbs-surface-selected);
   color: var(--ui-text);
   font-weight: var(--rbs-weight-strong);
 }

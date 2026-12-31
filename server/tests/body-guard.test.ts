@@ -1,17 +1,11 @@
-import type { Server } from 'node:http';
+import { createServer } from 'node:http';
 import { connect } from 'node:net';
-import type { AddressInfo } from 'node:net';
 import express from 'express';
-import { afterEach, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { guardBodies } from '../body-guard.ts';
 import { jsonBody } from '../read-body.ts';
 import type { ShareLimits } from '../shares.ts';
-
-const running: Server[] = [];
-
-afterEach(() => {
-  for (const server of running.splice(0)) server.close();
-});
+import { listenOnFreePort } from './listen-on-free-port.ts';
 
 async function startWith(limits: ShareLimits): Promise<number> {
   const app = express();
@@ -20,11 +14,7 @@ async function startWith(limits: ShareLimits): Promise<number> {
   app.use(guardBodies(limits), jsonBody({ mostBytes: 1000 }), (_request, response) => {
     response.json('read');
   });
-  const server = app.listen(0, '127.0.0.1');
-  running.push(server);
-  await new Promise((resolve) => server.once('listening', resolve));
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  return (server.address() as AddressInfo).port;
+  return listenOnFreePort(createServer(app));
 }
 
 const post = async (port: number, letters: number) =>

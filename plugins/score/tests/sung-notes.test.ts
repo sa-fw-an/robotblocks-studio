@@ -86,6 +86,44 @@ test('bars start again where the meter changes', () => {
   expect([isBarStart('5/4'), isBarStart('3/2'), isBarStart('2/1')]).toEqual([true, false, true]);
 });
 
+test('a change from 3/4 to 6/8 starts a new bar, though both bars are as long', () => {
+  const read = readSungNotes(() => projectOf({}), FOUR_FOUR);
+  const setMeter = (beatsPerBar: number, beatValue: string) =>
+    read({ name: 'music.meterChanged', data: { thread: 1, beatsPerBar, beatValue } });
+  read(STARTED);
+  setMeter(3, '1/4');
+  read(played('n1', '0/1'));
+
+  setMeter(6, '1/8');
+
+  expect(read(played('n1', '1/4'))?.isBarStart).toBe(true);
+  expect(read(played('n1', '1/1'))?.isBarStart).toBe(true);
+});
+
+function projectWithPickup(length: string): Project {
+  const pickup = { name: 'music.pickup', slots: { length } };
+  return { ...EMPTY_PROJECT, stacks: [{ top: 's1', x: 0, y: 0 }], blocks: { s1: pickup } };
+}
+
+test('a pickup longer than a bar is no pickup, so bar 1 starts at the first note', () => {
+  const read = readSungNotes(() => projectWithPickup('5/4'), FOUR_FOUR);
+  read(STARTED);
+
+  const barStarts = ['0/1', '1/4', '1/1', '5/4'].map((at) => read(played('n1', at))?.isBarStart);
+
+  expect(barStarts).toEqual([true, false, true, false]);
+});
+
+test('a pickup is measured in the meter set before the first note', () => {
+  const read = readSungNotes(() => projectWithPickup('3/4'), FOUR_FOUR);
+  read(STARTED);
+  read({ name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 2, beatValue: '1/4' } });
+
+  const barStarts = ['0/1', '1/4', '1/2', '3/4'].map((at) => read(played('n1', at))?.isBarStart);
+
+  expect(barStarts).toEqual([true, false, true, false]);
+});
+
 test('words changed while the program runs are the ones on its next notes', () => {
   let project = projectOf({ n1: 'sun' });
   const read = readSungNotes(() => project, FOUR_FOUR);

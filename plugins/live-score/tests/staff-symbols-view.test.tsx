@@ -8,13 +8,12 @@ import { ClefSign } from '../tools/staff-name';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
 import { drawnPlace } from './drawn-place';
-import { meterNumbers } from './fake-score';
 
 afterEach(cleanup);
 
-const LABELS = { words: (key: string) => key, threadName: '', meterNumbers };
+const LABELS = { words: (key: string) => key, threadName: '' };
 const D_MAJOR: ScoreKey = { tonic: { step: 'D', alter: 0 }, mode: 'major', fifths: 2 };
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
 const F5 = 38;
 const C5 = 35;
 const G4 = 32;

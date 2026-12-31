@@ -2,9 +2,8 @@ import { fractionToText } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { ImportedSong } from '../../import-song/services';
-import { midiSong, readMidiSongs } from '../midi-song';
+import { readMidiSongs } from '../midi-song';
 import type { GeneralMidi } from '../midi-song';
-import { readMidi } from '../read-midi';
 import {
   keySignature,
   midiFile,
@@ -24,9 +23,11 @@ const GENERAL_MIDI: GeneralMidi = {
 };
 
 function songOf(bytes: Uint8Array): ImportedSong {
-  const read = readMidi(bytes);
+  const read = readMidiSongs(bytes, GENERAL_MIDI);
   if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
-  return midiSong(read.file, GENERAL_MIDI);
+  const [song] = read.songs;
+  if (song === undefined) throw new Error('The file has no song');
+  return song.song;
 }
 
 // Each note of the first part as "key start length", times in whole notes.

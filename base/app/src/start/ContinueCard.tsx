@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
+import { shownTitle } from '../shown-title';
 import { isBlankProject } from '../storage/blank-project';
 import type { AppStorage } from '../storage';
 import type { ProjectStorage } from '../storage/index';
@@ -47,7 +48,7 @@ export function ContinueCard(props: ContinueCardProps): ReactNode {
     props.projectStorage.readSaveState,
   );
   if (isBlankProject(project)) return null;
-  const title = project.title === '' ? findText('window.untitled') : project.title;
+  const title = shownTitle(project.title, findText);
   const savedWords =
     saveState === 'failed'
       ? findText('window.saveState.failed')

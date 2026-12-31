@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { SLIDES } from '../slides';
@@ -53,13 +55,17 @@ test('the tour skips parts that are missing, hidden or off screen', async () => 
 });
 
 test("the pointer card's buttons are the window's touch size", async () => {
+  // happy-dom loads no style sheets by itself.
+  const styles = document.createElement('style');
+  styles.textContent = `:root { --rbs-touch: 44px; } ${readFileSync(join(import.meta.dirname, '../tour-slides.css'), 'utf8')}`;
+  document.body.append(styles);
   addTarget('palette.bar', SHOWN_BOX);
   await showTourButton();
 
   startPointerTour();
 
-  expect(screen.getByRole('button', { name: english.done }).style.minHeight).toBe(
-    'var(--rbs-touch)',
+  expect(getComputedStyle(screen.getByRole('button', { name: english.done })).minHeight).toBe(
+    '44px',
   );
 });
 

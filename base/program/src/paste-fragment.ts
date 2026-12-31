@@ -121,11 +121,6 @@ function pasteStacks(added: Project, target: Project, shift: Position, ids: IdMa
 /** How the incoming blocks join: the point `from` lands at `at`, and the plugins hear which way they come. */
 export type Join = { from: Position; way: IncomingWay; setup: ProgramSetup };
 
-// Refused as a whole, so nothing changes.
-function checkBlockLimit(incoming: Project, target: Project): void {
-  checkBlockCount(countBlocks(target) + countBlocks(incoming));
-}
-
 /** One edit step adding an opened project's files, blocks and stacks with new ids, after the plugins adjust them. Paste and merge share it. Throws `tooManyBlocks` if the project would go over its block limit. */
 export function addProjectStep(
   opened: { project: Project; problems: OpenProblem[] },
@@ -133,7 +128,8 @@ export function addProjectStep(
   paste: PasteSetup,
   join: Join,
 ): Paste {
-  checkBlockLimit(opened.project, target);
+  // Refused as a whole, so nothing changes.
+  checkBlockCount(countBlocks(target) + countBlocks(opened.project));
   const ids: IdMaps = { blocks: new Map(), assets: new Map() };
   // File ids come first, so plugins can follow them in what they keep about a file.
   const assets = pasteAssets(opened.project, target, paste, ids);

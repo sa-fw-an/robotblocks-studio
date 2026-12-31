@@ -2,7 +2,14 @@ import type { ReactNode } from 'react';
 import { Dropdown } from '@rbs/plugin-api';
 import type { DropdownOption, PluginApi } from '@rbs/plugin-api';
 import type { ModeInSteps, MusicModesService } from '../music/services';
-import { FEWEST_STEPS, MOST_STEPS, findModeName, rescaleSteps, stepsOfMode } from './mode-pattern';
+import {
+  FEWEST_STEPS,
+  MOST_STEPS,
+  STEPS_PER_OCTAVE,
+  findModeName,
+  rescaleSteps,
+  stepsOfMode,
+} from './mode-pattern';
 import { blankMode } from './start-mode';
 import type { useModeSteps } from './use-mode-wheel';
 import { EQUAL_STEPS, modesOf, tuningChoice } from './wheel-tunings';
@@ -12,7 +19,6 @@ const STEP_COUNTS = Array.from(
   { length: MOST_STEPS - FEWEST_STEPS + 1 },
   (_count, at) => FEWEST_STEPS + at,
 );
-const STEPS_IN_TWELVE = 12;
 
 type TuningPickerProps = {
   api: PluginApi;
@@ -48,7 +54,7 @@ function tuningOptions(api: PluginApi, ratioTunings: readonly string[]): Dropdow
 function blankOfChoice(api: PluginApi, choice: string): WheelMode {
   const count = Number(choice);
   if (Number.isInteger(count)) return blankMode(api, EQUAL_STEPS, count);
-  return blankMode(api, choice, STEPS_IN_TWELVE);
+  return blankMode(api, choice, STEPS_PER_OCTAVE);
 }
 
 // Back in a tuning, its last mode comes back. Else a named mode stays the same mode in the new

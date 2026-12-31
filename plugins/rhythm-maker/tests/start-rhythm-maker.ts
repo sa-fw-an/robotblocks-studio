@@ -62,8 +62,17 @@ function makeFakeSound(asked: Asked): SoundService {
 
 // Music's stand-in gives only the project tempo, which the preview plays at.
 function musicAt(bpm: number): CatalogEntry {
-  return makeServicePlugin('music', { 'music.tempo': { projectTempo: () => bpm } });
+  return makeServicePlugin('music', {
+    'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / bpm },
+  });
 }
+
+// The drums' stand-in names a drum by its id in words, like `hi hat`.
+const DRUMS = makeServicePlugin('drums', {
+  'drums.names': {
+    nameOf: (instrument: string) => instrument.replace('drums.', '').replaceAll('-', ' '),
+  },
+});
 
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
 export async function startRhythmMaker(project: Project = makeProject(), bpm = 90) {
@@ -88,7 +97,7 @@ export async function startRhythmMaker(project: Project = makeProject(), bpm = 9
       }),
       makeServicePlugin('sound', { sound }),
       musicAt(bpm),
-      makePlugin('drums'),
+      DRUMS,
       makePlugin('logic'),
     ],
     [info.name],

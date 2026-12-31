@@ -197,13 +197,30 @@
   font-size: var(--rbs-text-md);
 }
 
-/* The search box above the Tools, Export and Examples lists; it looks like the Settings search box (settings.css). */
 /* A list's search box stays at the top while the list scrolls under it, on a strip of the panel's colour. */
 .rbs-list-search-bar {
   position: sticky;
   top: 0;
   z-index: 2;
   padding-block: 0.25rem 0.75rem;
+  background: var(--ui-panel);
+}
+
+/* Here the box shares a row that sticks by itself, or scrolls with its page, so it needs no strip of its own. */
+:is(.rbs-examples-bar, .rbs-home-projects-head, .rbs-plugin-tools, .rbs-settings-sections)
+  .rbs-list-search-bar {
+  position: static;
+  padding: 0;
+  background: none;
+}
+
+.rbs-list-search {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
 }
 

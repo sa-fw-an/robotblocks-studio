@@ -3,12 +3,11 @@ import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolChoices } from '@rbs/plugin-api';
 import type { Position } from '@rbs/plugin-api';
-import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { isQuotaError } from '../storage/disk-full';
 import type { ProjectStorage } from '../storage/index';
 import { openAsChosen } from '../storage/open-choice';
+import { fileProblemText } from '../storage/use-my-projects';
 import { useOpening } from '../storage/use-opening';
 import { EmptyState } from './EmptyState';
 import { GROUP_CHOICES, sortIntoSections } from './example-groups';
@@ -16,7 +15,7 @@ import type { ExampleProject, GroupChoice } from './example-groups';
 import { ExampleCards } from './ExampleCards';
 import { ListSearch } from './ListSearch';
 
-type ExamplesListProps = {
+export type ExamplesListProps = {
   examples: readonly ExampleProject[];
   storage: ProjectStorage;
   findText: FindText;
@@ -26,12 +25,10 @@ type ExamplesListProps = {
 };
 
 // Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
-// The browser says a fetch failed with a TypeError. A full disk has no room for a copy of the open project.
-function problemText(error: unknown, findText: FindText): string | undefined {
-  if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
-  if (isQuotaError(error)) return findText('storage.full');
+// The browser says a fetch failed with a TypeError.
+function problemText(error: unknown, findText: FindText): string {
   if (error instanceof TypeError) return findText('window.examples.openFailed');
-  return undefined;
+  return fileProblemText(error, findText);
 }
 
 // Opens one example at a time, and keeps the words of the last problem. Cancel opens nothing.
@@ -61,10 +58,6 @@ function useExampleOpen(props: ExamplesListProps) {
       setIsAsked(false);
       setOpeningTitle(undefined);
       const words = problemText(error, findText);
-      if (words === undefined) {
-        window.reportError(error);
-        return;
-      }
       // The problem is said once through the one announcer, not by a live region of its own.
       setProblem(words);
       announcer.announce(words, 'assertive');
@@ -135,7 +128,11 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
           findText={findText}
           isAsked={isAsked}
           openingTitle={openingTitle}
-          open={(example) => void open(example)}
+          open={(example) => {
+            open(example).catch((error: unknown) => {
+              window.reportError(error);
+            });
+          }}
         />
       ))}
       {dialogs}

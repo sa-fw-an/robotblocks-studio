@@ -1,4 +1,4 @@
-import { fractionFromNumber, listChain, makeFraction, readFraction } from '@rbs/plugin-api';
+import { listChain, makeFraction, readFractionSlot } from '@rbs/plugin-api';
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
@@ -8,12 +8,10 @@ const WHOLE_NOTE = makeFraction(1, 1);
 // A repeat inside a repeat could make a million pieces and freeze the page, so a ruler gets at most this many.
 const MOST_REPEATED_PIECES = 256;
 
-// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
+// Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
-  if (typeof slot === 'number') return slot > 0 ? fractionFromNumber(slot) : undefined;
-  if (typeof slot !== 'string') return undefined;
-  const fraction = readFraction(slot);
-  return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
+  const value = readFractionSlot(slot);
+  return value !== undefined && value.top > 0 ? value : undefined;
 }
 
 // A rhythm block's count, or a repeat's times, or none when it isn't a plain whole number above 0.

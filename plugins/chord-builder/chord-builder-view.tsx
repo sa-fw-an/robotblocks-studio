@@ -1,24 +1,23 @@
 import type { ReactNode } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
-import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
+import { ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
+import type { PluginApi, ToolAction, ToolPlayer, ToolProps } from '@rbs/plugin-api';
 import { BeatGrid } from './beat-grid';
 import './chord-builder.css';
 import { BeatsPicker, ChordButtons, FamousPicker, KeyPicker } from './chord-picker';
+import { playProgression } from './chord-sounds';
 import { countChords } from './progression';
 import type { Progression } from './progression';
 import { useChordBuilder } from './use-chord-builder';
 import type { Made } from './use-chord-builder';
-import { useProgressionPlayer } from './use-progression-player';
 
 type Builder = ReturnType<typeof useChordBuilder>;
-type Player = ReturnType<typeof useProgressionPlayer>;
 
 function hasChords(progression: Progression): boolean {
   return countChords(progression.beats) > 0;
 }
 
 // Play turns into Stop while it plays. With no chords placed there is nothing to play.
-function playAction(api: PluginApi, builder: Builder, player: Player): ToolAction {
+function playAction(api: PluginApi, builder: Builder, player: ToolPlayer): ToolAction {
   return {
     name: 'play',
     label: api.text.find(player.isPlaying ? 'stop' : 'play'),
@@ -26,7 +25,7 @@ function playAction(api: PluginApi, builder: Builder, player: Player): ToolActio
     isDisabled: !hasChords(builder.progression) && !player.isPlaying,
     act: () => {
       if (player.isPlaying) player.stop();
-      else player.play(builder.progression);
+      else player.play((showBeat) => playProgression(api, builder.progression, showBeat));
     },
   };
 }
@@ -92,7 +91,7 @@ function Settings({ api, builder }: { api: PluginApi; builder: Builder }): React
 export function ChordBuilderView(props: ToolProps): ReactNode {
   const { api, toolWindow } = props;
   const builder = useChordBuilder(api, toolWindow);
-  const player = useProgressionPlayer(api);
+  const player = useToolPlayer();
   const { progression } = builder;
   return (
     <div className="rbs-tool-recipe">
@@ -113,11 +112,11 @@ export function ChordBuilderView(props: ToolProps): ReactNode {
           api={api}
           beats={progression.beats}
           beatsPerBar={progression.beatsPerBar}
-          soundingBeat={player.soundingBeat}
+          soundingBeat={player.step}
           placeOnBeat={builder.placeOnBeat}
         />
       </div>
-      <ToolStatusLine words={statusWords(api, progression, player.soundingBeat, builder.made)} />
+      <ToolStatusLine words={statusWords(api, progression, player.step, builder.made)} />
     </div>
   );
 }

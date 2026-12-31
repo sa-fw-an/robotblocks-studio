@@ -141,7 +141,6 @@
     },
     "spaces": {
       "toolbar": "סרגל כלים",
-      "palettes": "פלטות",
       "workspace": "סביבת עבודה",
       "stage": "במה",
       "tools": "כלים",
@@ -640,7 +639,6 @@
     "mergeIn": "מזג לפרויקט הזה",
     "rename": "שנה שם",
     "delete": "מחק",
-    "save": "שמור",
     "cancel": "ביטול",
     "untitled": "ללא שם",
     "projectName": "שם הפרויקט",

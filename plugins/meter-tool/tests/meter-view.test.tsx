@@ -159,6 +159,24 @@ test('a meter of 1 beat plays its one strong beat again every beat', async () =>
   expect(record.played.map((note) => note.hz)).toEqual([880, 880, 880]);
 });
 
+test('the bar goes round until Stop, past the beats booked at first', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(THREE_FOUR);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(60_000);
+  });
+  expect(record.played.slice(-4).map((note) => note.hz)).toEqual([880, 440, 440, 880]);
+  expect(record.played).toHaveLength(91);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  act(() => {
+    vi.advanceTimersByTime(60_000);
+  });
+  expect(record.played).toHaveLength(91);
+});
+
 test('9/16 plays a sixteenth-note beat every sixth of a second at 90, nine in 1.4 seconds', async () => {
   vi.useFakeTimers();
   const record = await showMeter(setMeter(9, '1/16'));

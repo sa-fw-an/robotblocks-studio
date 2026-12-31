@@ -1,6 +1,6 @@
 {
   "globs": ["**/*.md"],
-  "ignores": ["**/node_modules/**", "Context/**", "docs/pages/**", "scripts/fixtures/**"],
+  "ignores": ["scripts/fixtures/**"],
   "gitignore": true,
   "config": {
     // Docs put one sentence or one table row on a line, so lines can be long.

@@ -1,13 +1,12 @@
 import { useEffect, useId } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, trapTab } from '@rbs/plugin-api';
 import type { SharedProject } from '../read-projects';
 import { MakerLine } from './project-card';
 import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture, TagList } from './project-picture';
 import { sayWhen } from './relative-time';
 import { useTakeFocus } from './take-focus';
-import { trapTab } from './trap-tab';
 import type { Planet } from './use-planet';
 import { useProjectPicture } from './use-picture';
 import { ViewerActions } from './viewer-actions';

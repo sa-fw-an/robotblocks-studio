@@ -213,8 +213,7 @@ async function deleteProject(running: Running, id: string): Promise<void> {
 }
 
 function saveFile(running: Running): Promise<Uint8Array> {
-  const project = running.program.read();
-  return makeSaveFile(running.database, saveProjectText(running), project.assets);
+  return makeSaveFile(running.database, saveProjectText(running));
 }
 
 async function saveToFile(running: Running, untitled: string) {

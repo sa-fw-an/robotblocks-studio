@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, KeyboardEvent, ReactNode, RefObject } from 'react';
-import { Icon, useFocusReturn } from '@rbs/plugin-api';
+import { Icon, moveMenuFocus, useFocusReturn } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { findTracked, isWaiting } from '../planet-memory';
 import type { ListScreen } from '../shown-screens';
@@ -30,22 +30,14 @@ function useSpot(): CSSProperties {
   return spot;
 }
 
-function moveFocus(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
+function pressKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
   if (event.key === 'Escape') {
     event.preventDefault();
     event.stopPropagation();
     close();
     return;
   }
-  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-  event.preventDefault();
-  const step = event.key === 'ArrowDown' ? 1 : -1;
-  const items = event.currentTarget.querySelectorAll<HTMLButtonElement>(
-    '[role="menuitem"]:not(:disabled)',
-  );
-  const now = [...items].findIndex((item) => item === document.activeElement);
-  // `at` counts from the end for a number below 0, so Up from the first item reaches the last.
-  [...items].at((now + step) % items.length)?.focus();
+  moveMenuFocus(event);
 }
 
 function useCloseOnPressOutside(menu: RefObject<HTMLDivElement | null>, close: () => void) {
@@ -196,7 +188,7 @@ export function PlanetMenu({
       aria-describedby={headId}
       style={spot}
       onKeyDown={(event) => {
-        moveFocus(event, close);
+        pressKey(event, close);
       }}
       onBlur={(event) => {
         if (isLeaving(event)) close();

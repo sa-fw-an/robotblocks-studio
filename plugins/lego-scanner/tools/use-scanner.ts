@@ -67,7 +67,7 @@ export function useScanner(props: ToolProps) {
       grid.changeColumns(columns, scanned.seen);
     },
     play: () => {
-      player.play(findNotes(grid.cells), rows, grid.columnCount);
+      player.play({ notes: findNotes(grid.cells), rows, columnCount: grid.columnCount });
     },
     save: () => {
       const notes = findNotes(grid.cells);

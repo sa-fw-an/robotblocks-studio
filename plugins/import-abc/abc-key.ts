@@ -28,7 +28,8 @@ const TONIC = /^([A-G])([#b]?)(.*)$/;
 const EXPLICIT_ACCIDENTAL = /^(\^\^|\^|__|_|=)([a-gA-G])$/;
 const ACCIDENTAL_ALTERS: Record<string, number> = { '^^': 2, '^': 1, '=': 0, _: -1, __: -2 };
 const ACCIDENTAL_SHARPS: Record<string, number> = { '#': 1, b: -1 };
-const NO_SIGNATURE: Signature = { key: undefined, alters: {} };
+/** No key named, and no sharps or flats. */
+export const NO_SIGNATURE: Signature = { key: undefined, alters: {} };
 // Highland bagpipe music: `HP` writes no signature; `Hp` writes F♯ and C♯, the pipes' A mixolydian.
 const PIPES: Signature = { key: { tonic: 'A', mode: 'mixolydian' }, alters: { F: 1, C: 1 } };
 

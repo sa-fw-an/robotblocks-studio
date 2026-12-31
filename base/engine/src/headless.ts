@@ -1,4 +1,4 @@
-import type { BlockId, BlockTime, Booking, EndReason } from '@rbs/plugin-api';
+import type { EndReason, HeadlessRender, RenderOptions } from '@rbs/plugin-api';
 import { createEngineState, sendRunMessage } from './engine-state';
 import type { EngineState, Renders, RunMessage, RunParts } from './engine-state';
 import { prepareRun, startPlayRun } from './run-start';
@@ -11,20 +11,11 @@ const MAX_BLOCKS = 5_000_000;
 const MOST_KEPT = 2_000_000;
 
 // A headless run has no outside triggers, like key presses: nobody is there to press them.
-export type HeadlessOptions = {
-  seed: number;
-  maxTime?: number;
-  maxBlocks?: number;
-  timeBlocks?: readonly BlockId[];
-};
+export type HeadlessOptions = RenderOptions & { seed: number };
 
-export type HeadlessResult = {
+export type HeadlessResult = Omit<HeadlessRender, 'messages'> & {
   messages: RunMessage[];
   errors: RunMessage[];
-  bookings: Booking[];
-  endReason: EndReason;
-  endTime: number;
-  blockTimes?: BlockTime[];
 };
 
 /** A headless run whose plugins are ready: what it has sent so far, and its engine state. */

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { MeterNumbers, ScoreKey, ScoreMeter } from '../../score/services';
+import type { ScoreKey, ScoreMeter } from '../../score/services';
 import type { BarLine } from '../bars';
 import { SIGN_WIDTH, TIME_GAP, TIME_WIDTH } from '../change-room';
 import { keyChangeSigns } from '../key-signature-signs';
@@ -17,11 +17,10 @@ const TEMPO_ABOVE = 16;
 // A change in the middle of a bar ends just before its note's accidental.
 const BEFORE_NOTE = 14;
 
-/** What a staff's signatures need: its clef and steps, the score service's rule for a time signature's numbers, and how a tempo reads, like "♩ = 90"; no tempo when another staff of the thread shows it. */
+/** What a staff's signatures need: its clef and steps, and how a tempo reads, like "♩ = 90"; no tempo when another staff of the thread shows it. */
 type SignatureProps = {
   clef: Clef;
   range: StaffRange;
-  meterNumbers: MeterNumbers;
   tempoWords?: (tempo: number) => string;
 };
 
@@ -54,7 +53,7 @@ function TimeSignature({
   props: SignatureProps;
 }) {
   const { clef, range } = props;
-  const { top, bottom } = props.meterNumbers(meter);
+  const { top, bottom } = meter;
   const numbers = [String(top), String(bottom)];
   return timeNumberFeet(clef, range).flatMap((feet) =>
     [feet.top, feet.bottom].map((foot, index) => (

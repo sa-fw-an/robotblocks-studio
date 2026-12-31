@@ -1,18 +1,6 @@
-import { pluginOfName } from '@rbs/plugin-api';
-import type { Change, EditStep, PlainValue, Project } from '@rbs/plugin-api';
+import { pluginOfName, settingChange } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, Project } from '@rbs/plugin-api';
 import type { SettingEntry } from './setting-sections';
-
-// A project setting is kept under its owner, like `stage` for `stage.background`.
-function settingChange(
-  fullName: string,
-  name: string,
-  after: PlainValue | undefined,
-  project: Project,
-): Change {
-  const owner = pluginOfName(fullName);
-  const before = project.settings[owner]?.[name];
-  return { kind: 'setSetting', plugin: owner, setting: name, before, after };
-}
 
 /** The edit step that changes one project setting from Settings, so undo takes it back. */
 export function changeSettingStep(
@@ -23,7 +11,7 @@ export function changeSettingStep(
   return {
     label: 'window.settings.steps.change',
     source: 'user',
-    changes: [settingChange(fullName, definition.name, value, project)],
+    changes: [settingChange(project, pluginOfName(fullName), definition.name, value)],
     focus: [],
   };
 }
@@ -39,7 +27,7 @@ export function resetSettingsStep(
       return project.settings[pluginOfName(fullName)]?.[definition.name] !== undefined;
     })
     .map(({ fullName, definition }) =>
-      settingChange(fullName, definition.name, undefined, project),
+      settingChange(project, pluginOfName(fullName), definition.name, undefined),
     );
   if (changes.length === 0) return undefined;
   return { label: 'window.settings.steps.reset', source: 'user', changes, focus: [] };

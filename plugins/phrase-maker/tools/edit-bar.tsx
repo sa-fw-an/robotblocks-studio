@@ -10,9 +10,8 @@ import {
   removeRow,
   splitColumn,
 } from '../grid';
-import type { Grid } from '../grid';
-import type { PitchServices, PitchWords } from '../pitches';
-import { rowLabel } from '../export-grid';
+import type { Grid, GridRow } from '../grid';
+import type { PitchServices } from '../pitches';
 import { fillWords } from './fill-words';
 import { ColumnControls } from './column-controls';
 import type { Selection } from './grid-columns';
@@ -24,7 +23,7 @@ type EditBarProps = {
   drums: readonly string[];
   music: PitchServices;
   words: (key: string) => string;
-  pitchWords: PitchWords;
+  nameRow: (row: GridRow) => string;
   onChange: (grid: Grid, selection: Selection) => void;
   // A row change is also written into the tool block's mouth, as an edit step with this label.
   onChangeRows: (grid: Grid, label: string, selection: Selection) => void;
@@ -81,7 +80,7 @@ function heading(props: EditBarProps, kind: 'row' | 'column', index: number): st
   }
   const row = grid.rows[index];
   return fillWords(words('rowActions'), {
-    row: row === undefined ? '' : rowLabel(row, words, props.pitchWords),
+    row: row === undefined ? '' : props.nameRow(row),
   });
 }
 
@@ -97,6 +96,7 @@ function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
       drums={props.drums}
       music={props.music}
       words={props.words}
+      nameRow={props.nameRow}
       onChange={(changed) => {
         props.onChangeRows(changeRow(grid, index, changed), 'changeRow', props.selection);
       }}

@@ -1,10 +1,9 @@
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test, vi } from 'vitest';
 import { readConfig } from '../config.ts';
 import type { Feature } from '../routes.ts';
 import { MOST_OPEN_CONNECTIONS } from '../routes/events.ts';
 import { makeServer } from '../start-server.ts';
+import { listenOnFreePort } from './listen-on-free-port.ts';
 
 const ECHO: Feature = {
   name: 'echo',
@@ -13,26 +12,16 @@ const ECHO: Feature = {
       ? { 'GET /echo': () => Promise.resolve({ status: 200, body: {} }) }
       : null,
 };
-const running: Server[] = [];
 const hangUps: AbortController[] = [];
 
 afterEach(() => {
   for (const hangUp of hangUps.splice(0)) hangUp.abort();
-  for (const server of running.splice(0)) {
-    // An open connection would keep the server from closing.
-    server.closeAllConnections();
-    server.close();
-  }
   vi.useRealTimers();
 });
 
 async function startOnFreePort(environment: Record<string, string>): Promise<string> {
   const server = makeServer(readConfig(environment), [ECHO]);
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  running.push(server);
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
-  return `http://127.0.0.1:${port}`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}`;
 }
 
 // Opens the connection, as the app's EventSource does; the test hangs up when it ends.

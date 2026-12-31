@@ -24,12 +24,21 @@ const NAME_AND_FLATS = /^(do|re|mi|fa|sol|la|ti|[A-G])(b*)$/;
 
 /** The `music.pitches` stand-in the tests use. */
 export const PITCHES: MusicPitchesService = {
+  readPitch: (slot) => {
+    if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+    const { name, octave } = slot;
+    return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
+  },
   semitonesOf: ({ name, octave }) => {
     const [, plain = '', flats = ''] = NAME_AND_FLATS.exec(name) ?? [];
     const step = STEPS[plain];
     return step === undefined ? undefined : octave * 12 + step - flats.length;
   },
   hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
+  hertzOf: (pitch) => {
+    const semitones = PITCHES.semitonesOf(pitch);
+    return semitones === undefined ? undefined : PITCHES.hertzOfSemitones(semitones);
+  },
 };
 
 // Music's key speller, with the project in F major: its own flat, B♭, and flats for the other black keys.
@@ -91,11 +100,10 @@ export const G_MAJOR_KEY = keyStandIn(G_MAJOR_NAMES, G_MAJOR_WORDS);
 
 /** How many semitones above C0 a saved pitch slot plays with movable do on in F major: letters stay, solfège moves. */
 export function movableDoSemitones(slot: ProjectSlotValue | undefined): number | undefined {
-  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
-  const fixedDo = PITCHES.semitonesOf({ name, octave }) ?? 0;
-  return /^[A-G]/.test(name) ? fixedDo : fixedDo + MOVABLE_DO_SHIFT;
+  const pitch = PITCHES.readPitch(slot);
+  if (pitch === undefined) return undefined;
+  const fixedDo = PITCHES.semitonesOf(pitch) ?? 0;
+  return /^[A-G]/.test(pitch.name) ? fixedDo : fixedDo + MOVABLE_DO_SHIFT;
 }
 
 /** A `music.key` stand-in in G major whose key changes to F major while a tool is open, as an edit to the key setting does. */

@@ -17,11 +17,6 @@ export type Playhead = {
   onScroll: () => void;
 };
 
-/** The run time sounding now, from the audio clock: notes are booked a little ahead of their sound. */
-export function runTimeNow(api: PluginApi): number {
-  return api.time.now() - api.time.toClockTime(0);
-}
-
 // Scrolls to follow the playhead, at x on the timeline; gives the new scroll.
 function scrollToPlayhead(
   scroller: HTMLElement,
@@ -50,7 +45,7 @@ export function usePlayhead(
       const scroller = scrollRef.current;
       const playhead = playheadRef.current;
       if (api.engine.status() === 'running' && scroller !== null && playhead !== null) {
-        const x = timeX(runTimeNow(api));
+        const x = timeX(api.time.runTimeNow());
         playhead.style.transform = `translateX(${x}px)`;
         if (isFollowing) ownScrollLeft.current = scrollToPlayhead(scroller, x, musicEndX, zoom);
       }

@@ -85,10 +85,12 @@ The stream of someone who waits has its own events:
 | 403 `password-needed`, `wrong-password` | The room has a password, and none or the wrong one was sent. |
 | 403 `pass-ended` | The pass ended when the host removed someone: join without it. |
 | 404 `no-room` | No such room, or it has ended. |
+| 408 `too-slow` | The body stopped coming for 10 seconds: send it again. |
 | 409 `behind` | Others' steps came first. |
 | 409 `old-snapshot` | The snapshot is not newer than the one the room has. |
 | 409 `room-full`, `door-full` | Ten people are in it, or already wait. |
 | 413 `too-big` | A step, call, project or file is over its limit, or the room's files are. |
+| 415 `packed` | The body is compressed: send it plain. |
 | 429 `too-many` | Too many calls, or too many refused ones from this address: wait, then try again. Or the room keeps too many steps: send a snapshot first. |
 | 503 `server-full` | The server, or the share of the caller who made the room, has no space for more rooms, steps or files, or too many big answers are still being read, or too many passwords are being hashed. |
 
@@ -136,7 +138,6 @@ A caller is a network address, and a school often shares one. Behind a proxy, se
 | `steps.ts` | Checking and numbering steps, and keeping snapshots. |
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts`, `stream-writes.ts` | The event streams of members, and writing to one. |
-| `memory.ts` | Counting the memory rooms use, in all and for each caller who made some. |
 | `refusals.ts` | Counting the calls refused to each caller. |
 | `send-answer.ts` | Sending a JSON answer, and counting the ones not yet read. |
 | `room-limits.ts`, `room-types.ts`, `replies.ts` | The limits, the types and the error answers. |

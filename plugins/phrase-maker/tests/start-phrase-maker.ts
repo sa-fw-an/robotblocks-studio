@@ -33,7 +33,7 @@ function notInThisFake(): never {
 function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
   const instruments = [
     'sound.electronic-synth',
-    ...(hasDrums ? ['drums.snare', 'drums.kick'] : []),
+    ...(hasDrums ? ['drums.snare', 'drums.kick', 'drums.hi-hat'] : []),
   ];
   return {
     listInstruments: () => instruments,
@@ -84,11 +84,18 @@ function playInTime(
 // Music's stand-in gives the project tempo, which the preview plays at, its pitch reader and its key speller.
 function musicAt(bpm: number, musicKey: MusicKeyService): CatalogEntry {
   return makeServicePlugin('music', {
-    'music.tempo': { projectTempo: () => bpm },
+    'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / bpm },
     'music.pitches': PITCHES,
     'music.key': musicKey,
   });
 }
+
+// The drums' stand-in names a drum by its id in words, like `hi hat`.
+const DRUMS = makeServicePlugin('drums', {
+  'drums.names': {
+    nameOf: (instrument: string) => instrument.replace('drums.', '').replaceAll('-', ' '),
+  },
+});
 
 // The turtle's stand-in only gives its service, which tells the Phrase Maker it is on.
 const TURTLE = makeServicePlugin('turtle', { turtle: {} });
@@ -119,6 +126,7 @@ export async function startPhraseMaker(
   base.tools.showBlock = (id) => record.shown.push(id);
   base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);
+  const optional = [...(hasDrums ? [DRUMS] : []), ...(hasTurtle ? [TURTLE] : [])];
   const kernel = await startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
@@ -131,9 +139,9 @@ export async function startPhraseMaker(
       makeServicePlugin('sound', { sound }),
       musicAt(bpm, musicKey),
       makePlugin('logic'),
-      ...(hasTurtle ? [TURTLE] : []),
+      ...optional,
     ],
-    hasTurtle ? [info.name, 'turtle'] : [info.name],
+    [info.name, ...optional.map((plugin) => plugin.info.name)],
     base,
   );
   return { kernel, api: kernel.apiFor(info.name), record, shown };

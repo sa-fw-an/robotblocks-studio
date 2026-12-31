@@ -1,6 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import { connect } from 'node:net';
 import { gzipSync } from 'node:zlib';
-import { expect, test, vi } from 'vitest';
+import { expect, onTestFinished, test, vi } from 'vitest';
 import { readServerLimits } from '../../rooms/room-limits.ts';
 import { makeAnswers } from '../../rooms/send-answer.ts';
 import { makeResponseFor } from '../fake-response.ts';
@@ -244,6 +246,29 @@ test('a limit that is not a whole number stops the server from starting', () => 
   expect(() => readServerLimits({ ROOMS_MOST_ROOMS: 'many' })).toThrow('ROOMS_MOST_ROOMS');
 });
 
+test('a body that goes quiet is answered as too slow, and its connection closes', async () => {
+  const { port, pathname } = new URL(await startRooms());
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  const socket = connect(Number(port), '127.0.0.1');
+  let answer = '';
+  socket.on('data', (part) => {
+    answer += String(part);
+  });
+  const isClosed = once(socket, 'close');
+  socket.write(`POST ${pathname} HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\n`);
+  socket.write('Content-Length: 100\r\n\r\n{');
+  // The server is waiting for the rest once its timer runs.
+  await expect.poll(() => vi.getTimerCount()).toBe(1);
+
+  vi.advanceTimersByTime(10_000);
+  await isClosed;
+
+  expect(answer).toMatch(/^HTTP\/1.1 408 .*"too-slow"/s);
+});
+
 test('a packed body is refused, so a small one can never fill the memory', async () => {
   const address = await startRooms();
 
@@ -253,7 +278,7 @@ test('a packed body is refused, so a small one can never fill the memory', async
     body: gzipSync(JSON.stringify(ROOM)),
   });
 
-  expect(response.status).toBe(400);
+  expect(response.status).toBe(415);
 });
 
 test('a room with a body of very many parts is refused', async () => {

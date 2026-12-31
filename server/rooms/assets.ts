@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { fieldOf, NOT_FOUND } from '../json.ts';
 import type { Reply } from '../json.ts';
-import { countBytes, hasSpace } from './memory.ts';
 import { BAD_REQUEST, DONE, SERVER_FULL, TOO_BIG } from './replies.ts';
 import { MOST_ASSET_BYTES, MOST_ROOM_ASSET_BYTES, MOST_ROOM_ASSETS } from './room-limits.ts';
 import type { Room, Rooms } from './room-types.ts';
@@ -22,10 +21,10 @@ export function addAsset(rooms: Rooms, room: Room, body: unknown): Reply {
   if (room.assets.has(hash)) return DONE;
   const isRoomFull = room.assetBytes + bytes.length > MOST_ROOM_ASSET_BYTES;
   if (isRoomFull || room.assets.size >= MOST_ROOM_ASSETS) return TOO_BIG;
-  if (!hasSpace(rooms, room.maker, 'assetBytes', bytes.length)) return SERVER_FULL;
+  if (!rooms.assetMemory.hasLeft(room.maker.caller, bytes.length)) return SERVER_FULL;
   room.assets.set(hash, bytes);
   room.assetBytes += bytes.length;
-  countBytes(rooms, room, 'assetBytes', bytes.length);
+  rooms.assetMemory.add(room.maker.caller, bytes.length);
   return DONE;
 }
 

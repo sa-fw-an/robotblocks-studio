@@ -43,7 +43,7 @@ function listFiles(projectData: unknown, metaData: unknown, thumbnail?: string) 
   return files;
 }
 
-/** Makes a public project repo with its save, metadata, picture and topics, and gives back its address. */
+/** Makes a public project repo with its save, metadata, picture and topics, and gives back its name. */
 export async function createRepo(
   repoName: string,
   projectData: string,
@@ -59,6 +59,6 @@ export async function createRepo(
       await host.putFile(repo.name, { ...file, message: `Add ${file.path}` });
     }
     await host.setTopics(repo.name, sanitizeTopics(details.theme.split(',')));
-    return repo.htmlUrl;
+    return repo.name;
   });
 }

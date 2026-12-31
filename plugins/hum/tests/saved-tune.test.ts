@@ -6,19 +6,20 @@ const NOTES = [
   { semitone: 48, sixteenths: 6 },
   { semitone: undefined, sixteenths: 4 },
 ];
+const isTempo = (bpm: number) => bpm >= 30 && bpm <= 1000;
 const spell = (semitones: number) => ({ name: 'C', octave: semitones / 12 });
 
 test('a kept tune comes back the same, with the blocks made from it', () => {
   const kept = tuneToSave({ notes: NOTES, bpm: 110 }, ['b1']);
 
-  expect(restoreTune(kept)).toEqual({ notes: NOTES, bpm: 110 });
+  expect(restoreTune(kept, isTempo)).toEqual({ notes: NOTES, bpm: 110 });
   expect(restoreMade(kept)).toEqual(['b1']);
 });
 
 test('a kept tune with a note below the lowest key a move reaches still comes back', () => {
   const low = { notes: [{ semitone: 5, sixteenths: 4 }], bpm: 90 };
 
-  expect(restoreTune(low)).toEqual(low);
+  expect(restoreTune(low, isTempo)).toEqual(low);
 });
 
 test('kept work that makes no sense is left out, as a file can hold anything', () => {
@@ -34,7 +35,7 @@ test('kept work that makes no sense is left out, as a file can hold anything', (
     { notes: [null], bpm: 90 },
   ];
 
-  for (const kept of broken) expect(restoreTune(kept)).toBeUndefined();
+  for (const kept of broken) expect(restoreTune(kept, isTempo)).toBeUndefined();
   expect(restoreMade(undefined)).toEqual([]);
 });
 

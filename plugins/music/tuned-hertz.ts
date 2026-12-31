@@ -4,14 +4,8 @@ import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { IntervalTemperament } from './interval-temperaments';
 import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import {
-  isSolfege,
-  LETTERS,
-  NOTES_PER_OCTAVE,
-  pitchNameToText,
-  readPitchName,
-  SOLFEGE,
-} from './pitch-names';
+import { letterPitch, letterSteps } from './letter-name';
+import { NOTES_PER_OCTAVE, readPitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { OCTAVE_RATIO, SEMITONES_PER_OCTAVE } from './scales';
 
@@ -19,23 +13,6 @@ import { OCTAVE_RATIO, SEMITONES_PER_OCTAVE } from './scales';
 const OCTAVES_BELOW_A4 = 4;
 const A4_OCTAVE = 4;
 const A_NAME = { base: 'A', accidental: 0 };
-
-/** A pitch as a letter name with ♯ and ♭, like `E♭`: movable solfège is spelled by the key first. */
-export function letterPitch(pitch: PitchValue, tuning: Tuning): PitchValue {
-  const name = readPitchName(pitch.name);
-  if (name === undefined || !isSolfege(name))
-    return { ...pitch, name: pitchNameToText(pitch.name) };
-  if (tuning.isMovableDo)
-    return letterPitch(
-      pitchFromSemitone(semitoneOf(pitch, tuning) ?? 0, 'letters', tuning),
-      tuning,
-    );
-  const letter = LETTERS[SOLFEGE.indexOf(name.base)] ?? 'C';
-  return {
-    name: pitchNameToText(letter + pitch.name.slice(name.base.length)),
-    octave: pitch.octave,
-  };
-}
 
 /** The steps above C0 of a pitch in an equal temperament, by its letter name: movable solfège is spelled by the key first. */
 export function edoStepsOfPitch(pitch: PitchValue, tuning: Tuning, stepsPerOctave: number): number {
@@ -63,10 +40,6 @@ function baseHertz(
   if (index === -1) return hertzOf(baseSemitone, a4);
   const a0 = a4 / OCTAVE_RATIO ** OCTAVES_BELOW_A4;
   return (a0 / aRatio) * (table.ratios[index] ?? 1) * OCTAVE_RATIO ** base.octave;
-}
-
-function letterSteps(pitch: PitchValue): number {
-  return pitch.octave * NOTES_PER_OCTAVE + LETTERS.indexOf(readPitchName(pitch.name)?.base ?? 'C');
 }
 
 // Each note is tuned by its interval above the base pitch, so C♯ and D♭ can differ; an interval with no ratio plays in equal temperament.

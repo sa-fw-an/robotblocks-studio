@@ -130,7 +130,6 @@
     },
     "spaces": {
       "toolbar": "Ogwe ngwaọrụ",
-      "palettes": "Paletị",
       "workspace": "Oghere ọrụ",
       "stage": "Ogbo",
       "tools": "Ngwaọrụ",
@@ -584,7 +583,6 @@
     "open": "Mepee",
     "rename": "Gbanwee aha",
     "delete": "Hichapụ",
-    "save": "Chekwa",
     "cancel": "Kagbuo",
     "untitled": "Enweghị aha",
     "projectName": "Aha ọrụ",

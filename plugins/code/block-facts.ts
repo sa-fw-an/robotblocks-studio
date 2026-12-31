@@ -1,4 +1,4 @@
-import { mouthsOf, pluginOfName } from '@rbs/plugin-api';
+import { fullPaletteName, mouthsOf, pluginOfName } from '@rbs/plugin-api';
 import type { BlockDefinition, PluginApi } from '@rbs/plugin-api';
 import { codeShapesOf } from './code-shapes';
 import type { CodeShapes } from './code-shapes';
@@ -21,10 +21,9 @@ function triggerOf(definition: BlockDefinition): BlockFacts['trigger'] {
   return typeof definition.trigger === 'string' ? definition.trigger : 'event';
 }
 
-// A palette is the block's own plugin's, by short name, or another plugin's, by full name, like `tools.tools`.
-function paletteTitle(api: PluginApi, plugin: string, palette: string): string {
-  const [owner, name] = palette.includes('.') ? palette.split('.', 2) : [plugin, palette];
-  return api.text.findOf(owner ?? plugin, `palettes.${name ?? palette}`) ?? palette;
+function paletteTitle(api: PluginApi, blockName: string, palette: string): string {
+  const [owner = '', name = ''] = fullPaletteName(blockName, palette).split('.');
+  return api.text.findOf(owner, `palettes.${name}`) ?? palette;
 }
 
 // How the blocks it goes inside are written, like `playNote, defineMode`; '' when it goes anywhere.
@@ -51,7 +50,7 @@ function blockFacts(
   return {
     name: fullName,
     label: find('label') ?? shortName,
-    palette: paletteTitle(api, plugin, definition.palette),
+    palette: paletteTitle(api, fullName, definition.palette),
     shape: definition.shape,
     trigger: triggerOf(definition),
     slots: named('slots', Object.keys(definition.slots ?? {})),

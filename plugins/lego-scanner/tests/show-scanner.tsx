@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, NewBlock, Project, ToolWindow } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
@@ -11,7 +12,7 @@ import {
 } from '../../../base/kernel/tests/test-plugins';
 import type { CameraStreamService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
-import type { HitBooking, NoteBooking } from '../../sound/services';
+import type { HitBooking, NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -100,8 +101,14 @@ export function changingKey() {
 }
 // Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
+  readPitch: (slot) => {
+    if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+    const { name, octave } = slot;
+    return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
+  },
   semitonesOf: ({ name, octave }) => octave * 12 + (NAME_STEPS[C_MAJOR.indexOf(name)] ?? 0),
   hertzOfSemitones: (semitones) => semitones,
+  hertzOf: () => undefined,
 };
 
 const findEnglish = makeFindWords({ [info.name]: english });
@@ -139,19 +146,47 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
+// Sounds each step when its time comes, as the sound service's preview does, but the first at once.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  let milliseconds = 0;
+  steps.forEach((step, place) => {
+    const sound = () => {
+      record.played.push(...step.notes);
+      record.hits.push(...step.hits);
+      showStep(place);
+    };
+    if (place === 0) sound();
+    else timers.push(setTimeout(sound, milliseconds));
+    milliseconds += step.seconds * 1000;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
 function musicStandIns(
   record: ToolRecord,
   key: MusicKeyService,
   setup: FoundBlock[],
 ): CatalogEntry[] {
-  const sound = {
-    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
-    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+  const sound: Pick<SoundService, 'playPreview'> = {
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
   };
   return [
     makeServicePlugin('tools', { tools: fakeTools(record, setup) }),
     makeServicePlugin('music', {
-      'music.tempo': { projectTempo: () => TEMPO },
+      'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / TEMPO },
       'music.pitches': PITCHES,
       'music.key': key,
     }),

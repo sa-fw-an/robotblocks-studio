@@ -141,7 +141,6 @@
     },
     "spaces": {
       "toolbar": "Barra degli strumenti",
-      "palettes": "Tavolozze",
       "workspace": "Spazio di lavoro",
       "stage": "Palco",
       "tools": "Strumenti",
@@ -640,7 +639,6 @@
     "mergeIn": "Unisci a questo progetto",
     "rename": "Rinomina",
     "delete": "Elimina",
-    "save": "Salva",
     "cancel": "Annulla",
     "untitled": "Senza nome",
     "projectName": "Nome del progetto",

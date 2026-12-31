@@ -1,4 +1,4 @@
-import { fractionFromNumber, fractionToText, makeFraction, readFraction } from '@rbs/plugin-api';
+import { fractionSlotValue, makeFraction, readFractionSlot } from '@rbs/plugin-api';
 import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
 
 /** A meter as the Meter tool holds it: beats in a bar, the note value of one beat, like 3/8, and the strong beats from 1. */
@@ -59,16 +59,10 @@ export function toggleStrongBeat(meter: ToolMeter, beat: number): ToolMeter {
   return { ...meter, strongBeats };
 }
 
-function readNoteValue(value: ProjectSlotValue | undefined): Fraction | undefined {
-  if (typeof value === 'number' && Number.isFinite(value)) return fractionFromNumber(value);
-  if (typeof value === 'string') return readFraction(value);
-  return undefined;
-}
-
 // A slot comes from a project file, so it is checked here: anything but a note value above 0 reads as 1/4.
 /** Reads a note value slot, like `'3/8'` or `0.5`, as the beat value, exactly. */
 export function readBeatValue(value: ProjectSlotValue | undefined): Fraction {
-  const beatValue = readNoteValue(value);
+  const beatValue = readFractionSlot(value);
   return beatValue !== undefined && beatValue.top > 0 ? beatValue : QUARTER_NOTE;
 }
 
@@ -80,6 +74,5 @@ export function readSetMeter(slots: Record<string, ProjectSlotValue> | undefined
 
 /** The beat value as a note value slot saves it: a whole value as a number, any other as text like `3/8`. */
 export function beatValueSlot(beatValue: Fraction): ProjectSlotValue {
-  const reduced = makeFraction(beatValue.top, beatValue.bottom);
-  return reduced.bottom === 1 ? reduced.top : fractionToText(reduced);
+  return fractionSlotValue(makeFraction(beatValue.top, beatValue.bottom));
 }

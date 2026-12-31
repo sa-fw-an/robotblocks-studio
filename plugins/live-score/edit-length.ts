@@ -1,12 +1,12 @@
 import {
   divideFractions,
-  fractionFromNumber,
+  fractionSlotValue,
   fractionToNumber,
   fractionToText,
   multiplyFractions,
-  readFraction,
+  readFractionSlot,
 } from '@rbs/plugin-api';
-import type { BlockId, Fraction, PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { BlockId, Fraction, PluginApi } from '@rbs/plugin-api';
 import type { LiveNote } from './live-score';
 import { valueWords } from './note-labels';
 import { nextNoteValue, snapNoteValue } from './note-value-snap';
@@ -16,16 +16,6 @@ import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 
 /** Picks a note block's new value from the one it has now; undefined to keep it. */
 type ChooseValue = (current: Fraction) => Fraction | undefined;
-
-// A note value slot is a fraction slot: a whole value is saved as a number, any other as text like `1/4`.
-export function readSavedValue(value: PlainValue): Fraction | undefined {
-  if (typeof value === 'number' && Number.isFinite(value)) return fractionFromNumber(value);
-  return typeof value === 'string' ? readFraction(value) : undefined;
-}
-
-export function savedValue(value: Fraction): PlainValue {
-  return value.bottom === 1 ? value.top : fractionToText(value);
-}
 
 function notesOf(keeper: ScoreKeeper, noteBlock: BlockId): LiveNote[] {
   return keeper.score.threads
@@ -49,13 +39,13 @@ function editNoteValue(
 ): string | undefined {
   const reading = readSlot(api.program.read(), noteBlock, 'music.note', 'value');
   if (reading.kind !== 'plain') return cantEditWords(api, reading);
-  const current = readSavedValue(reading.value);
+  const current = readFractionSlot(reading.value);
   if (current === undefined || current.top <= 0) return cantEditWords(api, { kind: 'other' });
   const next = choose(current);
   if (next === undefined || fractionToNumber(next) === fractionToNumber(current)) return undefined;
   const label = 'live-score.steps.length';
   api.program.apply(
-    slotsStep(noteBlock, { value: reading.value }, { value: savedValue(next) }, label),
+    slotsStep(noteBlock, { value: reading.value }, { value: fractionSlotValue(next) }, label),
   );
   const notes = notesOf(keeper, noteBlock);
   stretchNotes(notes, divideFractions(next, current));

@@ -262,6 +262,7 @@ function makeForwardingTime(late: LateParts): BaseParts['time'] {
   return {
     now: () => joined(late.time).now(),
     toClockTime: (runTime) => joined(late.time).toClockTime(runTime),
+    runTimeNow: () => joined(late.time).runTimeNow(),
     startedAt: () => joined(late.time).startedAt(),
     isSkipped: (runTime) => joined(late.time).isSkipped(runTime),
     // The sound plugin hands over its clock in start, so it is kept until the Engine exists.

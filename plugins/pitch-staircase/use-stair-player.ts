@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { useToolPlayer } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
 import type { PreviewStep, SoundService } from '../sound/services';
@@ -6,7 +7,6 @@ import type { PreviewStep, SoundService } from '../sound/services';
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'pitch-staircase';
 const PREVIEW_VOLUME = 50;
-const SECONDS_PER_MINUTE = 60;
 
 /** What is playing now: nothing, one stair, the chord of all stairs, or the scale up and down. */
 export type Playing = 'stair' | 'chord' | 'scale' | undefined;
@@ -28,11 +28,6 @@ export function scaleSteps(stairCount: number): Steps {
   return [...lowestFirst, ...lowestFirst.toReversed().slice(1)].map((place) => [place]);
 }
 
-// Each stair sounds for one beat at the project's tempo.
-function beatSeconds(api: PluginApi): number {
-  return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
-}
-
 function previewStep(places: number[], hertz: readonly number[], seconds: number): PreviewStep {
   const notes = places.map((place) => ({
     channel: PREVIEW_CHANNEL,
@@ -46,28 +41,20 @@ function previewStep(places: number[], hertz: readonly number[], seconds: number
 
 /** Plays stairs as a preview on the sound clock and says which stairs sound now, by place. */
 export function useStairPlayer(api: PluginApi) {
-  const [playing, setPlaying] = useState<Playing>(undefined);
-  const [sounding, setSounding] = useState<number[]>([]);
-  // The stop of the preview playing now. Stopping one that ended does nothing.
-  const stopPreview = useRef<() => void>(() => undefined);
-
-  const stop = () => {
-    stopPreview.current();
-  };
-  useEffect(() => stop, []);
-
+  const player = useToolPlayer();
+  const [started, setStarted] = useState<{ kind: Playing; steps: Steps }>();
   const play = (kind: Playing, steps: Steps, hertz: readonly number[]) => {
-    stop();
-    setPlaying(kind);
-    const seconds = beatSeconds(api);
+    setStarted({ kind, steps });
+    // Each stair sounds for one beat at the project's tempo.
+    const seconds = api.services.get<MusicTempoService>('music.tempo').secondsOf(1);
     const previewSteps = steps.map((places) => previewStep(places, hertz, seconds));
-    stopPreview.current = api.services
-      .get<SoundService>('sound')
-      .playPreview(previewSteps, (step) => {
-        setSounding(step === undefined ? [] : (steps[step] ?? []));
-        if (step === undefined) setPlaying(undefined);
-      });
+    const sound = api.services.get<SoundService>('sound');
+    player.play((showStep) => sound.playPreview(previewSteps, showStep));
   };
-
-  return { playing, sounding, stop, play };
+  return {
+    playing: player.isPlaying ? started?.kind : undefined,
+    sounding: started?.steps[player.step ?? -1] ?? [],
+    stop: player.stop,
+    play,
+  };
 }

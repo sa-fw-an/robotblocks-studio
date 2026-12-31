@@ -21,6 +21,14 @@ test('the columns are named by the drums’ words, and the rows by their pitches
   ]);
 });
 
+test('a column for any sound of the kit is named as the drum blocks name it', async () => {
+  await showMatrix([
+    { id: 'd1', block: { name: 'drums.play-drum', slots: { drum: 'open-hi-hat' } } },
+  ]);
+
+  expect(screen.getByRole('columnheader', { name: 'open hi hat' })).not.toBeNull();
+});
+
 // A tool block holding one pitch row, as a person may have typed it.
 function pitchRow(name: string) {
   return [{ id: 'p1', block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } } }];
@@ -133,19 +141,19 @@ test('the grid is one Tab stop and the arrow keys move between its cells', async
   expect(start.tabIndex).toBe(-1);
 });
 
-test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+test('Play is the first and only main action, and turns into Stop at once', async () => {
   vi.useFakeTimers();
   await showMatrix();
   fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
 
   const main = screen.getByRole('button', { name: 'Play' });
   fireEvent.click(main);
+  expect(main.textContent).toBe('Stop');
   act(() => {
     vi.advanceTimersByTime(1);
   });
 
   expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
-  expect(main.textContent).toBe('Stop');
   expect(screen.getByRole('status').textContent).toBe('Playing sol 4');
 });
 

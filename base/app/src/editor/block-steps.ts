@@ -1,3 +1,4 @@
+import { defaultSlotValue } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -26,10 +27,7 @@ export function makeNewBlock(
 ): LooseBlocks {
   const slots: Record<string, ProjectSlotValue> = {};
   for (const [name, slot] of Object.entries(definition.slots ?? {})) {
-    slots[name] =
-      slot.many === undefined
-        ? slot.default
-        : Array.from({ length: slot.many.count }, () => slot.default);
+    slots[name] = defaultSlotValue(slot);
   }
   const block: ProjectBlock =
     Object.keys(slots).length > 0 ? { name: fullName, slots } : { name: fullName };

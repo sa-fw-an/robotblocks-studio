@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { cellAfterKey } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { DrumsNamesService } from '../../drums/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
@@ -9,12 +10,6 @@ import type { Scanner } from './use-scanner';
 
 type Place = { row: number; column: number };
 
-const ARROW_MOVES: Record<string, Place> = {
-  ArrowUp: { row: -1, column: 0 },
-  ArrowDown: { row: 1, column: 0 },
-  ArrowLeft: { row: 0, column: -1 },
-  ArrowRight: { row: 0, column: 1 },
-};
 const PERCENT = 100;
 
 // A drum by its name; a pitch as it is written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major.
@@ -29,24 +24,20 @@ export function rowLabel(api: PluginApi, row: Row | undefined): string {
   return api.services.get<MusicKeyService>('music.key').pitchWordsInProjectKey(semitones);
 }
 
-function keepInside(number: number, count: number): number {
-  return Math.min(Math.max(number, 0), count - 1);
-}
-
-// Arrow keys move the focus from cell to cell; Space and Enter switch the cell on or off.
+// Arrow keys, Home and End move the focus from cell to cell; Space and Enter switch the cell on or off.
 function onCellKey(event: KeyboardEvent<HTMLElement>, place: Place, scanner: Scanner): void {
   if (event.key === ' ' || event.key === 'Enter') {
     event.preventDefault();
     scanner.toggle(place.row, place.column);
     return;
   }
-  const move = ARROW_MOVES[event.key];
-  if (move === undefined) return;
+  const size = { rows: scanner.cells.length, columns: scanner.columnCount };
+  const next = cellAfterKey(event.key, place, size, false);
+  if (next === undefined) return;
   event.preventDefault();
-  const row = keepInside(place.row + move.row, scanner.cells.length);
-  const column = keepInside(place.column + move.column, scanner.columnCount);
   const cells = event.currentTarget.parentElement;
-  cells?.querySelector<HTMLElement>(`[data-cell="${String(row)}:${String(column)}"]`)?.focus();
+  const name = `${String(next.row)}:${String(next.column)}`;
+  cells?.querySelector<HTMLElement>(`[data-cell="${name}"]`)?.focus();
 }
 
 type PartProps = { api: PluginApi; scanner: Scanner };

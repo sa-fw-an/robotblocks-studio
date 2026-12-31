@@ -223,23 +223,6 @@ test('in right-to-left the list lines up with the right edge of its button', () 
   expect(spot).toMatchObject({ right: 100 });
 });
 
-test('a dropdown with an icon shows only the icon, named by its label, and still opens its list', () => {
-  const place = document.createElement('div');
-  document.body.append(place);
-  act(() => {
-    createRoot(place).render(
-      <Dropdown label="Grid" icon="grid" options={LANGUAGES} value="en" onChange={() => {}} />,
-    );
-  });
-  const button = place.querySelector('button');
-  act(() => {
-    button?.click();
-  });
-
-  expect([button?.getAttribute('aria-label'), button?.textContent]).toEqual(['Grid', '']);
-  expect(document.querySelectorAll('[role="option"]')).toHaveLength(4);
-});
-
 test('a press on the button of an open list closes it, also in Safari, which gives the button no focus', () => {
   const button = showDropdown();
   act(() => {

@@ -1,7 +1,7 @@
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
 import { fetchSave } from './project-calls';
-import { textToSave } from './save-text';
+import { readSavedProject } from './save-text';
 
 type FetchParts = { api: PluginApi; server: ServerCheckService; token: string | undefined };
 
@@ -34,11 +34,7 @@ function makeTurns() {
 }
 
 async function fetchProject({ api, server, token }: FetchParts, repoName: string) {
-  const save = await fetchSave(server, repoName, token);
-  const saveFile = save.isOk ? textToSave(save.value) : undefined;
-  if (saveFile === undefined) return null;
-  const read = await api.files.readFile(saveFile);
-  return 'project' in read ? read.project : null;
+  return readSavedProject(api, await fetchSave(server, repoName, token));
 }
 
 /** Makes the store of projects read for their blocks, one for each start of the plugin. */
