@@ -1,18 +1,19 @@
-import type { NewBlock } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import { changeBlocks, keySteps } from './change-blocks';
-import { countBlocks, partStacks } from './part-blocks';
+import { partStacks } from './part-blocks';
+import type { PartStacks } from './part-blocks';
 import type { ImportedSong } from './services';
 import { stepsPerWholeNote } from './song-steps';
 
-/** A part's Start stacks, one for each voice, and how many blocks they are, to warn before a big import. */
-export type PartStacks = { stacks: NewBlock[]; blockCount: number };
+// A long orchestral score needs a few hundred thousand at most. More could fill the memory.
+const MOST_BLOCKS = 1_000_000;
 
-/** The Start stacks of each part of the song, one for each voice, with their block count, spelling pitches with `spellPitch`. */
+/** The Start stacks of each part of the song, one for each voice, with their block count, spelling
+ * pitches with `spellPitch`. Undefined when they are more than a million blocks. */
 export function songStacks(
   song: ImportedSong,
   spellPitch: MusicKeyService['spellPitch'],
-): PartStacks[] {
+): PartStacks[] | undefined {
   const perWholeNote = stepsPerWholeNote(song);
   const grid = {
     perWholeNote,
@@ -20,9 +21,13 @@ export function songStacks(
     keys: keySteps(song.changes, perWholeNote),
     spellPitch,
   };
-  return song.parts.map((part) => {
-    const stacks = partStacks(grid, part);
-    const blockCount = stacks.reduce((count, stack) => count + countBlocks(stack), 0);
-    return { stacks, blockCount };
-  });
+  const written: PartStacks[] = [];
+  let blocksLeft = MOST_BLOCKS;
+  for (const part of song.parts) {
+    const stacks = partStacks(grid, part, blocksLeft);
+    if (stacks === undefined) return undefined;
+    blocksLeft -= stacks.blockCount;
+    written.push(stacks);
+  }
+  return written;
 }

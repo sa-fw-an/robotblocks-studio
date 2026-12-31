@@ -43,12 +43,12 @@ test('a long note under two short ones is cut where they change, in a tie that h
     '    music.pitch do 4',
     '    music.pitch sol 4',
   ]);
-  expect(songStacks(song, spellPitch)[0]?.stacks).toHaveLength(1);
+  expect(songStacks(song, spellPitch)?.[0]?.stacks).toHaveLength(1);
 });
 
 // Every voice stack of the first part, each as its outline.
 function voiceOutlines(song: ImportedSong): string[][] {
-  return (songStacks(song, spellPitch)[0]?.stacks ?? []).map((stack) => outline(stack));
+  return (songStacks(song, spellPitch)?.[0]?.stacks ?? []).map((stack) => outline(stack));
 }
 
 // C3 held for a half note under E4 and G4 struck twice, a quarter note each.
@@ -112,7 +112,7 @@ test('a drum part is never split into voices, even when its hits overlap', () =>
   ];
   const drums = part(hits, { isDrums: true, instrument: '' });
 
-  expect(songStacks({ changes: [], parts: [drums] }, spellPitch)[0]?.stacks).toHaveLength(1);
+  expect(songStacks({ changes: [], parts: [drums] }, spellPitch)?.[0]?.stacks).toHaveLength(1);
 });
 
 test('a gap between notes, and before the first, becomes a rest', () => {
@@ -163,7 +163,7 @@ test('a part starts with the tempo, meter and key, then its instrument, and take
     parts: [part([note(C4, '0', '1')], { name: 'Violin', instrument: 'sound.violin' })],
   };
 
-  const stack = songStacks(song, spellPitch)[0]?.stacks[0];
+  const stack = songStacks(song, spellPitch)?.[0]?.stacks[0];
 
   expect(stack === undefined ? [] : outline(stack).slice(0, 5)).toEqual([
     'logic.start Violin',
@@ -195,7 +195,7 @@ test('a drum part plays its kit sounds for their lengths, with no instrument or 
   ];
   const drums = part([kick, snare], { isDrums: true, instrument: '' });
 
-  const stack = songStacks({ changes, parts: [drums] }, spellPitch)[0]?.stacks[0];
+  const stack = songStacks({ changes, parts: [drums] }, spellPitch)?.[0]?.stacks[0];
 
   expect(stack === undefined ? [] : outline(stack)).toEqual([
     'logic.start',
@@ -211,13 +211,24 @@ test('a drum part plays its kit sounds for their lengths, with no instrument or 
 test('each stack comes with how many blocks it is', () => {
   const song = { changes: [], parts: [part([note(C4, '0', '1/4')])] };
 
-  expect(songStacks(song, spellPitch)[0]?.blockCount).toBe(4);
+  expect(songStacks(song, spellPitch)?.[0]?.blockCount).toBe(4);
+});
+
+// Notes of one key that all sound at once, so each needs a voice, and each voice has every tempo change.
+test('voices and tempo changes that would make over a million blocks make none', () => {
+  const held = Array.from({ length: 250 }, (_note, index) => note(C4, `${index}/4`, '1000'));
+  const changes = Array.from({ length: 900 }, (_change, index): SongChange => {
+    return { at: time(`${index}/1`), kind: 'tempo', quartersPerMinute: 60 + index };
+  });
+
+  expect(songStacks({ changes, parts: [part(held)] }, spellPitch)).toHaveLength(1);
+  expect(songStacks({ changes, parts: [part(held), part(held)] }, spellPitch)).toBeUndefined();
 });
 
 test('a part of 150,000 notes still becomes blocks', () => {
   const notes = Array.from({ length: 150_000 }, (_note, index) => note(C4, `${index}/4`, '1/4'));
 
-  const [stack] = songStacks({ changes: [], parts: [part(notes)] }, spellPitch)[0]?.stacks ?? [];
+  const [stack] = songStacks({ changes: [], parts: [part(notes)] }, spellPitch)?.[0]?.stacks ?? [];
 
   expect(stack?.inside?.do?.[0]?.inside?.do).toHaveLength(150_000);
 });
