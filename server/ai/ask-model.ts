@@ -18,7 +18,7 @@ const ANOTHER_HELPS: readonly ModelProblem[] = [...NEEDS_REST, 'too-long', 'bad-
 
 // A free tier that is busy for this minute often says when to come back. A short wait is asked once
 // more, so the app's second ask, like a fix for a program it can't read, still gets an answer.
-const MOST_BUSY_WAIT_SECONDS = 40;
+const MOST_BUSY_WAIT_MS = 40_000;
 const TOO_MANY_REQUESTS = 429;
 
 // The error codes and types that mean the account has no credit or quota left: OpenAI's codes,
@@ -70,14 +70,20 @@ async function send(
   }
 }
 
-// The seconds a busy provider asks to wait (the Retry-After header), or undefined when it says none,
-// or a wait too long to keep the app waiting.
-function busyWaitSeconds(response: Response): number | undefined {
+// The wait in the headers, in milliseconds: `retry-after-ms` is the exact one, and `Retry-After` holds seconds or a date.
+function askedWaitMs(headers: Headers): number {
+  const exact = Number.parseFloat(headers.get('retry-after-ms') ?? '');
+  if (exact > 0) return exact;
+  const retryAfter = headers.get('retry-after') ?? '';
+  const seconds = Number(retryAfter);
+  return Number.isNaN(seconds) ? Date.parse(retryAfter) - Date.now() : seconds * 1_000;
+}
+
+// The wait a busy provider asks for, or undefined when it says none, or one too long to keep the app waiting.
+function busyWaitMs(response: Response): number | undefined {
   if (response.status !== TOO_MANY_REQUESTS) return undefined;
-  const seconds = Number(response.headers.get('retry-after') ?? '');
-  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > MOST_BUSY_WAIT_SECONDS)
-    return undefined;
-  return seconds;
+  const ms = askedWaitMs(response.headers);
+  return ms > 0 && ms <= MOST_BUSY_WAIT_MS ? ms : undefined;
 }
 
 // Waits this long, or until the caller hangs up or the time for the ask is up.
@@ -106,9 +112,9 @@ async function sendWaitingIfBusy(
   asker: Asker,
 ): Promise<Response | undefined> {
   const response = await send(call, waitMs, asker);
-  const seconds = response === undefined || !waitsIfBusy ? undefined : busyWaitSeconds(response);
-  if (seconds === undefined) return response;
-  await waitUnlessOver(seconds * 1_000, asker);
+  const askedMs = response === undefined || !waitsIfBusy ? undefined : busyWaitMs(response);
+  if (askedMs === undefined) return response;
+  await waitUnlessOver(askedMs, asker);
   return asker.takeCall() ? send(call, waitMs, asker) : response;
 }
 

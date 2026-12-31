@@ -45,7 +45,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
   the first words.
 - With no other model left to ask, `ask-model.ts` also waits when a busy provider (429) says to come
-  back within 40 seconds (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+  back within 40 seconds (`Retry-After` or `retry-after-ms`), then asks once more. Free tiers count tokens a minute, so a second ask often
   needs this.
 - `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
   model's messages. It must end with the learner's message; too many messages, one of the learner's
