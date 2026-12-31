@@ -60,6 +60,11 @@ function accidentalSigns(accidental: number, sharp: string, flat: string): strin
   return accidental > 0 ? sharp.repeat(accidental) : flat.repeat(-accidental);
 }
 
+/** Semitones above C of a letter name with its sharps or flats: B♭ is 10, C♭ is -1. */
+export function stepOfLetter(name: PitchName): number {
+  return (NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental;
+}
+
 /** The fixed form a project saves, like `fa#` or `Bb`. */
 export function writePitchName(name: PitchName): string {
   return name.base + accidentalSigns(name.accidental, '#', 'b');

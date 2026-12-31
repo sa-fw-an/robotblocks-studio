@@ -123,6 +123,6 @@ Nothing.
 ## Paste and merge
 
 - Paste: an incoming action whose name is taken gets a new name, and the incoming blocks that call it
-  follow. Variables and broadcasts with the same name are shared.
+  follow, a text block plugged in for the name too. Variables and broadcasts with the same name are shared.
 - Merge: broadcasts and variables whose names clash get a new name too, and the two variable lists
   become one.

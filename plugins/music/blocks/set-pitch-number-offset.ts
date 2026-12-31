@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
 import { pitchOfSlot, tuningForBlock } from '../pitch-for-blocks';
-import { letterPitch } from '../tuned-hertz';
+import { letterPitch } from '../letter-name';
 
 export default defineBlock({
   name: 'set-pitch-number-offset',

@@ -4,11 +4,10 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { CustomTemperament } from '../music/services';
 import { writeRatio } from './custom-ratios';
+import { MOST_PITCHES } from './scala-file';
 import type { ScalaProblem } from './scala-file';
 import type { ShownTemperament } from './temperament-steps';
 
-// A file with more pitches than this is refused, like a .scl file.
-const MOST_PITCHES = 500;
 // The first ratio may be this far from 1 and still count as 1/1.
 const ONE_LEEWAY = 1e-6;
 const JSON_INDENT = 2;

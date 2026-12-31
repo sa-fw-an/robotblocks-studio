@@ -1,16 +1,20 @@
-import { firstFreeName, nameKey } from '@rbs/plugin-api';
+import { findTypedText, firstFreeName, nameKey } from '@rbs/plugin-api';
 import type { BlockId, Incoming, IncomingSlot, Project, SlotDefinition } from '@rbs/plugin-api';
 
-/** One slot holding a name of some kind, like a variable name, in any plugin's block. */
-export type NameSlot = { block: BlockId; blockName: string; slot: string; name: string };
+/** One slot a name of some kind is typed in, like a variable name: a block's own, or that of the text block plugged into it. */
+export type NameSlot = {
+  block: BlockId;
+  blockName: string | undefined;
+  slot: string;
+  name: string;
+};
 
-/** Whether a slot holds a name of this kind, like `logic.action`. */
-export function isNameSlotOf(slot: SlotDefinition, kind: string): boolean {
+function isNameSlotOf(slot: SlotDefinition, kind: string): boolean {
   if (slot.type !== 'name' || slot.options === undefined) return false;
   return 'kind' in slot.options && slot.options.kind === kind;
 }
 
-/** Every slot in the project holding a name of this kind, like `logic.action`, read through each block's definition. */
+/** Every slot in the project where someone typed a name of this kind, like `logic.action`, read through each block's definition. */
 export function findNameSlots(
   project: Project,
   findBlock: Incoming['findBlock'],
@@ -19,9 +23,11 @@ export function findNameSlots(
   return Object.entries(project.blocks).flatMap(([id, block]) => {
     const slots = Object.entries(findBlock(block.name)?.slots ?? {});
     return slots.flatMap(([slotName, slot]) => {
-      const value = block.slots?.[slotName] ?? slot.default;
-      if (!isNameSlotOf(slot, kind) || typeof value !== 'string') return [];
-      return [{ block: id, blockName: block.name, slot: slotName, name: value }];
+      if (!isNameSlotOf(slot, kind)) return [];
+      const typed = findTypedText(project, findBlock, id, slotName);
+      if (typed === undefined) return [];
+      const blockName = project.blocks[typed.block]?.name;
+      return [{ block: typed.block, blockName, slot: typed.slot, name: typed.text }];
     });
   });
 }

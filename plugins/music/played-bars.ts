@@ -1,5 +1,6 @@
 import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import { secondsFor } from './beat-time';
 import type {
   MusicBarsService,
   MusicSettingsService,
@@ -17,8 +18,7 @@ export type BarStart = { meter: BarMeter; secondsPerWhole: number; pickup: numbe
 type Point = { place: number; at: number };
 type MeterChange = BarMeter & { place: number };
 
-const QUARTERS_PER_WHOLE = 4;
-const SECONDS_PER_MINUTE = 60;
+const WHOLE_NOTE = { top: 1, bottom: 1 };
 // Places are sums of note values, so two this close are the same.
 const SAME_PLACE = 1e-6;
 // Adding up note lengths leaves tiny differences, so two times this close are the same.
@@ -152,7 +152,7 @@ export function makeBarsService(settings: MusicSettingsService): MusicBarsServic
           beats: meter.beatsPerBar,
           barLength: meter.beatsPerBar * fractionToNumber(meter.beatValue),
         },
-        secondsPerWhole: (QUARTERS_PER_WHOLE * SECONDS_PER_MINUTE) / tempo,
+        secondsPerWhole: secondsFor(WHOLE_NOTE, tempo),
         pickup: pickup === undefined ? 0 : fractionToNumber(pickup),
       };
       return fillBars(readBars(messages, start), endAt);

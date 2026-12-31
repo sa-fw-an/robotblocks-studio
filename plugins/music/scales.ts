@@ -1,4 +1,4 @@
-import { LETTERS, NAME_STEPS, readPitchName } from './pitch-names';
+import { readPitchName, stepOfLetter } from './pitch-names';
 
 /** A key, like `{ tonic: 'G', mode: 'major' }`. */
 export type Key = { tonic: string; mode: string };
@@ -44,7 +44,7 @@ export function withinSteps(steps: number, stepsPerOctave: number): number {
 export function tonicStep(key: Key): number {
   const name = readPitchName(key.tonic);
   if (name === undefined) return 0;
-  return withinOctave((NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental);
+  return withinOctave(stepOfLetter(name));
 }
 
 // A mode made by `define-mode` in a temperament like `equal-19` counts its steps, and the walks here count them too.

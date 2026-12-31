@@ -1,7 +1,8 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { isList } from '@rbs/plugin-api';
 import musicMemory from './memory';
 import { FULL_MIX_VOLUME, mixVolumeOf } from './mix-volumes';
 import type { MixSlider } from './mix-volumes';
+import { musicDataChange, readMusicData } from './saved-data';
 import type {
   BlockCtx,
   BlockId,
@@ -24,9 +25,8 @@ function readIds(value: PlainValue | undefined): BlockId[] {
 }
 
 function readStackSound(project: Project): StackSound {
-  const data = project.pluginData.music;
-  if (!isPlainObject(data)) return { muted: [], soloed: [] };
-  return { muted: readIds(data.muted), soloed: readIds(data.soloed) };
+  const { muted, soloed } = readMusicData(project);
+  return { muted: readIds(muted), soloed: readIds(soloed) };
 }
 
 /** Whether this Start is muted. */
@@ -85,23 +85,14 @@ export function makeToggleStep(
   const others = sound[choice].filter((id) => id !== block);
   const after: StackSound = { ...sound, [choice]: isOn ? others : [...others, block] };
   const isKept = (id: BlockId) => project.blocks[id] !== undefined;
-  // Music's plugin data holds more than these two lists, like named temperaments, so the rest is kept.
-  const before = project.pluginData.music;
-  const otherData = isPlainObject(before) ? before : {};
   return {
     label: `music.menu.${choice}`,
     source: 'user',
     changes: [
-      {
-        kind: 'setPluginData',
-        plugin: 'music',
-        before,
-        after: {
-          ...otherData,
-          muted: after.muted.filter(isKept),
-          soloed: after.soloed.filter(isKept),
-        },
-      },
+      musicDataChange(project, {
+        muted: after.muted.filter(isKept),
+        soloed: after.soloed.filter(isKept),
+      }),
     ],
     focus: [block],
   };

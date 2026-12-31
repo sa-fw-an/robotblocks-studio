@@ -1,22 +1,12 @@
-import { makeIdMaker } from '@rbs/plugin-api';
-import type {
-  BlockId,
-  Change,
-  EditStep,
-  PlainValue,
-  Project,
-  ProjectAsset,
-  ProjectBlock,
-} from '@rbs/plugin-api';
+import { makeIdMaker, newStacksStep } from '@rbs/plugin-api';
+import type { BlockId, Change, EditStep, PlainValue, Project, ProjectAsset } from '@rbs/plugin-api';
 import sampleInstrumentBlock from './blocks/sample-instrument';
 import { listInside } from './read-samples';
-
-const NEW_STACK_PLACE = { x: 40, y: 40 };
 
 // Ids only need to be unique inside the project.
 const ID_START = 'sampler';
 
-function newSampleBlock(): ProjectBlock {
+function newSampleBlock() {
   const slots = Object.entries(sampleInstrumentBlock.slots ?? {}).map(
     ([slot, definition]): [string, PlainValue] => [slot, definition.default],
   );
@@ -36,15 +26,11 @@ export function findSampleBlock(project: Project, top: BlockId): BlockId | undef
 
 /** Adds a sampler block holding a sample-instrument block, as a new stack. */
 export function addSamplerStep(project: Project): EditStep {
-  const makeId = makeIdMaker(project, ID_START);
-  const top = makeId();
-  const sample = makeId();
-  const changes: Change[] = [
-    { kind: 'addBlock', id: top, block: { name: 'sampler.sampler', inside: { do: sample } } },
-    { kind: 'addBlock', id: sample, block: newSampleBlock() },
-    { kind: 'addStack', index: project.stacks.length, stack: { top, ...NEW_STACK_PLACE } },
-  ];
-  return makeStep('addSampler', changes, [top]);
+  return newStacksStep(project, {
+    label: 'sampler.edits.addSampler',
+    idStart: ID_START,
+    stacks: [[{ name: 'sampler.sampler', inside: { do: [newSampleBlock()] } }]],
+  });
 }
 
 // The sampler's sample-instrument block gets the new value; a sampler without one gets one at its end.

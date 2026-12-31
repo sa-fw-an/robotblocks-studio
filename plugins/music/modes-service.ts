@@ -1,4 +1,4 @@
-import { edoStepsOf } from './edo-steps';
+import { edoStepsOf, EQUAL_PREFIX } from './edo-steps';
 import { listModes, modeOffsets } from './modes';
 import { pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -9,12 +9,11 @@ import { SEMITONES_PER_OCTAVE, withinSteps } from './scales';
 import type { EqualTemperament, ModeInSteps, MusicModesService } from './services';
 import { EQUAL_TEMPERAMENT, ratiosOf, TEMPERAMENT_NAMES } from './temperaments';
 
-const EQUAL_PREFIX = 'equal-';
 // Only the spelling is read, never hertz, so any A4 does.
 const SPELLING_A4_HZ = 440;
 
-// The mode's own key on C, so each note keeps the letter `set-key` gives it there, like E♭ in C minor.
-function tuningOnC(mode: string): Tuning {
+/** The mode's own key on C with fixed do, so each note keeps the letter `set-key` gives it there, like E♭ in C minor. */
+export function tuningOnC(mode: string): Tuning {
   return {
     key: { tonic: 'C', mode },
     scale: { tonic: 0, offsets: modeOffsets(mode) },

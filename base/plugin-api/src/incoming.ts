@@ -1,6 +1,7 @@
 import type { BlockDefinition } from './blocks';
 import type { PlainValue } from './plain-value';
 import type { BlockId, Project, ProjectSlotValue } from './project';
+import { findTypedText } from './typed-text';
 
 /** A paste adds blocks inside this project, like paste, duplicate or restore; a merge joins another whole project. */
 export type IncomingWay = 'paste' | 'merge';
@@ -35,19 +36,20 @@ export function firstFreeName(word: string, isTaken: (name: string) => boolean):
   return name;
 }
 
-/** Every slot of this slot type in `incoming` whose text has a new one in `renames`, set to the new text. */
+/** Every slot of this slot type in `incoming` whose text has a new one in `renames`, set to the new text. Text in a plain text block plugged into the slot changes there. */
 export function followRenames(
-  incoming: Pick<Incoming, 'incoming' | 'findBlock'>,
+  { incoming, findBlock }: Pick<Incoming, 'incoming' | 'findBlock'>,
   slotType: string,
   renames: ReadonlyMap<string, string>,
 ): IncomingSlot[] {
-  return Object.entries(incoming.incoming.blocks).flatMap(([id, block]) => {
-    const slots = Object.entries(incoming.findBlock(block.name)?.slots ?? {});
+  return Object.entries(incoming.blocks).flatMap(([id, block]) => {
+    const slots = Object.entries(findBlock(block.name)?.slots ?? {});
     return slots.flatMap(([slotName, slot]) => {
-      const value = block.slots?.[slotName] ?? slot.default;
-      const newValue = typeof value === 'string' ? renames.get(value) : undefined;
-      if (slot.type !== slotType || newValue === undefined) return [];
-      return [{ block: id, slot: slotName, value: newValue }];
+      if (slot.type !== slotType) return [];
+      const typed = findTypedText(incoming, findBlock, id, slotName);
+      const newText = typed === undefined ? undefined : renames.get(typed.text);
+      if (typed === undefined || newText === undefined) return [];
+      return [{ block: typed.block, slot: typed.slot, value: newText }];
     });
   });
 }

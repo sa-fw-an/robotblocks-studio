@@ -1,10 +1,10 @@
 import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import type { MusicTuningService } from '../music/services';
+import { CENTS_PER_OCTAVE } from './custom-ratios';
 
 /** One step of a temperament above its base pitch: its ratio, how it is written, and its size in cents. */
 export type TemperamentStep = { ratio: number; ratioText: string; cents: number };
 
-const CENTS_PER_OCTAVE = 1200;
 const CENTS_PER_SEMITONE = 100;
 const SEMITONES_PER_OCTAVE = 12;
 const RATIO_DECIMALS = 4;
@@ -16,7 +16,8 @@ export type ShownTemperament = { steps: readonly TemperamentStep[]; octave: Temp
 /** Music's name for the temperament the tool can change. */
 export const CUSTOM_TEMPERAMENT = 'custom';
 
-function centsOf(ratio: number): number {
+/** The size of a ratio in cents. */
+export function centsOf(ratio: number): number {
   return CENTS_PER_OCTAVE * Math.log2(ratio);
 }
 
