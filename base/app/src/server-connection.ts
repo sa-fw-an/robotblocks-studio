@@ -1,5 +1,6 @@
 import { offeredFeatures } from '@rbs/plugin-api';
 import type { ServerApi, ServerConnection } from '@rbs/plugin-api';
+import { makeListeners } from './listeners';
 
 // The server pings every 25 seconds, so a minute of quiet means two pings went missing.
 const QUIET_LIMIT_MS = 60_000;
@@ -20,12 +21,12 @@ type Link = {
   quietTimer: ReturnType<typeof setTimeout> | undefined;
   retryTimer: ReturnType<typeof setTimeout> | undefined;
   retryMs: number;
-  listeners: Set<() => void>;
+  listeners: ReturnType<typeof makeListeners<void>>;
 };
 
 function show(link: Link, connection: ServerConnection): void {
   link.connection = connection;
-  for (const listener of link.listeners) listener();
+  link.listeners.tell();
 }
 
 function closeStream(link: Link): void {
@@ -102,16 +103,11 @@ export function makeServerConnector(): ServerConnector {
     quietTimer: undefined,
     retryTimer: undefined,
     retryMs: FIRST_RETRY_MS,
-    listeners: new Set(),
+    listeners: makeListeners(),
   };
   return {
     connection: () => link.connection,
-    watchConnection(listener) {
-      link.listeners.add(listener);
-      return () => {
-        link.listeners.delete(listener);
-      };
-    },
+    watchConnection: link.listeners.subscribe,
     connectTo(address) {
       if (address === link.address) return;
       closeStream(link);

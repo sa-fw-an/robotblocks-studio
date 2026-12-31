@@ -1,5 +1,6 @@
 import { choosePlugins, presetFileData, turnPluginsOff, turnPluginsOn } from '@rbs/kernel';
 import type { Preset, PresetChanges } from '@rbs/kernel';
+import { makeListeners } from '@rbs/app';
 import type { UserSettings } from '@rbs/app';
 import {
   CUSTOM_PRESETS_KEY,
@@ -49,7 +50,7 @@ type SetState = {
   isRebuilding: boolean;
   // Settles once the set is built for what was wanted last.
   building: Promise<void>;
-  listeners: Set<() => void>;
+  listeners: ReturnType<typeof makeListeners<void>>;
 };
 
 function isBuiltFor(view: PluginSetView, wanted: Wanted): boolean {
@@ -69,7 +70,7 @@ async function rebuildUntilBuilt(state: SetState, parts: PluginSetParts): Promis
         presetSettings: target.preset.settings,
       });
       state.view = { ...target, base };
-      for (const listener of state.listeners) listener();
+      state.listeners.tell();
     }
   } finally {
     state.isRebuilding = false;
@@ -102,7 +103,7 @@ function makeState(first: PluginSetView): SetState {
     wanted,
     isRebuilding: false,
     building: Promise.resolve(),
-    listeners: new Set(),
+    listeners: makeListeners(),
   };
 }
 
@@ -111,12 +112,7 @@ export function makePluginSet(parts: PluginSetParts): PluginSet {
   const state = makeState(parts.first);
   return {
     read: () => state.view,
-    subscribe(listener) {
-      state.listeners.add(listener);
-      return () => {
-        state.listeners.delete(listener);
-      };
-    },
+    subscribe: state.listeners.subscribe,
     choosePreset: (id) => {
       const preset = findPreset(id, readCustomPresets(parts.userSettings.read()));
       return want(state, parts, { preset, changes: state.wanted.changes });
