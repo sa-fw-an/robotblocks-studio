@@ -49,7 +49,8 @@ const COLOR_HUES: Record<string, number> = {
   black: 0,
 };
 
-function withDashes(text: string): string {
+/** An old name like `major 7` as our dropdown id, like `major-7`. */
+export function withDashes(text: string): string {
   return text.trim().toLowerCase().replace(/\s+/g, '-');
 }
 
@@ -67,11 +68,6 @@ function toDrumId(text: string): string {
 // An accidental name like `sharp ♯` as our dropdown id, like `sharp`.
 function toAccidentalId(text: string): string {
   return withDashes(text.replace(/[^a-z\s]/gi, ''));
-}
-
-/** An old interval name like `major 7` as our dropdown id, like `major-7`. */
-export function toIntervalId(text: string): string {
-  return withDashes(text);
 }
 
 // The old chord names, as our chord dropdown ids.

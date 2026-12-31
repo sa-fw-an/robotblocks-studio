@@ -1,7 +1,7 @@
 import type { PlainValue } from '@rbs/plugin-api';
 import type { BlockRule } from './block-rule';
 import { applyRule, convertChain, placeholder, slotValue } from './convert-blocks';
-import { addBlock, docksOf, findBlock, ourId } from './conversion';
+import { addBlock, docksOf, findBlock, insideOf, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import { lookUp } from './look-up';
 import type { OldBlock } from './old-block';
@@ -93,10 +93,9 @@ function beginFill(conversion: Conversion, block: OldBlock): Made {
   const endFill = findEndFill(conversion, block);
   if (endFill === undefined) return placeholder(conversion, block, true);
   conversion.converted.add(endFill.id);
-  const inside = convertChain(conversion, docksOf(block)[0] ?? null);
   addBlock(conversion, ourId(block), {
     name: 'turtle.fill',
-    inside: inside === undefined ? {} : { do: inside },
+    inside: insideOf(convertChain(conversion, docksOf(block)[0] ?? null)),
   });
   return { id: ourId(block), nextDock: docksOf(endFill)[0] ?? null };
 }
