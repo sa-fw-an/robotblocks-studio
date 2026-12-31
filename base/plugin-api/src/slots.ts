@@ -86,3 +86,9 @@ export type SlotTypeDefinition = {
   // Without one, the slot is edited as typed text.
   picker?: ComponentType<PickerProps>;
 };
+
+/** What a new block's slot holds: its default, or `count` of them for a slot that grows. */
+export function defaultSlotValue(slot: SlotDefinition): PlainValue {
+  if (slot.many === undefined) return slot.default;
+  return Array.from({ length: slot.many.count }, () => slot.default);
+}
