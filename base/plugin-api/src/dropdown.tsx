@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom';
 import { DropdownList, focusOnPress } from './dropdown-list';
 import type { DropdownOption } from './dropdown-options';
 import { Icon } from './icons';
-import type { IconName } from './icons';
 
 /** What a dropdown shows: its name for screen readers, the choices, and which one is chosen. */
 export type DropdownProps = {
@@ -13,8 +12,6 @@ export type DropdownProps = {
   value: string;
   onChange: (value: string) => void;
   isDisabled?: boolean;
-  // With an icon the button shows only the icon, with `label` as its name and tip, for a small header.
-  icon?: IconName;
 };
 
 function useOpenList(value: string, onChange: (value: string) => void) {
@@ -77,50 +74,15 @@ function DropdownButton(props: {
   );
 }
 
-function IconDropdownButton(props: {
-  id: string;
-  label: string;
-  icon: IconName;
-  opened: OpenList;
-  isDisabled: boolean;
-}) {
-  const { opened } = props;
-  return (
-    <button
-      ref={opened.button}
-      type="button"
-      className="rbs-icon-button"
-      aria-label={props.label}
-      data-tip={props.label}
-      aria-haspopup="listbox"
-      aria-expanded={opened.isOpen}
-      aria-controls={opened.isOpen ? `${props.id}-list` : undefined}
-      disabled={props.isDisabled}
-      onMouseDown={focusOnPress}
-      onClick={() => {
-        opened.setIsOpen(!opened.isOpen);
-      }}
-      onKeyDown={opened.pressKey}
-    >
-      <Icon name={props.icon} />
-    </button>
-  );
-}
-
 /** A button showing the current choice that opens a list to pick another. Keys and screen readers work like a list box. */
 export function Dropdown(props: DropdownProps): ReactNode {
   const { label, options, value, isDisabled = false } = props;
   const opened = useOpenList(value, props.onChange);
   const id = useId();
   const words = options.find((option) => option.value === value)?.label;
-  const buttonProps = { id, label, opened, isDisabled };
   return (
     <>
-      {props.icon === undefined ? (
-        <DropdownButton {...buttonProps} words={words} />
-      ) : (
-        <IconDropdownButton {...buttonProps} icon={props.icon} />
-      )}
+      <DropdownButton id={id} label={label} words={words} opened={opened} isDisabled={isDisabled} />
       {/* Drawn on the page itself, so a tool window's or dialog's edges never cut the list off. */}
       {opened.isOpen &&
         createPortal(
