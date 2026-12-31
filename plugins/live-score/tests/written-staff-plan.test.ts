@@ -74,7 +74,7 @@ test('eighth notes are beamed by the beat: twos in 4/4, threes in 6/8 and sixes 
   expect(beamsOf(sixFour, 12)).toEqual([6, 6]);
 });
 
-test('in an odd meter of short beats, 3/8 is one beam and 5/8, 7/8 and 13/16 join in twos', () => {
+test('beats shorter than a quarter join in twos, with a three in an odd meter', () => {
   const beamsOf = (beatsPerBar: number, bottom: number) => {
     const meter = { beatsPerBar, beatValue: makeFraction(1, bottom), top: beatsPerBar, bottom };
     const bar = Array.from({ length: beatsPerBar }, () => note(bottom, ['C5']));
@@ -83,10 +83,11 @@ test('in an odd meter of short beats, 3/8 is one beam and 5/8, 7/8 and 13/16 joi
   };
 
   expect(beamsOf(3, 8)).toEqual([3]);
-  expect(beamsOf(5, 8)).toEqual([2, 2]);
-  expect(beamsOf(7, 8)).toEqual([2, 2, 2]);
-  expect(beamsOf(13, 16)).toEqual([2, 2, 2, 2, 2, 2]);
+  expect(beamsOf(4, 8)).toEqual([2, 2]);
+  expect(beamsOf(5, 8)).toEqual([3, 2]);
+  expect(beamsOf(7, 8)).toEqual([2, 2, 3]);
   expect(beamsOf(9, 8)).toEqual([3, 3, 3]);
+  expect(beamsOf(11, 16)).toEqual([2, 2, 2, 2, 3]);
 });
 
 test('a rest breaks a beam', () => {

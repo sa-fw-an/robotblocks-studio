@@ -22,7 +22,7 @@ a stack's pickup and for edits.
   by themselves. Time flows left to right in every language, as sheet music is written.
 - **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
   key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
-  ties, tuplets; accidentals by the bar, beams by the beat (3/8 whole, 5/8 and 7/8 in twos), stems by the note farthest from the
+  ties, tuplets; accidentals by the bar, beams by the beat (3/8 whole, 4/8 as 2+2, 5/8 as 3+2, 7/8 as 2+2+3), stems by the note farthest from the
   middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
