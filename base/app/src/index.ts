@@ -12,6 +12,7 @@ export type { EditorViewStore, SlotPlace } from './editor-view';
 export { makeFindText } from './find-text';
 export type { FindText, LanguageFiles } from './find-text';
 export { makeListeners } from './listeners';
+export type { Listeners } from './listeners';
 export { listPalettes } from './palette-list';
 export { connectProgram } from './project-source';
 export { makeServerConnector } from './server-connection';

@@ -1,6 +1,7 @@
 import { offeredFeatures } from '@rbs/plugin-api';
 import type { ServerApi, ServerConnection } from '@rbs/plugin-api';
 import { makeListeners } from './listeners';
+import type { Listeners } from './listeners';
 
 // The server pings every 25 seconds, so a minute of quiet means two pings went missing.
 const QUIET_LIMIT_MS = 60_000;
@@ -21,7 +22,7 @@ type Link = {
   quietTimer: ReturnType<typeof setTimeout> | undefined;
   retryTimer: ReturnType<typeof setTimeout> | undefined;
   retryMs: number;
-  listeners: ReturnType<typeof makeListeners<void>>;
+  listeners: Listeners;
 };
 
 function show(link: Link, connection: ServerConnection): void {

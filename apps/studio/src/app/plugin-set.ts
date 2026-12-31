@@ -1,7 +1,7 @@
 import { choosePlugins, presetFileData, turnPluginsOff, turnPluginsOn } from '@rbs/kernel';
 import type { Preset, PresetChanges } from '@rbs/kernel';
 import { makeListeners } from '@rbs/app';
-import type { UserSettings } from '@rbs/app';
+import type { Listeners, UserSettings } from '@rbs/app';
 import {
   CUSTOM_PRESETS_KEY,
   PRESET_CHANGES_KEY,
@@ -50,7 +50,7 @@ type SetState = {
   isRebuilding: boolean;
   // Settles once the set is built for what was wanted last.
   building: Promise<void>;
-  listeners: ReturnType<typeof makeListeners<void>>;
+  listeners: Listeners;
 };
 
 function isBuiltFor(view: PluginSetView, wanted: Wanted): boolean {
