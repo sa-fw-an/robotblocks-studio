@@ -60,11 +60,6 @@
   height: 1rem;
 }
 
-/* The arrow points back the way the page reads. */
-[dir='rtl'] .rbs-guide-back .rbs-icon {
-  transform: scaleX(-1);
-}
-
 .rbs-guide-page h3 {
   margin: 0;
   font-size: 1.375rem;

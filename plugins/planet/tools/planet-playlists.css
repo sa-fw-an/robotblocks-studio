@@ -140,10 +140,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-[dir='rtl'] .planet-viewer .rbs-icon:is(.rbs-icon-previous, .rbs-icon-next) {
-  transform: scaleX(-1);
-}
-
 .planet-checks {
   display: grid;
   /* Each row is as tall as its name, and the box scrolls: without this, long names lie over the next row. */

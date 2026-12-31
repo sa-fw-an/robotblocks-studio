@@ -75,11 +75,6 @@
   padding: 0;
 }
 
-/* The arrows point the way the slides go, so right to left mirrors them. */
-:dir(rtl) .tour-arrow svg {
-  scale: -1 1;
-}
-
 .tour-picture {
   display: grid;
   place-items: center;
