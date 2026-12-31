@@ -15,8 +15,8 @@ import type {
   WrittenNote,
 } from '../score/services';
 import { barLengthOf } from './bars';
+import { LETTERS } from './read-pitch';
 
-const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const LETTERS_PER_OCTAVE = 7;
 
 /** One sound of a written note on its staff: its step (C4 is 28), the block that gave it, whether it is tied to the next note,
