@@ -1,4 +1,4 @@
-import { getDb, numberOf } from '../lib/db.ts';
+import { countRows, getDb } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
 import type { Pagination } from '../lib/pagination.ts';
 import { getTagCounts } from './count-tags.ts';
@@ -22,13 +22,6 @@ function readRows(which: string, params: string[], { limit, offset }: Pagination
     .all(...params, limit, offset);
 }
 
-function countRows(where: string, params: string[]): number {
-  const row = getDb()
-    .prepare(`SELECT count(*) AS total FROM projects ${where}`)
-    .get(...params);
-  return row === undefined ? 0 : numberOf(row, 'total');
-}
-
 /** One page of the published projects, newest first or by `sort`, with only those tagged `topic` when given. */
 export function getAllRepositories(pagination: Pagination, sort = 'createdAt', topic = '') {
   const column = ALLOWED_SORTS.includes(sort) ? sort : 'createdAt';
@@ -38,7 +31,7 @@ export function getAllRepositories(pagination: Pagination, sort = 'createdAt', t
     return pageOf(
       readRows(`${where} ${orderBy}`, [], pagination),
       pagination,
-      countRows(where, []),
+      countRows(`FROM projects ${where}`),
     );
   }
   const tag = topic.trim().toLowerCase();
@@ -57,5 +50,5 @@ export function getMakerProjects(username: string, pagination: Pagination) {
     SELECT repoName FROM project_owners JOIN accounts ON accounts.id = accountId WHERE username = ?
   )`;
   const projects = readRows(`${where} ORDER BY createdAt DESC`, [username], pagination);
-  return pageOf(projects, pagination, countRows(where, [username]));
+  return pageOf(projects, pagination, countRows(`FROM projects ${where}`, username));
 }

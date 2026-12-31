@@ -81,6 +81,14 @@ export function numberOf(row: Row, column: string): number {
   return value;
 }
 
+/** How many rows a query finds, given its `FROM` and `WHERE`, and a value for each `?` in them. */
+export function countRows(fromAndWhere: string, ...values: (string | number)[]): number {
+  const row = getDb()
+    .prepare(`SELECT count(*) AS total ${fromAndWhere}`)
+    .get(...values);
+  return numberOf(row ?? {}, 'total');
+}
+
 /** A text column of a row, like `numberOf`. */
 export function textOf(row: Row, column: string): string {
   const value = row[column];
