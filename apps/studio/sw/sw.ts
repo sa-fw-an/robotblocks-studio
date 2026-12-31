@@ -29,11 +29,20 @@ function cacheFor(address: string): string | undefined {
   return KEPT_ON_FIRST_USE.find(({ folder }) => address.startsWith(folder))?.cacheName;
 }
 
+// What a link to the app may carry, like `?id=rain-song`: the page itself reads it, so the kept page answers offline.
+// The app reads most of these in any case. The last two are what other sites add, which Workbox skips by default.
+const LINK_PARAMETERS = [
+  /^(id|repo|run|playlist|room|inurl|outurl|pseudo-languages)$/i,
+  /^utm_/,
+  /^fbclid$/,
+];
+
 setCacheNameDetails({ prefix: CACHE_PREFIX, precache: 'shell' });
 precacheAndRoute(
   BUILD_FILES.filter(
     (entry) => cacheFor(new URL(entry.url, self.location.href).href) === undefined,
   ),
+  { ignoreURLParametersMatching: LINK_PARAMETERS },
 );
 
 // A module import asks with an Origin header and the server answers `Vary: Origin`; a hashed file is the same for every asker.
