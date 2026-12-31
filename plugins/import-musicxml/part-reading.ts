@@ -6,7 +6,13 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { Hairpin, ImportSongService, SongBar, WrittenPitch } from '../import-song/services';
+import type {
+  Hairpin,
+  ImportedNote,
+  ImportSongService,
+  SongBar,
+  WrittenPitch,
+} from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
 import { dynamicsVolume, wedgeHairpin } from './note-marks';
 import type { TimedMark } from './note-marks';
@@ -53,6 +59,8 @@ export type PartReading = {
   // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
   graceTime: Fraction;
   graces: WaitingGraces | undefined;
+  // The last note and its `<chord/>` notes, which grace notes at the end take their time from; empty after a rest.
+  lastNotes: ImportedNote[];
   // The volume the measure starts at: the last dynamics mark in time of the measures before.
   volume: number | undefined;
   // The dynamics marks of the measure being read, each at its time.
@@ -171,10 +179,13 @@ function readDynamics(reading: PartReading, direction: Element): void {
 }
 
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
- * notes before a backup or forward lead to no note, so they are left out. */
+ * notes before a forward lead to no note, so they are left out. */
 export function readMeasureMark(reading: PartReading, child: Element): void {
   const duration = wholeNotes(reading, childNumber(child, 'duration'));
-  if (child.tagName === 'backup' || child.tagName === 'forward') reading.graces = undefined;
+  if (child.tagName === 'backup' || child.tagName === 'forward') {
+    reading.graces = undefined;
+    reading.lastNotes = [];
+  }
   if (child.tagName === 'backup') {
     const back = subtractFractions(reading.at, duration);
     moveTo(reading, back.top < 0 ? NO_TIME : back);

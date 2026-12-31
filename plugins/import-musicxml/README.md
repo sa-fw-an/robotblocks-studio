@@ -32,8 +32,9 @@ None. Import music's tool block is `import-song`'s.
   and it starts after them and plays the rest, so the measure keeps its length. `slash="yes"` is an
   acciaccatura, else an appoggiatura, which plays its written `<type>` (and dots). How long they
   play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
-  before it. Grace notes before a rest, a backup or a forward are left out, and so are
-  `steal-time` and `make-time`.
+  before it. Grace notes that end a measure, or a voice before a backup, play at the end of the
+  note before them, in its time, as MuseScore reads them. Grace notes before a rest or a forward,
+  and after a rest at the end, are left out, and so are `steal-time` and `make-time`.
 - **Staccato, accents, dynamics and hairpins** (`note-marks.ts`): a note whose `<articulations>`
   hold `<staccato/>` is staccato, and one with `<accent/>` accented. A dynamics mark (ppp, pp, p,
   mp, mf, f, ff or fff), in a `<direction>` or in a note's `<notations>`, gives the volume the
