@@ -1,16 +1,22 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { applyAndShow, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
-import type { BlockId, PluginApi, ToolAction, ToolProps, ToolWindow } from '@rbs/plugin-api';
+import { applyAndShow, ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  PluginApi,
+  ToolAction,
+  ToolPlayer,
+  ToolProps,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { drumWords, MatrixGrid } from './matrix-grid';
 import { clearMarks, markCell, matrixBlocks, readMatrix } from './matrix-model';
 import type { Matrix } from './matrix-model';
-import { pitchWords } from './matrix-sounds';
+import { pitchWords, playRow, playRows } from './matrix-sounds';
 import './pitch-drum-matrix.css';
 import { marksToSave, restoreMarks } from './saved-marks';
-import { playRow, useMatrixPlayer } from './use-matrix-player';
 
 // The window keeps the marks for its tool block, so opening it again from that block brings them back.
 function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
@@ -44,19 +50,20 @@ function makeMatrixBlocks(api: PluginApi, matrix: Matrix, toolBlock: BlockId | u
 }
 
 type Kept = ReturnType<typeof useKeptMatrix>;
-type Player = ReturnType<typeof useMatrixPlayer>;
 
 function hasMarks(matrix: Matrix): boolean {
   return matrix.drumOfRow.some((drum) => drum !== undefined);
 }
 
-function playAction(api: PluginApi, player: Player): ToolAction {
-  const isPlaying = player.playingRow !== undefined;
+function playAction(api: PluginApi, matrix: Matrix, player: ToolPlayer): ToolAction {
   return {
     name: 'play',
-    label: api.text.find(isPlaying ? 'stop' : 'play'),
-    icon: isPlaying ? 'stop' : 'play',
-    act: player.togglePlay,
+    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
+    icon: player.isPlaying ? 'stop' : 'play',
+    act: () => {
+      if (player.isPlaying) player.stop();
+      else player.play((showRow) => playRows(api, matrix, showRow));
+    },
   };
 }
 
@@ -110,7 +117,7 @@ export function MatrixView(props: ToolProps): ReactNode {
   const { api, toolWindow } = props;
   const kept = useKeptMatrix(api, toolWindow);
   const { matrix, keepMatrix } = kept;
-  const player = useMatrixPlayer(api, matrix);
+  const player = useToolPlayer();
   const mark = (row: number, drum: string) => {
     const marked = markCell(matrix, row, drum);
     keepMatrix(marked);
@@ -119,14 +126,14 @@ export function MatrixView(props: ToolProps): ReactNode {
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
-        main={playAction(api, player)}
+        main={playAction(api, matrix, player)}
         others={[makeBlocksAction(props, kept)]}
         more={{ label: api.text.find('more'), items: [clearAction(props, kept)] }}
       />
       <div className="rbs-tool-recipe-body pitch-drum-matrix-body">
-        <MatrixGrid api={api} matrix={matrix} playingRow={player.playingRow} mark={mark} />
+        <MatrixGrid api={api} matrix={matrix} playingRow={player.step} mark={mark} />
       </div>
-      <ToolStatusLine words={statusWords(api, kept, player.playingRow)} />
+      <ToolStatusLine words={statusWords(api, kept, player.step)} />
     </div>
   );
 }

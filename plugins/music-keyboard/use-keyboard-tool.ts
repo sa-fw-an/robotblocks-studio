@@ -1,9 +1,9 @@
 import { useState } from 'react';
+import { useToolPlayer } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import type { ToolsService } from '../tools/services';
-import { usePlayback } from './keyboard-actions';
 import type { Recording } from './keyboard-actions';
 import { FIRST_OCTAVE, showPianoKeys, withAddedPianoKeys } from './key-layout';
 import { DEFAULT_INSTRUMENT, listDrums } from './key-sounds';
@@ -102,7 +102,7 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
     heldKeys: recorder.heldKeys,
     hands: { ...recorder, tapKey: makeTapKey(recorder, bpm) },
     extraKeys: listExtraKeys(setupKeys, addedKeys),
-    playback: usePlayback(api, recording),
+    playback: useToolPlayer(),
     metronome: useMetronome(api, bpm),
     midi: useMidi(recorder),
     computerKeys: useComputerKeys(recorder, pianoKeys, {

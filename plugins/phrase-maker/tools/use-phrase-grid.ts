@@ -1,5 +1,5 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
-import { applyAndShow, downloadFile } from '@rbs/plugin-api';
+import { applyAndShow, downloadFile, useToolPlayer } from '@rbs/plugin-api';
 import type { BlockId, CellPlace, EditStep, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
@@ -7,7 +7,7 @@ import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
 import type { Grid, GridRow } from '../grid';
 import { isMarked } from '../paint-cells';
-import { playRow, secondsOf } from '../playback';
+import { playGrid, playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
@@ -17,7 +17,6 @@ import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
-import { usePreview } from './use-preview';
 import { useToolBlock } from './use-tool-block';
 
 // Drums are an optional need: the drums plugin is on when its sounds are in the sound service.
@@ -52,18 +51,26 @@ function playIfMarked(sounds: Sounds, grid: Grid, place: CellPlace): void {
   playRow(sounds.voice, found, secondsOf(column.value, sounds.tempo.projectTempo()));
 }
 
+type SavedFrom = { toolBlock: BlockId | undefined; instrument: string | undefined };
+
 // One click is one edit step, so one undo takes the whole phrase back. The action can
 // play anywhere, so its pitches are spelled for the project's key setting.
-function saveGrid(
-  api: PluginApi,
-  grid: Grid,
-  from: { toolBlock: BlockId | undefined; instrument: string | undefined },
-): void {
+function saveGrid(api: PluginApi, grid: Grid, from: SavedFrom): void {
   const project = api.program.read();
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
   applyAndShow(api, makeSaveStep(project, spelled, actionWord, from));
+}
+
+// The status line says the action is made until the grid changes.
+function useSave(api: PluginApi, grid: Grid, from: SavedFrom) {
+  const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);
+  const save = () => {
+    saveGrid(api, grid, from);
+    setMadeFrom(grid);
+  };
+  return { save, isMade: madeFrom === grid };
 }
 
 // Adding, changing, removing or sorting rows also changes the tool block's mouth.
@@ -146,12 +153,15 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     instrument: instrument ?? DEFAULT_INSTRUMENT,
   };
   const optional = findOptional(api, sound);
-  const preview = usePreview(voice, tempo);
+  const preview = useToolPlayer();
   const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };
   // The pitch rows are named again as soon as the project's key changes.
   useSyncExternalStore(music.key.listenToKeyChanges, music.key.spellingNow);
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
+  const play = () => {
+    preview.play((showColumn) => playGrid(grid, voice, tempo.projectTempo(), showColumn));
+  };
   const hear = (shown: Grid, place: CellPlace) => {
     playIfMarked({ voice, tempo }, shown, place);
   };
@@ -160,16 +170,14 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     hear(next, { row, column });
     change(next, state.selection);
   };
-  // The status line says the action is made until the grid changes.
-  const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);
-  const save = () => {
-    saveGrid(api, grid, { toolBlock: toolWindow.openedFrom, instrument });
-    setMadeFrom(grid);
-  };
+  const { save, isMade } = useSave(api, grid, { toolBlock: toolWindow.openedFrom, instrument });
   const exportPage = () => {
     exportGrid(api, grid);
   };
-  const isMade = madeFrom === grid;
   const nameRow = (row: GridRow) => rowWords(api, row);
-  return { ...state, optional, preview, music, nameRow, hear, toggle, save, isMade, exportPage };
+  return {
+    ...state,
+    ...{ optional, preview, music, nameRow, isMade },
+    ...{ play, hear, toggle, save, exportPage },
+  };
 }

@@ -5,6 +5,7 @@ import { chordNotes } from './chords';
 import type { ChordName } from './chords';
 import { tonicSemitones } from './keys';
 import type { Key } from './keys';
+import type { Progression } from './progression';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'chord-builder';
@@ -17,8 +18,8 @@ function beatSeconds(api: PluginApi): number {
   return SECONDS_PER_MINUTE / tempo;
 }
 
-/** A beat of the progression as a preview step: every note of its chord together, or nothing for an empty beat. */
-export function chordStep(api: PluginApi, key: Key, chord: ChordName | undefined): PreviewStep {
+// Every note of the chord together, or nothing for an empty beat.
+function chordStep(api: PluginApi, key: Key, chord: ChordName | undefined): PreviewStep {
   const seconds = beatSeconds(api);
   if (chord === undefined) return { seconds, notes: [], hits: [] };
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
@@ -30,6 +31,16 @@ export function chordStep(api: PluginApi, key: Key, chord: ChordName | undefined
     volume: PREVIEW_VOLUME,
   }));
   return { seconds, notes, hits: [] };
+}
+
+/** Plays the progression a beat at a time as a preview on the sound clock, telling `showBeat` which beat sounds. An empty beat is quiet. Gives back its stop. */
+export function playProgression(
+  api: PluginApi,
+  { key, beats }: Progression,
+  showBeat: (beat: number | undefined) => void,
+): () => void {
+  const steps = beats.map((chord) => chordStep(api, key, chord));
+  return api.services.get<SoundService>('sound').playPreview(steps, showBeat);
 }
 
 /** Plays every note of the chord now, together, for one beat. */

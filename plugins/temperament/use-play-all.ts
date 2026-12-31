@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useToolPlayer } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { playAllSteps } from './play-steps';
 
@@ -7,23 +7,13 @@ export function usePlayAll(
   api: PluginApi,
   steps: { baseHz: number; ratios: readonly number[]; octaveRatio: number },
 ) {
-  const [soundingStep, setSoundingStep] = useState<number | undefined>(undefined);
-  // The stop of the preview playing now. Stopping one that ended does nothing.
-  const stopPlaying = useRef<() => void>(() => undefined);
-  useEffect(
-    () => () => {
-      stopPlaying.current();
-    },
-    [],
-  );
-  const isPlaying = soundingStep !== undefined;
+  const player = useToolPlayer();
   return {
-    soundingStep,
-    isPlaying,
+    soundingStep: player.step,
+    isPlaying: player.isPlaying,
     togglePlay: () => {
-      // The first step sounds a moment after the press, so a second press before it starts again.
-      stopPlaying.current();
-      if (!isPlaying) stopPlaying.current = playAllSteps(api, steps, setSoundingStep);
+      if (player.isPlaying) player.stop();
+      else player.play((showStep) => playAllSteps(api, steps, showStep));
     },
   };
 }

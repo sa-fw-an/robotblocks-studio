@@ -44,10 +44,9 @@ function statusWords(
   slider: PitchSlider,
 ): string {
   const find = (key: string) => api.text.find(key);
-  const { playing } = player;
-  if (playing?.what === 'recording') return find('playingRecording');
-  if (playing !== undefined) {
-    return find('playingStatus').replace('{number}', String(playing.step + 1));
+  if (player.playing === 'recording') return find('playingRecording');
+  if (player.soundingSlider !== undefined) {
+    return find('playingStatus').replace('{number}', String(player.soundingSlider + 1));
   }
   if (isRecording) return find('recording');
   return find(slider.written ?? 'hint');
@@ -82,8 +81,6 @@ type SlidersProps = {
 };
 
 function Sliders({ api, slider, player, recorder }: SlidersProps): ReactNode {
-  const { playing } = player;
-  const soundingIndex = playing?.what === 'sliders' ? playing.step : undefined;
   return (
     <div className="pitch-slider-sliders">
       {slider.frequencies.map((hz, index) => (
@@ -94,7 +91,7 @@ function Sliders({ api, slider, player, recorder }: SlidersProps): ReactNode {
           hz={hz}
           startingHz={slider.setup[index] ?? hz}
           stepsPerOctave={slider.stepsPerOctave}
-          isSounding={soundingIndex === index}
+          isSounding={player.soundingSlider === index}
           hands={recorder.hands}
           setHz={(changed) => {
             slider.setFrequency(index, changed);

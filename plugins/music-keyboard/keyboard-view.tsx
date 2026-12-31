@@ -99,7 +99,7 @@ function useMakeBlocks({ api, toolWindow }: ToolProps, { notes, recording }: Key
 /** The Music Keyboard tool: play keys on screen, on the computer keys or on a MIDI keyboard, and record them into note blocks. */
 export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const keyboard = useKeyboardTool(api, toolWindow);
-  const { notes, playback } = keyboard;
+  const { notes } = keyboard;
   const { made, isUpdate, make } = useMakeBlocks({ api, toolWindow }, keyboard);
   const hasNotes = notes.notes.length > 0;
   return (
@@ -110,7 +110,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
       {...keyboard.computerKeys}
     >
       <ToolActions
-        main={playAction(api, playback, hasNotes)}
+        main={playAction(api, keyboard.playback, keyboard.recording)}
         others={[notesAction(api, isUpdate ? 'updateBlocks' : 'makeBlocks', hasNotes, make)]}
         more={{
           label: api.text.find('more'),

@@ -1,31 +1,33 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
-import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
+import { ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
+import type { PluginApi, ToolAction, ToolPlayer, ToolProps } from '@rbs/plugin-api';
 import type { MusicModesService } from '../music/services';
 import { gapsOf } from './mode-files';
 import { clearSteps, findModeName, toggleStep } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 import { findOwnMode } from './own-modes';
-import { playStep } from './play-mode';
+import { playMode, playStep } from './play-mode';
 import { ModeWheelPicture } from './mode-wheel-picture';
 import { useModeShare } from './mode-share';
 import { ModeWheelSide } from './mode-wheel-side';
 import './mode-wheel.css';
-import { makeModeBlocks, useModeSteps, usePlayMode } from './use-mode-wheel';
+import { makeModeBlocks, useModeSteps } from './use-mode-wheel';
 import { listRatioTunings, modesOf, stepNamesOf, temperamentOf } from './wheel-tunings';
 
 const DEFAULT_NAME = 'custom';
 
 type ModeState = ReturnType<typeof useModeSteps>;
-type Player = ReturnType<typeof usePlayMode>;
 
-function playAction(api: PluginApi, player: Player): ToolAction {
+function playAction(api: PluginApi, mode: ModeState, player: ToolPlayer): ToolAction {
   return {
     name: 'play',
     label: api.text.find(player.isPlaying ? 'stop' : 'play'),
     icon: player.isPlaying ? 'stop' : 'play',
-    act: player.togglePlay,
+    act: () => {
+      if (player.isPlaying) player.stop();
+      else player.play((showStep) => playMode(api, mode.mode, showStep));
+    },
   };
 }
 
@@ -95,7 +97,7 @@ function statusWords(api: PluginApi, steps: ModeSteps, modeWords: string, isMade
 // Everything the wheel shows: its mode and its undo, the player, the name to write, the named modes, and sharing.
 function useModeWheel({ api, toolWindow }: ToolProps) {
   const mode = useModeSteps(api, toolWindow);
-  const player = usePlayMode(api, mode.mode);
+  const player = useToolPlayer();
   const [name, setName] = useState(DEFAULT_NAME);
   const [madeSteps, setMadeSteps] = useState<ModeSteps>();
   const modes = modesOf(api, mode.mode);
@@ -150,7 +152,7 @@ export function ModeWheelView(props: ToolProps): ReactNode {
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
-        main={playAction(api, player)}
+        main={playAction(api, mode, player)}
         others={otherActions(props, mode, name, wheel.markMade)}
         more={{ label: api.text.find('more'), items: [clearAction(api, mode), ...share.items] }}
       />
@@ -160,7 +162,7 @@ export function ModeWheelView(props: ToolProps): ReactNode {
         <ModeWheelPicture
           steps={mode.steps}
           stepNames={stepNamesOf(api, mode.mode)}
-          playingStep={player.playingStep}
+          playingStep={player.step}
           label={api.text.find('wheel')}
           modeName={modeWords}
           toggle={(step) => {

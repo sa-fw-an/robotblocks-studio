@@ -14,9 +14,6 @@ const CHANNEL = 'phrase-maker';
 /** What the preview plays with: the sound service, music's reader for the pitch rows' names, and the instrument for the pitch rows, by full name. */
 export type Voice = { sound: SoundService; pitches: MusicPitchesService; instrument: string };
 
-/** A preview that is playing. `stop` ends it early. */
-export type Playing = { stop(): void };
-
 /** How many seconds a note of this value lasts in the preview at this tempo. */
 export function secondsOf(value: Fraction, bpm: number): number {
   return (fractionToNumber(value) * BEATS_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / bpm;
@@ -50,13 +47,13 @@ function columnStep(voice: Voice, grid: Grid, column: GridColumn, bpm: number): 
   };
 }
 
-/** Plays every column in turn at the tempo, telling `showColumn` which one sounds, and undefined at the end. */
+/** Plays every column in turn at the tempo, telling `showColumn` which one sounds, and undefined at the end. Gives back its stop. */
 export function playGrid(
   grid: Grid,
   voice: Voice,
   bpm: number,
   showColumn: (column: number | undefined) => void,
-): Playing {
+): () => void {
   const steps = grid.columns.map((column) => columnStep(voice, grid, column, bpm));
-  return { stop: voice.sound.playPreview(steps, showColumn) };
+  return voice.sound.playPreview(steps, showColumn);
 }

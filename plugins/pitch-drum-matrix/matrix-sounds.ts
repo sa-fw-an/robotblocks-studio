@@ -1,6 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { PreviewStep } from '../sound/services';
+import type { PreviewStep, SoundService } from '../sound/services';
 import type { Matrix, MatrixPitch } from './matrix-model';
 
 // Each row gets a second, and the drum plays a quarter of a second after the pitch.
@@ -35,12 +35,33 @@ function pitchThenDrum(api: PluginApi, pitch: MatrixPitch, drum: string): Previe
   ];
 }
 
-/** A row as preview steps, a second in all: its pitch, then its drum. A row with no drum is one quiet step. */
-export function rowSteps(api: PluginApi, matrix: Matrix, row: number): PreviewStep[] {
+// A row as preview steps, a second in all: its pitch, then its drum. A row with no drum is one quiet step.
+function rowSteps(api: PluginApi, matrix: Matrix, row: number): PreviewStep[] {
   const pitch = matrix.pitches[row];
   const drum = matrix.drumOfRow[row];
   if (pitch === undefined || drum === undefined) {
     return [{ seconds: ROW_SECONDS, notes: [], hits: [] }];
   }
   return pitchThenDrum(api, pitch, drum);
+}
+
+/** Plays a row's pitch, then its drum a moment later, as clicking a cell does. A row with no drum stays quiet. */
+export function playRow(api: PluginApi, matrix: Matrix, row: number): void {
+  const sound = api.services.get<SoundService>('sound');
+  sound.playPreview(rowSteps(api, matrix, row), () => undefined);
+}
+
+/** Goes down the rows, a second each, as a preview on the sound clock, telling `showRow` which row plays. Gives back its stop. */
+export function playRows(
+  api: PluginApi,
+  matrix: Matrix,
+  showRow: (row: number | undefined) => void,
+): () => void {
+  const stepsByRow = matrix.pitches.map((_pitch, row) => rowSteps(api, matrix, row));
+  // A row with both a pitch and a drum is two steps; a quiet row is one.
+  const rowOfStep = stepsByRow.flatMap((stepsOfRow, row) => stepsOfRow.map(() => row));
+  const sound = api.services.get<SoundService>('sound');
+  return sound.playPreview(stepsByRow.flat(), (step) => {
+    showRow(step === undefined ? undefined : rowOfStep[step]);
+  });
 }

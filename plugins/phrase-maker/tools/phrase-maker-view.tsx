@@ -27,7 +27,7 @@ function PhraseWork({ phrase, words }: WorkProps): ReactNode {
       <GridTable
         grid={grid}
         selection={phrase.selection}
-        playingColumn={phrase.preview.playingColumn}
+        playingColumn={phrase.preview.step}
         words={words}
         nameRow={phrase.nameRow}
         onToggle={phrase.toggle}

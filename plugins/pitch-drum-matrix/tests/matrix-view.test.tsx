@@ -141,19 +141,19 @@ test('the grid is one Tab stop and the arrow keys move between its cells', async
   expect(start.tabIndex).toBe(-1);
 });
 
-test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+test('Play is the first and only main action, and turns into Stop at once', async () => {
   vi.useFakeTimers();
   await showMatrix();
   fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
 
   const main = screen.getByRole('button', { name: 'Play' });
   fireEvent.click(main);
+  expect(main.textContent).toBe('Stop');
   act(() => {
     vi.advanceTimersByTime(1);
   });
 
   expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
-  expect(main.textContent).toBe('Stop');
   expect(screen.getByRole('status').textContent).toBe('Playing sol 4');
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
@@ -7,7 +7,6 @@ import type { ModeForBlocks } from './mode-blocks';
 import type { ModeSteps } from './mode-pattern';
 import { browserData, readOwnModes } from './own-modes';
 import type { OwnMode } from './own-modes';
-import { playMode } from './play-mode';
 import { readSetup, startMode } from './start-mode';
 import { tuningChoice } from './wheel-tunings';
 import type { WheelMode } from './wheel-tunings';
@@ -78,31 +77,6 @@ export function useModeSteps(api: PluginApi, toolWindow: ToolWindow) {
       if (before === undefined) return;
       setHistory(history.slice(0, -1));
       show(before);
-    },
-  };
-}
-
-/** Playing the mode up and down: the step sounding now, and a press that starts or stops it. */
-export function usePlayMode(api: PluginApi, mode: WheelMode) {
-  const [playingStep, setPlayingStep] = useState<number | undefined>(undefined);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const stopPlaying = useRef<(() => void) | undefined>(undefined);
-  useEffect(() => () => stopPlaying.current?.(), []);
-  return {
-    playingStep,
-    isPlaying,
-    togglePlay: () => {
-      if (stopPlaying.current !== undefined) {
-        stopPlaying.current();
-        return;
-      }
-      setIsPlaying(true);
-      stopPlaying.current = playMode(api, mode, (step) => {
-        setPlayingStep(step);
-        if (step !== undefined) return;
-        stopPlaying.current = undefined;
-        setIsPlaying(false);
-      });
     },
   };
 }

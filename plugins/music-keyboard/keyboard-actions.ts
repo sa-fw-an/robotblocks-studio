@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import type { BlockId, PlainValue, PluginApi, ToolAction } from '@rbs/plugin-api';
+import type { BlockId, PlainValue, PluginApi, ToolAction, ToolPlayer } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import type { ToolsService, WrittenBlocks } from '../tools/services';
@@ -35,42 +34,29 @@ export function writeKeyboardStep(
   });
 }
 
-/** Playing the recording back: whether it plays, and a press that starts or stops it. */
-export function usePlayback(api: PluginApi, recording: Recording) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const stop = useRef<(() => void) | undefined>(undefined);
-  useEffect(() => () => stop.current?.(), []);
-  const togglePlay = () => {
-    if (stop.current !== undefined) {
-      stop.current();
-      return;
-    }
-    setIsPlaying(true);
-    const soundOf = (key: ToolKey, seconds: number) =>
-      keySound(api, key, seconds, recording.instrument ?? DEFAULT_INSTRUMENT);
-    const steps = recordingSteps(soundOf, recording.notes, recording.bpm);
-    stop.current = api.services.get<SoundService>('sound').playPreview(steps, (step) => {
-      if (step !== undefined) return;
-      stop.current = undefined;
-      setIsPlaying(false);
-    });
-  };
-  return { isPlaying, togglePlay };
+// Plays the recording as a preview, telling `showNote` which note sounds. Gives back its stop.
+function playRecording(
+  api: PluginApi,
+  { notes, bpm, instrument = DEFAULT_INSTRUMENT }: Recording,
+  showNote: (note: number | undefined) => void,
+): () => void {
+  const soundOf = (key: ToolKey, seconds: number) => keySound(api, key, seconds, instrument);
+  const steps = recordingSteps(soundOf, notes, bpm);
+  return api.services.get<SoundService>('sound').playPreview(steps, showNote);
 }
 
 /** Play, or Stop while it plays: the tool's main action. With no notes there is nothing to play. */
-export function playAction(
-  api: PluginApi,
-  playback: ReturnType<typeof usePlayback>,
-  hasNotes: boolean,
-): ToolAction {
+export function playAction(api: PluginApi, player: ToolPlayer, recording: Recording): ToolAction {
   return {
     name: 'play',
-    label: api.text.find(playback.isPlaying ? 'stop' : 'play'),
-    icon: playback.isPlaying ? 'stop' : 'play',
+    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
+    icon: player.isPlaying ? 'stop' : 'play',
     // Notes cleared while they play can still be stopped.
-    isDisabled: !hasNotes && !playback.isPlaying,
-    act: playback.togglePlay,
+    isDisabled: recording.notes.length === 0 && !player.isPlaying,
+    act: () => {
+      if (player.isPlaying) player.stop();
+      else player.play((showNote) => playRecording(api, recording, showNote));
+    },
   };
 }
 
