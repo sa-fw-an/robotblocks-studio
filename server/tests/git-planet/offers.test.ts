@@ -5,6 +5,7 @@ import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
 import { repoFolder } from '../../git-planet/lib/local-github-paths.ts';
+import { checkOffer } from '../../git-planet/services/offer-limits.ts';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
@@ -15,6 +16,7 @@ const HALF_MB = 'x'.repeat(500_000);
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 // Calls a route from a network address of its own.
@@ -126,7 +128,7 @@ test('offers from before they were counted are counted once their owner looks at
   expect(row).toEqual({ offers: 1 });
 });
 
-test('one account can make only so many offers in a day, from however many addresses', async () => {
+test('one account can make only so many offers in a day, from however many addresses, and more the next day', async () => {
   const { address, offer } = await startWithRemix('popular-song');
   shareOnPlanet('popular-song');
 
@@ -136,6 +138,22 @@ test('one account can make only so many offers in a day, from however many addre
   expect(statuses).toEqual([...Array.from({ length: 10 }, () => 200), 429]);
   expect(await offer('dHdv', '10.0.0.2')).toBe(429);
   expect(await offerAs('ben', address, 'popular-song', 'dHdv')).toBe(200);
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 24 * 60 * 60 * 1000 });
+  expect(await offer('dHdv')).toBe(200);
+});
+
+test('a project keeps at most 60 offers waiting, and one account may offer it 2 MB in a day', () => {
+  const offer = { baseRepo: 'counted-song', username: 'cy', caller: '10.0.0.9', bytes: 800_000 };
+  const waiting = Array.from({ length: 60 }, (_item, number) => ({ number, head: { ref: 'x' } }));
+
+  expect(() => {
+    checkOffer(offer, waiting);
+  }).toThrow('too-many-offers');
+  checkOffer(offer, waiting.slice(1));
+  checkOffer(offer, []);
+  expect(() => {
+    checkOffer(offer, []);
+  }).toThrow('too-many-offers');
 });
 
 test('a second offer from the same remix takes the place of the first', async () => {

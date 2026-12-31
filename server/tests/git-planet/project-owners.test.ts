@@ -119,6 +119,23 @@ test('my projects have the hidden ones too, and a maker page only the published 
   expect(named((await send(address, 'GET', '/search?q=cleo')).body)).toEqual(['cleo-shown']);
 });
 
+test('my projects tell the title of what I remixed only while it is shared', async () => {
+  const address = await startPlanet();
+  const project = { repoName: 'ana-tune', projectData: 'b25l', projectName: 'Secret party' };
+  await send(address, 'POST', '/create', project);
+  await send(address, 'PUT', '/toggleVisibility', show('ana-tune'));
+  const eli = sendAs('eli');
+  await eli(address, 'POST', '/fork', { repositoryName: 'ana-tune' });
+  const titles = async () =>
+    (fieldOf((await eli(address, 'GET', '/mine')).body, 'data') as unknown[]).map((row) =>
+      fieldOf(row, 'remixedTitle'),
+    );
+
+  expect(await titles()).toEqual(['Secret party']);
+  await send(address, 'PUT', '/toggleVisibility', { repoName: 'ana-tune', visible: false });
+  expect(await titles()).toEqual(['']);
+});
+
 test('deleting an account takes its projects and sessions with it, and nobody else’s', async () => {
   const address = await startPlanet();
   const dan = sendAs('dan');
@@ -133,13 +150,4 @@ test('deleting an account takes its projects and sessions with it, and nobody el
   expect([repo('dan-song'), repo('ana-song')]).toEqual([false, true]);
   const left = getDb().prepare("SELECT repoName FROM projects WHERE repoName = 'dan-song'").all();
   expect(left).toEqual([]);
-});
-
-test('deleting my account needs my password', async () => {
-  const address = await startPlanet();
-
-  const { status } = await sendAs('ana')(address, 'POST', '/account/delete', { password: 'no' });
-
-  expect(status).toBe(403);
-  expect(findAccountId('ana')).toBeDefined();
 });

@@ -148,11 +148,13 @@ test('the list of tags has none that only a hidden project uses', async () => {
 });
 
 test.each([
-  ['POST', '/publish', 10],
-  ['PUT', '/toggleVisibility', 20],
+  ['POST', '/publish', 10, 150],
+  ['PUT', '/toggleVisibility', 20, 150],
+  ['POST', '/create', 60, 240],
+  ['PUT', '/details', 300, 1200],
 ] as const)(
   'one account may call %s %s only %i times an hour, and a class at one address many more',
-  async (method, path, most) => {
+  async (method, path, most, mostAtOneAddress) => {
     const address = await startPlanet();
     const body = { repoName: 'none', visible: true };
     const statuses: number[] = [];
@@ -162,9 +164,9 @@ test.each([
 
     expect(statuses.slice(0, most)).not.toContain(429);
     expect(statuses[most]).toBe(429);
-    // Signed out, the calls count for the address, which has 150 with those above.
+    // Signed out, the calls count for the address, with those above.
     const signedOut = sendAs(null);
-    const left = 150 - statuses.length;
+    const left = mostAtOneAddress - statuses.length;
     for (let call = 0; call < left; call += 1) await signedOut(address, method, path, body);
     expect((await sendAs('ben')(address, method, path, body)).status).toBe(429);
   },

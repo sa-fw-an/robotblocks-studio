@@ -214,7 +214,7 @@ test('a hidden project is not reached by its name in other capitals', async () =
   expect(status).toBe(404);
 });
 
-test('a project sent again after a lost answer is made only once', async () => {
+test('a project sent again after a lost answer is made only once, and never answers someone else', async () => {
   const address = await startPlanet();
   const body = { repoName: 'sent-twice', projectData: 'b25l', sendId: 'send1' };
 
@@ -226,6 +226,8 @@ test('a project sent again after a lost answer is made only once', async () => {
     .prepare("SELECT COUNT(*) AS count FROM projects WHERE repoName LIKE 'sent-twice%'")
     .get() ?? { count: 0 };
   expect(count).toBe(1);
+  const other = await sendAs('ben')(address, 'POST', '/create', body);
+  expect(other.body).not.toEqual(first.body);
 });
 
 test('deleting a project leaves nothing of its saves, and a late second try makes a new one', async () => {
