@@ -1,9 +1,7 @@
-import { createTestClock, LOOK_AHEAD_SECONDS, runHeadless } from '@rbs/engine';
-import type { TestClock } from '@rbs/engine';
+import { LOOK_AHEAD_SECONDS, runHeadless } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
-import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import type { StageService } from '../../../plugins/stage/services';
 import {
   linesOn,
@@ -12,11 +10,11 @@ import {
 } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import type { Base } from '../src/start-base';
+import { makeTestPlugin, openProject, startTestBase } from './test-base';
+import type { TestBase } from './test-base';
 
 type TestBlock = { name: string; slots: Record<string, PlainValue> };
-type TestRun = { base: Base; clock: TestClock; stage: FakeStage };
+type TestRun = { base: TestBase; stage: FakeStage };
 // Makes the stage service the turtles use, from the fake that records what they book.
 type StageMaker = (fake: FakeStage, api: PluginApi) => StageService;
 
@@ -24,6 +22,13 @@ const NOW = '2026-10-22T00:00:00Z';
 const TICK_SECONDS = 0.025;
 const MOST_TICKS = 1000;
 const PRESSES = 20;
+
+const started: TestBase[] = [];
+
+afterEach(() => {
+  const errors = started.splice(0).flatMap((base) => base.errors);
+  expect(errors).toEqual([]);
+});
 
 function forward(steps: number): TestBlock {
   return { name: 'turtle.forward', slots: { steps } };
@@ -62,20 +67,15 @@ function makeProjectText(stacks: TestBlock[][], plugged: Record<string, TestBloc
   return JSON.stringify({ ...project, app: '0.1.0', ...contents });
 }
 
-// The real plugins, but the stage is a fake that records what turtle books.
-function catalogWithFakeStage(fake: FakeStage, makeStage: StageMaker): CatalogEntry[] {
-  const label = { name: 'stage', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const fakeStagePlugin = definePlugin({
+// A stage that records what turtle books.
+function fakeStagePlugin(fake: FakeStage, makeStage: StageMaker): CatalogEntry {
+  return makeTestPlugin('stage', [], {
     start(api) {
       api.services.provide('stage', makeStage(fake, api));
       api.services.provide('stage.pointer', OFF_STAGE_POINTER);
       api.services.provide('stage.viewMenu', { offerSwitch: () => undefined });
     },
   });
-  return [
-    ...catalog.filter((entry) => entry.info.name !== 'stage'),
-    { info: { ...label, needs: [] }, load: () => Promise.resolve(fakeStagePlugin) },
-  ];
 }
 
 async function startTurtles(
@@ -83,29 +83,14 @@ async function startTurtles(
   plugged: Record<string, TestBlock> = {},
   makeStage: StageMaker = (fake) => fake,
 ): Promise<TestRun> {
-  const clock = createTestClock();
   const stage = makeFakeStage();
-  const base = await startBase({
-    catalog: catalogWithFakeStage(stage, makeStage),
-    chosen: ['logic', 'turtle'],
-    clock,
-    timer: clock,
-    presetSettings: {},
-    ...NO_USER_SETTINGS,
-    ...NO_TOOL_WINDOWS,
-    announce: () => undefined,
-    notify: () => undefined,
-    assets: NO_ASSETS,
-    reportError: (error) => {
-      throw error;
-    },
-  });
-  const problems = base.program.open(makeProjectText(stacks, plugged));
-  if (problems.length > 0) throw new Error(`The project has problems: ${JSON.stringify(problems)}`);
+  const base = await startTestBase(['logic', 'turtle'], [fakeStagePlugin(stage, makeStage)]);
+  started.push(base);
+  openProject(base, makeProjectText(stacks, plugged));
   // The turtles waiting before Play come once the opened message arrives. These tests are about what a run books.
   await Promise.resolve();
   stage.bookings.length = 0;
-  return { base, clock, stage };
+  return { base, stage };
 }
 
 function spriteIds(stage: FakeStage): string[] {
@@ -117,9 +102,9 @@ function bookingTimes(stage: FakeStage) {
 }
 
 // Ticks the test clock like the page's timer, until the run finishes.
-function tickUntilStopped({ base, clock }: TestRun): void {
+function tickUntilStopped({ base }: TestRun): void {
   for (let tick = 0; tick < MOST_TICKS && base.engine.status() !== 'stopped'; tick++) {
-    clock.advance(TICK_SECONDS);
+    base.clock.advance(TICK_SECONDS);
   }
   if (base.engine.status() !== 'stopped') throw new Error('The run is still running');
 }
@@ -213,7 +198,7 @@ test('step mode moves every turtle one block at a time, in the fixed order', asy
 test('Stop and re-run: turtles go home. The old turtle leaves the stage and draws from home again', async () => {
   const run = await startTurtles([[forward(100), wait(1), forward(20)]]);
   await run.base.engine.play(1);
-  run.clock.advance(TICK_SECONDS);
+  run.base.clock.advance(TICK_SECONDS);
   run.base.engine.stop();
   run.stage.bookings.length = 0;
 
@@ -325,7 +310,7 @@ test('50 turtles drawing together stay under about 16 ms per screen frame (work 
   await run.base.engine.play(1);
   for (let frame = 0; frame < FRAMES; frame++) {
     const shownBefore = run.stage.bookings.length;
-    run.clock.advance(FRAME_SECONDS);
+    run.base.clock.advance(FRAME_SECONDS);
     run.base.engine.showDueDrawings();
     shownPerFrame.push(run.stage.bookings.length - shownBefore);
     waitingPerFrame.push(count.booked - run.stage.bookings.length);
