@@ -46,7 +46,7 @@ test('a breakpoint on a line with no block says so when the code plays', async (
   expect(screen.getByRole('log').textContent).toContain('Line 1 has no block yet');
 });
 
-test('paused at a block, its line is marked, and the bar offers Continue, Step and Stop', async () => {
+test('paused at a block, its line is marked and the bar offers Continue, Step and Stop, until the run stops', async () => {
   const { record, sendMessage } = await editCode(TWO_LINES);
   await pressPlay();
   const project = record.ran[0]?.project;
@@ -67,6 +67,12 @@ test('paused at a block, its line is marked, and the bar offers Continue, Step a
   ).toBe(true);
   expect(screen.getByRole('status').textContent).toContain('Paused at line 3');
   expect(record.controls).toEqual(['step', 'resume', 'stop']);
+
+  await act(async () => {
+    sendMessage('run.stopped', null);
+    await Promise.resolve();
+  });
+  expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
 });
 
 test('what a print block prints shows with the line of its code', async () => {

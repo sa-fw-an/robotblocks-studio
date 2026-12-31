@@ -38,17 +38,6 @@ test('Make blocks applies one step that swaps the old stack for the new blocks',
   expect(record.said).toEqual(['The blocks now match the code.']);
 });
 
-test('code with a problem shows its line and changes nothing', async () => {
-  const { record } = await editCode('async function a(mouse) {\n  await mouse.fly(3);\n}');
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('alert').textContent).toBe(
-    "Line 2: “mouse.fly” isn't a block the code view knows.",
-  );
-  expect(record.applied).toEqual([]);
-});
-
 test('Cancel asks before it drops changed code, and Keep editing keeps it', async () => {
   const { record } = await editCode('async function a(mouse) {\n}');
 
@@ -66,14 +55,15 @@ test('Cancel asks before it drops changed code, and Keep editing keeps it', asyn
   expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
 });
 
-test('a problem shows the typed name as it is, even with $ signs in it', async () => {
-  await editCode('async function a(mouse) {\n  await mouse.$$(3);\n}');
+test('code with a problem shows its line and the name as typed, even with $ signs, and changes nothing', async () => {
+  const { record } = await editCode('async function a(mouse) {\n  await mouse.$$(3);\n}');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(screen.getByRole('alert').textContent).toBe(
     "Line 2: “mouse.$$” isn't a block the code view knows.",
   );
+  expect(record.applied).toEqual([]);
 });
 
 test('when the blocks change during editing, Make blocks waits until the new code is loaded', async () => {

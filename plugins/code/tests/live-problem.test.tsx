@@ -20,26 +20,20 @@ async function typeCode(text: string) {
   });
 }
 
-test('a problem in the typed code shows with its line once typing pauses', async () => {
-  await typeCode('async function a(mouse) {\n  await mouse.fly(3);\n}');
-
-  act(() => {
-    vi.advanceTimersByTime(600);
-  });
-
-  expect(screen.getByRole('status').textContent).toBe(
-    "Line 2: “mouse.fly” isn't a block the code view knows.",
-  );
-});
-
-test('the typed code is not read while typing goes on', async () => {
+test('a problem in the typed code shows with its line once typing pauses, not while it goes on', async () => {
   await typeCode('async function a(mouse) {\n  await mouse.fly(3);\n}');
 
   act(() => {
     vi.advanceTimersByTime(300);
   });
-
   expect(screen.getByRole('status').textContent).toBe('Edit the code, then press Make blocks.');
+
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(screen.getByRole('status').textContent).toBe(
+    "Line 2: “mouse.fly” isn't a block the code view knows.",
+  );
 });
 
 test('code that reads cleanly shows no problem', async () => {
