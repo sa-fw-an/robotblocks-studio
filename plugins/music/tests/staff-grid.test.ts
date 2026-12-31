@@ -73,22 +73,13 @@ test('each line and space shows its letter by the left edge and its height by th
   expect(words.slice(-2)).toEqual(['left F', 'right 125']);
 });
 
-test('in C major there is no key signature', () => {
-  expect(signs(showStaffIn('treble'))).toEqual([]);
-});
-
-test('the key signature follows the key: G major has one sharp on the top line, F5', () => {
+test('the key signature follows the key: none in C, a sharp on F5 in G, a flat on B4 in F', () => {
   const [sharp] = signs(showStaffIn('treble', 'G'));
-
-  expect(sharp?.text).toBe('♯');
-  expect(sharp?.at.y).toBe(125 - 15);
-});
-
-test('F major has one flat on B4, the middle line', () => {
   const [flat] = signs(showStaffIn('treble', 'F'));
 
-  expect(flat?.text).toBe('♭');
-  expect(flat?.at.y).toBe(75 - 9);
+  expect(signs(showStaffIn('treble'))).toEqual([]);
+  expect([sharp?.text, sharp?.at.y]).toEqual(['♯', 125 - 15]);
+  expect([flat?.text, flat?.at.y]).toEqual(['♭', 75 - 9]);
 });
 
 test('each sign sits to the right of the one before', () => {

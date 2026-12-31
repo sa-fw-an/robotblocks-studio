@@ -9,6 +9,7 @@ import onEveryNote from '../blocks/on-every-note';
 import rhythm from '../blocks/rhythm';
 import simpleTuplet from '../blocks/simple-tuplet';
 import swing from '../blocks/swing';
+import tie from '../blocks/tie';
 import waitBeats from '../blocks/wait-beats';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
@@ -61,6 +62,20 @@ test('note value gives 0 inside a note in seconds, which has no note value', () 
   runBlock(noteSeconds, world, { seconds: 1 });
 
   expect(inside).toEqual(makeFraction(0, 1));
+});
+
+test('wait beats inside a tie is a rest, so the note after it keeps its place', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [waitBeats, { beats: 1 }], [note, { value: '1/4' }]),
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toMatchObject([{ at: 0 }, { at: QUARTER_SECONDS * 2 }]);
 });
 
 test('wait beats waits that many beats of the meter, plays nothing and tells nothing', () => {

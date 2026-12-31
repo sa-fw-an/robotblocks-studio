@@ -138,7 +138,7 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
   } satisfies Partial<BlockCtx>;
 }
 
-function partsMusicNeverUses() {
+function failAndSteadyParts() {
   return {
     fail: (code: string, params?: PlainObject) => {
       throw new FakeFailure(code, params);
@@ -190,7 +190,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     // Cast: music asks for the sound service and its own note hearers by their types; a test hands in any other it needs, else it is off.
     service: (name) => (setup.services?.[name] ?? ownServices[name]) as never,
     program: { ...makeCtxStandIns().program, read: () => fakeProject(setup) },
-    ...partsMusicNeverUses(),
+    ...failAndSteadyParts(),
   };
   return Object.assign(record, { ctx });
 }
