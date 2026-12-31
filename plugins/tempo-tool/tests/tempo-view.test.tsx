@@ -139,22 +139,48 @@ test('a typed tempo that is too slow shows the slowest again, even when it was 3
   expect(tempoOf('Metronome 1')).toBe('30');
 });
 
+function setSlider(bpm: number): void {
+  fireEvent.change(screen.getByRole('slider', { name: 'Tempo' }), {
+    target: { value: String(bpm) },
+  });
+}
+
+function wait(milliseconds: number): void {
+  act(() => {
+    vi.advanceTimersByTime(milliseconds);
+  });
+}
+
 test('changing the tempo while it plays keeps the clicks a beat apart', async () => {
   vi.useFakeTimers();
   const record = await showTempo();
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-  act(() => {
-    vi.advanceTimersByTime(60_000);
-  });
-  const clicksBefore = record.played.length;
+  wait(60_000);
+  const changedAt = performance.now() / 1000;
+  const clicksBefore = record.clicks.filter((at) => at <= changedAt).length;
 
-  for (const bpm of ['91', '92', '93', '94', '95']) {
-    fireEvent.change(screen.getByRole('slider', { name: 'Tempo' }), { target: { value: bpm } });
-    act(() => {
-      vi.advanceTimersByTime(20);
-    });
+  for (const bpm of [91, 92, 93, 94, 95]) {
+    setSlider(bpm);
+    wait(20);
   }
 
+  const now = performance.now() / 1000;
   expect(clicksBefore).toBeGreaterThan(80);
-  expect(record.played.length - clicksBefore).toBeLessThanOrEqual(1);
+  expect(record.clicks.filter((at) => at <= now).length - clicksBefore).toBeLessThanOrEqual(1);
+});
+
+test('no click sounds after Stop, though some were booked ahead', async () => {
+  vi.useFakeTimers();
+  const record = await showTempo();
+  setSlider(240);
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  wait(1000);
+  const booked = record.clicks.length;
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  const stoppedAt = performance.now() / 1000;
+  wait(5000);
+
+  expect(record.clicks.length).toBeLessThan(booked);
+  expect(Math.max(...record.clicks)).toBeLessThanOrEqual(stoppedAt);
 });

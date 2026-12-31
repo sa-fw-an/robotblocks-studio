@@ -173,9 +173,43 @@ test('a whole-bar rest is a measure rest as long as the bar', () => {
   expect(text).toContain('<note><rest measure="yes"/><duration>2</duration>');
 });
 
+test('a part with a note above octave 9 is written an octave lower and sounds an octave higher', () => {
+  const notes = [head(1, 4), head(1, 4, { pitches: [{ ...C4, octave: 10 }] })];
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }));
+
+  expect(text.match(/<octave>\d+<\/octave>/g)).toEqual([
+    '<octave>3</octave>',
+    '<octave>9</octave>',
+  ]);
+  expect(text).toContain(
+    '<transpose><chromatic>0</chromatic><octave-change>1</octave-change></transpose></attributes>',
+  );
+});
+
+test('a part with a note below octave 0 is written an octave higher and sounds an octave lower', () => {
+  const notes = [head(1, 4, { pitches: [{ ...C4, octave: -1 }] })];
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain('<octave>0</octave>');
+  expect(text).toContain('<octave-change>-1</octave-change>');
+});
+
 test('the title and part names are escaped as XML', () => {
   const text = writeMusicXml(scoreOf({ measures: [{ notes: [head(1, 4)] }] }));
 
   expect(text).toContain('<work-title>&lt;Song&gt;</work-title>');
   expect(text).toContain('<part-name>A &amp; B</part-name>');
+});
+
+test('signs an XML file may not hold are left out of its words', () => {
+  const lyrics = [{ verse: 1, text: 'la\u000B', syllable: 'single' }] as const;
+
+  const text = writeMusicXml(
+    scoreOf({ name: 'Flu\u0000te', measures: [{ notes: [head(1, 4, { lyrics: [...lyrics] })] }] }),
+  );
+
+  expect(text).toContain('<part-name>Flute</part-name>');
+  expect(text).toContain('<text>la</text>');
 });

@@ -1,3 +1,4 @@
+import { onlyXmlSigns } from '@rbs/plugin-api';
 import type { StageColor, StageDrawing, StageEndPicture, StagePoint } from '../stage/services';
 
 // The stage is 1200 by 900 stage units, with the origin in the middle and y going up.
@@ -20,7 +21,7 @@ const XML_ESCAPES: Record<string, string> = {
 
 // Words and fonts come from the project, so they are always written as text, never as markup.
 function escapeXml(text: string): string {
-  return text.replace(/[&<>"']/g, (sign) => XML_ESCAPES[sign] ?? sign);
+  return onlyXmlSigns(text).replace(/[&<>"']/g, (sign) => XML_ESCAPES[sign] ?? sign);
 }
 
 function writeNumber(value: number): string {
@@ -44,6 +45,14 @@ function opacityOf(translucency: number): string {
   return ` opacity="${writeNumber(1 - translucency / FULL_TRANSLUCENCY)}"`;
 }
 
+// The stage draws a tab or a line break as a space, and shows every space. An SVG viewer drops the
+// spaces at the ends and all but one of several, unless told to keep them.
+function writeWords(text: string): string {
+  const words = escapeXml(text.replace(/[\t\n\f\r]/g, ' '));
+  const keepSpaces = /^ | $| {2}/.test(words) ? ' xml:space="preserve"' : '';
+  return `${keepSpaces}>${words}</text>`;
+}
+
 function writeDrawing(drawing: StageDrawing, middle: StagePoint, toCss: ColorToCss): string {
   switch (drawing.kind) {
     case 'line': {
@@ -64,7 +73,7 @@ function writeDrawing(drawing: StageDrawing, middle: StagePoint, toCss: ColorToC
       const place = `transform="translate(${x} ${y}) rotate(${writeNumber(drawing.heading)})"`;
       const font = `font-family="${escapeXml(drawing.font)}" font-size="${writeNumber(drawing.size)}"`;
       const look = `fill="${toCss(drawing.pen.color)}"${opacityOf(drawing.pen.translucency)}`;
-      return `<text ${place} ${font} ${look}>${escapeXml(drawing.text)}</text>`;
+      return `<text ${place} ${font} ${look}${writeWords(drawing.text)}`;
     }
     case 'clear':
       return '';

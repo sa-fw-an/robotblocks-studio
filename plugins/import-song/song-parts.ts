@@ -16,12 +16,13 @@ export type SongPart = {
 };
 
 /** The parts of a song, every one chosen, each with its ties joined and the Start stacks written for it.
- * Undefined when its note lengths are too odd to write as blocks. */
+ * Undefined when its note lengths are too odd to write as blocks, or it needs too many blocks. */
 export function songParts(api: PluginApi, song: ImportedSong): SongPart[] | undefined {
   if (hasTooOddLengths(song)) return undefined;
   const key = api.services.get<MusicKeyService>('music.key');
   const joined = joinTies(song);
   const stacks = songStacks(joined, (semitones, songKey) => key.spellPitch(semitones, songKey));
+  if (stacks === undefined) return undefined;
   return joined.parts.flatMap((part, index) => {
     const written = stacks[index];
     return written === undefined ? [] : [{ part, ...written, isChosen: true }];

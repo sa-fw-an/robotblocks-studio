@@ -124,3 +124,25 @@ test("a grand staff's brace and system line run from its top line to its bottom 
     bottom: stepY(grand, stepOf('G2')),
   });
 });
+
+// Twice the area inside a closed shape; its sign says which way round the shape is drawn.
+function signedArea(shape: string): number {
+  const points = [...shape.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [
+    Number(x),
+    Number(y),
+  ]);
+  return points.reduce((area, [x = 0, y = 0], index) => {
+    const [nextX = 0, nextY = 0] = points[(index + 1) % points.length] ?? [];
+    return area + x * nextY - nextX * y;
+  }, 0);
+}
+
+test('the strokes and bars of a sharp and a natural are drawn the same way round, so no hole shows where they cross', () => {
+  for (const outline of [SHARP_OUTLINE, NATURAL_OUTLINE]) {
+    const ways = outline
+      .split('Z')
+      .filter((shape) => shape.trim() !== '')
+      .map((shape) => Math.sign(signedArea(shape)));
+    expect(ways).toEqual([1, 1, 1, 1]);
+  }
+});

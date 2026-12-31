@@ -2,7 +2,7 @@ import type { EngineApi } from '@rbs/plugin-api';
 import { findPitch, pitchWindow } from './find-pitch';
 import { makeMicRecording, startBrowserRecorder } from './mic-recording';
 import type { ClipRecorder } from './mic-recording';
-import { askForMicrophone, letGo } from './microphone';
+import { askForMicrophone, hearStream, letGo } from './microphone';
 import type { MicReading, SoundMicService } from './services';
 
 const LOUDEST = 100;
@@ -30,8 +30,7 @@ export const browserMicDevices: MicDevices = {
   askForStream: () => askForMicrophone(true),
   startRecorder: startBrowserRecorder,
   listen(stream) {
-    const context = new AudioContext();
-    const source = context.createMediaStreamSource(stream);
+    const { context, source } = hearStream(stream);
     const analyser = context.createAnalyser();
     analyser.fftSize = pitchWindow(context.sampleRate);
     source.connect(analyser);

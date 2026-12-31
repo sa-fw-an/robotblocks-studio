@@ -6,13 +6,19 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { Hairpin, ImportSongService, SongBar, WrittenPitch } from '../import-song/services';
+import type {
+  Hairpin,
+  ImportedNote,
+  ImportSongService,
+  SongBar,
+  WrittenPitch,
+} from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
 import { dynamicsVolume, wedgeHairpin } from './note-marks';
 import type { TimedMark } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
-import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
+import { childNamed, childNumber, childrenNamed } from './xml-elements';
 
 /** What the MusicXML reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
@@ -53,6 +59,8 @@ export type PartReading = {
   // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
   graceTime: Fraction;
   graces: WaitingGraces | undefined;
+  // The last note and its `<chord/>` notes, which grace notes at the end take their time from; empty after a rest.
+  lastNotes: ImportedNote[];
   // The volume the measure starts at: the last dynamics mark in time of the measures before.
   volume: number | undefined;
   // The dynamics marks of the measure being read, each at its time.
@@ -95,16 +103,25 @@ export function moveTo(reading: PartReading, at: Fraction): void {
   if (compareFractions(at, reading.music.length) > 0) reading.music.length = at;
 }
 
+// `<beats>` may be a sum, like 3+2.
+function beatsOf(beats: Element): number {
+  return beats.textContent.split('+').reduce((sum, part) => sum + Number(part), 0);
+}
+
+// A meter may have several pairs of beats and beat type, like 3/8 + 2/8 + 3/4. They add up, counted
+// in the shortest beat: 11/8.
 function readMeter(time: Element): { beats: number; beatValue: Fraction } | undefined {
   if (childNamed(time, 'senza-misura') !== undefined) return undefined;
-  const beats = childText(time, 'beats')
-    .split('+')
-    .reduce((sum, part) => sum + Number(part), 0);
-  const beatType = childNumber(time, 'beat-type') ?? 0;
-  const isMeter = [beats, beatType].every(
+  const beatTypes = childrenNamed(time, 'beat-type').map((type) => Number(type.textContent));
+  const shortest = Math.max(0, ...beatTypes);
+  const beats = childrenNamed(time, 'beats').reduce(
+    (sum, each, index) => sum + (beatsOf(each) * shortest) / (beatTypes[index] ?? 0),
+    0,
+  );
+  const isMeter = [beats, shortest].every(
     (value) => Number.isInteger(value) && value >= 1 && value <= LARGEST_METER_NUMBER,
   );
-  return isMeter ? { beats, beatValue: makeFraction(1, beatType) } : undefined;
+  return isMeter ? { beats, beatValue: makeFraction(1, shortest) } : undefined;
 }
 
 // The transposition comes first, so a transposing part's key is read as it sounds. A drum part has no key.
@@ -113,7 +130,10 @@ function readAttributes(reading: PartReading, attributes: Element): void {
   if (divisions !== undefined && divisions > 0) reading.divisions = divisions;
   const transpose = childNamed(attributes, 'transpose');
   if (transpose !== undefined) reading.transpose = readTranspose(transpose);
-  const keyElement = childNamed(attributes, 'key');
+  // A key with a staff number is that staff's own. The song has one key at a time: the top staff's.
+  const keyElement = childrenNamed(attributes, 'key').find(
+    (each) => (each.getAttribute('number') ?? '1') === '1',
+  );
   const key = keyElement === undefined ? undefined : readKey(keyElement, reading.transpose);
   const { changes } = reading.music;
   if (key !== undefined && !reading.isDrums) changes.push({ at: reading.at, kind: 'key', key });
@@ -159,10 +179,13 @@ function readDynamics(reading: PartReading, direction: Element): void {
 }
 
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
- * notes before a backup or forward lead to no note, so they are left out. */
+ * notes before a forward lead to no note, so they are left out. */
 export function readMeasureMark(reading: PartReading, child: Element): void {
   const duration = wholeNotes(reading, childNumber(child, 'duration'));
-  if (child.tagName === 'backup' || child.tagName === 'forward') reading.graces = undefined;
+  if (child.tagName === 'backup' || child.tagName === 'forward') {
+    reading.graces = undefined;
+    reading.lastNotes = [];
+  }
   if (child.tagName === 'backup') {
     const back = subtractFractions(reading.at, duration);
     moveTo(reading, back.top < 0 ? NO_TIME : back);

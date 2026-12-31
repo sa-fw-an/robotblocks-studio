@@ -116,7 +116,7 @@ export type ImportSongService = {
   /** Every file type added so far, for the window. */
   listReaders(): SongReader[];
   /** Adds every part of a song as Start stacks, side by side, in one edit step, as Add to project does.
-   * Gives false, and adds nothing, when its note lengths are too odd to write as blocks. */
+   * Gives false, and adds nothing, when its note lengths are too odd to write as blocks, or it needs too many. */
   addSong(song: ImportedSong): boolean;
   /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40. */
   instrumentOf(program: number): string;

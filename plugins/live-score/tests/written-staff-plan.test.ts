@@ -8,7 +8,6 @@ import { scoreDrumAt } from './score-drums';
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
 const G_MAJOR: ScoreKey = { tonic: { step: 'G', alter: 0 }, mode: 'major', fifths: 1 };
 const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4), top: 4, bottom: 4 };
-const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8), top: 6, bottom: 8 };
 
 // A pitch like `F#4`, `Bb3` or `C5`.
 function pitch(name: string): ScorePitch {
@@ -61,21 +60,10 @@ test('a note tied over a bar line needs no accidental, and the next one in that 
   expect(signsOf(partOf(bars))).toEqual([1, undefined, 1]);
 });
 
-test('eighth notes are beamed by the beat: twos in 4/4, threes in 6/8 and sixes in 6/4', () => {
-  const sixFour = { beatsPerBar: 6, beatValue: makeFraction(1, 4), top: 6, bottom: 4 };
-  const beamsOf = (meter: ScorePart['meter'], count: number) => {
-    const bar = Array.from({ length: count }, () => note(8, ['C5']));
-    const plan = planWrittenStaff(partOf([bar], { meter }), 'pitch', 90);
-    return plan.beams.map((group) => group.length);
-  };
-
-  expect(beamsOf(FOUR_FOUR, 4)).toEqual([2, 2]);
-  expect(beamsOf(SIX_EIGHT, 6)).toEqual([3, 3]);
-  expect(beamsOf(sixFour, 12)).toEqual([6, 6]);
-});
-
 test('a rest breaks a beam', () => {
-  const bar = [note(8, ['C5']), note(8, []), note(8, ['C5']), note(8, ['C5']), note(2, ['C5'])];
+  const joined = { canJoinBeam: true as const };
+  const rest = note(8, [], joined);
+  const bar = [note(8, ['C5']), rest, note(8, ['C5'], joined), note(8, ['C5'], joined)];
 
   const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
 
@@ -83,7 +71,8 @@ test('a rest breaks a beam', () => {
 });
 
 test('stems go up below the middle line and down on or above it; a beamed group shares one', () => {
-  const bar = [note(4, ['G4']), note(4, ['B4']), note(8, ['E4']), note(8, ['A5']), note(4, ['D5'])];
+  const joined = note(8, ['A5'], { canJoinBeam: true });
+  const bar = [note(4, ['G4']), note(4, ['B4']), note(8, ['E4']), joined, note(4, ['D5'])];
 
   const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
 
@@ -128,16 +117,6 @@ test('the percussion line is a one-line staff, its sounds on the line with stems
   expect(isFirstStemUp(plan)).toBe(true);
 });
 
-test('a tuplet of one note in the next beat does not join the beam of the note before it', () => {
-  const tuplet = { actual: 3, normal: 2, place: 'only' as const };
-  const alone = note(8, ['C5'], { length: makeFraction(1, 12), tuplet });
-  const bar = [note(8, ['C5']), note(8, ['C5']), alone];
-
-  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
-
-  expect(plan.beams.map((group) => group.length)).toEqual([2]);
-});
-
 test('the notes of a tuplet group from its first to its last', () => {
   const triplet = (place: 'first' | 'middle' | 'last') =>
     note(8, ['C5'], { length: makeFraction(1, 12), tuplet: { actual: 3, normal: 2, place } });
@@ -146,7 +125,6 @@ test('the notes of a tuplet group from its first to its last', () => {
   const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
 
   expect(plan.tuplets.map((group) => group.length)).toEqual([3]);
-  expect(plan.beams.map((group) => group.length)).toEqual([3]);
 });
 
 test('a tie on one pitch of a chord joins only that pitch, and the fresh pitch after it keeps its sign', () => {

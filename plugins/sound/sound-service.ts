@@ -310,7 +310,8 @@ function makePreviews(
   state: SoundState,
 ): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'bendNow' | 'releaseNow' | 'playPreview'> {
   return {
-    playPreview: (steps, showStep) => playPreview(previewParts(state), steps, showStep),
+    playPreview: (steps, showStep, nextSteps) =>
+      playPreview(previewParts(state), steps, showStep, nextSteps),
     playNow: (note) => {
       preview(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
     },

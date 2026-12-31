@@ -11,7 +11,7 @@ const CLICK_VOLUME = 40;
 const CLICK_INSTRUMENT = 'sound.electronic-synth';
 const CLICK_CHANNEL = 'music-keyboard/metronome';
 const COUNT_IN_BEATS = 3;
-// The beats are booked this many at a time, and the next lot as the last one ends, so it ticks until stopped.
+// The beats are booked this many at a time, each lot at the tempo then.
 const BEATS_BOOKED = 16;
 const SECONDS_PER_MINUTE = 60;
 
@@ -40,28 +40,31 @@ export function useMetronome(api: PluginApi, bpm: number) {
   const [countIn, setCountIn] = useState<number | undefined>(undefined);
   const bpmNow = useRef(bpm);
   bpmNow.current = bpm;
-  // Stopping a preview also tells it ended, so only a metronome still on books more beats.
-  const isOnNow = useRef(false);
-  const stopBooked = useRef<() => void>(() => undefined);
-  const stop = () => {
-    isOnNow.current = false;
-    stopBooked.current();
-  };
-  useEffect(() => stop, []);
+  const stopClicks = useRef<() => void>(() => undefined);
+  useEffect(
+    () => () => {
+      stopClicks.current();
+    },
+    [],
+  );
 
-  const bookBeats = (countInBeats: number) => {
-    const beats = listBeats(bpmNow.current, countInBeats);
-    stopBooked.current = api.services.get<SoundService>('sound').playPreview(beats, (beat) => {
-      if (beat !== undefined) setCountIn(beat < countInBeats ? countInBeats - beat : undefined);
-      else if (isOnNow.current) bookBeats(0);
-    });
+  const showBeat = (beat: number | undefined) => {
+    if (beat === undefined) return;
+    setCountIn(beat < COUNT_IN_BEATS ? COUNT_IN_BEATS - beat : undefined);
   };
   const toggle = () => {
-    if (isOn) stop();
-    isOnNow.current = !isOn;
     setIsOn(!isOn);
     setCountIn(isOn ? undefined : COUNT_IN_BEATS);
-    if (!isOn) bookBeats(COUNT_IN_BEATS);
+    if (isOn) {
+      stopClicks.current();
+      return;
+    }
+    const sound = api.services.get<SoundService>('sound');
+    stopClicks.current = sound.playPreview(
+      listBeats(bpmNow.current, COUNT_IN_BEATS),
+      showBeat,
+      () => listBeats(bpmNow.current, 0),
+    );
   };
   return { isOn, countIn, toggle };
 }

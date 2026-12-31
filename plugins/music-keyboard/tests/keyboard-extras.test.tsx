@@ -53,6 +53,20 @@ test('the metronome counts in 3, 2, 1 in the status line, then clicks on each be
   expect(record.played.map((click) => click.hz)).toEqual([880, 880, 880, 1760, 1760]);
 });
 
+test('the metronome clicks on past the beats booked at first, without counting in again', async () => {
+  vi.useFakeTimers();
+  const record = await showKeyboard([], 120);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Metronome' }));
+  act(() => {
+    vi.advanceTimersByTime(12_200);
+  });
+
+  expect(record.played).toHaveLength(25);
+  expect(record.played.slice(3).every((click) => click.hz === 1760)).toBe(true);
+  expect(screen.getByRole('status').textContent).toMatch(/^Play the keys/);
+});
+
 test('turning the metronome off stops its clicks', async () => {
   vi.useFakeTimers();
   const record = await showKeyboard([], 120);

@@ -4,7 +4,7 @@ Adds **Stage drawing (SVG)** to the project menu's Export…. It runs the projec
 
 It also adds **Stage drawing as it is now (SVG)**, which runs nothing: it saves what the stage shows on screen right now, through the stage's `pictureNow`. Use it for a drawing that depends on the live run, like sensors or a person's clicks, or one kept from many Plays with "keep drawing" on. The replay export stays the first choice, since it gives the same file for the same project every time.
 
-The SVG is 1200 by 900, one unit per stage unit, showing the part of the stage that is in view after any `scroll`. Sprites, like turtles and animated GIFs, and grids are left out: the file holds only what was drawn. Words come from the project, so they are always written as escaped text, never as markup.
+The SVG is 1200 by 900, one unit per stage unit, showing the part of the stage that is in view after any `scroll`. Sprites, like turtles and animated GIFs, and grids are left out: the file holds only what was drawn. Words come from the project, so they are always written as escaped text, never as markup. Spaces show as on the stage, also at the ends or several in a row (`xml:space`, written only where it is needed), and control signs that would make the file invalid are left out.
 
 ## Blocks
 

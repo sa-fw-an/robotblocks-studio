@@ -40,6 +40,11 @@ test('beats stay from 1 to 16, and the numbers of the beat value from 1 to 10,00
   expect(makeMeter(4, { top: 1e308, bottom: 4 }).beatValue).toEqual({ top: 10_000, bottom: 4 });
 });
 
+test('a beat too short to hear lasts half a millisecond, so a bar never books beats without end', () => {
+  expect(beatMilliseconds({ top: 1, bottom: 10_000 }, 1000)).toBe(0.5);
+  expect(beatMilliseconds({ top: 1, bottom: 256 }, 1000)).toBeCloseTo(0.9375, 9);
+});
+
 test('toggling a beat makes it strong, in order, and toggling again makes it weak', () => {
   const meter = toggleStrongBeat(makeMeter(4, QUARTER), 2);
 

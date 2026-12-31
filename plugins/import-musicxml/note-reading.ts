@@ -1,6 +1,6 @@
-import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import { addFractions, compareFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { WrittenPitch } from '../import-song/services';
+import type { ImportedNote, WrittenPitch } from '../import-song/services';
 import { concertPitch } from './concert-pitch';
 import { noteLyrics } from './note-lyrics';
 import { dynamicsVolume, hasArticulation } from './note-marks';
@@ -105,27 +105,49 @@ function waitGrace(reading: PartReading, note: Element): void {
   else waiting.graces.push({ sounds, written: writtenLength(note) });
 }
 
-// The waiting grace notes play from the main note's start, as `graceLengths` says. Gives the time they take.
-function playGraces(reading: PartReading, mainLength: Fraction): Fraction {
+// Takes the waiting grace notes, timed from 0, as `graceLengths` says, and the time they take in all.
+function takeGraces(reading: PartReading, mainLength: Fraction) {
   const waiting = reading.graces;
   reading.graces = undefined;
-  if (waiting === undefined) return NO_TIME;
+  const notes: ImportedNote[] = [];
+  let time = NO_TIME;
+  if (waiting === undefined) return { notes, time };
   const written = waiting.graces.map((grace) => grace.written);
   const lengths = reading.tools.graceLengths(mainLength, { isSlashed: waiting.isSlashed, written });
-  let start = reading.at;
-  waiting.graces.forEach((grace, index) => {
+  for (const [index, grace] of waiting.graces.entries()) {
     const length = lengths[index] ?? NO_TIME;
-    for (const sound of grace.sounds) reading.music.notes.push({ start, length, ...sound });
-    start = addFractions(start, length);
-  });
-  return subtractFractions(start, reading.at);
+    for (const sound of grace.sounds) notes.push({ start: time, length, ...sound });
+    time = addFractions(time, length);
+  }
+  return { notes, time };
+}
+
+function playFrom(reading: PartReading, start: Fraction, notes: readonly ImportedNote[]): void {
+  const moved = notes.map((note) => ({ ...note, start: addFractions(start, note.start) }));
+  reading.music.notes.push(...moved);
+}
+
+/** Plays the grace notes that end a measure or a voice at the end of the note before them, in its time. */
+export function playLastGraces(reading: PartReading): void {
+  const main = reading.lastNotes[0];
+  if (reading.graces === undefined || main === undefined) return;
+  const graces = takeGraces(reading, main.length);
+  const start = subtractFractions(reading.at, graces.time);
+  for (const note of reading.lastNotes) {
+    const most = subtractFractions(start, note.start);
+    if (compareFractions(note.length, most) > 0) note.length = most;
+  }
+  playFrom(reading, start, graces.notes);
 }
 
 // A note that isn't a chord's later note starts where the measure has got to, after its grace
 // notes, and moves the measure on. Grace notes before a rest are left out.
 function startNote(reading: PartReading, length: Fraction, isSilent: boolean): void {
   if (isSilent) reading.graces = undefined;
-  reading.graceTime = playGraces(reading, length);
+  const graces = takeGraces(reading, length);
+  playFrom(reading, reading.at, graces.notes);
+  reading.lastNotes = [];
+  reading.graceTime = graces.time;
   reading.lastStart = addFractions(reading.at, reading.graceTime);
   moveTo(reading, addFractions(reading.at, length));
 }
@@ -154,5 +176,7 @@ export function readNote(reading: PartReading, note: Element): void {
   };
   const lyrics = noteLyrics(note);
   const words = lyrics.length === 0 ? {} : { lyrics };
-  reading.music.notes.push({ ...played, ...sound, ...marks, ...words });
+  const heard: ImportedNote = { ...played, ...sound, ...marks, ...words };
+  reading.music.notes.push(heard);
+  reading.lastNotes.push(heard);
 }

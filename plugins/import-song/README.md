@@ -29,7 +29,7 @@ The tool reads nothing from the block's mouth. The tools list opens it too.
 - **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step.
 - **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count. Adding is still allowed.
 - **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
-  can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, or the reader's own problem, in the reader's own words.
+  can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, a song of more than a million blocks, or the reader's own problem, in the reader's own words.
   Nothing is added.
 
 ## Readers
@@ -113,14 +113,14 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
   keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
-  project** does, or gives false when its note lengths are too odd to write, for a plugin that makes a song itself, like the AI Tune Maker.
+  project** does, or gives false when its note lengths are too odd to write or it needs too many blocks, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
   the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the
   place's main sound, an unused place as the kick, and a one-line staff skips the pedal hi-hat, low tom and high tom places.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest
-  ending number. A repeat marked to play more than 16 times plays 16 times.
+  ending number, and at most 16. A repeat that starts in an ending (`:|2 |: … :|`) always plays it.
   - **Jumps:** a bar may hold jump marks. D.C. (da capo) at a bar's end goes back to the start,
     and D.S. (dal segno) to the nearest segno sign before it (or the start when there is none),
     each once, after the bar's own repeat is done. After a jump back, Fine at a bar's end ends the

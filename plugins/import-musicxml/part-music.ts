@@ -1,7 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { SongBar } from '../import-song/services';
 import { giveTimedMarks } from './note-marks';
-import { readNote } from './note-reading';
+import { playLastGraces, readNote } from './note-reading';
 import { readMeasureMark } from './part-reading';
 import type { PartReading, ReaderTools } from './part-reading';
 import type { ScorePart } from './score-parts';
@@ -38,12 +38,15 @@ function readMeasure(reading: PartReading, measure: Element | undefined): SongBa
   reading.at = NO_TIME;
   reading.lastStart = NO_TIME;
   reading.graces = undefined;
+  reading.lastNotes = [];
   reading.volumeMarks = [];
   reading.hairpinMarks = [];
   for (const child of measure?.children ?? []) {
+    if (child.tagName === 'backup') playLastGraces(reading);
     if (child.tagName === 'note') readNote(reading, child);
     else readMeasureMark(reading, child);
   }
+  playLastGraces(reading);
   giveTimedMarks(reading);
   return reading.music;
 }
@@ -62,6 +65,7 @@ export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
     lastStart: NO_TIME,
     graceTime: NO_TIME,
     graces: undefined,
+    lastNotes: [],
     volume: undefined,
     volumeMarks: [],
     hairpin: undefined,

@@ -17,6 +17,9 @@ export type SongGrid = {
   spellPitch: MusicKeyService['spellPitch'];
 };
 
+/** A part's Start stacks, one for each voice, and how many blocks they are, to warn before a big import. */
+export type PartStacks = { stacks: NewBlock[]; blockCount: number };
+
 // MIDI key 12 is C0, so key 60, middle C, is C4.
 const C0_KEY = 12;
 // A song that names no key is spelled in C major.
@@ -171,19 +174,28 @@ function voiceName(part: ImportedPart, index: number): string {
   return `${part.name} ${String(index + 1)}`;
 }
 
-/** One Start stack for each voice of a part, so a note held while another key is struck again is
- * held, not struck again. Each voice has every change at its time, so the voices keep together. */
-export function partStacks(grid: SongGrid, part: ImportedPart): NewBlock[] {
+/** One Start stack for each voice of a part, so a note held while another key is struck again stays held.
+ * Every voice has every change, to keep together. Undefined as soon as they pass `mostBlocks`. */
+export function partStacks(
+  grid: SongGrid,
+  part: ImportedPart,
+  mostBlocks: number,
+): PartStacks | undefined {
   const notes = stepNotes(part.notes, grid.perWholeNote);
   // A drum is never held, so a drum part needs no more voices.
   const voices = part.isDrums ? [notes] : splitVoices(notes);
-  return voices.map((voiceNotes, index) =>
-    voiceStack(grid, part, voiceNotes, voiceName(part, index)),
-  );
+  const written: PartStacks = { stacks: [], blockCount: 0 };
+  for (const [index, voiceNotes] of voices.entries()) {
+    const stack = voiceStack(grid, part, voiceNotes, voiceName(part, index));
+    written.blockCount += countBlocks(stack);
+    if (written.blockCount > mostBlocks) return undefined;
+    written.stacks.push(stack);
+  }
+  return written;
 }
 
-/** How many blocks a block is, with every block inside it. */
-export function countBlocks(block: NewBlock): number {
+// How many blocks a block is, with every block inside it.
+function countBlocks(block: NewBlock): number {
   const inside = Object.values(block.inside ?? {}).flat();
   return 1 + inside.reduce((count, child) => count + countBlocks(child), 0);
 }

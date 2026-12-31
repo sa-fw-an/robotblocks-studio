@@ -7,12 +7,8 @@ import { RhythmMakerView } from '../tools/rhythm-maker-view';
 import { makeProject } from './projects';
 import { startRhythmMaker } from './start-rhythm-maker';
 
-// At the preview's 90 quarter notes a minute, a whole note lasts 8/3 seconds.
-const WHOLE_NOTE_MS = 8000 / 3;
-
 afterEach(() => {
   cleanup();
-  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -143,41 +139,38 @@ test('after Save rhythms the status line says what it made, until a ruler change
   expect(screen.getByRole('status').textContent).not.toBe(made);
 });
 
-test('Play all plays every ruler from the start and goes round again until Stop, rests staying silent', async () => {
+// Presses a Play button, and waits until the instruments are ready.
+async function press(name: string): Promise<void> {
+  fireEvent.click(screen.getByRole('button', { name }));
+  await act(() => Promise.resolve());
+}
+
+test('Play all books every ruler from the start, rests staying silent, until Stop', async () => {
   const { asked } = await showRhythmMaker();
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
   fireEvent.click(piece('kick, piece 1, 1/2'));
-  vi.useFakeTimers();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
-  act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS * 0.4);
-  });
-  expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
-  act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS);
-  });
+  await press('Play all');
+  const [preview] = asked.previews;
+  const steps = [...(preview?.steps ?? []), ...(preview?.nextSteps?.() ?? [])];
+  expect(steps.flatMap((step) => step.hits.map((hit) => hit.instrument))).toEqual([
+    'drums.snare',
+    'drums.kick',
+  ]);
+  act(() => preview?.showStep(1));
   fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
-  act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS * 2);
-  });
 
-  const drums = asked.hits.map((hit) => hit.instrument);
-  expect(drums).toEqual(['drums.snare', 'drums.kick', 'drums.snare']);
+  expect(preview?.isStopped).toBe(true);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
 });
 
 test('the preview follows the project tempo: at 120 a whole note lasts 2 seconds', async () => {
   const { asked } = await showRhythmMaker(120);
-  vi.useFakeTimers();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Play snare' }));
-  act(() => {
-    vi.advanceTimersByTime(10);
-  });
+  await press('Play snare');
 
-  expect(asked.hits).toEqual([
+  expect(asked.previews[0]?.steps.flatMap((step) => step.hits)).toEqual([
     { channel: 'rhythm-maker', instrument: 'drums.snare', length: 2, volume: 50 },
   ]);
 });
@@ -247,28 +240,22 @@ test('in the circle every arc is a Tab stop, and Enter or Space presses it', asy
 });
 
 test('in the circle the arc that sounds is lit while Play all plays', async () => {
-  await showRhythmMaker();
+  const { asked } = await showRhythmMaker();
   showCircle();
-  vi.useFakeTimers();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
-  act(() => {
-    vi.advanceTimersByTime(10);
-  });
+  await press('Play all');
+  act(() => asked.previews[0]?.showStep(1));
 
   expect(piece('snare, piece 1, 1').getAttribute('data-state')).toBe('playing');
   expect(screen.getByRole('button', { name: 'Stop snare' })).toBeTruthy();
 });
 
 test('Play all is the first and only main action, and turns into Stop while it plays', async () => {
-  await showRhythmMaker();
-  vi.useFakeTimers();
+  const { asked } = await showRhythmMaker();
 
   const main = screen.getByRole('button', { name: 'Play all' });
-  fireEvent.click(main);
-  act(() => {
-    vi.advanceTimersByTime(10);
-  });
+  await press('Play all');
+  act(() => asked.previews[0]?.showStep(1));
 
   expect(document.querySelectorAll('.rbs-tool-main')).toHaveLength(1);
   expect(document.querySelector('.rbs-tool-actions button')).toBe(main);

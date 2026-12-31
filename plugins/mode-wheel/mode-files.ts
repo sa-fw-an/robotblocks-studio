@@ -99,30 +99,19 @@ function modeOfCents(cents: readonly number[], wheel: StepGrid): WheelMode | Mod
   return { problem: 'notEqual' };
 }
 
-// The description, which may be empty, then the count and the pitch lines. Lines starting with `!` are comments.
-function splitScala(text: string, fallbackName: string) {
-  const lines = text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith('!'));
-  // A first line of only digits is the count, for a file with no description.
-  const [first = ''] = lines;
-  const hasDescription = !/^\d+$/.test(first);
-  const [countLine = '', ...pitchLines] = lines.slice(hasDescription ? 1 : 0);
-  return { name: hasDescription ? first : fallbackName, countLine, pitchLines };
+function isCount(line: string): boolean {
+  return /^\d+$/.test(line);
 }
 
-function readModeScala(
-  text: string,
-  fallbackName: string,
+// The line that gives the count, then the pitch lines. What stands after the last pitch is left out.
+function readCounted(
+  [countLine = '', ...rest]: readonly string[],
+  name: string,
   wheel: StepGrid,
 ): ModeFile | ModeFileProblem {
-  const { name, countLine, pitchLines } = splitScala(text, fallbackName);
   const count = Number(countLine);
-  if (!/^\d+$/.test(countLine) || count < 1 || pitchLines.length !== count) {
-    return { problem: 'badScala' };
-  }
-  const cents = pitchLines.map((line) => centsOfWord(line.split(/\s+/, 1)[0] ?? ''));
+  if (!isCount(countLine) || count < 1 || rest.length < count) return { problem: 'badScala' };
+  const cents = rest.slice(0, count).map((line) => centsOfWord(line.split(/\s+/, 1)[0] ?? ''));
   if (cents.some((value) => value === undefined)) return { problem: 'badScala' };
   const mode = modeOfCents(
     cents.filter((value) => value !== undefined),
@@ -130,6 +119,26 @@ function readModeScala(
   );
   if ('problem' in mode) return mode;
   return { name, mode };
+}
+
+// The description, which may be empty, then the count and the pitches. Lines starting with `!` are comments.
+function readModeScala(
+  text: string,
+  fallbackName: string,
+  wheel: StepGrid,
+): ModeFile | ModeFileProblem {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith('!'));
+  const [first = '', second = ''] = lines;
+  const described = readCounted(lines.slice(1), first, wheel);
+  if (!isCount(first)) return described;
+  // A first line of only digits is the count when the file has no description, else a description like `12`.
+  const withoutDescription = readCounted(lines, fallbackName, wheel);
+  if (!isCount(second)) return withoutDescription;
+  const isWhole = lines.length === Number(first) + 1 && !('problem' in withoutDescription);
+  return isWhole ? withoutDescription : described;
 }
 
 // The text as plain values, or undefined when it isn't JSON.

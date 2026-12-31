@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ScoreKey, ScoreMeter } from '../../score/services';
 import type { BarLine } from '../bars';
+import { signRoom } from '../chord-places';
 import { SIGN_WIDTH, TIME_GAP, TIME_WIDTH } from '../change-room';
 import { keyChangeSigns } from '../key-signature-signs';
 import type { KeySign } from '../key-signature-signs';
@@ -132,7 +133,7 @@ function signatureChanges(plan: WrittenStaffPlan, barLines: BarLine[], clef: Cle
     const signCount = Math.max(0, ...staves.map((signs) => signs.length));
     const x = isBarStart
       ? barChangeX(barLines, note.bar, note.at)
-      : timeX(note.at) - BEFORE_NOTE - signCount * SIGN_WIDTH;
+      : timeX(note.at) - BEFORE_NOTE - signRoom(note.sounds) - signCount * SIGN_WIDTH;
     const drumKey = plan.kind === 'pitch' ? change.key : undefined;
     return [{ ...change, key: drumKey, fromKey, x }];
   });

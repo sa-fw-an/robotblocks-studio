@@ -50,7 +50,7 @@ export function outline(block: NewBlock, indent = ''): string[] {
 
 /** The blocks inside the instrument of the first part's stack, as outline lines. */
 export function playedBlocks(song: ImportedSong): string[] {
-  const stack = songStacks(song, spellPitch)[0]?.stacks[0];
+  const stack = songStacks(song, spellPitch)?.[0]?.stacks[0];
   if (stack === undefined) return [];
   const instrument = stack.inside?.do?.find((block) => block.name === 'music.set-instrument');
   return (instrument?.inside?.do ?? []).flatMap((block) => outline(block));

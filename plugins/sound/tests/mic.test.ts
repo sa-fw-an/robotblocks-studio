@@ -1,6 +1,7 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { pitchWindow } from '../find-pitch';
-import { makeMicService } from '../mic';
+import { browserVoiceDevices } from '../follow-voice';
+import { browserMicDevices, makeMicService } from '../mic';
 import type { MicDevices } from '../mic';
 
 const SAMPLE_RATE = 48_000;
@@ -214,6 +215,47 @@ test('a refused microphone records nothing, and stopping gives back no clip', as
 
   expect(await mic.startRecording()).toBe(false);
   expect(await mic.stopRecording()).toBeUndefined();
+});
+
+test('a microphone the browser can not record is let go, and recording can be tried again', async () => {
+  const { devices, events, answer } = makeFakeDevices();
+  const startRecorder = vi
+    .fn((stream: MediaStream) => devices.startRecorder(stream))
+    .mockImplementationOnce(() => {
+      throw new DOMException('Not recorded', 'NotSupportedError');
+    });
+  const mic = makeMicService({ ...devices, startRecorder }, LIVE);
+
+  const refused = mic.startRecording();
+  answer();
+  expect(await refused).toBe(false);
+  expect(events).toEqual(['asked', 'track stopped']);
+
+  const started = mic.startRecording();
+  answer();
+  expect(await started).toBe(true);
+});
+
+test('a browser that refuses the sample rate of a microphone keeps no audio context open', () => {
+  const close = vi.fn(() => Promise.resolve());
+  const createMediaStreamSource = () => {
+    throw new DOMException('Sample rates differ', 'NotSupportedError');
+  };
+  vi.stubGlobal(
+    'AudioContext',
+    class {
+      close = close;
+      createMediaStreamSource = createMediaStreamSource;
+    },
+  );
+  // The stand-in never looks at the stream.
+  const stream = {} as MediaStream;
+
+  expect(() => browserMicDevices.listen(stream)).toThrow('Sample rates differ');
+  expect(() => browserVoiceDevices.listen(stream)).toThrow('Sample rates differ');
+  vi.unstubAllGlobals();
+
+  expect(close).toHaveBeenCalledTimes(2);
 });
 
 test('a microphone that arrives after stopping a recording is let go at once', async () => {

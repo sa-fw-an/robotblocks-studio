@@ -76,20 +76,46 @@ test('a see-through fill gets an opacity, and numbers keep two decimals', () => 
   ]);
 });
 
-test('words from the project are written as text, never as markup', () => {
-  const text = {
-    kind: 'text',
-    at: { x: 0, y: 0 },
-    text: '<script>"a" & b</script>',
-    heading: 90,
-    font: 'serif',
-    size: 24,
-    pen: PEN,
-  } as const;
+function textOf(text: string) {
+  const at = { x: 0, y: 0 };
+  return { kind: 'text', at, text, heading: 90, font: 'serif', size: 24, pen: PEN } as const;
+}
 
-  const svg = writeSvg(pictureWith([text]), toCss);
+test('words from the project are written as text, never as markup', () => {
+  const svg = writeSvg(pictureWith([textOf('<script>"a" & b</script>')]), toCss);
 
   expect(bodyOf(svg)).toEqual([
     '<text transform="translate(600 450) rotate(90)" font-family="serif" font-size="24" fill="hue0">&lt;script&gt;&quot;a&quot; &amp; b&lt;/script&gt;</text>',
   ]);
+});
+
+test.each([
+  ['a  b', 'a  b'],
+  [' a', ' a'],
+  ['a ', 'a '],
+  // The stage draws a tab or a line break as a space.
+  ['a\r\nb', 'a  b'],
+  ['\ta', ' a'],
+])('spaces a viewer would drop from %j are kept, as on the stage', (typed, written) => {
+  const [line] = bodyOf(writeSvg(pictureWith([textOf(typed)]), toCss));
+
+  expect(line).toContain(` xml:space="preserve">${written}</text>`);
+});
+
+test('single spaces between words need no mark to be kept', () => {
+  const [spaced, broken] = bodyOf(
+    writeSvg(pictureWith([textOf('one two three'), textOf('one\ntwo')]), toCss),
+  );
+
+  expect(spaced).toContain('fill="hue0">one two three</text>');
+  expect(broken).toContain('fill="hue0">one two</text>');
+});
+
+test('signs an XML file may not hold are left out of words and fonts, and emoji stay', () => {
+  const pasted = { ...textOf('a\u000Bb\u0000\uFFFF 😀 שלום'), font: 'se\u0001rif' };
+
+  const [line] = bodyOf(writeSvg(pictureWith([pasted]), toCss));
+
+  expect(line).toContain('font-family="serif"');
+  expect(line).toContain('>ab 😀 שלום</text>');
 });

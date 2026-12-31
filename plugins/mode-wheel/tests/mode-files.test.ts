@@ -140,3 +140,21 @@ test('a .scl file with an empty description, or cents like .5, reads too, named 
   // Half a cent is no step of the wheel, but it is a pitch.
   expect(readModeFile('half.scl', 'Half\n2\n.5\n2/1\n', TWELVE)).toEqual({ problem: 'notEqual' });
 });
+
+test('a .scl file is read by its count, so text after the last pitch and a name of only digits do no harm', () => {
+  const mode = inTwelve([0, 7]);
+
+  expect(readModeFile('m.scl', 'Name\n2\n700.0\n2/1\n\nMade by ear\n', TWELVE)).toEqual({
+    name: 'Name',
+    mode,
+  });
+  for (const name of ['12', '3', '2']) {
+    expect(readModeFile('m.scl', `${name}\n2\n700.0\n2/1\n`, TWELVE)).toEqual({ name, mode });
+  }
+  expect(readModeFile('m.scl', 'Name\n3\n700.0\n\n2/1\n', TWELVE)).toEqual({
+    problem: 'badScala',
+  });
+  expect(readModeFile('m.scl', 'Name\n2\nWhat is this\n2/1\n', TWELVE)).toEqual({
+    problem: 'badScala',
+  });
+});

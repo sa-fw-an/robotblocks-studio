@@ -72,6 +72,8 @@ export type WrittenNote = {
   // How long it really lasts, in whole notes, after dots and tuplets.
   length: Fraction;
   isTiedToNext: boolean;
+  // Only when true: it can join the beam of the note before it in its bar, when both sound.
+  canJoinBeam?: true;
   // Only when some pitches of a chord are tied on their own: their places in `pitches`.
   tiedPitches?: number[];
   // A rest filling a whole bar, written as a whole rest in any meter; its `length` is the bar's.

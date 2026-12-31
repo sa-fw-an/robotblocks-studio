@@ -25,6 +25,7 @@ type Asked = {
 type Preview = {
   steps: readonly PreviewStep[];
   showStep: (step: number | undefined) => void;
+  nextSteps: (() => readonly PreviewStep[]) | undefined;
   isStopped: boolean;
 };
 
@@ -41,7 +42,7 @@ function makeFakeSound(asked: Asked): SoundService {
     playNow: notInThisFake,
     registerInstrument: notInThisFake,
     listTunedInstruments: notInThisFake,
-    load: notInThisFake,
+    load: () => Promise.resolve({ failed: [] }),
     play: notInThisFake,
     hit: notInThisFake,
     setMasterVolume: notInThisFake,
@@ -50,8 +51,8 @@ function makeFakeSound(asked: Asked): SoundService {
     holdNow: notInThisFake,
     bendNow: notInThisFake,
     releaseNow: notInThisFake,
-    playPreview: (steps, showStep) => {
-      const preview: Preview = { steps, showStep, isStopped: false };
+    playPreview: (steps, showStep, nextSteps) => {
+      const preview: Preview = { steps, showStep, nextSteps, isStopped: false };
       asked.previews.push(preview);
       return () => {
         preview.isStopped = true;

@@ -104,6 +104,36 @@ test('grace notes before a rest are left out', () => {
   expect(notesOf(onePart([music]))).toEqual(['C4 1/4 1/4']);
 });
 
+test('grace notes that end a measure play at the end of the last chord, and not in the next measure', () => {
+  const graces = grace('D4', '<grace/>', '<type>16th</type>').repeat(2);
+  const chord = DIVISIONS + note('C4', 4) + `${CHORD_E}</note>`;
+
+  expect(notesOf(onePart([chord + graces, note('G4', 2)]))).toEqual([
+    'C4 0 3/8',
+    'E4 0 3/8',
+    'D4 3/8 1/16',
+    'D4 7/16 1/16',
+    'G4 1/2 1/4',
+  ]);
+});
+
+test('grace notes that end a voice take time from that voice only', () => {
+  const upper = note('C5', 4) + grace('D5', '<grace/>', '<type>eighth</type>');
+  const lower = '<backup><duration>4</duration></backup>' + note('C4', 4);
+
+  expect(notesOf(onePart([DIVISIONS + upper + lower]))).toEqual([
+    'C5 0 3/8',
+    'D5 3/8 1/8',
+    'C4 0 1/2',
+  ]);
+});
+
+test('grace notes between a rest and the bar line are left out', () => {
+  const music = DIVISIONS + note('C4', 2) + note('R', 2) + grace('D4', '<grace/>');
+
+  expect(notesOf(onePart([music]))).toEqual(['C4 0 1/4']);
+});
+
 // Written in D major (two sharps) for a B flat clarinet, which sounds a letter and two semitones lower.
 const CLARINET =
   '<attributes><divisions>2</divisions><key><fifths>2</fifths></key><transpose><diatonic>-1</diatonic><chromatic>-2</chromatic></transpose></attributes>';
