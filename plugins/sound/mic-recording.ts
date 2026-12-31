@@ -18,15 +18,18 @@ export function startBrowserRecorder(stream: MediaStream): ClipRecorder {
   const recorder = new MediaRecorder(stream);
   const chunks: Blob[] = [];
   recorder.addEventListener('dataavailable', (event) => chunks.push(event.data));
+  // Listened for from the start, as an unplugged microphone stops the recorder by itself.
+  const clip = new Promise<RecordedClip>((resolve) => {
+    recorder.addEventListener('stop', () => {
+      resolve(toClip(chunks, recorder.mimeType));
+    });
+  });
   recorder.start();
   return {
-    stop: () =>
-      new Promise((resolve) => {
-        recorder.addEventListener('stop', () => {
-          void toClip(chunks, recorder.mimeType).then(resolve);
-        });
-        recorder.stop();
-      }),
+    stop: () => {
+      if (recorder.state !== 'inactive') recorder.stop();
+      return clip;
+    },
   };
 }
 
