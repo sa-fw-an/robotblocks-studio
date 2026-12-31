@@ -138,7 +138,6 @@ A caller is a network address, and a school often shares one. Behind a proxy, se
 | `steps.ts` | Checking and numbering steps, and keeping snapshots. |
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts`, `stream-writes.ts` | The event streams of members, and writing to one. |
-| `memory.ts` | Counting the memory rooms use, in all and for each caller who made some. |
 | `refusals.ts` | Counting the calls refused to each caller. |
 | `send-answer.ts` | Sending a JSON answer, and counting the ones not yet read. |
 | `room-limits.ts`, `room-types.ts`, `replies.ts` | The limits, the types and the error answers. |

@@ -1,5 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import type { IsAllowed } from '../rate-limit.ts';
+import type { Shares } from '../shares.ts';
 import type { Refusals } from './refusals.ts';
 import type { ServerLimits } from './room-limits.ts';
 import type { StepHistory } from './step-history.ts';
@@ -69,11 +70,8 @@ export type Member = {
   mayChangeAccess: IsAllowed;
 };
 
-/** The bytes used by rooms: for their snapshots with kept steps, and for their files. */
-type UsedMemory = { projectBytes: number; assetBytes: number };
-
-/** A caller group with rooms it made, and the memory those rooms use together. */
-export type Maker = UsedMemory & { caller: string; roomCount: number };
+/** A caller group with rooms it made. */
+export type Maker = { caller: string; roomCount: number };
 
 /** One project that several people edit. It lives in memory only. */
 export type Room = {
@@ -110,14 +108,15 @@ export type Room = {
   emptySince: number;
 };
 
-/** Every room, with the memory they use together. */
+/** Every room, with the memory they use together: for snapshots with kept steps, and for files. */
 export type Rooms = {
   byCode: Map<string, Room>;
   // By caller group. One with no rooms left is forgotten.
   makers: Map<string, Maker>;
   limits: ServerLimits;
   now: () => number;
-  used: UsedMemory;
+  projectMemory: Shares;
+  assetMemory: Shares;
   // Passwords being hashed now or waiting for it.
   waitingHashes: number;
 };
