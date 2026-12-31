@@ -94,26 +94,17 @@ test('Skip ends the pointer tour before its last step', async () => {
   expect(pointerCard()).toBeNull();
 });
 
-test('Back goes to the step before', async () => {
+test('Back goes to the step before, and the first step has none', async () => {
   addTarget('palette.bar', SHOWN_BOX);
   addTarget('workspace', SHOWN_BOX);
   await showTourButton();
   startPointerTour();
+  expect(screen.queryByRole('button', { name: english.back })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: english.next }));
 
   fireEvent.click(screen.getByRole('button', { name: english.back }));
 
   expect(pointerCard()?.textContent).toContain(english.steps.palettes);
-});
-
-test('the first step has no Back, so every button there does something', async () => {
-  addTarget('palette.bar', SHOWN_BOX);
-  addTarget('workspace', SHOWN_BOX);
-  await showTourButton();
-
-  startPointerTour();
-
-  expect(screen.queryByRole('button', { name: english.back })).toBeNull();
 });
 
 test('with nothing to point at, the first slide offers no "Show me around"', async () => {

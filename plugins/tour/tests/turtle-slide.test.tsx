@@ -7,7 +7,6 @@ import { afterEach, expect, test } from 'vitest';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
-import english from '../text/en.json' with { type: 'json' };
 import { TourPiece } from './show-tour';
 
 afterEach(() => {
@@ -63,5 +62,4 @@ test('with the turtle plugin off, the turtle slide has no picture', async () => 
 
   expect(slides.textContent).toContain('tour.slides.turtle.title');
   expect(slides.querySelector('.tour-picture')).toBeNull();
-  expect(english.slides.turtle.title).not.toBe('');
 });

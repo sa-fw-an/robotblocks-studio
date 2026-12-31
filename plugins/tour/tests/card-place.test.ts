@@ -4,32 +4,13 @@ import { placeCard } from '../card-place';
 const VIEWPORT = { width: 1000, height: 800 };
 const CARD = { width: 300, height: 150 };
 
-test('the card goes below a small target, lined up with its starting edge', () => {
-  const target = { left: 100, top: 20, right: 160, bottom: 60 };
-
-  expect(placeCard(target, CARD, VIEWPORT, false)).toEqual({ left: 100, top: 72 });
-});
-
-test('right to left, the card lines up with the target’s right edge', () => {
-  const target = { left: 600, top: 20, right: 900, bottom: 60 };
-
-  expect(placeCard(target, CARD, VIEWPORT, true).left).toBe(600);
-});
-
-test('the card goes above a target near the bottom of the page', () => {
-  const target = { left: 100, top: 700, right: 160, bottom: 760 };
-
-  expect(placeCard(target, CARD, VIEWPORT, false).top).toBe(538);
-});
-
-test('for a target as tall as the page, the card sits inside it near its top', () => {
-  const target = { left: 200, top: 50, right: 900, bottom: 790 };
-
-  expect(placeCard(target, CARD, VIEWPORT, false).top).toBe(62);
-});
-
-test('the card never leaves the page, keeping a 16 px gutter', () => {
-  const target = { left: 950, top: 20, right: 990, bottom: 60 };
-
-  expect(placeCard(target, CARD, VIEWPORT, false).left).toBe(684);
+test.each([
+  ['below a small target, at its left edge', [100, 20, 160, 60], false, { left: 100, top: 72 }],
+  ['at its right edge, right to left', [600, 20, 900, 60], true, { left: 600, top: 72 }],
+  ['above one near the bottom', [100, 700, 160, 760], false, { left: 100, top: 538 }],
+  ['inside one as tall as the page', [200, 50, 900, 790], false, { left: 200, top: 62 }],
+  ['16 px from the page edge', [950, 20, 990, 60], false, { left: 684, top: 72 }],
+])('the card goes %s', (_where, edges, isRightToLeft, place) => {
+  const [left = 0, top = 0, right = 0, bottom = 0] = edges;
+  expect(placeCard({ left, top, right, bottom }, CARD, VIEWPORT, isRightToLeft)).toEqual(place);
 });
