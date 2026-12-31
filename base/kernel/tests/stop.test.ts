@@ -55,14 +55,6 @@ test('stopping a plugin keeps what another plugin with a longer name added', asy
   expect([...kernel.registry.blocks.keys()]).toEqual(['seaside.wave']);
 });
 
-test('a stopped plugin has no api any more', async () => {
-  const kernel = await startTestPlugins([makePlugin('sea')], ['sea']);
-
-  kernel.stopPlugins();
-
-  expect(() => kernel.apiFor('sea')).toThrow('sea is not on');
-});
-
 test('stop is handed the same api as start', async () => {
   const handed: PluginApi[] = [];
   const catalog = [

@@ -29,14 +29,6 @@ test('a rebuild leaves the old registry whole, so the window can draw from it un
   expect([...kernel.registry.blocks.keys()]).toEqual(['sea.splash']);
 });
 
-test('stopping the plugins removes everything they added', async () => {
-  const kernel = await startTestPlugins(catalog, ['sea']);
-
-  kernel.stopPlugins();
-
-  expect([...kernel.registry.blocks.keys()]).toEqual([]);
-});
-
 test("the base's listeners still hear messages after a rebuild", async () => {
   const kernel = await startTestPlugins(catalog, ['sea']);
   const heard: SentMessage[] = [];

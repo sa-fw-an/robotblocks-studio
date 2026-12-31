@@ -10,10 +10,11 @@ async function startBell() {
   return kernel.apiFor('bell');
 }
 
-test("a plugin reads another plugin's title", async () => {
+test("a plugin reads another plugin's title, or the name of one with no title", async () => {
   const api = await startBell();
 
   expect(api.text.pluginTitle('sea')).toBe('Sea');
+  expect(api.text.pluginTitle('moon')).toBe('moon');
 });
 
 test("a plugin reads another plugin's words, and nothing for a key without words", async () => {
@@ -21,10 +22,4 @@ test("a plugin reads another plugin's words, and nothing for a key without words
 
   expect(api.text.findOf('sea', 'wave.help')).toBe('Rolls in.');
   expect(api.text.findOf('sea', 'wave.searchWords')).toBeUndefined();
-});
-
-test('an unknown plugin gives its own name as its title', async () => {
-  const api = await startBell();
-
-  expect(api.text.pluginTitle('moon')).toBe('moon');
 });
