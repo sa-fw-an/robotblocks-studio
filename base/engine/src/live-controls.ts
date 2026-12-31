@@ -109,14 +109,9 @@ export function resume(live: LiveRun): void {
   sendRunMessage(live.state, 'run.resumed', {});
 }
 
-// Step while stopped starts a run held before its first block.
+// Step while stopped starts a run and does its first block, so every press shows something.
 export async function step(live: LiveRun, seed: number): Promise<void> {
-  if (live.status === 'stopped') {
-    await play(live, seed);
-    pause(live);
-    freezeAtRunTime(live, 0);
-    return;
-  }
+  if (live.status === 'stopped') await play(live, seed);
   pause(live);
   // While something loads, Step only pauses, so no block runs before it is ready.
   if (live.holds > 0) return;

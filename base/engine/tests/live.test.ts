@@ -201,15 +201,22 @@ test('Step runs one block at a time, in the same order as a normal run', async (
   expect(saidWords(messages)).toEqual(['a1', 'a2']);
 });
 
-test('Pressing Step while stopped starts a run in Step mode, paused before the first block', async () => {
+test('Step while stopped starts a run, does its first block and waits there', async () => {
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
   await engine.step(1);
   clock.advance(1);
   expect(engine.status()).toBe('paused');
-  expect(saidWords(messages)).toEqual([]);
-
-  await engine.step(1);
   expect(saidWords(messages)).toEqual(['a1']);
+});
+
+test('Stop pressed while the first Step gets ready leaves the run stopped', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
+  const stepping = engine.step(1);
+  engine.stop();
+  await stepping;
+  clock.advance(1);
+  expect(engine.status()).toBe('stopped');
+  expect(saidWords(messages)).toEqual([]);
 });
 
 test('Step ends when a thread comes back without running a block, so an empty loop cannot freeze it', async () => {
