@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { isMotionReduced } from '@rbs/plugin-api';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
 import { readScreenBackground } from './settings';
 import { watchPointer } from './pointer-watch';
@@ -14,7 +15,6 @@ import { startTimedPainting } from './timed-painting';
 import type { RunClock } from './timed-painting';
 
 const LAYER_STYLE = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 function findContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const context = canvas.getContext('2d');
@@ -61,7 +61,7 @@ function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: C
     findImage: makeImageFinder(stage.pictures, () => {
       painting.paintNow();
     }),
-    isMotionReduced: () => window.matchMedia(REDUCED_MOTION).matches,
+    isMotionReduced,
   });
   const painting = startTimedPainting(makeRunClock(api), painter);
   const resizeWatch = new ResizeObserver(() => {
