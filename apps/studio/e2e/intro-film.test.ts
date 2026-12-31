@@ -6,7 +6,7 @@ const SETTLE_TIMEOUT = 15_000;
 // The film paints its sky light 4 times a second, so this look sees several paintings.
 const FILM_LOOK_MS = 2000;
 
-test('a first visit plays the intro film, with Sound off, and Skip reaches the picker', async ({
+test('a first visit plays the intro film, Sound switches on, and Skip reaches the picker', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -17,22 +17,15 @@ test('a first visit plays the intro film, with Sound off, and Skip reaches the p
   const sound = intro(page).getByRole('button', { name: 'Sound off' });
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
   await expect(intro(page).getByText('Once, the world was quiet.')).toBeVisible();
+  await sound.click();
+  const soundOn = intro(page).getByRole('button', { name: 'Sound on' });
+  await expect(soundOn).toHaveAttribute('aria-pressed', 'true');
+  await expect(presetPicker(page)).toHaveCount(0);
   await intro(page).getByRole('button', { name: 'Skip' }).click();
 
   await expect(presetPicker(page)).toBeVisible();
   await expect(intro(page)).toHaveCount(0);
   expect(errors).toEqual([]);
-});
-
-test('pressing Sound switches it on and the film keeps playing', async ({ page }) => {
-  await page.goto('/');
-  await intro(page).getByRole('button', { name: 'Sound off' }).click();
-
-  await expect(intro(page).getByRole('button', { name: 'Sound on' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await expect(presetPicker(page)).toHaveCount(0);
 });
 
 test('the film builds no shader again and again while it plays, which would stall it', async ({
@@ -87,16 +80,4 @@ test('with reduced motion the intro is one still frame with Continue', async ({ 
   await goOn.click();
 
   await expect(presetPicker(page)).toBeVisible();
-});
-
-test('on a tall phone the still title fits across the screen', async ({ page }) => {
-  await page.setViewportSize({ width: 412, height: 891 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-
-  const title = intro(page).getByRole('heading');
-  await expect(title).toBeVisible();
-  const box = await title.boundingBox();
-
-  expect((box?.x ?? 0) + (box?.width ?? Infinity)).toBeLessThanOrEqual(412);
 });

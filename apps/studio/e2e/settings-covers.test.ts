@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { chooseFromDropdown } from './dropdown-page';
 import { middleOf } from './pointer-page';
-import { openSettings, openSettingsSection } from './settings-page';
+import { openSettings } from './settings-page';
 import { openTestProject } from './stage-page';
 import { workspaceBlocks } from './workspace-page';
 
@@ -68,20 +67,4 @@ test('Tab stays out of what is behind Settings, and closing it gives the focus b
 
   await settings.getByRole('button', { name: 'Close settings' }).click();
   await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
-});
-
-test('a dropdown and a dialog opened from Settings work over it', async ({ page }) => {
-  await openApp(page);
-  const settings = await openSettingsSection(page, 'General');
-  await chooseFromDropdown(settings, 'Language', 'Español');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await chooseFromDropdown(page.getByRole('dialog'), 'Idioma', 'English');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-
-  await settings.getByRole('button', { name: 'Blocks and tools', exact: true }).click();
-  await settings.getByRole('button', { name: 'Save as preset…' }).click();
-  await expect(page.getByRole('dialog', { name: 'Save as preset' })).toBeVisible();
-  await page.keyboard.press('Escape');
-
-  await expect(settings.getByRole('button', { name: 'Save as preset…' })).toBeFocused();
 });

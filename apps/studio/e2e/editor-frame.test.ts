@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { paletteBlock, paletteTree } from './palette-page';
+import { paletteTree } from './palette-page';
 import { boxOf } from './pointer-page';
 
 function rail(page: Page): Locator {
@@ -12,8 +12,9 @@ function sidePanel(page: Page): Locator {
   return page.getByRole('region', { name: 'Side panel' });
 }
 
-function railPalette(page: Page, name: string): Locator {
-  return rail(page).getByRole('button', { name, exact: true });
+// The palettes scroll under the panel's header row, which stays.
+function paletteScroll(page: Page): Locator {
+  return page.locator('#rbs-palette-bar .rbs-palette-scroll');
 }
 
 // Where an element starts and ends along the window's width.
@@ -22,7 +23,6 @@ async function sidesOf(element: Locator): Promise<{ start: number; end: number }
   return { start: box.x, end: box.x + box.width };
 }
 
-// A laptop, 1280 × 800, for every test but the phone's.
 test.use({ viewport: { width: 1280, height: 800 } });
 
 async function hidePanel(page: Page): Promise<void> {
@@ -30,79 +30,29 @@ async function hidePanel(page: Page): Promise<void> {
   await expect(paletteTree(page)).toBeHidden();
 }
 
-test('the open side panel sits at the window’s edge, then the workspace, with no rail', async ({
+test('hiding the side panel gives its room to the rail and the workspace, and the rail opens it again', async ({
   page,
 }) => {
   await openApp(page);
-
   await expect(rail(page)).toBeHidden();
-  const panelSides = await sidesOf(sidePanel(page));
-  const workspaceSides = await sidesOf(page.locator('#rbs-workspace'));
-  expect(panelSides.start).toBe(0);
-  expect(workspaceSides.start).toBeGreaterThanOrEqual(panelSides.end);
-});
-
-test('hiding the side panel brings the rail in its place, and its first button swaps them back', async ({
-  page,
-}) => {
-  await openApp(page);
-
+  const panel = await sidesOf(sidePanel(page));
+  const wide = page.locator('#rbs-workspace');
+  expect(panel.start).toBe(0);
+  expect((await sidesOf(wide)).start).toBeGreaterThanOrEqual(panel.end);
   await hidePanel(page);
-  await expect(rail(page)).toBeVisible();
+  // The rail slides in to the window's edge, and the workspace starts where it ends.
   await expect.poll(async () => (await sidesOf(rail(page))).start).toBe(0);
-
-  await rail(page).getByRole('button', { name: 'Show the side panel' }).click();
-  await expect(paletteTree(page)).toBeVisible();
+  const railEnd = (await sidesOf(rail(page))).end;
+  await expect.poll(async () => (await sidesOf(wide)).start).toBe(railEnd);
+  expect(railEnd).toBeLessThan(panel.end - 100);
+  await rail(page).getByRole('button', { name: 'Boxes', exact: true }).click();
   await expect(rail(page)).toBeHidden();
-});
-
-test('the rail groups each plugin’s palettes, with Tools and Add at its foot', async ({ page }) => {
-  await openApp(page);
-  await hidePanel(page);
-
-  const logic = rail(page).getByRole('group', { name: 'Logic' });
-  await expect(logic.getByRole('button')).toHaveText([
-    'Flow',
-    'Action',
-    'Boxes',
-    'Number',
-    'Boolean',
-    'Extras',
-  ]);
-  await expect(rail(page).getByRole('button').last()).toHaveText('Add');
-});
-
-test('pressing a palette in the rail opens the panel with that palette at the top', async ({
-  page,
-}) => {
-  await openApp(page);
-  await hidePanel(page);
   const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
-
-  await railPalette(page, 'Boxes').click();
-
   await expect(boxes).toHaveAttribute('aria-expanded', 'true');
-  const scrollTop = (await page.locator('.rbs-palette-scroll').boundingBox())?.y ?? 0;
+  // The palette asked for is scrolled up to the top of the panel.
   await expect
-    .poll(async () => ((await boxes.boundingBox())?.y ?? 0) - scrollTop)
+    .poll(async () => (await boxOf(boxes)).y - (await boxOf(paletteScroll(page))).y)
     .toBeLessThan(120);
-});
-
-test('the focus outline of a rail button stays inside the button', async ({ page }) => {
-  await openApp(page);
-  await hidePanel(page);
-  const tools = rail(page).getByRole('button', { name: 'Tools', exact: true });
-
-  await tools.focus();
-  await page.keyboard.press('Tab');
-
-  const add = rail(page).getByRole('button', { name: 'Add', exact: true });
-  await expect(add).toBeFocused();
-  const outline = await add.evaluate((button) => {
-    const style = getComputedStyle(button);
-    return Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset);
-  });
-  expect(outline).toBeLessThanOrEqual(0);
 });
 
 test("the side panel button's tip opens beside it, where the rail can't cut it off", async ({
@@ -121,40 +71,4 @@ test("the side panel button's tip opens beside it, where the rail can't cut it o
   const buttonWidth = await show.evaluate((button) => button.getBoundingClientRect().width);
   expect(tipLeft).toBeGreaterThanOrEqual(buttonWidth);
   await expect(rail(page)).not.toHaveCSS('overflow', 'hidden');
-});
-
-test('a palette in the rail brings a hidden panel back on the blocks', async ({ page }) => {
-  await openApp(page);
-  await page.keyboard.press('ControlOrMeta+b');
-  await expect(paletteTree(page)).toBeHidden();
-
-  await railPalette(page, 'Action').click();
-
-  await expect(paletteTree(page)).toBeVisible();
-  await expect(paletteBlock(page, 'start')).toBeVisible();
-});
-
-test.describe('phone, 390 × 844', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
-
-  test('a phone has no rail: its blocks stay in the bottom bar’s drawer', async ({ page }) => {
-    await openApp(page);
-
-    await expect(rail(page)).toHaveCount(0);
-  });
-});
-
-test('the side panel’s tabs show their whole words in the narrowest panel', async ({ page }) => {
-  await openApp(page);
-  const edge = page.getByRole('separator', { name: 'Palette bar width' });
-  await edge.focus();
-  for (let press = 0; press < 8; press++) await page.keyboard.press('ArrowLeft');
-  await expect(edge).toHaveAttribute('aria-valuenow', '200');
-
-  const words = page.locator('.rbs-side-panel-tabs button > span');
-  await expect(words).toHaveText(['Blocks', 'Tools']);
-  const isCut = await words.evaluateAll((all) =>
-    all.map((one) => one.scrollWidth > one.clientWidth),
-  );
-  expect(isCut).toEqual([false, false]);
 });

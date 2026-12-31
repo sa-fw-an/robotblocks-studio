@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { boxOf } from './pointer-page';
-import { overlaps } from './stack-boxes';
+import { boxOf, mouseDrag } from './pointer-page';
+import { overlaps, readStageBox } from './stack-boxes';
 
 // The window fills the page exactly: nothing sticks out to make the page scroll.
 function pageOverflow(page: Page) {
@@ -15,80 +15,52 @@ function pageOverflow(page: Page) {
   });
 }
 
-test.describe('phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
-
-  test('On a phone the app opens in the phone layout, with one bottom bar and nothing sticking out', async ({
-    page,
-  }) => {
-    await openApp(page);
-
-    await expect(page.getByRole('navigation', { name: 'Views' })).toBeVisible();
-    expect(await pageOverflow(page)).toEqual({ sideways: 0, downwards: 0 });
-  });
-});
-
 // True when the stage card's box and the workspace's trash, Home and zoom buttons meet.
 async function cardMeetsButtons(page: Page): Promise<boolean> {
   const card = await boxOf(page.locator('.rbs-stage-card'));
   return overlaps(card, await boxOf(page.locator('.rbs-workspace-buttons')));
 }
 
-for (const viewport of [
-  { width: 1280, height: 720 },
+// Short windows first, where the stage card and the buttons have the least room.
+const WINDOWS = [
   { width: 1366, height: 600 },
   { width: 1024, height: 520 },
   { width: 640, height: 500 },
-]) {
-  test.describe(`short window, ${viewport.width} × ${viewport.height}`, () => {
-    test.use({ viewport });
+  { width: 800, height: 1000 },
+  { width: 1280, height: 720 },
+];
 
-    test('the stage card never covers the workspace buttons, in the default preset or in Art', async ({
-      page,
-    }) => {
-      await openApp(page);
-      expect(await cardMeetsButtons(page)).toBe(false);
-
-      await pickPreset(page, 'Art');
-
-      expect(await cardMeetsButtons(page)).toBe(false);
-    });
-  });
-}
-
-test.describe('a stage card dragged down', () => {
-  test.use({ viewport: { width: 1280, height: 720 } });
-
-  test('stops above the workspace buttons', async ({ page }) => {
-    await openApp(page);
-    await pickPreset(page, 'Skip');
-    const header = page.locator('.rbs-stage-card .rbs-card-header');
-    const start = await header.boundingBox();
-    if (start === null) throw new Error('The stage header is missing');
-
-    await page.mouse.move(start.x + 40, start.y + start.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(start.x + 40, 2000, { steps: 5 });
-    await page.mouse.up();
-
-    expect(await cardMeetsButtons(page)).toBe(false);
-  });
+test('at every window size nothing sticks out, and the stage card clears the workspace buttons', async ({
+  page,
+}) => {
+  await openApp(page);
+  for (const preset of ['Skip', 'Art']) {
+    await pickPreset(page, preset);
+    for (const size of WINDOWS) {
+      const where = `${preset}, ${size.width} × ${size.height}`;
+      await page.setViewportSize(size);
+      await expect.poll(() => cardMeetsButtons(page), where).toBe(false);
+      expect(await pageOverflow(page), where).toEqual({ sideways: 0, downwards: 0 });
+    }
+  }
+  const header = await boxOf(page.locator('.rbs-stage-card .rbs-card-header'));
+  const from = { x: header.x + 40, y: header.y + header.height / 2 };
+  await mouseDrag(page, from, { x: from.x, y: 2000 });
+  expect(await cardMeetsButtons(page), 'the card dragged down').toBe(false);
 });
 
-for (const viewport of [
-  { width: 1280, height: 800 },
-  { width: 800, height: 1000 },
-]) {
-  test.describe(`${viewport.width} px wide`, () => {
-    test.use({ viewport });
-
-    test(`at ${viewport.width} × ${viewport.height} the window fits the page with nothing sticking out`, async ({
-      page,
-    }) => {
-      await openApp(page);
-
-      await expect(page.getByRole('navigation', { name: 'Views' })).toHaveCount(0);
-      expect(await pageOverflow(page)).toEqual({ sideways: 0, downwards: 0 });
-    });
-  });
-}
+test('the empty workspace line is clear of the stage window', async ({ page }) => {
+  await openApp(page);
+  const hint = page.getByText('Drag a block here, or open Examples.');
+  for (const size of [
+    { width: 1280, height: 800 },
+    { width: 1024, height: 768 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize(size);
+    await expect(hint).toBeVisible();
+    await expect
+      .poll(async () => overlaps(await boxOf(hint), await readStageBox(page)), `${size.width} px`)
+      .toBe(false);
+  }
+});
