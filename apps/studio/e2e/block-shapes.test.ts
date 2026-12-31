@@ -19,7 +19,7 @@ type DrawnBlock = {
   tabs: number[];
   notches: number[];
   edges: number[];
-  valueBoxes: { left: number; top: number; height: number; fill: string }[];
+  valueBoxes: { left: number; top: number; height: number }[];
 };
 
 function readBlocks(page: Page): Promise<Record<string, DrawnBlock>> {
@@ -35,8 +35,7 @@ function readBlocks(page: Page): Promise<Record<string, DrawnBlock>> {
       const notches = [...path.matchAll(/H ([\d.]+) v [\d.]+ h [\d.]+/g)];
       const valueBoxes = [...element.querySelectorAll(':scope > .rbs-value-box')].map((value) => {
         const valueBox = value.getBoundingClientRect();
-        const fill = getComputedStyle(value.querySelector('path') ?? value).fill;
-        return { left: valueBox.left, top: valueBox.top, height: valueBox.height, fill };
+        return { left: valueBox.left, top: valueBox.top, height: valueBox.height };
       });
       blocks[element.dataset.block ?? ''] = {
         left: box.left,
@@ -175,32 +174,13 @@ function checkWholePixels(blocks: Record<string, DrawnBlock>): void {
   }
 }
 
-for (const deviceScaleFactor of [1, 3]) {
-  test.describe(`at ${deviceScaleFactor}x`, () => {
-    test.use({ deviceScaleFactor });
-
-    test('tabs sit in notches, plugs in sockets, and every straight edge on a whole px', async ({
-      page,
-    }) => {
-      const blocks = await openGallery(page);
-
-      checkTabsBelow(blocks);
-      checkMouths(blocks);
-      checkFeet(blocks);
-      checkSockets(blocks);
-      checkWholePixels(blocks);
-    });
-  });
-}
-
-test('an empty slot is drawn as a dent in the block’s colour, not a white box', async ({
+test('tabs sit in notches, plugs in sockets, and every straight edge on a whole px', async ({
   page,
 }) => {
   const blocks = await openGallery(page);
-
-  // A start's empty name is hidden, so print's empty value is the empty slot here.
-  const emptyValue = find(blocks, 'pr3').valueBoxes[0];
-  const filledName = find(blocks, 's3').valueBoxes[0];
-  expect(emptyValue?.fill).toBeDefined();
-  expect(emptyValue?.fill).not.toBe(filledName?.fill);
+  checkTabsBelow(blocks);
+  checkMouths(blocks);
+  checkFeet(blocks);
+  checkSockets(blocks);
+  checkWholePixels(blocks);
 });

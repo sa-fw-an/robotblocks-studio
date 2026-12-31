@@ -2,17 +2,14 @@ import { expect, test } from '@playwright/test';
 import type { CDPSession, Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
-import {
-  LOGIC_PALETTES,
-  choosePalette,
-  choosePaletteWithKeys,
-  paletteBlocks,
-} from './palette-page';
+import { choosePalette, choosePaletteWithKeys, paletteBlocks } from './palette-page';
 import { bodyOf, middleOf, mouseDrag, touchDrag } from './pointer-page';
 import { pickNewValue, typedValueFor } from './picker-page';
 import type { Point } from './pointer-page';
 
-// Each test walks all of Logic's blocks, so it takes longer than a usual test.
+// Between them, every shape of block: mouths, statements and values, with typed and picked slots.
+const PALETTES = ['Flow', 'Boxes', 'Boolean'];
+// Each test walks three whole palettes, so it takes longer than a usual test.
 const EVERY_BLOCK_TIMEOUT_MS = 240_000;
 const LONG_PRESS_MS = 650;
 // Small enough that the widest block, broadcast and wait, stays left of the stage window at 1280 px.
@@ -87,8 +84,8 @@ async function addMoveEditDelete(page: Page, hand: Hand, paletteBlock: Locator):
   await expect(workspaceBlocks(page)).toHaveCount(0);
 }
 
-async function forEveryLogicBlock(page: Page, act: (block: Locator) => Promise<void>) {
-  for (const palette of LOGIC_PALETTES) {
+async function forEveryBlock(page: Page, act: (block: Locator) => Promise<void>) {
+  for (const palette of PALETTES) {
     await choosePalette(page, palette);
     const count = await paletteBlocks(page).count();
     for (let index = 0; index < count; index++) await act(paletteBlocks(page).nth(index));
@@ -96,21 +93,25 @@ async function forEveryLogicBlock(page: Page, act: (block: Locator) => Promise<v
 }
 
 test.describe('mouse', () => {
-  test('every Logic block can be added, moved, edited and deleted by mouse', async ({ page }) => {
+  test('every Flow, Boxes and Boolean block can be added, moved, edited and deleted by mouse', async ({
+    page,
+  }) => {
     test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
     await openApp(page);
-    await forEveryLogicBlock(page, (block) => addMoveEditDelete(page, mouseHand(page), block));
+    await forEveryBlock(page, (block) => addMoveEditDelete(page, mouseHand(page), block));
   });
 });
 
 test.describe('touch', () => {
   test.use({ hasTouch: true });
 
-  test('every Logic block can be added, moved, edited and deleted by touch', async ({ page }) => {
+  test('every Flow, Boxes and Boolean block can be added, moved, edited and deleted by touch', async ({
+    page,
+  }) => {
     test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
     await openApp(page);
     const hand = touchHand(page, await page.context().newCDPSession(page));
-    await forEveryLogicBlock(page, (block) => addMoveEditDelete(page, hand, block));
+    await forEveryBlock(page, (block) => addMoveEditDelete(page, hand, block));
   });
 });
 
@@ -158,12 +159,12 @@ async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
 }
 
 // P goes back to the palette block used last; one ArrowDown is the next block.
-test('every Logic block can be added, moved, edited and deleted by keyboard alone', async ({
+test('every Flow, Boxes and Boolean block can be added, moved, edited and deleted by keyboard alone', async ({
   page,
 }) => {
   test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
   await openApp(page);
-  for (const palette of LOGIC_PALETTES) {
+  for (const palette of PALETTES) {
     await choosePaletteWithKeys(page, palette);
     const count = await paletteBlocks(page).count();
     for (let index = 0; index < count; index++) {

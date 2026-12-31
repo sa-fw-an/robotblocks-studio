@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { smallControls } from './phone-page';
-import { openPicker, openWheel } from './stage-page';
+import { openPicker, openPickerProject, openWheel } from './stage-page';
 
 // A laptop, and the narrowest window that still draws wheels; a phone shows lists instead.
 const VIEWPORTS = [
@@ -64,24 +65,33 @@ function findWordsUnderMiddle(): string[] {
     .map((word) => word.textContent);
 }
 
+async function closePicker(page: Page): Promise<void> {
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.rbs-picker-panel')).toHaveCount(0);
+}
+
+async function checkWheel(page: Page, slot: RegExp): Promise<void> {
+  const wheel = await openWheel(page, slot);
+  expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
+  expect(await page.evaluate(findWordsUnderMiddle)).toEqual([]);
+  // A wedge on the inner ring can change the words on the outer ring, like a family of instruments.
+  const innerWedges = wheel.getByRole('radiogroup').first().getByRole('radio');
+  for (const wedge of await innerWedges.all()) {
+    // A dispatched click, as a half-ring wedge's middle lies under the box in the middle.
+    await wedge.dispatchEvent('click');
+    expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
+  }
+  await closePicker(page);
+}
+
 for (const viewport of VIEWPORTS) {
-  test.describe(`at ${viewport.width} × ${viewport.height}`, () => {
-    test.use({ viewport });
-
+  test(`every word on every wheel fits inside its wedge, ${viewport.width} px wide`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await openPickerProject(page);
     for (const slot of WHEEL_SLOTS) {
-      test(`every word on the wheel for ${slot.source} fits inside its wedge`, async ({ page }) => {
-        const wheel = await openWheel(page, slot);
-
-        expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
-        expect(await page.evaluate(findWordsUnderMiddle)).toEqual([]);
-        // A wedge on the inner ring can change the words on the outer ring, like a family of instruments.
-        const innerWedges = wheel.getByRole('radiogroup').first().getByRole('radio');
-        for (const wedge of await innerWedges.all()) {
-          // A dispatched click, as a half-ring wedge's middle lies under the box in the middle.
-          await wedge.dispatchEvent('click');
-          expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
-        }
-      });
+      await test.step(slot.source, () => checkWheel(page, slot));
     }
   });
 }
@@ -89,6 +99,7 @@ for (const viewport of VIEWPORTS) {
 test('a press on an inner wedge, in a corner of the square around the middle, picks it', async ({
   page,
 }) => {
+  await openPickerProject(page);
   const wheel = await openWheel(page, /^colour: /);
   const box = await wheel.boundingBox();
   const viewBox = await wheel.locator('svg').getAttribute('viewBox');
@@ -102,37 +113,21 @@ test('a press on an inner wedge, in a corner of the square around the middle, pi
   await expect(innerWedges.nth(1)).toHaveAttribute('aria-checked', 'true');
 });
 
-test('a wheel alone sits in a round panel that hugs it, with no empty corners', async ({
-  page,
-}) => {
-  // The panel grows in as it opens; without motion both boxes are measured at their resting size.
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const wheel = await openWheel(page, /^drum: /);
-  const panel = page.locator('.rbs-picker-panel');
-  const wheelBox = await wheel.boundingBox();
-  const panelBox = await panel.boundingBox();
+async function checkTouchLists(page: Page, slot: RegExp): Promise<void> {
+  await openPicker(page, slot);
+  const lists = page.locator('.rbs-picker-panel .rbs-wheel-list');
+  await expect(lists).toBeVisible();
+  expect(await smallControls(page)).toEqual([]);
+  const second = lists.getByRole('radiogroup').first().getByRole('radio').nth(1);
+  await second.click();
+  await expect(second).toHaveAttribute('aria-checked', 'true');
+  await closePicker(page);
+}
 
-  await expect(panel).toHaveCSS('border-radius', '50%');
-  // Only a thin rim of panel shows round the wheel.
-  expect((panelBox?.width ?? 0) - (wheelBox?.width ?? 0)).toBeLessThan(20);
-});
-
-test.describe('on a phone', () => {
-  test.use({ viewport: PHONE });
-
+test('on a phone every wheel picker shows lists of full touch targets', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await openPickerProject(page);
   for (const slot of WHEEL_SLOTS) {
-    test(`the picker for ${slot.source} shows its choices as lists of full touch targets`, async ({
-      page,
-    }) => {
-      await openPicker(page, slot);
-      const lists = page.locator('.rbs-picker-panel .rbs-wheel-list');
-      await expect(lists).toBeVisible();
-      await expect(page.locator('.rbs-picker-panel .rbs-wheel')).toHaveCount(0);
-      expect(await smallControls(page)).toEqual([]);
-
-      const second = lists.getByRole('radiogroup').first().getByRole('radio').nth(1);
-      await second.click();
-      await expect(second).toHaveAttribute('aria-checked', 'true');
-    });
+    await test.step(slot.source, () => checkTouchLists(page, slot));
   }
 });

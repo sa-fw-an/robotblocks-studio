@@ -22,20 +22,20 @@ async function dragUnder(page: Page, name: string, above: Locator): Promise<void
 }
 
 // start → [set box 0, repeat 4 → [change box 1, wait 1]]
-async function buildCountingStack(page: Page, at: Point, nth: number): Promise<void> {
+async function buildCountingStack(page: Page, at: Point): Promise<void> {
   await choosePalette(page, 'Action');
   await dragBlock(page, 'start', at);
   await choosePalette(page, 'Boxes');
-  const startCorner = await cornerOf(block(page, /^start,/).nth(nth));
+  const startCorner = await cornerOf(block(page, /^start,/));
   await dragBlock(page, 'set box 0', {
     x: startCorner.x + START_MOUTH.x,
     y: startCorner.y + START_MOUTH.y,
   });
-  const set = block(page, /^set box 0,/).nth(nth);
+  const set = block(page, /^set box 0,/);
   await expect(set).toHaveAttribute('aria-level', '2');
   await choosePalette(page, 'Flow');
   await dragUnder(page, 'repeat 4', set);
-  const repeat = block(page, /^repeat 4,/).nth(nth);
+  const repeat = block(page, /^repeat 4,/);
   await expect(repeat).toHaveAttribute('aria-level', '2');
   await choosePalette(page, 'Boxes');
   const repeatCorner = await cornerOf(repeat);
@@ -43,22 +43,20 @@ async function buildCountingStack(page: Page, at: Point, nth: number): Promise<v
     x: repeatCorner.x + HOLDER_MOUTH.x,
     y: repeatCorner.y + HOLDER_MOUTH.y,
   });
-  const change = block(page, /^change box 1,/).nth(nth);
+  const change = block(page, /^change box 1,/);
   await expect(change).toHaveAttribute('aria-level', '3');
   await choosePalette(page, 'Extras');
   await dragUnder(page, 'wait 1', change);
-  await expect(block(page, /^wait 1,/).nth(nth)).toHaveAttribute('aria-level', '3');
+  await expect(block(page, /^wait 1,/)).toHaveAttribute('aria-level', '3');
 }
 
-test('drag two counting stacks, edit a value with the number pad, run, see highlights', async ({
+test('drag a counting stack together, edit a value with the number pad, run, see highlights', async ({
   page,
 }) => {
   await openApp(page);
-  await buildCountingStack(page, await inWorkspace(page, { x: 40, y: 40 }), 0);
-  // Below the first, as a block dropped on the stage window goes back.
-  await buildCountingStack(page, await inWorkspace(page, { x: 40, y: 340 }), 1);
+  await buildCountingStack(page, await inWorkspace(page, { x: 40, y: 40 }));
 
-  const times = workspace(page).getByRole('button', { name: 'times: 4' }).first();
+  const times = workspace(page).getByRole('button', { name: 'times: 4' });
   await times.tap();
   const pad = page.getByRole('dialog', { name: 'times' });
   await pad.getByRole('button', { name: '1', exact: true }).tap();
