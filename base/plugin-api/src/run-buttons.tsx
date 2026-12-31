@@ -13,12 +13,14 @@ export type RunButtonWords = {
 /** What the run buttons show, and what each press does. */
 export type RunButtonsProps = {
   words: RunButtonWords;
+  // A run is on, or about to be, so Play is Stop.
+  canStop: boolean;
   isSlow: boolean;
   onPlay: () => void;
   onStop: () => void;
   onStep: () => void;
   onSlowChange: (isSlow: boolean) => void;
-  // Pause or Resume, shown between Stop and Step.
+  // Pause or Resume, shown between Play and Step.
   pauseButton?: ReactNode;
 };
 
@@ -40,31 +42,33 @@ function SpeedButton({ words, isSlow, onSlowChange }: RunButtonsProps): ReactNod
   );
 }
 
-/** Play, Stop and Pause, then the quieter Step and Slow switch, as the toolbar's run buttons and the welcome tour both show them. */
+// One button, so keyboard focus stays on it. Both words take their room, so no button beside it moves when they change.
+function PlayButton({ words, canStop, onPlay, onStop }: RunButtonsProps): ReactNode {
+  const label = canStop ? words.stop : words.play;
+  return (
+    <button
+      type="button"
+      className="rbs-icon-button rbs-play"
+      aria-label={label}
+      data-tip={label}
+      data-works-behind-dialog={canStop ? '' : undefined}
+      onClick={canStop ? onStop : onPlay}
+    >
+      <Icon name={canStop ? 'stop' : 'play'} />
+      <span className="rbs-button-words">
+        <span hidden={canStop}>{words.play}</span>
+        <span hidden={!canStop}>{words.stop}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Play, which is Stop during a run, and Pause, then the quieter Step and Slow switch, as the toolbar's run buttons and the welcome tour both show them. */
 export function RunButtons(props: RunButtonsProps): ReactNode {
   const { words } = props;
   return (
     <>
-      <button
-        type="button"
-        className="rbs-icon-button rbs-play"
-        aria-label={words.play}
-        data-tip={words.play}
-        onClick={props.onPlay}
-      >
-        <Icon name="play" />
-        <span className="rbs-button-words">{words.play}</span>
-      </button>
-      <button
-        type="button"
-        className="rbs-icon-button"
-        aria-label={words.stop}
-        data-tip={words.stop}
-        data-works-behind-dialog
-        onClick={props.onStop}
-      >
-        <Icon name="stop" />
-      </button>
+      <PlayButton {...props} />
       {props.pauseButton}
       <span className="rbs-run-quiet">
         <IconButton icon="step" label={words.step} onClick={props.onStep} />

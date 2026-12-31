@@ -30,10 +30,17 @@ export type RunEngine = Pick<
 type RunView = {
   status: RunState;
   loopedBlock?: BlockId;
+  // True from a press until its run goes on: a camera or sounds may take a while to get ready.
+  isStarting?: boolean;
   // True while it takes long to find when a block runs.
   isFinding?: boolean;
   seed?: number;
 };
+
+/** Whether there is a run to stop, one that is still starting included, so Play is Stop. */
+export function canStop({ status, isStarting }: RunView): boolean {
+  return status !== 'stopped' || isStarting === true;
+}
 
 /** Run state for the window, read from the Engine's messages, plus Play and Step with a seed the App picks. */
 export type RunSource = {
@@ -47,6 +54,8 @@ export type RunSource = {
   listenForPlay: (listener: () => void) => () => void;
   /** Calls `listener` with each block that fails in a run. Gives back a function that stops listening. */
   listenForFailedBlocks: (listener: (block: BlockId) => void) => () => void;
+  /** Stops the run, or the one still starting. */
+  stop: () => void;
   /** Whether the project has a stack that starts on Play. */
   hasPlayStack: () => boolean;
   /** Plays a throwaway program, as a tool's own Play does, pausing at the `pauseAt` blocks. Gives false, and plays nothing, if no stack in it starts on Play. */
@@ -201,17 +210,48 @@ async function showFinding(
   }
 }
 
+// Says that a run is starting, from the press on. The newest start wins, as in the Engine, and Stop ends it at once.
+function followStarts(engine: RunEngine, show: (isStarting: boolean) => void): RunEngine {
+  let newestStart = 0;
+  async function start<Result>(begin: () => Promise<Result>): Promise<Result> {
+    newestStart += 1;
+    const thisStart = newestStart;
+    show(true);
+    try {
+      return await begin();
+    } finally {
+      if (thisStart === newestStart) show(false);
+    }
+  }
+  function stop(): void {
+    newestStart += 1;
+    engine.stop();
+    show(false);
+  }
+  return {
+    ...engine,
+    stop,
+    play: (seed, options) => start(() => engine.play(seed, options)),
+    playFrom: (from) => start(() => engine.playFrom(from)),
+    step: (seed) => start(() => engine.step(seed)),
+    clickStack: (top, seed) => start(() => engine.clickStack(top, seed)),
+  };
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
-export function connectRun(parts: RunParts): RunSource {
-  let view: RunView = { status: parts.engine.status() };
+export function connectRun(given: RunParts): RunSource {
+  let view: RunView = { status: given.engine.status() };
   const listeners = makeListeners();
-  const exports = guardDuringExports(parts.engine);
   function update(next: RunView): void {
     view = next;
     listeners.tell();
   }
+  const engine = followStarts(given.engine, (isStarting) => {
+    update({ ...view, isStarting });
+  });
+  const parts = { ...given, engine };
+  const exports = guardDuringExports(engine);
   followStatus(parts, () => {
-    const { engine } = parts;
     update({ ...view, status: engine.status(), loopedBlock: engine.loopedBlock() });
   });
   stopWhenAnotherProjectOpens(parts);
@@ -238,6 +278,7 @@ export function connectRun(parts: RunParts): RunSource {
             parts.engine.playFrom({ block, seed: startWithSeed(), isLooping }),
           )
         : Promise.resolve('cancelled'),
+    stop: engine.stop,
     hasPlayStack: () => hasPlayStack(parts, parts.readProject()),
     playProgram: (program, options = {}) =>
       playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),

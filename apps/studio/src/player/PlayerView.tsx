@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { useVisualFrames } from '@rbs/app';
+import { canStop, useVisualFrames } from '@rbs/app';
 import type { RunSource } from '@rbs/app';
 import { pluginOfName } from '@rbs/plugin-api';
 import type { Base } from '../start-base';
@@ -29,20 +29,19 @@ function StagePieces({ base }: { base: Base }): ReactNode {
 /** The play-only page: the project's title, one Play/Stop button, and the stage. No editor. */
 export function PlayerView(props: { base: Base; run: RunSource; title: string }): ReactNode {
   const { base, run } = props;
-  const status = useSyncExternalStore(run.subscribe, () => run.read().status);
+  const isStoppable = canStop(useSyncExternalStore(run.subscribe, run.read));
   useDrawingFrames(base);
-  const isStopped = status === 'stopped';
   return (
     <main className="rbs-player">
       <h1>{props.title}</h1>
       <button
         type="button"
         onClick={() => {
-          if (isStopped) void run.play();
-          else base.engine.stop();
+          if (isStoppable) run.stop();
+          else void run.play();
         }}
       >
-        {isStopped ? words.play : words.stop}
+        {isStoppable ? words.stop : words.play}
       </button>
       <StagePieces base={base} />
     </main>
