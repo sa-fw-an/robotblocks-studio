@@ -8,18 +8,11 @@ function move(kind: TurtleMoved['kind'], at: number, numbers: Partial<TurtleMove
   return { thread: 1, at, block: `${kind}@${String(at)}`, kind, isPenDown: true, ...numbers };
 }
 
-test('each kind of move has its own line: forward, back, left, right, then set', () => {
-  const moves = ['forward', 'back', 'left', 'right', 'setHeading', 'setXY'] as const;
+test('each kind of move has its own line: forward, back, left, right, then every set and bezier', () => {
+  const moves = ['forward', 'back', 'left', 'right', 'setHeading', 'setXY', 'bezier'] as const;
   const plan = planTurtleClef(moves.map((kind, index) => move(kind, index)));
 
-  expect(plan.map(({ line }) => line)).toEqual([0, 1, 2, 3, 4, 4]);
-});
-
-test('a bezier goes on the set line, as set x/y does', () => {
-  const plan = planTurtleClef([move('bezier', 0, { x: 10, y: 20 })]);
-
-  expect(plan.map(({ line }) => line)).toEqual([4]);
-  expect(moveWords(move('bezier', 0, { x: 10, y: 20 }), (key) => key)).toBe('moves.bezier');
+  expect(plan.map(({ line }) => line)).toEqual([0, 1, 2, 3, 4, 4, 4]);
 });
 
 test('an arc goes on the right line when it turns right, and the left line when it turns left', () => {

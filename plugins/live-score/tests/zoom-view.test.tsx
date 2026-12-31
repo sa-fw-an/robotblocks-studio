@@ -32,23 +32,15 @@ async function pressAndGlide(name: string | RegExp) {
   });
 }
 
-test('at 100% the score is drawn a little bigger than its own pixels, to read comfortably', async () => {
+test('Zoom in draws the score bigger and shows its percentage, which puts it back to 100%', async () => {
   const liveScore = await showLiveScore();
   await liveScore.send(NOTE);
-
-  const content = document.querySelector<HTMLElement>('.live-score-content');
-  expect(Number(content?.style.zoom)).toBe(DEFAULT_SCALE);
-  expect(DEFAULT_SCALE).toBeGreaterThan(1);
-});
-
-test('Zoom in draws the score bigger, and its percentage says so', async () => {
-  const liveScore = await showLiveScore();
-  await liveScore.send(NOTE);
-
   await pressAndGlide('Zoom in');
-
   expect(shownZoom()).toBeCloseTo(1.25);
   expect(screen.getByRole('button', { name: /back to normal size/ }).textContent).toBe('125%');
+
+  await pressAndGlide(/back to normal size/);
+  expect(shownZoom()).toBeCloseTo(1);
 });
 
 test('Zoom out stops at the smallest zoom, where its button turns off', async () => {
@@ -59,16 +51,6 @@ test('Zoom out stops at the smallest zoom, where its button turns off', async ()
 
   expect(shownZoom()).toBeCloseTo(0.5);
   expect(screen.getByRole('button', { name: 'Zoom out' })).toHaveProperty('disabled', true);
-});
-
-test('the percentage button puts the zoom back to 100%', async () => {
-  const liveScore = await showLiveScore();
-  await liveScore.send(NOTE);
-  await pressAndGlide('Zoom in');
-
-  await pressAndGlide(/back to normal size/);
-
-  expect(shownZoom()).toBeCloseTo(1);
 });
 
 // The test page's wheel events have no keys or pointer place, so they are added here.

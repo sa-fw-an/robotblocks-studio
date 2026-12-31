@@ -16,7 +16,6 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// The `index`th note of thread 1, of this value, from note block n1, n2…
 // Note n1, n2 or n3 of the bar, counting from 0.
 const noteOfBar = (index: number, noteValue: string) =>
   notePlayed({

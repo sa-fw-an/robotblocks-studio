@@ -61,29 +61,17 @@ test('a note tied over a bar line needs no accidental, and the next one in that 
   expect(signsOf(partOf(bars))).toEqual([1, undefined, 1]);
 });
 
-test('eighth notes are beamed by the beat: two groups of two in a bar of quarter-note beats', () => {
-  const bar = [note(8, ['C5']), note(8, ['D5']), note(8, ['E5']), note(8, ['F5']), note(2, ['G4'])];
-
-  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
-
-  expect(plan.beams.map((group) => group.length)).toEqual([2, 2]);
-});
-
-test('in 6/8 eighth notes are beamed in threes, the dotted-quarter beat', () => {
-  const bar = Array.from({ length: 6 }, () => note(8, ['A4']));
-
-  const plan = planWrittenStaff(partOf([bar], { meter: SIX_EIGHT }), 'pitch', 90);
-
-  expect(plan.beams.map((group) => group.length)).toEqual([3, 3]);
-});
-
-test('in 6/4 eighth notes are beamed in sixes, the dotted-half beat, as its rests count it', () => {
+test('eighth notes are beamed by the beat: twos in 4/4, threes in 6/8 and sixes in 6/4', () => {
   const sixFour = { beatsPerBar: 6, beatValue: makeFraction(1, 4), top: 6, bottom: 4 };
-  const bar = Array.from({ length: 12 }, () => note(8, ['C5']));
+  const beamsOf = (meter: ScorePart['meter'], count: number) => {
+    const bar = Array.from({ length: count }, () => note(8, ['C5']));
+    const plan = planWrittenStaff(partOf([bar], { meter }), 'pitch', 90);
+    return plan.beams.map((group) => group.length);
+  };
 
-  const plan = planWrittenStaff(partOf([bar], { meter: sixFour }), 'pitch', 90);
-
-  expect(plan.beams.map((group) => group.length)).toEqual([6, 6]);
+  expect(beamsOf(FOUR_FOUR, 4)).toEqual([2, 2]);
+  expect(beamsOf(SIX_EIGHT, 6)).toEqual([3, 3]);
+  expect(beamsOf(sixFour, 12)).toEqual([6, 6]);
 });
 
 test('a rest breaks a beam', () => {
