@@ -16,14 +16,12 @@ export function requestResult<Result>(
 /** Waits until the browser has committed a write transaction, not just accepted it. */
 export function writeCommitted(transaction: IDBTransaction, problem: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    // A full disk aborts the transaction with a QuotaExceededError, and fires no error event.
-    const fail = () => {
-      reject(transaction.error ?? new Error(problem));
-    };
     transaction.addEventListener('complete', () => {
       resolve();
     });
-    transaction.addEventListener('error', fail);
-    transaction.addEventListener('abort', fail);
+    // Only the abort: a refused request fires its error event before the transaction knows why, as when the disk is full.
+    transaction.addEventListener('abort', () => {
+      reject(transaction.error ?? new Error(problem));
+    });
   });
 }
