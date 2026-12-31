@@ -15,7 +15,8 @@ import {
   SENT_SAVES_TABLE,
 } from './db-tables.ts';
 
-const DEFAULT_PATH = 'data/projects.sqlite';
+/** Where the database is without SQLITE_PATH. */
+export const DEFAULT_DATABASE = 'data/projects.sqlite';
 const IN_MEMORY = ':memory:';
 
 /** One row the database gives back, by column name. */
@@ -57,7 +58,7 @@ let opened: DatabaseSync | undefined;
 /** Planet's database, at SQLITE_PATH (default `data/projects.sqlite`). */
 export function getDb(): DatabaseSync {
   const path = process.env.SQLITE_PATH;
-  opened ??= openDatabase(path === undefined || path === '' ? DEFAULT_PATH : path);
+  opened ??= openDatabase(path === undefined || path === '' ? DEFAULT_DATABASE : path);
   return opened;
 }
 
