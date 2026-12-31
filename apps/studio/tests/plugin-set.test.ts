@@ -1,7 +1,5 @@
 import { choosePlugins } from '@rbs/kernel';
 import type { PresetChanges } from '@rbs/kernel';
-import type { UserSettings } from '@rbs/app';
-import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { makePluginSet } from '../src/app/plugin-set';
 import type { PluginSet } from '../src/app/plugin-set';
@@ -9,27 +7,10 @@ import { withPresetUnderneath } from '../src/app/settings-with-preset';
 import { answerWelcome } from '../src/app/welcome-answer';
 import { readPresetChoice } from '../src/presets/preset-choice';
 import { findPreset } from '../src/presets/shipped-presets';
+import { makeMemorySettings, rebuilt } from './memory-settings';
 import { startTestBase } from './test-base';
 
 const NO_CHANGES: PresetChanges = { pluginsOn: [], pluginsOff: [] };
-
-// User settings kept in memory, as browser storage would keep them.
-function makeMemorySettings(): UserSettings {
-  let values: Record<string, PlainValue> = {};
-  const listeners = new Set<() => void>();
-  return {
-    read: () => values,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    change(name, value) {
-      values = { ...values, [name]: value };
-      for (const listener of listeners) listener();
-      return Promise.resolve();
-    },
-  };
-}
 
 async function startPluginSet(presetId: string, beforeRebuild = () => Promise.resolve()) {
   const preset = findPreset(presetId, []);
@@ -47,15 +28,6 @@ async function startPluginSet(presetId: string, beforeRebuild = () => Promise.re
   return { pluginSet, userSettings, rebuilds: () => rebuildCount };
 }
 
-function rebuilt(pluginSet: PluginSet): Promise<void> {
-  return new Promise((resolve) => {
-    const stop = pluginSet.subscribe(() => {
-      stop();
-      resolve();
-    });
-  });
-}
-
 function pluginsOn(pluginSet: PluginSet): string[] {
   return pluginSet.read().base.kernel.plugins.map(({ info }) => info.name);
 }
@@ -63,8 +35,7 @@ function pluginsOn(pluginSet: PluginSet): string[] {
 test('choosing a preset rebuilds with its plugins and stores the choice', async () => {
   const { pluginSet, userSettings } = await startPluginSet('music');
 
-  void pluginSet.choosePreset('art');
-  await rebuilt(pluginSet);
+  await pluginSet.choosePreset('art');
 
   expect(pluginsOn(pluginSet)).not.toContain('sound');
   expect(readPresetChoice(userSettings.read()).presetId).toBe('art');
@@ -82,13 +53,16 @@ test("the user's changes stay on top when the preset changes", async () => {
   expect(pluginsOn(pluginSet)).toContain('music');
 });
 
-test('a rebuild stopped by a save that failed still lets Play go on, with the plugins that are on', async () => {
+test('a rebuild stopped by a save that failed still lets Play go on, and the next choice rebuilds', async () => {
   const closed = new Error('The database is closed');
-  const { pluginSet } = await startPluginSet('art', () => Promise.reject(closed));
+  const saves = [() => Promise.reject(closed)];
+  const { pluginSet } = await startPluginSet('art', () => saves.pop()?.() ?? Promise.resolve());
 
   await expect(pluginSet.choosePreset('music')).rejects.toBe(closed);
 
   await expect(pluginSet.whenBuilt()).resolves.toBeUndefined();
+  await pluginSet.choosePreset('starter');
+  expect(pluginSet.read().preset.id).toBe('starter');
 });
 
 test('toggles made during a rebuild are all kept, in one more rebuild', async () => {
@@ -128,6 +102,17 @@ test("the window's settings show the preset's values until the user changes them
   expect(windowSettings.read()['app.textSize']).toBe('small');
 });
 
+test("the window hears of a new preset, and shows that preset's settings", async () => {
+  const { pluginSet, userSettings } = await startPluginSet('starter');
+  const windowSettings = withPresetUnderneath(userSettings, pluginSet);
+  const shown: unknown[] = [windowSettings.read()['app.textSize']];
+  windowSettings.subscribe(() => shown.push(windowSettings.read()['app.textSize']));
+
+  await pluginSet.choosePreset('art');
+
+  expect([shown[0], shown.at(-1)]).toEqual(['large', undefined]);
+});
+
 test("a setting reset to null in Settings shows the preset's value again", async () => {
   const { pluginSet, userSettings } = await startPluginSet('starter');
   const windowSettings = withPresetUnderneath(userSettings, pluginSet);
@@ -136,14 +121,6 @@ test("a setting reset to null in Settings shows the preset's value again", async
   await windowSettings.change('app.textSize', null);
 
   expect(windowSettings.read()['app.textSize']).toBe('large');
-});
-
-test('choosing a preset settles once the app is built for it', async () => {
-  const { pluginSet } = await startPluginSet('music');
-
-  await pluginSet.choosePreset('art');
-
-  expect(pluginsOn(pluginSet)).not.toContain('sound');
 });
 
 test('answering the welcome tells the plugins of the chosen preset, after the rebuild', async () => {

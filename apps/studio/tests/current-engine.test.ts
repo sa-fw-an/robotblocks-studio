@@ -37,7 +37,7 @@ test('Play pressed while plugins load waits, then plays on the new engine, not t
   expect(newBase.engine.status()).toBe('running');
 });
 
-test('Stop pressed while Play waits for plugins cancels that Play', async () => {
+test('Stop pressed while a run waits for plugins cancels it, however it was started', async () => {
   const base = await startWithProject('forever.json');
   const view = {
     base,
@@ -48,10 +48,16 @@ test('Stop pressed while Play waits for plugins cancels that Play', async () => 
   const building = new Promise<void>((resolve) => (finishBuilding = resolve));
   const engine = followCurrentEngine({ read: () => view, whenBuilt: () => building });
 
-  const playing = engine.play(1);
+  const starting = [
+    engine.playFrom({ block: 'a2', seed: 1, isLooping: false }),
+    engine.play(1),
+    engine.clickStack('s1', 1),
+    engine.step(1),
+  ];
   engine.stop();
   finishBuilding();
-  await playing;
+
+  expect((await Promise.all(starting))[0]).toBe('cancelled');
 
   expect(base.engine.status()).toBe('stopped');
 });

@@ -1,7 +1,7 @@
 import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { block, projectText, withPlug } from './music-rhythm-project';
-import { openProject, printedLines, startTestBase } from './test-base';
+import { blockNamed, openProject, playFrom, printedLines, startTestBase } from './test-base';
 
 // The made block's id waits in a variable, as in the RobotBlocks Studio Demo example.
 function withBox(made: ReturnType<typeof block>) {
@@ -45,6 +45,21 @@ test("Blocks from program-blocks change the project while running: each change i
   expect(base.program.read().stacks).toHaveLength(before.stacks.length + 2);
 
   base.program.undo();
+  expect(base.program.read()).toEqual(before);
+});
+
+test('playing from a block leaves the project alone, though the way there makes blocks', async () => {
+  const base = await startTestBase(['logic', 'sound', 'music', 'program-blocks']);
+  const maker = withPlug(
+    block('logic.print'),
+    'value',
+    block('program-blocks.make-block', { name: 'silence' }),
+  );
+  openProject(base, projectText([[maker, block('logic.wait', { seconds: 1 })]]));
+  const before = structuredClone(base.program.read());
+
+  await playFrom(base, blockNamed(base, 'logic.wait'), false);
+
   expect(base.program.read()).toEqual(before);
 });
 
