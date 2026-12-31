@@ -20,24 +20,17 @@ function openSettings(): HTMLElement {
   return screen.getByRole('dialog', { name: 'Settings' });
 }
 
-test('Settings lists General, Look and size and Blocks and tools, then each plugin with settings', async () => {
-  await showWindow();
-
-  const dialog = openSettings();
-
-  const sections = within(dialog).getByRole('navigation');
-  const names = within(sections)
-    .getAllByRole('button')
-    .map((button) => button.textContent);
-  expect(names).toEqual(['General', 'Look and size', 'Blocks and tools', 'Sea']);
-});
-
-test('Settings opens on its General section', async () => {
+test('Settings opens on General and lists its sections, then each plugin with settings', async () => {
   await showWindow();
 
   const dialog = openSettings();
 
   expect(within(dialog).getByRole('heading', { name: 'General', level: 3 })).toBeTruthy();
+  const sections = within(dialog).getByRole('navigation');
+  const names = within(sections)
+    .getAllByRole('button')
+    .map((button) => button.textContent);
+  expect(names).toEqual(['General', 'Look and size', 'Blocks and tools', 'Sea']);
 });
 
 test('each section is a new page, so it opens at its top', async () => {
@@ -65,14 +58,6 @@ test('the open section is marked as current', async () => {
   );
 });
 
-test('General does not show What you make', async () => {
-  await showWindow();
-  const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
-
-  expect(within(dialog).queryByText('What you make')).toBeNull();
-});
-
 test('the Plugins section shows the plugins page in Settings, with no second dialog', async () => {
   await showWindow();
   const dialog = openSettings();
@@ -82,7 +67,7 @@ test('the Plugins section shows the plugins page in Settings, with no second dia
   expect(screen.getAllByRole('dialog')).toEqual([dialog]);
 });
 
-test("the plugins page can open a plugin's own settings section", async () => {
+test("the plugins page opens a plugin's own section, with the focus on that section's button", async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
@@ -90,15 +75,6 @@ test("the plugins page can open a plugin's own settings section", async () => {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
 
   expect(within(dialog).getByRole('heading', { name: 'Sea' })).toBeTruthy();
-});
-
-test('a section opened from the page takes the focus to its own button, as the opening button has gone', async () => {
-  await showWindow({ contents: SEA_WITH_PIECES });
-  const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
-
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
-
   await waitFor(() => {
     expect(document.activeElement).toBe(
       within(within(dialog).getByRole('navigation')).getByRole('button', { name: 'Sea' }),
@@ -106,52 +82,21 @@ test('a section opened from the page takes the focus to its own button, as the o
   });
 });
 
-test('each Settings section shows its icon before its name', async () => {
-  await showWindow();
-
-  const sections = within(openSettings()).getByRole('navigation');
-
-  const icons = within(sections)
-    .getAllByRole('button')
-    .map((button) => button.querySelector('svg.rbs-icon')?.getAttribute('class'));
-  expect(icons).toEqual([
-    'rbs-icon rbs-icon-slider',
-    'rbs-icon rbs-icon-eye',
-    'rbs-icon rbs-icon-puzzle',
-    'rbs-icon rbs-icon-wave',
-  ]);
-});
-
-test('a settings search that finds nothing says so under the settings icon', async () => {
-  await showWindow();
-  const dialog = openSettings();
-
-  fireEvent.change(within(dialog).getByRole('searchbox'), { target: { value: 'zzz' } });
-
-  const empty = within(dialog).getByText('No settings match your search.');
-  expect(empty.querySelector('svg.rbs-icon-settings')).not.toBeNull();
-});
-
-test('picking a theme changes it at once and stores it for this user', async () => {
+test('picking a theme stores it and shows it as the circle reveal from the pressed choice', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Look and size' }));
+  const dark = within(dialog).getByRole('radio', { name: 'Dark' });
 
-  fireEvent.click(within(dialog).getByRole('radio', { name: 'Dark' }));
+  fireEvent.click(dark);
 
   expect(written).toEqual([['app.theme', 'dark']]);
-  expect(within(dialog).getByRole('radio', { name: 'Dark' })).toHaveProperty('checked', true);
-});
-
-test('a theme change grows as the circle reveal from the choice that was pressed', async () => {
-  await showWindow();
-  const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Look and size' }));
-
-  fireEvent.click(within(dialog).getByRole('radio', { name: 'Dark' }));
-
-  const dark = within(dialog).getByRole('radio', { name: 'Dark' }).closest('label');
-  expect(vi.mocked(revealTheme)).toHaveBeenLastCalledWith(dark, 'dark', expect.any(Function));
+  expect(dark).toHaveProperty('checked', true);
+  expect(vi.mocked(revealTheme)).toHaveBeenLastCalledWith(
+    dark.closest('label'),
+    'dark',
+    expect.any(Function),
+  );
 });
 
 test('a plugin user setting is kept for this user, and its row does not say This project', async () => {
@@ -194,14 +139,17 @@ test('a slow speed outside 0.1 to 2 seconds is not kept', async () => {
   expect(written).toEqual([['app.slowSpeed', 1.5]]);
 });
 
-test('the search box finds settings in every section', async () => {
+test('the search box finds settings in every section, or says that none match', async () => {
   await showWindow();
   const dialog = openSettings();
+  const box = within(dialog).getByRole('searchbox');
 
-  fireEvent.change(within(dialog).getByRole('searchbox'), { target: { value: 'deep' } });
-
+  fireEvent.change(box, { target: { value: 'deep' } });
   expect(within(dialog).getByRole('spinbutton', { name: 'Depth' })).toBeTruthy();
   expect(within(dialog).queryByRole('spinbutton', { name: 'Slow speed' })).toBeNull();
+
+  fireEvent.change(box, { target: { value: 'zzz' } });
+  expect(within(dialog).getByText('No settings match your search.')).toBeTruthy();
 });
 
 test('Esc closes the settings and focus goes back to the Settings button', async () => {

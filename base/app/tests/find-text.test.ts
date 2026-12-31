@@ -5,33 +5,15 @@ const ENGLISH = {
   sea: { title: 'Sea', swim: { label: 'swim', slots: { far: 'far' } } },
 };
 
-test('a key finds its words by walking into the plugin text file', () => {
-  const findText = makeFindText(ENGLISH, ENGLISH);
-
-  expect(findText('sea.swim.slots.far')).toBe('far');
-});
-
-test('the chosen language wins over English', () => {
+test('words come in the chosen language, or in English where a translation leaves them out', () => {
   const findText = makeFindText({ sea: { swim: { label: 'nadar' } } }, ENGLISH);
 
   expect(findText('sea.swim.label')).toBe('nadar');
+  expect(findText('sea.swim.slots.far')).toBe('far');
 });
 
-test('words a translation leaves out show in English', () => {
-  const findText = makeFindText({ sea: { swim: { label: 'nadar' } } }, ENGLISH);
-
-  expect(findText('sea.title')).toBe('Sea');
-});
-
-test('a key with no words anywhere gives back the key itself', () => {
+test('a key with no words, or that stops at a group of words, gives back the key itself', () => {
   const findText = makeFindText({}, ENGLISH);
 
-  expect(findText('sea.swim.help')).toBe('sea.swim.help');
-  expect(findText('lake.title')).toBe('lake.title');
-});
-
-test('a key that stops at a group of words, not words, gives back the key', () => {
-  const findText = makeFindText({}, ENGLISH);
-
-  expect(findText('sea.swim')).toBe('sea.swim');
+  for (const key of ['sea.swim.help', 'lake.title', 'sea.swim']) expect(findText(key)).toBe(key);
 });

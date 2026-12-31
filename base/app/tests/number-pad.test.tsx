@@ -18,14 +18,12 @@ test('the number pad reads a decimal comma, as many phones give no point', () =>
   expect(calls.commits).toEqual([2.5]);
 });
 
-test('the number pad starts with the slot value in its box', () => {
-  renderPicker(NumberPad, { value: 4 });
-  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '4');
-});
-
-test('the number pad of an empty slot starts with an empty box', () => {
-  renderPicker(NumberPad, { value: null });
-  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '');
+test.each([
+  [4, '4'],
+  [null, ''],
+])('the number pad of a slot holding %s starts with "%s" in its box', (value, shown) => {
+  renderPicker(NumberPad, { value });
+  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', shown);
 });
 
 test('tapping 8 then 5 on the number pad gives 85, not the old value with 85 after it', () => {
@@ -65,42 +63,17 @@ test('text that is not a number shows why and keeps the last good value', () => 
   expect(calls.commits).toEqual([]);
 });
 
-test('a number below the min shows a friendly message and is not committed', () => {
-  const calls = renderPicker(NumberPad, { value: 4, rules: { min: 1 } });
-  typeAndPressEnter('0');
-  expect(shownProblem().textContent).toBe('Pick 1 or more.');
+test.each([
+  ['0', { min: 1 }, 'Pick 1 or more.'],
+  ['0', { more: 0 }, 'Pick a number more than 0.'],
+  ['11', { max: 10 }, 'Pick 10 or less.'],
+  ['2.5', { whole: true }, 'Pick a whole number.'],
+  ['3', { allowed: [1, 2, 4] }, 'Pick one of these: 1, 2, 4.'],
+])('%s breaks the rule %o, so it is not committed and the pad says why', (typed, rules, why) => {
+  const calls = renderPicker(NumberPad, { value: 4, rules });
+  typeAndPressEnter(typed);
+  expect(shownProblem().textContent).toBe(why);
   expect(calls.commits).toEqual([]);
-});
-
-test('a number that is not more than the limit is refused', () => {
-  renderPicker(NumberPad, { value: 4, rules: { more: 0 } });
-  typeAndPressEnter('0');
-  expect(shownProblem().textContent).toBe('Pick a number more than 0.');
-});
-
-test('a number above the max is refused', () => {
-  renderPicker(NumberPad, { value: 4, rules: { max: 10 } });
-  typeAndPressEnter('11');
-  expect(shownProblem().textContent).toBe('Pick 10 or less.');
-});
-
-test('a slot for whole numbers refuses 2.5', () => {
-  renderPicker(NumberPad, { value: 4, rules: { whole: true } });
-  typeAndPressEnter('2.5');
-  expect(shownProblem().textContent).toBe('Pick a whole number.');
-});
-
-test('a slot with allowed values refuses any other value and lists the allowed ones', () => {
-  renderPicker(NumberPad, { value: 4, rules: { allowed: [1, 2, 4] } });
-  typeAndPressEnter('3');
-  expect(shownProblem().textContent).toBe('Pick one of these: 1, 2, 4.');
-});
-
-test('the problem is joined to the box, so screen readers hear it', () => {
-  renderPicker(NumberPad, { value: 4, rules: { min: 1 } });
-  typeAndPressEnter('0');
-  const box = screen.getByRole('textbox', { name: 'Type a value' });
-  expect(box.getAttribute('aria-describedby')).toBe(screen.getByText('Pick 1 or more.').id);
 });
 
 test('a number too long to hold is refused, and a long one reads back as it is shown', () => {

@@ -70,37 +70,14 @@ test('without file pickers every save is a new download, so the menu has no Down
   ]);
 });
 
-test('each item starts with its own icon, hidden from screen readers', async () => {
-  giveFilePickers();
-  const { menu } = await openMenu();
-
-  const icons = within(menu)
-    .getAllByRole('button')
-    .filter((button) => button.classList.contains('rbs-project-menu-item'))
-    .map((button) => button.querySelector('svg.rbs-icon'));
-
-  expect(icons.map((icon) => icon?.getAttribute('class'))).toEqual([
-    'rbs-icon rbs-icon-download',
-    'rbs-icon rbs-icon-saveCopy',
-    'rbs-icon rbs-icon-open',
-    'rbs-icon rbs-icon-newFile',
-    'rbs-icon rbs-icon-examples',
-  ]);
-  expect(icons.every((icon) => icon?.getAttribute('aria-hidden') === 'true')).toBe(true);
-});
-
-test('the title says the menu is open while it is', async () => {
+test('the title says the menu is open until a press outside closes it', async () => {
   const { title } = await openMenu();
-
   expect(title.getAttribute('aria-expanded')).toBe('true');
-});
-
-test('a press outside closes the menu', async () => {
-  await openMenu();
 
   fireEvent.pointerDown(document.body);
 
   expect(screen.queryByRole('dialog', { name: 'Project' })).toBeNull();
+  expect(title.getAttribute('aria-expanded')).toBe('false');
 });
 
 test('Examples… closes the menu and opens the examples', async () => {

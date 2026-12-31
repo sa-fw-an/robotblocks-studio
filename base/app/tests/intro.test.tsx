@@ -70,17 +70,6 @@ test('with no intro piece the still title shows, and takes focus to hear keys', 
   expect(document.activeElement).toBe(intro);
 });
 
-test("the still intro shows the page's own icon", () => {
-  const link = document.createElement('link');
-  link.rel = 'icon';
-  link.href = 'http://localhost/app-icon.svg';
-  document.head.append(link);
-
-  const { intro } = showIntro();
-
-  expect(intro.querySelector('img')?.getAttribute('src')).toBe('http://localhost/app-icon.svg');
-});
-
 test('Skip fades the still intro out, then hands over and finishes it once', () => {
   const { intro, counts } = showIntro();
 

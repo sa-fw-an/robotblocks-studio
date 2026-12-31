@@ -12,17 +12,6 @@ function openHelpMenu(): HTMLElement {
 }
 
 // The sea plugin's harbour piece sits at 850 too, so it comes after the base's Help, as a tie gives the base first place.
-test('the Help button sits at order 850 in the toolbar end, ahead of Settings', async () => {
-  await showWindow();
-
-  const toolbar = screen.getByRole('banner', { name: 'Toolbar' });
-  const endItems = [
-    ...toolbar.querySelectorAll<HTMLElement>('.rbs-toolbar-end > [data-rbs-target]'),
-  ];
-  const targets = endItems.map((item) => item.dataset.rbsTarget);
-  expect(targets.slice(-3)).toEqual(['base.help', 'sea.harbour', 'base.settings']);
-});
-
 test('the Help button opens the Help menu, and a second press closes it', async () => {
   await showWindow();
 

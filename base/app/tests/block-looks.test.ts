@@ -1,3 +1,4 @@
+import { defineBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { lookUpBlock, makeFindText } from '../src/index';
 import { SEA_CONTENTS, startSea } from './test-base';
@@ -10,40 +11,40 @@ const ENGLISH = {
 };
 const findText = makeFindText({}, ENGLISH);
 
-test('a block look has its words, slot names and its palette colour name', async () => {
+test('a block look has its words and slot names', async () => {
   const kernel = await startSea();
 
   expect(lookUpBlock(kernel.registry, findText, 'sea.swim')).toMatchObject({
     fullName: 'sea.swim',
     text: { label: 'swim', help: 'Swims ahead.', slots: { far: 'how far' }, mouths: {} },
-    colorName: 'sea.waves',
   });
 });
 
-test('a block with two mouths has a label for each mouth', async () => {
-  const kernel = await startSea();
+test('a block labels its mouths when it has two, not when it has one', async () => {
+  const blocks = [
+    ...(SEA_CONTENTS.blocks ?? []),
+    defineBlock({
+      name: 'dive',
+      palette: 'deep',
+      shape: 'holder',
+      mouths: ['do'],
+      run: () => undefined,
+    }),
+  ];
+  const kernel = await startSea({ ...SEA_CONTENTS, blocks });
+  const mouthsOf = (name: string) => lookUpBlock(kernel.registry, findText, name)?.text.mouths;
 
-  const look = lookUpBlock(kernel.registry, findText, 'sea.if-wet');
-
-  expect(look?.text.mouths).toEqual({ then: 'then', else: 'else' });
+  expect(mouthsOf('sea.if-wet')).toEqual({ then: 'then', else: 'else' });
+  expect(mouthsOf('sea.dive')).toEqual({});
 });
 
-test('a block with one mouth shows no mouth label', async () => {
-  const kernel = await startSea();
+test('a block takes the colour its palette names, else its palette name', async () => {
+  const { registry } = await startSea();
+  const bare = await startSea({ ...SEA_CONTENTS, palettes: [] });
 
-  expect(lookUpBlock(kernel.registry, findText, 'sea.start')?.text.mouths).toEqual({});
-});
-
-test('a block takes the colour name its palette names', async () => {
-  const kernel = await startSea();
-
-  expect(lookUpBlock(kernel.registry, findText, 'sea.depth')?.colorName).toBe('sea.night');
-});
-
-test('a block in a palette its plugin does not list takes the palette name as colour name', async () => {
-  const kernel = await startSea({ ...SEA_CONTENTS, palettes: [] });
-
-  expect(lookUpBlock(kernel.registry, findText, 'sea.depth')?.colorName).toBe('sea.deep');
+  expect(lookUpBlock(registry, findText, 'sea.swim')?.colorName).toBe('sea.waves');
+  expect(lookUpBlock(registry, findText, 'sea.depth')?.colorName).toBe('sea.night');
+  expect(lookUpBlock(bare.registry, findText, 'sea.depth')?.colorName).toBe('sea.deep');
 });
 
 test('a block no plugin adds has no look, so the editor draws a placeholder', async () => {
