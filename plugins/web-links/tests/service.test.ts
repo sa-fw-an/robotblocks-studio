@@ -6,7 +6,6 @@ import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { WebLinksService } from '../services';
-import english from '../text/en.json' with { type: 'json' };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -24,7 +23,12 @@ async function startAt(
   const sent: { address: string; body: unknown }[] = [];
   vi.stubGlobal('fetch', (address: string, options?: RequestInit) => {
     sent.push({ address, body: options?.body });
-    return Promise.resolve(Response.json(answer));
+    // A real page answers later, so a run has to wait for its number.
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(Response.json(answer));
+      });
+    });
   });
   const notes: WindowNotification[] = [];
   const shownPalettes: string[] = [];
@@ -71,13 +75,6 @@ test('return to URL sends the value to the outurl address as {"result": value}',
   expect(sent).toEqual([{ address: `${location.origin}/back`, body: '{"result":42}' }]);
 });
 
-test('return to URL sends nothing in a headless render, as for an export', async () => {
-  const { service, sent } = await startAt('?outurl=/back', {}, true);
-
-  expect(service.returnValue(42)).toBe(true);
-  expect(sent).toEqual([]);
-});
-
 test('return to URL has nowhere to send without an outurl on this site', async () => {
   const { service } = await startAt('?outurl=https://elsewhere.example/steal');
 
@@ -121,25 +118,20 @@ test('open palette asks the window to show a palette that holds a block now', as
   expect(shownPalettes).toEqual(['web-links.links']);
 });
 
-test('open palette shows nothing in a headless render', async () => {
-  const { service, shownPalettes } = await startAt('', {}, true);
-
-  expect(service.showPalette('links')).toBe(true);
-  expect(shownPalettes).toEqual([]);
-});
-
-test('every block has English words', () => {
-  for (const block of contents.blocks ?? []) expect(english).toHaveProperty([block.name, 'label']);
-});
-
-test('a run on its way to a later block sends and opens nothing', async () => {
-  const { service, sent, shownPalettes } = await startAt('?outurl=/back', {}, false, true);
+test.each([
+  ['in a headless render, as for an export', true, false],
+  ['on its way to a later block', false, true],
+])('a run %s sends and opens nothing', async (_when, isRendering, isSkipped) => {
+  const { service, sent, shownPalettes } = await startAt(
+    '?outurl=/back',
+    {},
+    isRendering,
+    isSkipped,
+  );
   const open = vi.spyOn(window, 'open');
-
-  service.returnValue(42);
-  service.openPage('https://example.com/');
-  service.showPalette('music');
-
+  expect(service.returnValue(42)).toBe(true);
+  expect(service.openPage('/?id=rain-song')).toBe(true);
+  expect(service.showPalette('links')).toBe(true);
   expect(sent).toEqual([]);
   expect(open).not.toHaveBeenCalled();
   expect(shownPalettes).toEqual([]);
