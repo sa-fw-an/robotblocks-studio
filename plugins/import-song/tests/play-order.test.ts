@@ -50,6 +50,25 @@ test('a second repeat after an ending goes back only to the end of the first', (
   expect(playOrder(bars)).toEqual([0, 1, 2, 3, 2, 3]);
 });
 
+test('a repeat that starts in the second ending plays that ending every time', () => {
+  const first = [bar(), bar({ endings: [1], endsRepeat: 2 })];
+
+  // `|1 :|2 |: | :|`, with the second ending one bar long, then two.
+  for (const endings of [[], [2]]) {
+    const second = [bar({ endings: [2], startsRepeat: true }), bar({ endings, endsRepeat: 2 })];
+    expect(playOrder([...first, ...second, bar()])).toEqual([0, 1, 0, 2, 3, 2, 3, 4]);
+  }
+});
+
+test('a first ending right after a second one belongs to the repeat that starts there', () => {
+  const first = bar({ endings: [1], endsRepeat: 2 });
+  const second = bar({ endings: [2] });
+
+  expect(playOrder([bar(), first, second, { ...first, startsRepeat: true }, second])).toEqual([
+    0, 1, 0, 2, 3, 4,
+  ]);
+});
+
 test('a repeat played more than 16 times in a broken file plays 16 times', () => {
   expect(playOrder([bar({ endsRepeat: 1000 })])).toHaveLength(16);
 });

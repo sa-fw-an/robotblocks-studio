@@ -120,7 +120,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest
-  ending number. A repeat marked to play more than 16 times plays 16 times.
+  ending number, and at most 16. A repeat that starts in an ending (`:|2 |: … :|`) always plays it.
   - **Jumps:** a bar may hold jump marks. D.C. (da capo) at a bar's end goes back to the start,
     and D.S. (dal segno) to the nearest segno sign before it (or the start when there is none),
     each once, after the bar's own repeat is done. After a jump back, Fine at a bar's end ends the
