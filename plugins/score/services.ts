@@ -181,6 +181,8 @@ export type ScoreService = {
   readWhenHeard(runTime: number, use: (score: Score) => void, bars?: ScoreBars): void;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
+  /** The thread and change of a `music.keyChanged`, `music.meterChanged` or `music.tempoChanged` message, for the Live score. Undefined for any other message, or a meter no sheet music can show, which leaves the part in the meter it had. */
+  readChange(message: SentMessage): { thread: number; change: HeardChange } | undefined;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
   /** Counts one thread's waits in seconds in this project, from the run time it started at. Give it each note the thread plays, in order: it gives the rest its waits have put before that note, in whole notes, as `read` writes it. */

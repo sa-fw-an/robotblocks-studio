@@ -4,12 +4,9 @@ import type { HeardChange, ScoreMeter, ScoreService } from '../score/services';
 import { barAt, barLengthOf, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
 import type { BarCount } from './bars';
 import {
-  readKeyChanged,
   readLoopEnded,
-  readMeterChanged,
   readNotePlayed,
   readPassStarted,
-  readTempoChanged,
   readThreadName,
   readThreadStack,
   readTurtleMoved,
@@ -142,12 +139,6 @@ function hearNote(score: LiveScore, message: SentMessage): void {
   thread.notes.push(change === undefined ? { ...played, bar } : { ...played, bar, change });
 }
 
-// A later change of the same kind before the next note wins.
-function addChange(score: LiveScore, thread: number, change: HeardChange): void {
-  const found = threadOf(score, thread);
-  found.nextChange = { ...found.nextChange, ...change };
-}
-
 function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
   return (
     first.beatsPerBar === second.beatsPerBar &&
@@ -155,23 +146,13 @@ function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
   );
 }
 
-function hearMeter(score: LiveScore, message: SentMessage): void {
-  const changed = readMeterChanged(message.data);
-  if (changed === undefined) return;
-  const thread = threadOf(score, changed.thread);
-  if (!isSameMeter(changed.meter, thread.meter)) thread.nextBarLength = barLengthOf(changed.meter);
-  thread.meter = changed.meter;
-  addChange(score, changed.thread, { meter: changed.meter });
-}
-
-function hearKey(score: LiveScore, message: SentMessage): void {
-  const changed = readKeyChanged(message.data);
-  if (changed !== undefined) addChange(score, changed.thread, { key: changed.key });
-}
-
-function hearTempo(score: LiveScore, message: SentMessage): void {
-  const changed = readTempoChanged(message.data);
-  if (changed !== undefined) addChange(score, changed.thread, { tempo: changed.tempo });
+/** Adds a key, meter or tempo a thread set, for its next note. A later one of the same kind before that note wins. */
+export function hearChange(score: LiveScore, threadId: number, change: HeardChange): void {
+  const thread = threadOf(score, threadId);
+  thread.nextChange = { ...thread.nextChange, ...change };
+  if (change.meter === undefined) return;
+  if (!isSameMeter(change.meter, thread.meter)) thread.nextBarLength = barLengthOf(change.meter);
+  thread.meter = change.meter;
 }
 
 function hearMove(score: LiveScore, message: SentMessage): void {
@@ -226,15 +207,12 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   // A loop begins again, so its score does too.
   'run.passEnded': hearRunEnd,
   'music.notePlayed': hearNote,
-  'music.meterChanged': hearMeter,
-  'music.keyChanged': hearKey,
-  'music.tempoChanged': hearTempo,
   'turtle.moved': hearMove,
   'logic.passStarted': hearPass,
   'logic.loopEnded': hearLoopEnd,
 };
 
-/** The messages the Live score listens to. */
+/** The messages `hearMessage` takes. */
 export const HEARD_MESSAGES = Object.keys(HEARERS);
 
 /** Adds what one message says to the score. A new run empties it. */
