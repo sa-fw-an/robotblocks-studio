@@ -45,7 +45,7 @@ export { downloadFile } from './download-file';
 export { Dropdown } from './dropdown';
 export type { DropdownProps } from './dropdown';
 export type { DropdownOption } from './dropdown-options';
-export { pluginOfName } from './full-name';
+export { fullPaletteName, pluginOfName } from './full-name';
 export { useEnterKeys } from './enter-keys';
 export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';

@@ -1,8 +1,7 @@
 import type { Registry } from '@rbs/kernel';
-import { pluginOfName } from '@rbs/plugin-api';
+import { fullPaletteName, pluginOfName } from '@rbs/plugin-api';
 import type { BlockDefinition, BlockText } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
-import { paletteOfBlock } from './palette-list';
 
 /** One kind of block as the editor draws and reads it out: its form, its words and its colour name. */
 export type BlockLook = {
@@ -41,7 +40,7 @@ function readBlockText(
 // A block takes its palette's colour, even in another plugin's palette. A palette no plugin
 // lists still gives a colour name; the theme's fallback colours it.
 function findColorName(registry: Registry, fullName: string, palette: string): string {
-  const paletteFullName = paletteOfBlock(fullName, palette);
+  const paletteFullName = fullPaletteName(fullName, palette);
   const owner = pluginOfName(paletteFullName);
   const shortName = paletteFullName.slice(owner.length + 1);
   const color = registry.palettes.get(paletteFullName)?.color ?? shortName;

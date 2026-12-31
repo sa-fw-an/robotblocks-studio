@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fullPaletteName } from '@rbs/plugin-api';
 import type { EndReason, PluginApi, Project } from '@rbs/plugin-api';
 import type { MusicSettingsService } from '../../music/services';
 import { countBlocksByPlugin, countBlocksOfPalette } from '../block-counts';
@@ -31,14 +32,12 @@ export type Statistics = {
 
 const ORNAMENT_PALETTE = 'music.ornament';
 
-// A palette's full name: a block's own plugin's palette is named short, another plugin's in full.
 function paletteLookup(api: PluginApi): (blockName: string) => string | undefined {
-  const palettes = new Map<string, string>();
-  for (const { name, definition } of api.blocks.list()) {
-    const plugin = name.split('.')[0] ?? name;
-    const { palette } = definition;
-    palettes.set(name, palette.includes('.') ? palette : `${plugin}.${palette}`);
-  }
+  const palettes = new Map(
+    api.blocks
+      .list()
+      .map(({ name, definition }) => [name, fullPaletteName(name, definition.palette)]),
+  );
   return (blockName) => palettes.get(blockName);
 }
 

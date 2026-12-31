@@ -1,3 +1,4 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type { CodeShape, SlotShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
 import { writeExample } from './write-example';
@@ -56,7 +57,7 @@ export function writeGuide(shapes: CodeShapes, leftOut: ReadonlySet<string>): st
   for (const [fullName, shape] of shapes.byName) {
     if (leftOut.has(fullName) || shape.operator !== undefined) continue;
     if (shape.form !== 'call' && shape.form !== 'value') continue;
-    const group = groupOf(groups, fullName.split('.')[0] ?? fullName);
+    const group = groupOf(groups, pluginOfName(fullName));
     const line = writeForGuide(shape);
     if (shape.isStart) group.starts.push(line);
     else if (shape.form === 'call') group.calls.push(line);

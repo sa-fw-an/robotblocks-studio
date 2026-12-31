@@ -1,4 +1,4 @@
-import { choicesNow } from '@rbs/plugin-api';
+import { choicesNow, pluginOfName } from '@rbs/plugin-api';
 import type { PlainValue, Project, SettingDefinition, SlotRules } from '@rbs/plugin-api';
 
 function isAllowedNumber(value: PlainValue, rules: SlotRules = {}): boolean {
@@ -41,6 +41,5 @@ export function storedValue(
   project: Project,
 ): PlainValue | undefined {
   if (definition.scope === 'user') return userValues[fullName];
-  const [owner = ''] = fullName.split('.');
-  return project.settings[owner]?.[definition.name];
+  return project.settings[pluginOfName(fullName)]?.[definition.name];
 }
