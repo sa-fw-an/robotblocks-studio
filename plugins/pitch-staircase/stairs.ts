@@ -87,8 +87,8 @@ export function addStair(stairs: readonly Stair[], stair: Stair): Stair[] {
   return highestFirst([...stairs, stair]);
 }
 
-/** A typed ratio number: a whole number above 0, or `instead` (3 or 2) when it isn't one. */
-export function readRatioNumber(text: string, instead: number): number {
+/** A typed ratio number: a whole number above 0, or undefined when it isn't one. */
+export function readRatioNumber(text: string): number | undefined {
   const typed = Math.floor(Number(text));
-  return Number.isFinite(typed) && typed > 0 ? typed : instead;
+  return Number.isFinite(typed) && typed > 0 ? typed : undefined;
 }

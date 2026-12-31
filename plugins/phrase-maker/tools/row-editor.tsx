@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
-import { Dropdown } from '@rbs/plugin-api';
+import { Dropdown, ToolNumberBox } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
 import { DRAWING_COMMANDS, startingValues } from '../drawing-rows';
 import type { DrawingValues } from '../drawing-rows';
 import type { GridRow } from '../grid';
 import type { Pitch, PitchServices } from '../pitches';
-import { NumberBox } from './row-controls';
 
 // The pitch picker offers the 12 pitches of one octave, and octaves 1 to 8.
 const SEMITONES_PER_OCTAVE = 12;
@@ -73,10 +72,10 @@ function PitchPicker(props: RowEditorProps & { pitch: Pitch }): ReactNode {
           write(Number(picked));
         }}
       />
-      <NumberBox
+      <ToolNumberBox
         label={words('octave')}
-        start={octave}
-        readNumber={readOctave}
+        value={octave}
+        read={readOctave}
         onPick={changeOctave}
       />
     </>
@@ -102,7 +101,7 @@ function readAnyNumber(typed: string): number | undefined {
   return typed !== '' && Number.isFinite(number) ? number : undefined;
 }
 
-// A new drawing starts from its own numbers; each number box is new with it, so it shows them.
+// A new drawing starts from its own numbers.
 function DrawingPicker(
   props: RowEditorProps & { command: string; values: DrawingValues },
 ): ReactNode {
@@ -124,11 +123,11 @@ function DrawingPicker(
         }}
       />
       {Object.entries(values).map(([slot, value]) => (
-        <NumberBox
-          key={`${command}:${slot}`}
+        <ToolNumberBox
+          key={slot}
           label={words(`slots.${slot}`)}
-          start={value}
-          readNumber={readAnyNumber}
+          value={value}
+          read={readAnyNumber}
           onPick={(number) => {
             pick(command, { ...values, [slot]: number });
           }}
@@ -144,10 +143,10 @@ export function RowEditor(props: RowEditorProps): ReactNode {
   if (row.kind === 'pitch') return <PitchPicker {...props} pitch={row.pitch} />;
   if (row.kind === 'hertz') {
     return (
-      <NumberBox
+      <ToolNumberBox
         label={props.words('hertzValue')}
-        start={row.hertz}
-        readNumber={readHertz}
+        value={row.hertz}
+        read={readHertz}
         onPick={(hertz) => {
           props.onChange({ kind: 'hertz', hertz });
         }}

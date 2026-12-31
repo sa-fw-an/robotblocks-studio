@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, ToolNumberBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
 import { InstrumentPicker } from './instrument-picker';
@@ -40,27 +40,21 @@ function ToggleButton({ words, icon, isOn, toggle }: ToggleProps): ReactNode {
   );
 }
 
-// The typed tempo counts when the box is left or Enter is pressed, so typing 120 doesn't stop at 1.
+function readTempo(typed: string): number | undefined {
+  const tempo = Number(typed);
+  return isTempo(tempo) ? tempo : undefined;
+}
+
 function TempoBox({ api, bpm, setBpm }: SettingsProps): ReactNode {
-  const takeTyped = (box: HTMLInputElement) => {
-    const typed = Number(box.value);
-    if (isTempo(typed)) setBpm(typed);
-    else box.value = String(bpm);
-  };
   return (
     <label className="music-keyboard-field">
       {api.text.find('tempo')}
-      <input
-        type="number"
+      <ToolNumberBox
         min={LOWEST_TEMPO}
         max={HIGHEST_TEMPO}
-        defaultValue={bpm}
-        onBlur={(event) => {
-          takeTyped(event.currentTarget);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') takeTyped(event.currentTarget);
-        }}
+        value={bpm}
+        read={readTempo}
+        onPick={setBpm}
       />
     </label>
   );

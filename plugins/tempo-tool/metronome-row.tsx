@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, ToolNumberBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { ballPlace, fasterTempo, keepTempo, slowerTempo, tempoName } from './tempo-model';
 
@@ -47,27 +46,18 @@ function MetronomeBall({ beatsPlayed, isPlaying }: Pick<RowProps, 'beatsPlayed' 
   );
 }
 
-// The typed tempo counts when the box is left or Enter is pressed, so typing 120 doesn't stop at 1 (kept to 30).
+function readTempo(typed: string): number | undefined {
+  return typed === '' ? undefined : keepTempo(Number(typed));
+}
+
 function TempoBox({ api, bpm, setTempo }: Pick<RowProps, 'api' | 'bpm' | 'setTempo'>): ReactNode {
-  // Undefined while nobody is typing, so the box shows the metronome's tempo.
-  const [typed, setTyped] = useState<string | undefined>(undefined);
-  const takeTyped = () => {
-    if (typed !== undefined && typed !== '') setTempo(keepTempo(Number(typed)));
-    setTyped(undefined);
-  };
   return (
-    <input
-      type="number"
+    <ToolNumberBox
       className="tempo-tool-number"
-      aria-label={api.text.find('bpm')}
-      value={typed ?? bpm}
-      onChange={(event) => {
-        setTyped(event.target.value);
-      }}
-      onBlur={takeTyped}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter') takeTyped();
-      }}
+      label={api.text.find('bpm')}
+      value={bpm}
+      read={readTempo}
+      onPick={setTempo}
     />
   );
 }

@@ -56,9 +56,9 @@ test('a pitch block whose name music cannot read gives no stair', () => {
 });
 
 test('a typed ratio number must be a whole number above 0', () => {
-  expect(readRatioNumber('5', 3)).toBe(5);
-  expect(readRatioNumber('0', 3)).toBe(3);
-  expect(readRatioNumber('', 2)).toBe(2);
+  expect(readRatioNumber('5')).toBe(5);
+  expect(readRatioNumber('0')).toBeUndefined();
+  expect(readRatioNumber('')).toBeUndefined();
 });
 
 test('the scale plays from the lowest stair up to the highest and back down; the chord plays all at once', () => {
