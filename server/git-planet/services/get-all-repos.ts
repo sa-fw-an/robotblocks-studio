@@ -7,7 +7,9 @@ import { PUBLIC_PROJECT_COLUMNS } from './project-columns.ts';
 // Only these columns may follow ORDER BY: the sort comes from the caller.
 const ALLOWED_SORTS = ['createdAt', 'likes', 'downloads', 'projectName'];
 
-const escapeLike = (value: string): string => value.replace(/[\\%_]/g, (match) => `\\${match}`);
+/** A text for LIKE to find as it is: `%` and `_` in it stand for themselves, with `ESCAPE '\\'`. */
+export const escapeLike = (value: string): string =>
+  value.replace(/[\\%_]/g, (match) => `\\${match}`);
 
 /** One page of a list, with how many there are in all. */
 export function pageOf(data: Row[], pagination: Pagination, total: number) {
