@@ -67,7 +67,8 @@ None. Import music's tool block is `import-song`'s.
   shorter than the bar its time signature says becomes a `pickup` change, so bar lines fall where
   the file has them. With no time signature it is no pickup.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
-  endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
+  endings (`<ending number="1, 2">`, from start to stop or discontinue; one with no number comes
+  after the ending before it), from the first part. The
   `import-song` service's `playOrder` plays the measures in order. A backward repeat with
   `after-jump="yes"` is repeated after a D.C. or D.S. jump too; others play once after it.
 - **Jumps** (`measure-jumps.ts`): a `<sound>`, in a `<direction>` or on its own in the measure,

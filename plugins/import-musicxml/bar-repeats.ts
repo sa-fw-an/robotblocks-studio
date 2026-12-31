@@ -18,6 +18,12 @@ function endingNumbers(ending: Element): number[] {
     .filter((number) => Number.isInteger(number) && number > 0);
 }
 
+// An ending may be drawn with no number. It plays on the pass after the ending before it, or on the first.
+function endingPasses(ending: Element, before: readonly number[]): number[] {
+  const numbers = endingNumbers(ending);
+  return numbers.length > 0 ? numbers : [Math.max(0, ...before) + 1];
+}
+
 function backwardRepeat(repeats: readonly Element[]): Element | undefined {
   return repeats.find((repeat) => repeat.getAttribute('direction') === 'backward');
 }
@@ -33,12 +39,13 @@ function endsRepeat(repeats: readonly Element[]): number {
  * holds each measure of every part, the first part first (README, Repeats). */
 export function barRepeats(columns: readonly (Element | undefined)[][]): BarRepeat[] {
   let endings: number[] = [];
+  let endingsBefore: number[] = [];
   return columns.map((column) => {
     const measure = column[0];
     const repeats = barlinesOf(measure, 'repeat');
     const endingMarks = barlinesOf(measure, 'ending');
     const started = endingMarks.find((ending) => ending.getAttribute('type') === 'start');
-    if (started !== undefined) endings = endingNumbers(started);
+    if (started !== undefined) endings = endingPasses(started, endingsBefore);
     const bar: BarRepeat = {
       startsRepeat: repeats.some((repeat) => repeat.getAttribute('direction') === 'forward'),
       endsRepeat: endsRepeat(repeats),
@@ -46,6 +53,7 @@ export function barRepeats(columns: readonly (Element | undefined)[][]): BarRepe
       isRepeatedAfterJump: backwardRepeat(repeats)?.getAttribute('after-jump') === 'yes',
       jumps: measureJumps(column),
     };
+    endingsBefore = endings;
     if (endingMarks.some((ending) => ending.getAttribute('type') !== 'start')) endings = [];
     return bar;
   });

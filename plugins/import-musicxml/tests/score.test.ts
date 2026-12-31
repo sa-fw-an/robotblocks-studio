@@ -98,6 +98,17 @@ test('repeat bar lines and endings mark each measure, so the measures can be pla
   ]);
 });
 
+test('endings with no number play one after the other', () => {
+  handedBars.length = 0;
+  const start = '<barline location="left"><ending number="" type="start"/></barline>';
+  const stop = '<barline location="right"><ending number="" type="stop"/></barline>';
+  const measures = [start + stop, start, stop, '', start + stop];
+
+  notesOf(onePart(measures.map((marks) => marks + note('C4', 1))));
+
+  expect(handedBars[0]?.map((bar) => bar.endings)).toEqual([[1], [2], [2], [], [1]]);
+});
+
 test('unpitched notes make a drum part: a MIDI drum key names the drum, else its staff place and head', () => {
   const instruments =
     '<midi-instrument id="P1-I36"><midi-channel>10</midi-channel><midi-unpitched>37</midi-unpitched></midi-instrument><midi-instrument id="P1-I43"><midi-unpitched>43</midi-unpitched></midi-instrument>';
