@@ -1,4 +1,3 @@
-import { addFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   HairpinKind,
@@ -12,6 +11,7 @@ import type {
   ScorePitch,
   WrittenNote,
 } from '../score/services';
+import { playedLength } from './lilypond-bars';
 import { isDrumPart } from './lilypond-drums';
 import type { LilypondOptions } from './lilypond-score';
 import { verseWords } from './lilypond-lyrics';
@@ -131,8 +131,7 @@ function partialText(length: Fraction): string {
 // LilyPond counts beats itself, so a bar a meter change cuts short must say how long it is.
 function cutShortText(measure: ScoreMeasure): string {
   if (measure.isCutShort !== true) return '';
-  const lengths = measure.notes.map((note) => note.length);
-  return `${partialText(lengths.reduce(addFractions))} `;
+  return `${partialText(playedLength(measure))} `;
 }
 
 function partHead(part: ScorePart, tempo: number | undefined): string[] {

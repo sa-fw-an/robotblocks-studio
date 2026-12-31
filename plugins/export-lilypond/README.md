@@ -31,9 +31,11 @@ Settings, or else the project title.
   line is a one-line drum staff whose sounds are named above the notes (`^\markup \small "gong"`)
   where the sound changes; LilyPond has no drum names for most of them, so they share
   `hiwoodblock`.
-- A `\score` block with a staff for each part, named after its thread, and `\midi`.
-- With guitar tablature on, a tab staff under the others, with a voice for each pitch part. Drum
-  parts have no tablature.
+- A `\score` block with a staff for each part, named after its thread, and `\midi`. When the parts'
+  bars differ, by a meter, a pickup or a bar cut short, `\enablePolymeter` gives each staff its own
+  bar lines (`lilypond-bars.ts`). LilyPond has it from 2.24, the version the file names.
+- With guitar tablature on, a tab staff under the others, with a voice for each pitch part, or
+  a tab staff for each when the pitch parts' bars differ. Drum parts have no tablature.
 
 ## Blocks
 

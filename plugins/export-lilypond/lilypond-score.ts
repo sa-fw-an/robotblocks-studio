@@ -1,4 +1,5 @@
 import type { ScorePart } from '../score/services';
+import { haveSameBars } from './lilypond-bars';
 import { drumStaffSettings, isDrumPart } from './lilypond-drums';
 import { lyricStaffs, sungMusic, verseCount } from './lilypond-lyrics';
 import { lilypondString, partIdentifier } from './lilypond-names';
@@ -37,28 +38,36 @@ function staffLines(part: ScorePart, index: number): string[] {
   return [`    \\new ${staff} ${withBlock}${music}`, ...lyricStaffs(part, index)];
 }
 
-// One tablature staff under the others, with a voice for each pitch part. A tablature staff can't
-// read drum parts, so they are left out.
-function tablatureStaff(parts: readonly ScorePart[]): string[] {
-  const voices = parts.flatMap((part, index) => {
-    if (isDrumPart(part)) return [];
+// A tablature staff with a voice for each of these parts.
+function tablatureStaff(indexes: readonly number[]): string[] {
+  const voices = indexes.map((index) => {
     const identifier = partIdentifier(index);
-    return [`      \\context TabVoice = "${identifier}" \\${identifier}`];
+    return `      \\context TabVoice = "${identifier}" \\${identifier}`;
   });
-  if (voices.length === 0) return [];
   return ['    \\new TabStaff = "guitar tab" <<', '      \\clef moderntab', ...voices, '    >>'];
 }
 
-/** The `\score` block: a staff for each part, then a guitar tablature staff and `\midi` when the options ask for them. */
+// One tablature staff under the others for all the pitch parts, or one for each when their bars
+// differ, since a staff has one meter. A tablature staff can't read drum parts, so they are left out.
+function tablatureStaffs(parts: readonly ScorePart[]): string[] {
+  const indexes = parts.flatMap((part, index) => (isDrumPart(part) ? [] : [index]));
+  if (indexes.length === 0) return [];
+  if (haveSameBars(parts.filter((part) => !isDrumPart(part)))) return tablatureStaff(indexes);
+  return indexes.flatMap((index) => tablatureStaff([index]));
+}
+
+/** The `\score` block: a staff for each part, then guitar tablature and `\midi` when the options ask for them. */
 export function scoreBlock(parts: readonly ScorePart[], options: LilypondOptions): string {
+  // LilyPond has one set of bar lines for the whole score, unless told that each staff has its own.
+  const timing = haveSameBars(parts) ? '' : '\\enablePolymeter ';
   const lines = [
     '\\score {',
     '  <<',
     ...parts.flatMap(staffLines),
-    ...(options.includesTablature ? tablatureStaff(parts) : []),
+    ...(options.includesTablature ? tablatureStaffs(parts) : []),
     '  >>',
-    '  \\layout { }',
-    ...(options.includesMidi ? ['  \\midi { }'] : []),
+    `  \\layout { ${timing}}`,
+    ...(options.includesMidi ? [`  \\midi { ${timing}}`] : []),
     '}',
   ];
   return lines.join('\n');
