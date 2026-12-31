@@ -80,6 +80,19 @@ test('a tab that is going away no longer answers that it has the project open', 
   expect(warnings).toEqual([]);
 });
 
+test('a tab the Back button brings back warns again', async () => {
+  const warnings: string[] = [];
+  openTab([]).announce('p1');
+  window.dispatchEvent(new Event('pagehide'));
+  window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
+
+  openTab(warnings).announce('p1');
+
+  await vi.waitFor(() => {
+    expect(warnings).toEqual(['p1']);
+  });
+});
+
 test('the warning goes when another project opens here', async () => {
   const warnings: string[] = [];
   openTab([]).announce('p1');

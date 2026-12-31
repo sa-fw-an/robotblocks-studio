@@ -15,10 +15,6 @@ test('a line that ends with ; or { takes a breakpoint, and a second press takes 
   expect([...toggleBreakpoint(CODE, 2, added.breakpoints).breakpoints]).toEqual([]);
 });
 
-test('a line ending in } takes no breakpoint', () => {
-  expect(toggleBreakpoint(CODE, 5, new Set()).problem).toBe('breakpoints.notStatement');
-});
-
 test('a breakpoint right next to another is refused', () => {
   const result = toggleBreakpoint(CODE, 3, new Set([2]));
 

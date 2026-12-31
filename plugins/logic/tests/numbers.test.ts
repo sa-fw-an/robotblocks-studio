@@ -24,10 +24,22 @@ import { makeFakeWorld, runBlock } from './fake-ctx';
 const THIRD = makeFraction(1, 3);
 const HALF = makeFraction(1, 2);
 
-test('plus adds exactly: 1/3 + 1/3 is 2/3', () => {
-  expect(runBlock(plus, makeFakeWorld(), { left: THIRD, right: THIRD })).toEqual(
-    makeFraction(2, 3),
-  );
+test('plus, minus, times and divide are exact with fractions', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(plus, world, { left: THIRD, right: THIRD })).toEqual(makeFraction(2, 3));
+  expect(runBlock(minus, world, { left: HALF, right: THIRD })).toEqual(makeFraction(1, 6));
+  expect(runBlock(times, world, { left: HALF, right: THIRD })).toEqual(makeFraction(1, 6));
+  expect(runBlock(divide, world, { left: HALF, right: THIRD })).toEqual(makeFraction(3, 2));
+});
+
+test('power, sqrt, abs, negative, round-down and distance give their answer', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(power, world, { left: 2, right: 3 })).toBe(8);
+  expect(runBlock(sqrt, world, { value: 64 })).toBe(8);
+  expect(runBlock(abs, world, { value: -5 })).toBe(5);
+  expect(runBlock(negative, world, { value: 5 })).toBe(-5);
+  expect(runBlock(roundDown, world, { value: -2.5 })).toBe(-3);
+  expect(runBlock(distance, world, { x1: 1, y1: 1, x2: 4, y2: 5 })).toBe(5);
 });
 
 test('times keeps every digit of an irrational number: 220 × 2^(1/12)', () => {
@@ -48,16 +60,11 @@ test('plus reads typed text like "1/3" as a number, so it still adds exactly', (
   expect(runBlock(plus, makeFakeWorld(), { left: '1/3', right: 1 })).toEqual(makeFraction(4, 3));
 });
 
-test('plus joins words when either side is text: "pitch " + 4 is "pitch 4"', () => {
-  expect(runBlock(plus, makeFakeWorld(), { left: 'pitch ', right: 4 })).toBe('pitch 4');
-});
-
-test('plus joins text that looks like a decimal: "3.1" + 4 is "3.14"', () => {
-  expect(runBlock(plus, makeFakeWorld(), { left: '3.1', right: 4 })).toBe('3.14');
-});
-
-test('plus joins a fraction to a word as its decimal', () => {
-  expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('0.5 note');
+test('plus joins words when either side is text, even text that looks like a decimal', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(plus, world, { left: 'pitch ', right: 4 })).toBe('pitch 4');
+  expect(runBlock(plus, world, { left: '3.1', right: 4 })).toBe('3.14');
+  expect(runBlock(plus, world, { left: HALF, right: ' note' })).toBe('0.5 note');
 });
 
 test('an answer with too many digits for a fraction becomes a plain number, not a rounded one', () => {
@@ -70,47 +77,17 @@ test('an answer with too many digits for a fraction becomes a plain number, not 
   ).toBe((99_991 + 99_989) / (99_991 * 99_989));
 });
 
-test('minus takes away exactly: 1/2 − 1/3 is 1/6', () => {
-  expect(runBlock(minus, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
-    makeFraction(1, 6),
-  );
+test('divide and mod fail kindly when dividing by zero', () => {
+  const slots = { left: HALF, right: makeFraction(0, 1) };
+  const fails = new FakeFailure('divideByZero');
+  expect(() => runBlock(divide, makeFakeWorld(), slots)).toThrow(fails);
+  expect(() => runBlock(mod, makeFakeWorld(), { left: 10, right: 0 })).toThrow(fails);
 });
 
-test('times multiplies exactly: 1/2 × 1/3 is 1/6', () => {
-  expect(runBlock(times, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
-    makeFraction(1, 6),
-  );
-});
-
-test('divide divides exactly: 1/2 ÷ 1/3 is 3/2', () => {
-  expect(runBlock(divide, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
-    makeFraction(3, 2),
-  );
-});
-
-test('divide fails kindly when dividing by zero', () => {
-  const zero = makeFraction(0, 1);
-
-  expect(() => runBlock(divide, makeFakeWorld(), { left: HALF, right: zero })).toThrow(
-    new FakeFailure('divideByZero', undefined),
-  );
-});
-
-test('mod gives back what is left over', () => {
+test('mod gives what is left over, and counts decimals exactly: nothing is left of 1 ÷ 0.1', () => {
   expect(runBlock(mod, makeFakeWorld(), { left: 10, right: 3 })).toBe(1);
-});
-
-test('mod counts decimals exactly: nothing is left of 1 ÷ 0.1', () => {
   expect(runBlock(mod, makeFakeWorld(), { left: 1, right: 0.1 })).toBe(0);
   expect(runBlock(mod, makeFakeWorld(), { left: -0.7, right: 0.2 })).toBe(-0.1);
-});
-
-test('mod fails kindly when dividing by zero', () => {
-  expect(() => runBlock(mod, makeFakeWorld(), { left: 10, right: 0 })).toThrow(FakeFailure);
-});
-
-test('power multiplies a number by itself: 2 to the power 3 is 8', () => {
-  expect(runBlock(power, makeFakeWorld(), { left: 2, right: 3 })).toBe(8);
 });
 
 test('power fails kindly when there is no answer', () => {
@@ -119,22 +96,13 @@ test('power fails kindly when there is no answer', () => {
   );
 });
 
-test('times fails kindly when the answer is too big to hold', () => {
-  expect(() => runBlock(times, makeFakeWorld(), { left: 1e200, right: 1e200 })).toThrow(
-    new FakeFailure('noAnswer', undefined),
-  );
-});
-
-test('plus, minus and divide fail kindly when the answer is too big to hold', () => {
+test('plus, minus, times and divide fail kindly when the answer is too big to hold', () => {
   const world = makeFakeWorld();
   const fails = new FakeFailure('noAnswer', undefined);
   expect(() => runBlock(plus, world, { left: 1e308, right: 1e308 })).toThrow(fails);
   expect(() => runBlock(minus, world, { left: -1e308, right: 1e308 })).toThrow(fails);
+  expect(() => runBlock(times, world, { left: 1e200, right: 1e200 })).toThrow(fails);
   expect(() => runBlock(divide, world, { left: 1e308, right: 1e-10 })).toThrow(fails);
-});
-
-test('sqrt gives back the square root', () => {
-  expect(runBlock(sqrt, makeFakeWorld(), { value: 64 })).toBe(8);
 });
 
 test('sqrt fails kindly for a number below zero', () => {
@@ -143,28 +111,11 @@ test('sqrt fails kindly for a number below zero', () => {
   );
 });
 
-test('abs drops the minus sign', () => {
-  expect(runBlock(abs, makeFakeWorld(), { value: -5 })).toBe(5);
-});
-
-test('negative flips the sign', () => {
-  expect(runBlock(negative, makeFakeWorld(), { value: 5 })).toBe(-5);
-});
-
-test('round-down gives back the whole number at or below', () => {
-  expect(runBlock(roundDown, makeFakeWorld(), { value: -2.5 })).toBe(-3);
-});
-
-test('random uses ctx.random to pick a whole number from the first number to the second', () => {
-  const world = makeFakeWorld({ randomNumbers: [0, 0.99] });
+test('random uses ctx.random to pick a whole number from the first number to the second, in either order', () => {
+  const world = makeFakeWorld({ randomNumbers: [0, 0.99, 0.99] });
 
   expect(runBlock(random, world, { from: 3, to: 5 })).toBe(3);
   expect(runBlock(random, world, { from: 3, to: 5 })).toBe(5);
-});
-
-test('random works when the numbers are the other way round', () => {
-  const world = makeFakeWorld({ randomNumbers: [0.99] });
-
   expect(runBlock(random, world, { from: 5, to: 3 })).toBe(5);
 });
 
@@ -175,22 +126,12 @@ test('one-of uses ctx.random to pick one of its two values', () => {
   expect(runBlock(oneOf, world, { left: 'heads', right: 'tails' })).toBe('tails');
 });
 
-test('distance gives back how far apart two points are', () => {
-  expect(runBlock(distance, makeFakeWorld(), { x1: 0, y1: 0, x2: 3, y2: 4 })).toBe(5);
-});
-
-test('keep-between leaves a number inside the range as it is', () => {
-  expect(runBlock(keepBetween, makeFakeWorld(), { value: 5, low: 0, high: 10 })).toBe(5);
-});
-
-test('keep-between moves a number outside the range to the nearest end', () => {
+test('keep-between moves a number outside the range to the nearest end, whichever end comes first', () => {
   const world = makeFakeWorld();
+  expect(runBlock(keepBetween, world, { value: 5, low: 0, high: 10 })).toBe(5);
   expect(runBlock(keepBetween, world, { value: 15, low: 0, high: 10 })).toBe(10);
   expect(runBlock(keepBetween, world, { value: -3, low: 0, high: 10 })).toBe(0);
-});
-
-test('keep-between works when low and high are the other way round', () => {
-  expect(runBlock(keepBetween, makeFakeWorld(), { value: 15, low: 10, high: 0 })).toBe(10);
+  expect(runBlock(keepBetween, world, { value: 15, low: 10, high: 0 })).toBe(10);
 });
 
 test('blend gives back the number part of the way from the first to the second', () => {
@@ -200,14 +141,11 @@ test('blend gives back the number part of the way from the first to the second',
   expect(runBlock(blend, world, { from: 20, to: 10, amount: 1 })).toBe(10);
 });
 
-test('rescale moves 5 from the range 0 to 10 onto the range 0 to 100 as 50', () => {
-  const slots = { value: 5, 'from-low': 0, 'from-high': 10, 'to-low': 0, 'to-high': 100 };
-  expect(runBlock(rescale, makeFakeWorld(), slots)).toBe(50);
-});
-
-test('rescale works when the new range runs downwards', () => {
-  const slots = { value: 2, 'from-low': 0, 'from-high': 10, 'to-low': 100, 'to-high': 0 };
-  expect(runBlock(rescale, makeFakeWorld(), slots)).toBe(80);
+test('rescale moves a number from one range onto another, which may run downwards', () => {
+  const from = { 'from-low': 0, 'from-high': 10 };
+  const world = makeFakeWorld();
+  expect(runBlock(rescale, world, { value: 5, ...from, 'to-low': 0, 'to-high': 100 })).toBe(50);
+  expect(runBlock(rescale, world, { value: 2, ...from, 'to-low': 100, 'to-high': 0 })).toBe(80);
 });
 
 test('rescale fails kindly when from low and from high are the same', () => {

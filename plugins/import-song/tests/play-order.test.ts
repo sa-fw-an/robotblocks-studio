@@ -13,21 +13,12 @@ function bar(more: Partial<BarRepeat> = {}): BarRepeat {
   };
 }
 
-test('bars with no repeats play once, in order', () => {
+test('a repeat goes back to its forward sign, or to the first bar, as many times as it is marked', () => {
+  const fromSign = [bar(), bar({ startsRepeat: true }), bar({ endsRepeat: 2 })];
+
   expect(playOrder([bar(), bar(), bar()])).toEqual([0, 1, 2]);
-});
-
-test('a repeat with no forward sign goes back to the first bar', () => {
   expect(playOrder([bar(), bar({ endsRepeat: 2 }), bar()])).toEqual([0, 1, 0, 1, 2]);
-});
-
-test('a repeat goes back to its forward sign', () => {
-  const bars = [bar(), bar({ startsRepeat: true }), bar({ endsRepeat: 2 })];
-
-  expect(playOrder(bars)).toEqual([0, 1, 2, 1, 2]);
-});
-
-test('a repeat marked to play three times plays three times', () => {
+  expect(playOrder(fromSign)).toEqual([0, 1, 2, 1, 2]);
   expect(playOrder([bar({ endsRepeat: 3 })])).toEqual([0, 0, 0]);
 });
 
@@ -63,20 +54,13 @@ test('a repeat played more than 16 times in a broken file plays 16 times', () =>
   expect(playOrder([bar({ endsRepeat: 1000 })])).toHaveLength(16);
 });
 
-test('D.C. goes back to the start and plays to the end once more', () => {
+test('D.C. goes back to the start and D.S. to the segno, and Fine stops only after the jump', () => {
+  const toSegno = [bar(), bar({ jumps: ['segno'] }), bar({ jumps: ['dalSegno'] }), bar()];
+  const alFine = [bar(), bar({ jumps: ['fine'] }), bar({ jumps: ['daCapo'] })];
+
   expect(playOrder([bar(), bar({ jumps: ['daCapo'] })])).toEqual([0, 1, 0, 1]);
-});
-
-test('D.C. al Fine stops at Fine after the jump, but not before it', () => {
-  const bars = [bar(), bar({ jumps: ['fine'] }), bar({ jumps: ['daCapo'] })];
-
-  expect(playOrder(bars)).toEqual([0, 1, 2, 0, 1]);
-});
-
-test('D.S. goes back to the segno', () => {
-  const bars = [bar(), bar({ jumps: ['segno'] }), bar({ jumps: ['dalSegno'] }), bar()];
-
-  expect(playOrder(bars)).toEqual([0, 1, 2, 1, 2, 3]);
+  expect(playOrder(toSegno)).toEqual([0, 1, 2, 1, 2, 3]);
+  expect(playOrder(alFine)).toEqual([0, 1, 2, 0, 1]);
 });
 
 test('D.S. al Coda goes from To Coda to the coda after the jump', () => {

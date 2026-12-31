@@ -9,11 +9,8 @@ const iconFile = readFileSync(
   'utf8',
 );
 
-test("the film's 3D logo has the same shapes as the app's icon file", () => {
+test("the film's 3D logo has the same shapes and colours as the app's icon file", () => {
   for (const path of [START_PATH, PLAY_BLOCK_PATH, PLAY_SIGN_PATH, NOTE_PATH])
     expect(iconFile).toContain(`d="${path}"`);
-});
-
-test("the film's 3D logo has the same colours as the app's icon file", () => {
   for (const { fill } of Object.values(ICON)) expect(iconFile).toContain(`fill="${fill}"`);
 });

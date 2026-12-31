@@ -32,9 +32,10 @@ test('Pitch adds a sol 4 row under the last pitch and picks it, and marked cells
   expect(cell('snare', 1).getAttribute('aria-pressed')).toBe('true');
 });
 
-test('Drum is offered only when the drums plugin is on', async () => {
+test('with the drums plugin off there is no drum row, and none is offered', async () => {
   await showPhraseMaker(makeProject(), false);
 
+  expect(screen.queryByRole('button', { name: 'snare, note 1' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Drum' })).toBeNull();
   expect(screen.getByRole('button', { name: 'Hertz' })).toBeTruthy();
 });
@@ -115,16 +116,6 @@ test('opened from a tool block, the rows come from the blocks inside it', async 
   ]);
 });
 
-test('in F major a row typed la sharp shows ti flat, on its button and in its cells', async () => {
-  const project = makeToolProject([
-    { name: 'music.pitch', slots: { pitch: { name: 'la#', octave: 4 } } },
-  ]);
-  await showPhraseMaker(project, true, 't1');
-
-  expect(screen.getByRole('button', { name: 'ti♭ 4' })).not.toBeNull();
-  expect(cell('ti♭ 4', 1)).not.toBeNull();
-});
-
 const DO_5_TOOL = makeToolProject([
   { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },
 ]);
@@ -144,6 +135,15 @@ test('opened from a tool block, each row action writes one edit step into its mo
     'phrase-maker.steps.changeRow',
     'phrase-maker.steps.removeRow',
   ]);
+  const added = record.applied[0]?.changes.find((change) => change.kind === 'addBlock');
+  expect(added?.block).toEqual({ name: 'music.hertz', slots: { hz: 392 } });
+  expect(record.applied[0]?.changes).toContainEqual({
+    kind: 'setLink',
+    parent: 'b1',
+    place: { kind: 'next' },
+    before: undefined,
+    after: added?.id,
+  });
 });
 
 test('typing a number into a row makes one edit step when the box is left, not one per key', async () => {
@@ -167,12 +167,6 @@ test('opened from the tools list without a tool block, row changes stay in the t
   fireEvent.click(screen.getByRole('button', { name: 'Pitch' }));
 
   expect(record.applied).toEqual([]);
-});
-
-test('with the drums plugin off, there is no drum row', async () => {
-  await showPhraseMaker(makeProject(), false);
-
-  expect(screen.queryByRole('button', { name: 'snare, note 1' })).toBeNull();
 });
 
 test('after Remove row or Sort no row is picked, so a second press cannot change another row', async () => {

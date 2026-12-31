@@ -19,11 +19,9 @@ function waitSeconds(seconds: number) {
   });
 }
 
-test('the card says the AI is thinking as soon as it shows', () => {
-  expect(screen.getByText('status.asking')).toBeDefined();
-});
-
 test('the card says more as the wait grows: after 10 seconds, 45 seconds and 2 minutes', () => {
+  expect(screen.getByText('status.asking')).toBeDefined();
+
   waitSeconds(10);
   expect(screen.getByText('status.stillWorking')).toBeDefined();
 

@@ -18,14 +18,14 @@ function type(label: string, text: string): void {
   fireEvent.blur(box);
 }
 
-test('Edit as custom copies the shown temperament into the custom one, in one edit step', async () => {
-  const record = await showTemperament(JUST_FROM_G3);
-
+test('Edit as custom copies the shown temperament and its octave into the custom one, in one edit step', async () => {
+  const record = await showTemperament(JUST_FROM_G3, ['1/1', '5/2'], '3/1');
   chooseFromMore('Edit as custom');
 
   expect(record.applied).toHaveLength(1);
   expect(record.applied[0]?.label).toBe('temperament.steps.copyToCustom');
   expect(record.custom).toEqual('1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8'.split(' '));
+  expect(record.octave).toBe('2/1');
   expect(screen.getByRole('button', { name: 'Temperament custom' })).toBeDefined();
 });
 
@@ -51,25 +51,15 @@ test('typing cents changes the step to the ratio of those cents', async () => {
   expect(record.custom).toEqual(['1/1', '9/8', String(Number((2 ** (7 / 12)).toFixed(6)))]);
 });
 
-test('a ratio lower than the step before is refused: no edit step, and the tool says why', async () => {
+test('a ratio not above the step before, or text that is no ratio, is refused, and the tool says why', async () => {
   const record = await showTemperament();
   pick('Temperament', 'custom');
-
   type('Ratio of step 2', '1/1');
-
-  expect(record.applied).toEqual([]);
   expect(screen.getByRole('alert').textContent).toMatch(/higher than the one before/);
-  expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
-});
-
-test('text that is not a ratio is refused, and the tool says what to type', async () => {
-  const record = await showTemperament();
-  pick('Temperament', 'custom');
 
   type('Ratio of step 2', 'abc');
-
-  expect(record.applied).toEqual([]);
   expect(screen.getByRole('alert').textContent).toBe('Type a ratio, like 3/2 or 1.5.');
+  expect(record.applied).toEqual([]);
   expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
 });
 
@@ -157,15 +147,6 @@ test('with a custom octave of 3/1, Add step after the last step goes halfway to 
   fireEvent.click(screen.getByRole('button', { name: 'Add step' }));
 
   expect(record.custom).toEqual(['1/1', '2/1', String(Number(Math.sqrt(6).toFixed(6)))]);
-});
-
-test('Edit as custom from a 2/1 temperament sets the custom octave back to 2/1', async () => {
-  const record = await showTemperament(JUST_FROM_G3, ['1/1', '5/2'], '3/1');
-
-  chooseFromMore('Edit as custom');
-
-  expect(record.octave).toBe('2/1');
-  expect(record.applied).toHaveLength(1);
 });
 
 test('Octave ratio stretches the custom steps to a new octave, in one edit step', async () => {

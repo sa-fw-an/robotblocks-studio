@@ -87,10 +87,10 @@ const DRUMMER: ThreadStatus = {
   },
 };
 
-test('with nothing running, the tool says so', async () => {
+test('with nothing running, the tool says so, and to press Play', async () => {
   await showStatus({ now: [] });
-
   expect(screen.getByText(/Nothing is running/)).not.toBeNull();
+  expect(screen.getByRole('status').textContent).toBe('Press Play to watch the values change.');
 });
 
 test('each running thread is a row, with its run time and the fields plugins list in showInStatus', async () => {
@@ -101,6 +101,8 @@ test('each running thread is a row, with its run time and the fields plugins lis
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);
   expect(screen.getByRole('rowheader').textContent).toBe('drummer');
   expect(cells).toEqual(['2.3', '–', 'sol 4', '3']);
+  expect(screen.getByRole('status').textContent).toContain('Running');
+  expect(screen.queryByText('Harmony')).toBeNull();
 });
 
 test('a thread with no name is called by its number, and shows the settings it follows', async () => {
@@ -248,12 +250,6 @@ test('the warnings compare chords that follow each other, not two screen refresh
   expect(harmonyRowText()).toBe('consonant');
 });
 
-test('a chord is spelled in the key it is heard in: B♭ D F in C major is B♭, not A♯', async () => {
-  await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, 'letters');
-
-  expect(harmonyRowText()).toBe('B♭ · ♭VII · consonant');
-});
-
 test('with solfège pitch names, B♭ D F in C major is named ti♭', async () => {
   await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, 'solfege');
 
@@ -301,23 +297,6 @@ test('one note alone has no interval table', async () => {
   expect(screen.queryByText('Intervals from the lowest note')).toBeNull();
 });
 
-test('without music, there is no Harmony row', async () => {
-  await showStatus({ now: [DRUMMER] });
-
-  expect(screen.queryByText('Harmony')).toBeNull();
-});
-
-test('with music, the default columns stay the same: the sounding pitches show only in the Harmony row', async () => {
-  const drummer = {
-    ...DRUMMER,
-    fields: { ...DRUMMER.fields, 'music.sounding': { semitones: [55], since: 0, before: [] } },
-  };
-  await showStatus({ now: [drummer] }, undefined, 'letters');
-
-  const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
-  expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);
-});
-
 test('a variable column finds the variable whatever spaces sit between its words, as logic keeps it', async () => {
   vi.useFakeTimers();
   const spaced = {
@@ -332,16 +311,4 @@ test('a variable column finds the variable whatever spaces sit between its words
   });
 
   expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['2.3', '7', '', '']);
-});
-
-test('with nothing running, the status line says to press Play', async () => {
-  await showStatus({ now: [] });
-
-  expect(screen.getByRole('status').textContent).toBe('Press Play to watch the values change.');
-});
-
-test('while threads run, the status line says the values follow the run', async () => {
-  await showStatus({ now: [DRUMMER] });
-
-  expect(screen.getByRole('status').textContent).toContain('Running');
 });

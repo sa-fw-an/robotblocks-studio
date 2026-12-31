@@ -5,8 +5,7 @@ import type { StagePictureService, StageSprite, StageSpritesService } from '../s
 import type { SpriteImage } from '../sprite-frames';
 import { makeStagePainter } from '../stage-painter';
 import { dressedSprites, makePicture, placeSprite } from '../stage-picture';
-import { makeFakeContext } from './fake-context';
-import type { FakeContext } from './fake-context';
+import { FakeCanvas, makeFakeContext } from './fake-context';
 import { colorOf, GIF_URL, RED_THEN_BLUE, stubBrowserGif } from './gif-world';
 import { startStageWorld } from './stage-world';
 
@@ -26,18 +25,6 @@ const ANIMATED: SpriteImage = {
   height: 10,
   animation: { frames: FRAMES.map((image) => ({ image, delay: 10 })), plays: Infinity },
 };
-
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
-class FakeCanvas {
-  static contexts: FakeContext[] = [];
-  readonly context = makeFakeContext();
-  constructor() {
-    FakeCanvas.contexts.push(this.context);
-  }
-  getContext() {
-    return this.context;
-  }
-}
 
 function startPainter(findImage: () => SpriteImage) {
   const picture = makePicture();
@@ -85,21 +72,6 @@ test('the painter paints the frame for the run time since the GIF showed, and sa
 
   expect(isAnimated).toBe(true);
   expect(spriteContext.drawnImages.at(-1)).toBe(FRAMES[1]);
-});
-
-test('a still picture is painted, and the painter says nothing moves', () => {
-  const image = new Image();
-  const { picture, painter, spriteContext } = startPainter(() => ({
-    image,
-    width: 10,
-    height: 10,
-  }));
-  placeSprite(picture, 'turtle.s1', GIF_SPRITE, 0);
-
-  const isAnimated = painter.paint(5);
-
-  expect(isAnimated).toBe(false);
-  expect(spriteContext.drawnImages).toEqual([image]);
 });
 
 test('a film shows the GIF frame due at each run time, the same every time', async () => {

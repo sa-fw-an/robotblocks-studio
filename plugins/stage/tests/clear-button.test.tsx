@@ -31,53 +31,16 @@ async function showClearButton(isRunning = false) {
 
 test('Clear asks first, and Cancel leaves the stage as it was', async () => {
   const world = await showClearButton();
+  const question = screen.getByRole('alertdialog').textContent;
 
   fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.cancel' }));
 
+  expect(question).not.toContain('stage.buttons.clearStops');
   expect(world.stage.picture.drawings).toEqual([LINE]);
   expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
-test('Clear erases the drawing, takes the sprites off and hides the grid', async () => {
-  const world = await showClearButton();
-
-  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.clearConfirm' }));
-
-  expect(world.stage.picture.drawings).toEqual([]);
-  expect(world.stage.picture.sprites.size).toBe(0);
-  expect(world.stage.picture.grid).toBe('none');
-});
-
-test('Clear stops a running program first', async () => {
-  const world = await showClearButton();
-  world.run.status = 'running';
-
-  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.clearConfirm' }));
-
-  expect(world.run.stops).toBe(1);
-});
-
-test('while a program runs, the Clear question says the program stops first', async () => {
-  await showClearButton(true);
-
-  expect(screen.getByRole('alertdialog').textContent).toContain('stage.buttons.clearStops');
-});
-
-test('while the program is stopped, the Clear question does not talk about stopping', async () => {
-  await showClearButton();
-
-  expect(screen.getByRole('alertdialog').textContent).not.toContain('stage.buttons.clearStops');
-});
-
-test('Clear does not press Stop when the program is already stopped', async () => {
-  const world = await showClearButton();
-
-  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.clearConfirm' }));
-
-  expect(world.run.stops).toBe(0);
-});
-
-test('Clear tells other plugins the stage was cleared, so they can forget what it showed', async () => {
+test('Clear empties the stage and tells the other plugins, with no Stop when nothing runs', async () => {
   const world = await showClearButton();
   const heard: string[] = [];
   world.api.messages.on('stage.cleared', (message) => heard.push(message.name));
@@ -85,5 +48,18 @@ test('Clear tells other plugins the stage was cleared, so they can forget what i
   fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.clearConfirm' }));
   await Promise.resolve();
 
+  expect(world.stage.picture.drawings).toEqual([]);
+  expect(world.stage.picture.sprites.size).toBe(0);
+  expect(world.stage.picture.grid).toBe('none');
   expect(heard).toEqual(['stage.cleared']);
+  expect(world.run.stops).toBe(0);
+});
+
+test('while a program runs, the question says it stops first, and Clear stops it', async () => {
+  const world = await showClearButton(true);
+
+  expect(screen.getByRole('alertdialog').textContent).toContain('stage.buttons.clearStops');
+  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.clearConfirm' }));
+
+  expect(world.run.stops).toBe(1);
 });

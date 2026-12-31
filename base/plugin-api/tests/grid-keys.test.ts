@@ -3,31 +3,21 @@ import { cellAfterKey, placeInside } from '../src/index';
 
 const SIZE = { rows: 3, columns: 4 };
 const MIDDLE = { row: 1, column: 1 };
+const LAST = { row: 2, column: 3 };
 
-test('the arrow keys move one cell up, down, left or right', () => {
-  expect(cellAfterKey('ArrowUp', MIDDLE, SIZE, false)).toEqual({ row: 0, column: 1 });
-  expect(cellAfterKey('ArrowDown', MIDDLE, SIZE, false)).toEqual({ row: 2, column: 1 });
-  expect(cellAfterKey('ArrowLeft', MIDDLE, SIZE, false)).toEqual({ row: 1, column: 0 });
-  expect(cellAfterKey('ArrowRight', MIDDLE, SIZE, false)).toEqual({ row: 1, column: 2 });
-});
-
-test('at the edge of the grid the focus stays where it is', () => {
-  const corner = { row: 2, column: 3 };
-  expect(cellAfterKey('ArrowDown', corner, SIZE, false)).toEqual(corner);
-  expect(cellAfterKey('ArrowRight', corner, SIZE, false)).toEqual(corner);
-});
-
-test('Home and End go to the first and last cell of the row', () => {
-  expect(cellAfterKey('Home', MIDDLE, SIZE, false)).toEqual({ row: 1, column: 0 });
-  expect(cellAfterKey('End', MIDDLE, SIZE, false)).toEqual({ row: 1, column: 3 });
-});
-
-test('right to left, Left goes to the next cell, following the mirrored grid', () => {
-  expect(cellAfterKey('ArrowLeft', MIDDLE, SIZE, true)).toEqual({ row: 1, column: 2 });
-});
-
-test('other keys do not move the focus', () => {
-  expect(cellAfterKey(' ', MIDDLE, SIZE, false)).toBeUndefined();
+test.each([
+  ['ArrowUp', MIDDLE, false, { row: 0, column: 1 }],
+  ['ArrowDown', MIDDLE, false, { row: 2, column: 1 }],
+  ['ArrowLeft', MIDDLE, false, { row: 1, column: 0 }],
+  ['ArrowRight', MIDDLE, false, { row: 1, column: 2 }],
+  ['ArrowLeft', MIDDLE, true, { row: 1, column: 2 }],
+  ['ArrowDown', LAST, false, LAST],
+  ['ArrowRight', LAST, false, LAST],
+  ['Home', MIDDLE, false, { row: 1, column: 0 }],
+  ['End', MIDDLE, false, { row: 1, column: 3 }],
+  [' ', MIDDLE, false, undefined],
+])('%s from %o, right to left: %s, goes to %o', (key, from, isMirrored, to) => {
+  expect(cellAfterKey(key, from, SIZE, isMirrored)).toEqual(to);
 });
 
 test('a place outside a smaller grid moves to its nearest cell', () => {

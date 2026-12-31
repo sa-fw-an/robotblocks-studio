@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { makeToyProject } from './editor-test-base';
+import { makePulledOut } from '../src/editor/pull-out';
+import { makeToyProject, makeToyWorld } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
@@ -153,4 +154,31 @@ test('a long press on a value box opens the block menu, and the click after it o
 
   expect(screen.getByRole('menu')).toBeTruthy();
   expect(mounted.editor.view.getState().openPicker).toBeUndefined();
+});
+
+test('an item of a list is pulled out by itself, but a plain value block keeps its value', async () => {
+  const project = makeToyProject(
+    {
+      s1: { name: 'toy.sum', slots: { items: [3, 5] } },
+      n1: { name: 'toy.number', slots: { value: 7 } },
+    },
+    [
+      { top: 's1', x: 0, y: 0 },
+      { top: 'n1', x: 0, y: 100 },
+    ],
+  );
+  const { registry } = (await makeToyWorld(project)).kernel;
+
+  const item = makePulledOut(project, registry, {
+    kind: 'slot',
+    block: 's1',
+    slot: 'items',
+    index: 1,
+  });
+  const plain = makePulledOut(project, registry, { kind: 'slot', block: 'n1', slot: 'value' });
+
+  expect(item?.kind === 'new' && Object.values(item.blocks)).toEqual([
+    { name: 'toy.number', slots: { value: 5 } },
+  ]);
+  expect(plain).toBeUndefined();
 });

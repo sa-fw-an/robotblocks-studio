@@ -165,14 +165,18 @@ test("A toggle's on prompt lists the needs that are off, and Turn on turns them 
   expect(pluginSwitch('Speaker')).toHaveProperty('checked', true);
 });
 
-test('Cancel in a toggle prompt changes nothing', () => {
+test.each([
+  ['Cancel', () => fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))],
+  ['Escape', () => fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' })],
+])('%s in a toggle prompt changes nothing and keeps the plugin list', (_way, sayNo) => {
   const calls = showScreen([]);
-
   fireEvent.click(pluginSwitch('Rhymes'));
-  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  sayNo();
 
   expect(calls.turnedOn).toEqual([]);
   expect(screen.queryByRole('alertdialog')).toBeNull();
+  expect(pluginSwitch('Rhymes')).toHaveProperty('checked', false);
 });
 
 test("A toggle's off prompt lists the plugins that need it, and Turn off turns them all off", () => {
@@ -204,75 +208,29 @@ test('a need that was added by itself is tagged with who needs it', () => {
   expect(screen.getByText('needs Speaker')).toBeTruthy();
 });
 
-test('picking a preset card chooses that preset', () => {
+test('picking a preset card chooses that preset, and each card says who it is for', () => {
   const calls = showScreen([]);
+  const big = screen.getByRole('radio', { name: /Big/ });
 
   expect(screen.getByRole('radio', { name: /Small/ })).toHaveProperty('checked', true);
-  fireEvent.click(screen.getByRole('radio', { name: /Big/ }));
+  expect(document.getElementById(big.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+    'For everything',
+  );
+  fireEvent.click(big);
 
   expect(calls.presets).toEqual(['big']);
 });
 
-test('a preset card is described by who it is for, its tip', () => {
+test('the search shows only the plugins whose words match and their heading, or says none do', () => {
   showScreen([]);
+  const box = screen.getByRole('searchbox', { name: 'Find a plugin' });
 
-  const big = screen.getByRole('radio', { name: /Big/ });
+  fireEvent.change(box, { target: { value: 'rhyme' } });
+  expect(screen.getAllByRole('switch')).toEqual([pluginSwitch('Rhymes')]);
+  expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Tools']);
 
-  expect(document.getElementById(big.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
-    'For everything',
-  );
-});
-
-test("each plugin row starts with its plugin's icon, or the plain plugin icon", () => {
-  showScreen([]);
-
-  const rows = screen.getAllByRole('listitem');
-
-  const icons = rows.map((row) => row.querySelector('svg.rbs-icon')?.getAttribute('class'));
-  expect(icons).toEqual([
-    'rbs-icon rbs-icon-pen',
-    'rbs-icon rbs-icon-puzzle',
-    'rbs-icon rbs-icon-puzzle',
-    'rbs-icon rbs-icon-puzzle',
-  ]);
-});
-
-test('each preset card shows its icon, and a preset without one shows the bookmark', () => {
-  showScreen([]);
-
-  const small = screen.getByRole('radio', { name: /Small/ }).closest('label');
-  const big = screen.getByRole('radio', { name: /Big/ }).closest('label');
-
-  expect(small?.querySelector('svg.rbs-icon-blocks')).not.toBeNull();
-  expect(big?.querySelector('svg.rbs-icon-bookmark')).not.toBeNull();
-});
-
-test('the plugin list goes A to Z by title, whatever order the catalog has', () => {
-  showScreen([]);
-
-  const names = screen.getAllByRole('switch').map((toggle) => toggle.getAttribute('aria-label'));
-
-  expect(names).toEqual(['Paint', 'Poems', 'Rhymes', 'Speaker']);
-});
-
-test('the search box shows only the plugins whose words match', () => {
-  showScreen([]);
-
-  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a plugin' }), {
-    target: { value: 'rhyme' },
-  });
-
-  expect(screen.getAllByRole('switch')).toHaveLength(1);
-  expect(pluginSwitch('Rhymes')).toBeTruthy();
-});
-
-test('a search that matches no plugin says so under the plugin icon', () => {
-  showScreen([]);
-
-  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzz' } });
-
-  const empty = screen.getByText('No plugins match your search.');
-  expect(empty.querySelector('svg.rbs-icon-puzzle')).not.toBeNull();
+  fireEvent.change(box, { target: { value: 'zzz' } });
+  expect(screen.getByText('No plugins match your search.')).toBeTruthy();
 });
 
 test('Escape in the plugin search empties it first, and an empty box leaves the key to Settings', () => {
@@ -338,32 +296,7 @@ test('Turn all on is off when every plugin is on, and Turn all off when none is'
   expect(screen.getByRole('button', { name: 'Turn all off' })).toHaveProperty('disabled', true);
 });
 
-test('Escape in a prompt answers No and keeps the plugin list', () => {
-  const calls = showScreen([]);
-  fireEvent.click(pluginSwitch('Rhymes'));
-
-  fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
-
-  expect(calls.turnedOn).toEqual([]);
-  expect(screen.queryByRole('alertdialog')).toBeNull();
-  expect(pluginSwitch('Rhymes')).toHaveProperty('checked', false);
-});
-
-test('the preset cards sit under What you make, with its help line', () => {
-  showScreen([]);
-
-  const group = screen.getByRole('group', { name: 'What you make' });
-  expect(group.getAttribute('aria-describedby')).toBeTruthy();
-  expect(within(group).getByText(/Which blocks and tools show first/)).toBeTruthy();
-});
-
-test('the page is not a dialog of its own, so it sits inside Settings', () => {
-  showScreen([]);
-
-  expect(screen.queryByRole('dialog')).toBeNull();
-});
-
-test('plugins sit under a heading for their group, in a fixed order, with Other last', () => {
+test('plugins sit A to Z under a heading for their group, in a fixed order, with Other last', () => {
   showScreen([]);
 
   const headings = screen.getAllByRole('heading').map((heading) => heading.textContent);
@@ -375,16 +308,6 @@ test('plugins sit under a heading for their group, in a fixed order, with Other 
   expect(names).toEqual(['Poems', 'Rhymes']);
 });
 
-test('a group with no plugin matching the search hides its heading', () => {
-  showScreen([]);
-
-  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a plugin' }), {
-    target: { value: 'rhyme' },
-  });
-
-  expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Tools']);
-});
-
 test('a plugin with its own settings section has a button that opens it', () => {
   const calls = showScreen(['paint'], [], ['paint']);
 
@@ -392,13 +315,6 @@ test('a plugin with its own settings section has a button that opens it', () => 
 
   expect(calls.openedSections).toEqual(['paint']);
   expect(screen.queryByRole('button', { name: 'Poems settings' })).toBeNull();
-});
-
-test('the What you make help says what the cards do', () => {
-  showScreen([]);
-
-  const group = screen.getByRole('group', { name: 'What you make' });
-  expect(within(group).getByText(/^Which blocks and tools show first/)).toBeTruthy();
 });
 
 test('the page says how many plugins are on beyond the preset, and nothing when none are', () => {

@@ -1,54 +1,27 @@
 import { expect, test } from 'vitest';
+import type { NewBlock } from '@rbs/plugin-api';
 import type { Key } from '../keys';
+import type { Progression } from '../progression';
 import { progressionBlocks } from '../write-blocks';
 
-test('the blocks start with set-key for the progression’s key and mode', () => {
-  const [setKey] = progressionBlocks({
-    key: { tonic: 'D', mode: 'minor' },
-    beatsPerBar: 4,
-    beats: [],
-    cutOff: [],
-  });
-
-  expect(setKey).toEqual({ name: 'music.set-key', slots: { key: 'D', mode: 'minor' } });
-});
-
-test('after set-key comes set-meter with the beats a bar, each a quarter note', () => {
-  const key: Key = { tonic: 'C', mode: 'major' };
-
-  const [, setMeter] = progressionBlocks({ key, beatsPerBar: 3, beats: [], cutOff: [] });
-
-  expect(setMeter).toEqual({ name: 'music.set-meter', slots: { beats: 3, value: '1/4' } });
-});
-
-test('each beat with a chord is a quarter note holding the chord’s pitches, spelled for the key', () => {
+test('the blocks are set-key, set-meter, then a quarter note for each beat, holding its chord or a rest', () => {
   const key: Key = { tonic: 'D', mode: 'major' };
-
-  const [, , note] = progressionBlocks({ key, beatsPerBar: 4, beats: ['V7'], cutOff: [] });
-
-  expect(note?.name).toBe('music.note');
-  expect(note?.slots).toEqual({ value: '1/4' });
-  expect(note?.inside?.do?.map((pitch) => pitch.slots?.pitch)).toEqual([
-    { name: 'A', octave: 4 },
-    { name: 'C#', octave: 5 },
-    { name: 'E', octave: 5 },
-    { name: 'G', octave: 5 },
-  ]);
-});
-
-test('an empty beat is a quarter note holding a rest', () => {
-  const key: Key = { tonic: 'C', mode: 'major' };
-
-  const [, , , rest] = progressionBlocks({
-    key,
-    beatsPerBar: 4,
-    beats: ['I', undefined],
-    cutOff: [],
+  const beats: Progression['beats'] = ['V7', undefined, undefined];
+  const pitch = (name: string, octave: number) => ({
+    name: 'music.pitch',
+    slots: { pitch: { name, octave } },
   });
-
-  expect(rest).toEqual({
+  const quarter = (inside: NewBlock[]) => ({
     name: 'music.note',
     slots: { value: '1/4' },
-    inside: { do: [{ name: 'music.rest' }] },
+    inside: { do: inside },
   });
+
+  expect(progressionBlocks({ key, beatsPerBar: 3, beats, cutOff: [] })).toEqual([
+    { name: 'music.set-key', slots: { key: 'D', mode: 'major' } },
+    { name: 'music.set-meter', slots: { beats: 3, value: '1/4' } },
+    quarter([pitch('A', 4), pitch('C#', 5), pitch('E', 5), pitch('G', 5)]),
+    quarter([{ name: 'music.rest' }]),
+    quarter([{ name: 'music.rest' }]),
+  ]);
 });

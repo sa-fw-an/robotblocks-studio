@@ -12,21 +12,24 @@ function jumpsOf(measures: string[]): unknown[] {
   return handedBars[0]?.map((bar) => bar.jumps) ?? [];
 }
 
-test('sound attributes mark the jumps: segno, To Coda, D.S., coda and fine', () => {
+test('sound attributes mark the jumps: segno, To Coda, D.S., coda, fine and D.C.', () => {
   const measures = [
     direction('<segno/>', '<sound segno="s1"/>'),
     direction('<words>To Coda</words>', '<sound tocoda="c1"/>'),
     direction('<words>D.S. al Coda</words>', '<sound dalsegno="s1"/>'),
     direction('<coda/>', '<sound coda="c1"/>') + '<sound fine="yes"/>',
+    '<sound dacapo="yes"/>',
+    '<sound dacapo="no"/>',
   ];
 
-  expect(jumpsOf(measures)).toEqual([['segno'], ['toCoda'], ['dalSegno'], ['coda', 'fine']]);
-});
-
-test('dacapo="yes" is a D.C., and dacapo="no" is none', () => {
-  const measures = ['<sound dacapo="yes"/>', '<sound dacapo="no"/>'];
-
-  expect(jumpsOf(measures)).toEqual([['daCapo'], []]);
+  expect(jumpsOf(measures)).toEqual([
+    ['segno'],
+    ['toCoda'],
+    ['dalSegno'],
+    ['coda', 'fine'],
+    ['daCapo'],
+    [],
+  ]);
 });
 
 test('a direction with no sound jump is read by its words and signs', () => {

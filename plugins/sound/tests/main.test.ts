@@ -166,26 +166,18 @@ test('a click after the system stopped sound, as for a phone call, turns it back
   expect(fake.events).toEqual([{ kind: 'unlock' }]);
 });
 
-test('the status says "Tap to turn on sound" until sound is on, then nothing', () => {
-  const { api } = startedApi();
+test('the status asks for a tap until sound is on, and says when the system pauses it', () => {
+  const { api, announced } = startedApi();
   const status = findSoundStatus(api);
   expect(status.hint()).toBe('tapToTurnOn');
+
   fake.setUnlocked(true);
   expect(status.hint()).toBe('none');
-});
 
-test('a new sound hint is said through the one announcer; the first one stays quiet', () => {
-  const { announced } = startedApi();
-  fake.setUnlocked(true);
   fake.setUnlocked(false);
+  expect(status.hint()).toBe('pausedByDevice');
+  // The first hint stays quiet: only a new one is said aloud.
   expect(announced).toEqual(['hints.pausedByDevice']);
-});
-
-test('the status says sound was paused when the system stops it', () => {
-  const { api } = startedApi();
-  fake.setUnlocked(true);
-  fake.setUnlocked(false);
-  expect(findSoundStatus(api).hint()).toBe('pausedByDevice');
 });
 
 test('"Loading sounds…" shows only when loading takes longer than about 0.3 s', async () => {

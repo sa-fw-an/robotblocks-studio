@@ -14,14 +14,11 @@ function oldProject(): Project {
   };
 }
 
-test('upgrading to version 2 turns the wrap setting off, so an old project still stops at the edges', () => {
+test('upgrading to version 2 turns the wrap setting off, so an old project still stops at the edges, and one saved today skips it', () => {
   const project = oldProject();
 
   for (const step of upgrades) step.run(project);
+  expect(info.version).toBe(2);
 
   expect(project.settings).toEqual({ turtle: { wrapAtEdges: false } });
-});
-
-test('the turtle plugin is at version 2, so a project saved today skips that upgrade', () => {
-  expect(info.version).toBe(2);
 });

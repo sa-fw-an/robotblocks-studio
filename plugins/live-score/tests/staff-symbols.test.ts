@@ -33,17 +33,11 @@ function heightOf(outline: string): { top: number; bottom: number } {
   return { top: Math.min(...ys), bottom: Math.max(...ys) };
 }
 
-test("the treble clef's anchor is the G line, the second line up", () => {
-  expect(clefPlaces('treble', TREBLE)).toEqual([{ shape: 'treble', y: stepY(TREBLE, G4) }]);
-});
-
-test("the bass clef's anchor is the F line, the second line down", () => {
-  expect(clefPlaces('bass', BASS)).toEqual([{ shape: 'bass', y: stepY(BASS, F3) }]);
-});
-
-test('a grand staff draws a treble clef on its G line and a bass clef on its F line', () => {
+test('a treble clef is anchored on the G line and a bass clef on the F line, alone or on a grand staff', () => {
   const grand = staffRange('grand', []);
 
+  expect(clefPlaces('treble', TREBLE)).toEqual([{ shape: 'treble', y: stepY(TREBLE, G4) }]);
+  expect(clefPlaces('bass', BASS)).toEqual([{ shape: 'bass', y: stepY(BASS, F3) }]);
   expect(clefPlaces('grand', grand).map((place) => place.y)).toEqual([
     stepY(grand, G4),
     stepY(grand, F3),

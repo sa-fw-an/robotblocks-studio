@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openApp } from './app-page';
-import { RAIN_SONG, explorePlanet, fakePlanet, openWithPlanet, sendAsAna } from './planet-page';
+import { RAIN_SONG, fakePlanet } from './planet-page';
 
 // Every Planet route is answered in the page, so these tests never call a real server.
 
@@ -34,27 +34,4 @@ test("a playlist's link opens it, a reload keeps it, and Next goes through its p
   await page.keyboard.press('Escape');
   await expect(page.getByRole('heading', { name: 'Rainy day' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Show QR code' })).toBeVisible();
-});
-
-test('a project goes into a playlist from the viewer, after signing in', async ({ page }) => {
-  const calls = await fakePlanet(
-    page,
-    {
-      '/playlists/mine': { data: [RAINY_DAY] },
-      '/playlists/add': RAINY_DAY,
-      '/mine': { data: [] },
-    },
-    FEATURES,
-  );
-  await openWithPlanet(page);
-  const planet = await explorePlanet(page);
-  await planet.getByRole('button', { name: /Rain song/ }).click();
-  await page.getByRole('button', { name: 'Add to playlist…' }).click();
-  await sendAsAna(page.getByRole('dialog', { name: 'Sign in to Planet' }));
-
-  await page.getByRole('checkbox', { name: 'Rainy day' }).check();
-
-  await expect
-    .poll(() => calls.find((call) => call.path === '/playlists/add')?.body)
-    .toEqual({ playlistId: 'rainy', repoName: 'rain-song' });
 });

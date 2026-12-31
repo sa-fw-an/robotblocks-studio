@@ -58,14 +58,6 @@ test('Pause holds the run time, so a GIF holds its frame', () => {
   expect(world.paintedAt).toEqual([1, 1]);
 });
 
-test('with only still pictures, no screen frame is asked for', () => {
-  const world = startWorld(false);
-
-  world.painting.paintNow();
-
-  expect(world.waitingFrames).toHaveLength(0);
-});
-
 test('stop lets go of the screen frame it asked for', () => {
   const world = startWorld(true);
   world.painting.paintNow();
@@ -75,10 +67,9 @@ test('stop lets go of the screen frame it asked for', () => {
   expect(world.waitingFrames).toHaveLength(0);
 });
 
-test('with only still pictures, the run time is never asked for, so a stage can paint while the app starts', () => {
+test('with only still pictures, the painting asks for no frame and no run time, so it works while the app starts', () => {
   const world = startWorld(false);
-
   world.painting.paintNow();
-
+  expect(world.waitingFrames).toHaveLength(0);
   expect(world.run.timesAsked).toBe(0);
 });

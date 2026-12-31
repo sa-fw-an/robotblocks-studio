@@ -3,9 +3,6 @@ import type { Locator, Page } from '@playwright/test';
 import { boxOf } from './pointer-page';
 import type { Point } from './pointer-page';
 
-/** The Logic palettes, in the order the palette bar shows them. */
-export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', 'Extras'];
-
 /** The palette tree: plugins, their palettes, and the palettes' blocks, in any language. */
 export function paletteTree(page: Page): Locator {
   return page.locator('#rbs-palette-bar').getByRole('tree');
@@ -123,5 +120,6 @@ export async function dragBlock(page: Page, name: string, corner: Point): Promis
 /** Checks that the side panel has this palette open. */
 export async function expectPaletteOpen(page: Page, name: string): Promise<void> {
   const row = paletteTree(page).getByRole('treeitem', { name: new RegExp(`^${name}`), level: 2 });
+  await expect(row).toBeVisible();
   await expect(row).toHaveAttribute('aria-expanded', 'true');
 }

@@ -26,26 +26,19 @@ const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4), top: 3, bott
 
 const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
 
-test('a played note lands on its thread with its pitches and the blocks that gave them', () => {
-  const score = hearAll([notePlayed({ pitches: ['C♯ 4', 'E 4'], pitchBlocks: ['p1', 'p2'] })]);
+test('a played note lands on its thread with its pitches, their hertz and the blocks that gave them', () => {
+  const heard = { pitches: ['C♯ 4', 'E 4'], pitchBlocks: ['p1', 'p2'], hz: [277.18, 329.63] };
+  const score = hearAll([notePlayed(heard)]);
 
   expect(score.threads[0]?.notes[0]).toMatchObject({
     start: 0,
     length: 0.5,
     block: 'n1',
     pitches: [
-      { text: 'C♯ 4', block: 'p1' },
-      { text: 'E 4', block: 'p2' },
+      { text: 'C♯ 4', block: 'p1', hz: 277.18 },
+      { text: 'E 4', block: 'p2', hz: 329.63 },
     ],
   });
-});
-
-test('each pitch keeps the hertz music sent for it, in the same order', () => {
-  const score = hearAll([
-    notePlayed({ pitches: ['C 4', 'E 4'], pitchBlocks: ['p1', 'p2'], hz: [261.63, 329.63] }),
-  ]);
-
-  expect(score.threads[0]?.notes[0]?.pitches.map((pitch) => pitch.hz)).toEqual([261.63, 329.63]);
 });
 
 test('a pitch whose hertz music says a tie held on is heard as held, and the others as struck', () => {

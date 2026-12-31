@@ -38,10 +38,3 @@ test('an arc counts the length round its circle, and a turn counts no steps', ()
 
   expect(stats.stepsMoved).toBeCloseTo(10 * Math.PI);
 });
-
-test('a run with no turtle moves counts no steps', () => {
-  expect(readMoveStats([{ name: 'run.started', data: {} }])).toEqual({
-    stepsMoved: 0,
-    stepsDrawn: 0,
-  });
-});

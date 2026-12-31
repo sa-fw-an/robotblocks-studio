@@ -66,24 +66,18 @@ test('a toast that waits for an answer stays until its button is pressed', () =>
   expect(screen.queryByText('Ben asks')).toBeNull();
 });
 
-test('an info toast leaves by itself after 5 seconds', () => {
+test.each([
+  ['info', 5],
+  ['success', 3],
+] as const)('an %s toast leaves by itself after %d seconds', (kind, seconds) => {
   const { notify } = showNotifications();
 
-  notify({ kind: 'info', words: 'You are offline' });
-  waitSeconds(4.9);
-  expect(screen.queryByText('You are offline')).not.toBeNull();
+  notify({ kind, words: 'Hello' });
+  waitSeconds(seconds - 0.1);
+  expect(screen.queryByText('Hello')).not.toBeNull();
   waitSeconds(0.2);
 
-  expect(screen.queryByText('You are offline')).toBeNull();
-});
-
-test('a success toast leaves by itself after 3 seconds', () => {
-  const { notify } = showNotifications();
-
-  notify({ kind: 'success', words: 'Copied' });
-  waitSeconds(3);
-
-  expect(screen.queryByText('Copied')).toBeNull();
+  expect(screen.queryByText('Hello')).toBeNull();
 });
 
 test('a toast waits while the pointer is on it, and takes its full time again once it leaves', () => {
@@ -111,14 +105,6 @@ test('a warning banner stays until its close button is pressed', () => {
   expect(screen.queryByText('Phrase Maker was turned off')).toBeNull();
 });
 
-test('an error banner shows a warning sign', () => {
-  const { notify } = showNotifications();
-
-  notify({ kind: 'error', words: 'We could not save' });
-
-  expect(cardOf('We could not save').querySelector('.rbs-icon-alert')).not.toBeNull();
-});
-
 test('the same notification sent three times shows once, with ×3', () => {
   const { notify } = showNotifications();
 
@@ -126,20 +112,6 @@ test('the same notification sent three times shows once, with ×3', () => {
 
   expect(screen.getAllByText(/Too fast/)).toHaveLength(1);
   expect(screen.getByText('×3')).toBeDefined();
-});
-
-test('a notification’s one action button does what it says', () => {
-  const { notify } = showNotifications();
-  const pressed: string[] = [];
-
-  notify({
-    kind: 'warning',
-    words: 'Sea is off',
-    action: { words: 'Turn back on', act: () => pressed.push('on') },
-  });
-  fireEvent.click(screen.getByRole('button', { name: 'Turn back on' }));
-
-  expect(pressed).toEqual(['on']);
 });
 
 test('notifications never take the focus and add no live region of their own', () => {

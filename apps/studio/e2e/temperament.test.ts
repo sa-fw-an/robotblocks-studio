@@ -1,19 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
-import { turnOnPlugins } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
-import { showTool } from './tool-page';
-
-test.beforeEach(async ({ page }) => {
-  await openApp(page);
-  await pickPreset(page, 'Music');
-  await turnOnPlugins(page, ['Temperament']);
-});
+import { openTool } from './tool-page';
 
 test('the Temperament tool makes a named temperament, holds changes until Apply, and writes it as blocks', async ({
   page,
 }) => {
-  const tool = await showTool(page, 'Temperament');
+  const tool = await openTool(page, 'Temperament');
   await tool.getByRole('button', { name: 'More actions' }).click();
   await page.getByRole('menuitem', { name: 'New temperament…' }).click();
   const naming = page.getByRole('dialog', { name: 'New temperament' });

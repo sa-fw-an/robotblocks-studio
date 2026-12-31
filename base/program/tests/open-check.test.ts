@@ -51,6 +51,15 @@ const LINK_CASES: RepairCase[] = [
     },
   },
   {
+    name: 'a block that tops two stacks keeps the first one',
+    blocks: { b1: { name: 'logic.start' } },
+    stacks: [START_AT_TOP, { top: 'b1', x: 0, y: 100 }],
+    problems: [{ kind: 'twoParents', block: 'b1' }],
+    checkRepaired: (project) => {
+      expect(project.stacks).toEqual([START_AT_TOP]);
+    },
+  },
+  {
     name: 'a loop is broken and the cut part becomes its own stack',
     blocks: {
       b1: { name: 'logic.start' },

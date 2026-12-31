@@ -12,11 +12,11 @@ async function listColorNames(): Promise<string[]> {
   return names;
 }
 
-test.each(Object.entries(THEMES))(
-  'the %s theme has a colour for every colour name in the repo',
-  async (_themeName, theme) => {
-    const missing = (await listColorNames()).filter((name) => !(name in theme.blocks));
+test('every theme has a color for every color name in the repo', async () => {
+  const names = await listColorNames();
+  const missing = Object.entries(THEMES).flatMap(([themeName, { blocks }]) =>
+    names.filter((name) => !(name in blocks)).map((name) => `${themeName}: ${name}`),
+  );
 
-    expect(missing).toEqual([]);
-  },
-);
+  expect(missing).toEqual([]);
+});

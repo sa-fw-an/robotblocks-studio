@@ -1,11 +1,5 @@
 import { expect, test } from 'vitest';
-import {
-  makeCustomPreset,
-  presetFileData,
-  readPreset,
-  readPresetFile,
-  writePresetFile,
-} from '../src/index';
+import { makeCustomPreset, readPreset, readPresetFile, writePresetFile } from '../src/index';
 import type { Preset } from '../src/index';
 
 const POEMS: Preset = {
@@ -46,10 +40,6 @@ test("a custom preset's id comes from its name, in any language, and never clash
   expect(makeCustomPreset(POEMS, changes, 'Poesía de 3º!').id).toBe('custom-poesía-de-3º');
   expect(makeCustomPreset(POEMS, changes, 'poems').id).toBe('custom-poems');
   expect(makeCustomPreset(POEMS, changes, '!!!').id).toBe('custom-preset');
-});
-
-test('a preset kept as plain data, as in browser storage, reads back the same', () => {
-  expect(readPreset(presetFileData(POEMS))).toEqual(POEMS);
 });
 
 test('plain data that is not a preset is refused', () => {

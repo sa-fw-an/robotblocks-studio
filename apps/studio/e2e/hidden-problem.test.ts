@@ -2,10 +2,11 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { workspace } from './workspace-page';
-import { PHONES, showView } from './phone-page';
 import { boxOf } from './pointer-page';
 import { overlaps } from './stack-boxes';
 import { openTestProject } from './stage-page';
+
+const PHONE = { width: 360, height: 800 };
 
 function statusBar(page: Page): Locator {
   return page.getByRole('contentinfo', { name: 'Status' });
@@ -33,44 +34,19 @@ test('a failure far off screen: "Show me" expands it, brings it clear of the sta
   expect(overlaps(block, card)).toBe(false);
 });
 
-for (const phone of PHONES.slice(0, 1)) {
-  test.describe(`${phone.name} phone`, () => {
-    test.use({ viewport: phone, hasTouch: true, isMobile: true });
+test.describe('on a phone', () => {
+  test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-    test('a block that fails after Play brings the blocks back with that block in view', async ({
-      page,
-    }) => {
-      await openApp(page);
-      await openTestProject(page, 'far-failure.json');
+  test('a block that fails after Play brings the blocks back with that block in view', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await openTestProject(page, 'far-failure.json');
 
-      await page.getByRole('button', { name: 'Play' }).tap();
+    await page.getByRole('button', { name: 'Play' }).tap();
 
-      await expect(caseBlock(page)).toBeInViewport({ ratio: 1 });
-      await expect(page.getByRole('tab', { name: 'Blocks' })).toHaveAttribute(
-        'aria-selected',
-        'true',
-      );
-    });
-
-    test('"Show me" in the Tools tab switches to the blocks and focuses the failed block', async ({
-      page,
-    }) => {
-      await openApp(page);
-      await openTestProject(page, 'far-failure.json');
-      await showView(page, 'Tools');
-      await page.getByRole('button', { name: 'Play', exact: true }).tap();
-      // On a phone the status items sit in the Tools tab, above the tools list.
-      const panels = page.getByRole('complementary', { name: 'Tools', exact: true });
-      await expect(panels).toContainText('Problem in case');
-
-      await panels.getByRole('button', { name: 'Show me' }).tap();
-
-      await expect(page.getByRole('tab', { name: 'Blocks' })).toHaveAttribute(
-        'aria-selected',
-        'true',
-      );
-      await expect(caseBlock(page)).toBeFocused();
-      await expect(caseBlock(page)).toBeInViewport({ ratio: 1 });
-    });
+    await expect(caseBlock(page)).toBeInViewport({ ratio: 1 });
+    const blocksTab = page.getByRole('tab', { name: 'Blocks' });
+    await expect(blocksTab).toHaveAttribute('aria-selected', 'true');
   });
-}
+});

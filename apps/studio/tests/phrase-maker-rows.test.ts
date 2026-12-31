@@ -58,28 +58,22 @@ const ROW_EDITS: [string, GridRow[]][] = [
   ['sorting the rows into a new order', [MI, SOL, SNARE]],
 ];
 
-for (const [edit, rows] of ROW_EDITS) {
-  test(`${edit} writes the rows into the tool block's mouth, so reopening shows them`, async () => {
-    const base = await startWithRows();
-
-    writeRows(base, rows);
-
-    expect(shownRows(base)).toEqual(rows);
-    expect(base.errors).toEqual([]);
-  });
-
-  test(`${edit} undoes in one step, and the rhythm keeps the same columns`, async () => {
+test.each(ROW_EDITS)(
+  '%s is written into the tool block, keeps its rhythm, and undoes in one step',
+  async (_edit, rows) => {
     const base = await startWithRows();
     const before = base.program.read();
 
     writeRows(base, rows);
-    expect(readSetup(base.program.read(), 't1', PLUGINS).columns).toHaveLength(2);
-    base.program.undo();
 
+    expect(shownRows(base)).toEqual(rows);
+    expect(readSetup(base.program.read(), 't1', PLUGINS).columns).toHaveLength(2);
+    expect(base.errors).toEqual([]);
+    base.program.undo();
     expect(base.program.read().blocks).toEqual(before.blocks);
     expect(base.program.canUndo()).toBe(false);
-  });
-}
+  },
+);
 
 test('with no row blocks in the mouth, the first row edit writes every row at its top', async () => {
   const base = await startWithRows();

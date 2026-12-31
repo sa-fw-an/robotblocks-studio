@@ -57,8 +57,3 @@ export async function shrinkTool(tool: Locator): Promise<void> {
   await page.mouse.move(0, 0, { steps: 5 });
   await page.mouse.up();
 }
-
-/** The arrow of a tool's first dropdown: the shared Dropdown's, the same in every tool window. */
-export function dropdownArrow(tool: Locator): Locator {
-  return tool.locator('.rbs-dropdown .rbs-icon').first();
-}

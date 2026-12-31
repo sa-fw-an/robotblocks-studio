@@ -39,23 +39,12 @@ function solvedLesson4() {
   return project;
 }
 
-test('lesson 4 is done when Start repeats two saved drum phrases', () => {
-  expect(isLessonDone(solvedLesson4(), LESSON_4)).toBe(true);
-});
-
-test('lesson 4 is not done without a repeat under Start', () => {
+test('lesson 4 is done when Start repeats saved drum phrases with enough hits', () => {
   const project = solvedLesson4();
+  expect(isLessonDone(project, LESSON_4)).toBe(true);
+  expect(isLessonDone(project, { kind: 'phraseMakerDrums', leastDrums: 7 })).toBe(false);
   project.blocks.b0 = { name: 'logic.start', inside: { do: 'd1' } };
   expect(isLessonDone(project, LESSON_4)).toBe(false);
-});
-
-test('lesson 4 is not done with fewer drum hits than the lesson asks for', () => {
-  const project = solvedLesson4();
-  expect(isLessonDone(project, { kind: 'phraseMakerDrums', leastDrums: 7 })).toBe(false);
-});
-
-test('lessonGoal is earned once the lesson is done', () => {
-  expect(hasBadgeEvidence(solvedLesson4(), 'lessonGoal', LESSON_4)).toBe(true);
 });
 
 test('completedTwoPartForm is earned when Start calls two drum phrases', () => {

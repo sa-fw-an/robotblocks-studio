@@ -10,11 +10,10 @@ const WIDE = { width: 1440, height: 900 };
 
 // Runs in the page before the app: sharing the window gives a moving canvas, as a test browser
 // can't share a real one, and every stream it gives is kept, so the test can see when it ends.
-function fakeWindowSharing(isRefused: boolean): void {
+function fakeWindowSharing(): void {
   const streams: MediaStream[] = [];
   Reflect.set(window, 'rbsStreams', streams);
   navigator.mediaDevices.getDisplayMedia = () => {
-    if (isRefused) return Promise.reject(new DOMException('Permission denied', 'NotAllowedError'));
     const canvas = document.createElement('canvas');
     canvas.width = 320;
     canvas.height = 240;
@@ -54,7 +53,7 @@ function statusBar(page: Page) {
 test('Record films the window until Stop recording, then saves a WebM file and stops sharing', async ({
   page,
 }) => {
-  await page.addInitScript(fakeWindowSharing, false);
+  await page.addInitScript(fakeWindowSharing);
   await openStudio(page);
 
   await stage(page).getByRole('button', { name: 'Record a live video' }).click();

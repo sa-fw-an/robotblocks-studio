@@ -105,12 +105,30 @@ test('Stop ends a hold, so the next run is not held', async () => {
   expect(saidWords(messages)).toEqual(['a']);
 });
 
-test('a hold while stopped only waits for what it is given', async () => {
-  const { engine } = makeLiveEngine(makeRunParts(sayWaitSay));
-  const loading = makeLoading();
-  const held = engine.holdRunUntil(loading.ready);
-  loading.finish();
+test('a hold whose loading fails lets the run go on', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(sayWaitSay));
+  await engine.play(1);
 
-  await expect(held).resolves.toBeUndefined();
-  expect(engine.status()).toBe('stopped');
+  await expect(engine.holdRunUntil(Promise.reject(new Error('No file')))).rejects.toThrow(
+    'No file',
+  );
+  clock.advance(0);
+
+  expect(saidWords(messages)).toEqual(['a']);
+});
+
+test('loading that ends after Stop does not let go of the hold of the next run', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(sayWaitSay));
+  await engine.play(1);
+  const oldLoading = makeLoading();
+  const oldHold = engine.holdRunUntil(oldLoading.ready);
+  engine.stop();
+  await engine.play(1);
+  void engine.holdRunUntil(makeLoading().ready);
+
+  oldLoading.finish();
+  await oldHold;
+  clock.advance(0);
+
+  expect(saidWords(messages)).toEqual([]);
 });

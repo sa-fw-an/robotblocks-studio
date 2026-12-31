@@ -66,19 +66,13 @@ test("volume 50 plays at the instrument's default volume, and 0 and 100 stay sil
   expect(loudness).toEqual([0, 0.1, 0.2, 0.6, 1]);
 });
 
-test('a note carries its vibrato to the audio device', async () => {
+test('a note carries its vibrato, effects and glide to the audio device', async () => {
   const { sound, events } = await makeTestSound();
   const vibrato = { depth: 20, rateHz: 5 };
-  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, vibrato });
-  expect(events).toMatchObject([{ kind: 'start', vibrato }]);
-});
-
-test('a note carries its effects and its glide to the audio device', async () => {
-  const { sound, events } = await makeTestSound();
   const effects: SoundEffect[] = [{ kind: 'distortion', amount: 40 }];
   const glide = { fromHz: 392, seconds: 0.1 };
-  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, effects, glide });
-  expect(events).toMatchObject([{ kind: 'start', effects, glide }]);
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, vibrato, effects, glide });
+  expect(events).toMatchObject([{ kind: 'start', vibrato, effects, glide }]);
 });
 
 test('a note and a hit carry their pan to the audio device', async () => {

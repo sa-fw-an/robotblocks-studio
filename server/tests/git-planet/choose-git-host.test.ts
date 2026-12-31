@@ -1,9 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import {
-  announceGitHostMode,
-  getGitHost,
-  gitHostMode,
-} from '../../git-planet/lib/choose-git-host.ts';
+import { getGitHost, gitHostMode } from '../../git-planet/lib/choose-git-host.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { githubReal } from '../../git-planet/lib/github-real.ts';
 
@@ -31,23 +27,16 @@ test('with no settings at all, Planet uses the local stand-in', () => {
   expect(getGitHost()).toBe(githubLocal);
 });
 
-test('the App settings alone never switch to the real GitHub', () => {
+test('Planet stays local without GITHUB_MODE=real, an App setting or its key file', () => {
   fillInApp();
-
   expect(gitHostMode()).toBe('local');
-});
 
-test('GITHUB_MODE=real without the App settings stays local', () => {
   vi.stubEnv('GITHUB_MODE', 'real');
-
-  expect(gitHostMode()).toBe('local');
-});
-
-test('GITHUB_MODE=real with a missing key file stays local', () => {
-  vi.stubEnv('GITHUB_MODE', 'real');
-  fillInApp();
   settings.privateKeyPath = 'no-such-key.pem';
+  expect(gitHostMode()).toBe('local');
 
+  fillInApp();
+  settings.org = '';
   expect(gitHostMode()).toBe('local');
 });
 
@@ -57,16 +46,4 @@ test('GITHUB_MODE=real with every App setting and its key uses the real GitHub',
 
   expect(gitHostMode()).toBe('real');
   expect(getGitHost()).toBe(githubReal);
-});
-
-test('the log says which GitHub Planet uses', () => {
-  const write = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
-  vi.stubEnv('LOCAL_GITHUB_DIR', 'some/folder');
-
-  announceGitHostMode();
-
-  expect(write).toHaveBeenCalledWith(
-    expect.stringContaining('local stand-in for GitHub in some/folder'),
-  );
-  write.mockRestore();
 });

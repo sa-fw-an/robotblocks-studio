@@ -17,29 +17,21 @@ async function startWithSprites() {
   return { ...world, sprites: world.api.services.get<StageSpritesService>('stage.sprites') };
 }
 
-test('a costume is booked at its run time and the sprite wears it once due', async () => {
+test('a sprite wears a costume from its run time, until it is set to none', async () => {
   const world = await startWithSprites();
   world.service.showSprite(0, 'turtle.s1', SPRITE);
-
   world.sprites.setCostume(1.5, 'turtle.s1', AVATAR);
-
   expect(world.bookings.map((booking) => booking.at)).toEqual([0, 1.5]);
+
   world.showBooked();
   expect(dressedSprites(world.stage.picture)).toEqual([
     { id: 'turtle.s1', sprite: { ...SPRITE, ...AVATAR }, shownAt: 1.5 },
   ]);
-});
 
-test('setting no costume puts the sprite back in its own picture', async () => {
-  const world = await startWithSprites();
-  world.service.showSprite(0, 'turtle.s1', SPRITE);
-  world.sprites.setCostume(0, 'turtle.s1', AVATAR);
-
-  world.sprites.setCostume(1, 'turtle.s1', undefined);
+  world.sprites.setCostume(2, 'turtle.s1', undefined);
   world.showBooked();
-
   expect(dressedSprites(world.stage.picture)).toEqual([
-    { id: 'turtle.s1', sprite: SPRITE, shownAt: 1 },
+    { id: 'turtle.s1', sprite: SPRITE, shownAt: 2 },
   ]);
 });
 

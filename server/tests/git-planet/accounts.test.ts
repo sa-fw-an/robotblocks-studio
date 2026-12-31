@@ -174,10 +174,29 @@ test('a new password ends every other session, and needs the old one', async () 
   expect(await whoIs(address, other.text('token'))).toBe(401);
 });
 
-test('deleting my account with my password ends it, and nobody else’s', async () => {
+test('a new password may not be easy to guess, whether it is changed or recovered', async () => {
+  const { address, token, code } = await startWith('petra');
+  const easy = { username: 'petra', newPassword: 'password1' };
+
+  const changed = await post(
+    address,
+    '/changePassword',
+    { ...easy, password: PASSWORD },
+    { token },
+  );
+  const recovered = await post(address, '/recover', { ...easy, recoveryCode: code });
+
+  for (const { status, body } of [changed, recovered]) {
+    expect({ status, body }).toEqual({ status: 400, body: { error: 'easy-password' } });
+  }
+});
+
+test('deleting my account needs my password, and ends no one else’s', async () => {
   const { address, token } = await startWith('mira');
   const other = await post(address, '/signUp', { username: 'nils', password: PASSWORD });
 
+  expect((await post(address, '/delete', { password: 'not mine' }, { token })).status).toBe(403);
+  expect(await whoIs(address, token)).toBe(200);
   const deleted = await post(address, '/delete', { password: PASSWORD }, { token });
 
   expect(deleted.body).toEqual({ success: true });

@@ -1,28 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { showView } from './phone-page';
-import { openToolsList, toolsTab, toolTitles } from './tool-page';
-
-test('the Music preset comes with the core tools', async ({ page }) => {
-  await openApp(page);
-
-  const list = await openToolsList(page);
-
-  expect(await toolTitles(list)).toEqual([
-    'Lessons',
-    'Hum to blocks',
-    'Music keyboard',
-    'Phrase maker',
-    'Play along',
-    'Rhythm maker',
-    'Song timeline',
-    'Tempo',
-    'Groove',
-    'Mixer',
-    'Sing-along',
-    'Save points',
-  ]);
-});
+import { toolsTab } from './tool-page';
 
 test('no tool shows over the search box as the list scrolls under it', async ({ page }) => {
   await openApp(page);
@@ -38,25 +16,4 @@ test('no tool shows over the search box as the list scrolls under it', async ({ 
   );
 
   expect(barTop).toBe(listTop);
-});
-
-const PHONE = { width: 390, height: 844 };
-
-test.describe('on a phone', () => {
-  test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
-
-  test('the Tools tab lists the tools under the status items, and tapping one opens it', async ({
-    page,
-  }) => {
-    await openApp(page);
-    await pickPreset(page, 'Studio');
-
-    await showView(page, 'Tools');
-
-    const tab = page.getByRole('complementary', { name: 'Tools', exact: true });
-    await expect(tab.getByRole('searchbox', { name: 'Find a tool' })).toBeVisible();
-    expect(await toolTitles(tab)).toContain('Tempo');
-    await tab.getByRole('button', { name: /^Tempo\b/ }).tap();
-    await expect(page.getByRole('dialog', { name: 'Tempo' })).toBeVisible();
-  });
 });

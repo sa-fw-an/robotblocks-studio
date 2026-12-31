@@ -24,25 +24,16 @@ test('a project that never set its key gives C major from do 4 up to do 5', () =
   ]);
 });
 
-test('G major names its seventh note fa sharp', () => {
-  const { api } = makeFakeApi({ settings: { key: 'G', mode: 'major' } });
+test('the notes of a scale are spelled in its key: G major has fa sharp, D minor ti flat', () => {
+  const inG = makeFakeApi({ settings: { key: 'G', mode: 'major' } });
+  const inDMinor = makeFakeApi({ settings: { key: 'D', mode: 'minor' } });
 
-  expect(namesOf(makeKeyService(api).scaleNotes(8))).toEqual([
-    'sol 4',
-    'la 4',
-    'ti 4',
-    'do 5',
-    're 5',
+  expect(namesOf(makeKeyService(inG.api).scaleNotes(8)).slice(5)).toEqual([
     'mi 5',
     'fa# 5',
     'sol 5',
   ]);
-});
-
-test('D minor names its sixth note ti flat', () => {
-  const { api } = makeFakeApi({ settings: { key: 'D', mode: 'minor' } });
-
-  expect(namesOf(makeKeyService(api).scaleNotes(8))[5]).toBe('tib 4');
+  expect(namesOf(makeKeyService(inDMinor.api).scaleNotes(8))[5]).toBe('tib 4');
 });
 
 test('with movable do on, F major still names its notes in fixed do, as tools hear them', () => {
@@ -71,55 +62,28 @@ const F4 = 53;
 const B4 = 59;
 const C_SHARP_5 = 61;
 
-test('a pitch in a flat key is spelled with a flat: B♭ in F major is ti flat', () => {
+test('a pitch is spelled as its key writes it, in the octave of its letter', () => {
   const { api } = makeFakeApi();
+  const spelled = (semitone: number, tonic: string, mode = 'major') =>
+    namesOf([makeKeyService(api).spellPitch(semitone, { tonic, mode })])[0];
 
-  expect(makeKeyService(api).spellPitch(B4 - 1, { tonic: 'F', mode: 'major' })).toEqual({
-    name: 'tib',
-    octave: 4,
-  });
+  expect(spelled(C4 + 1, 'C')).toBe('do# 4');
+  expect(spelled(B4 - 1, 'F')).toBe('tib 4');
+  expect(spelled(F4, 'F#')).toBe('mi# 4');
+  expect(spelled(B4, 'Gb')).toBe('dob 5');
+  // The raised seventh, not re flat.
+  expect(spelled(C_SHARP_5, 'D', 'minor')).toBe('do# 5');
 });
 
-test('F sharp major spells F as mi sharp, in the octave of its letter', () => {
-  const { api } = makeFakeApi();
+test('a pitch for a tool is spelled in letters as the project key writes it', () => {
+  const inF = makeFakeApi({ settings: { key: 'F', mode: 'major' } });
+  const inDMinor = makeFakeApi({ settings: { key: 'D', mode: 'minor', 'movable-do': true } });
 
-  expect(makeKeyService(api).spellPitch(F4, { tonic: 'F#', mode: 'major' })).toEqual({
-    name: 'mi#',
-    octave: 4,
-  });
-});
-
-test('G flat major spells B as do flat, so its octave is one above B', () => {
-  const { api } = makeFakeApi();
-
-  expect(makeKeyService(api).spellPitch(B4, { tonic: 'Gb', mode: 'major' })).toEqual({
-    name: 'dob',
+  expect(makeKeyService(inF.api).spellInProjectKey(B4 - 1)).toEqual({ name: 'Bb', octave: 4 });
+  expect(makeKeyService(inDMinor.api).spellInProjectKey(C_SHARP_5)).toEqual({
+    name: 'C#',
     octave: 5,
   });
-});
-
-test('D minor spells its leading note as do sharp, the raised seventh, not re flat', () => {
-  const { api } = makeFakeApi();
-
-  expect(makeKeyService(api).spellPitch(C_SHARP_5, { tonic: 'D', mode: 'minor' })).toEqual({
-    name: 'do#',
-    octave: 5,
-  });
-});
-
-test('C major spells a pitch outside its scale with a sharp', () => {
-  const { api } = makeFakeApi();
-
-  expect(makeKeyService(api).spellPitch(C4 + 1, { tonic: 'C', mode: 'major' })).toEqual({
-    name: 'do#',
-    octave: 4,
-  });
-});
-
-test('a pitch for a tool in F major is spelled in letters with a flat: B flat, not A sharp', () => {
-  const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major' } });
-
-  expect(makeKeyService(api).spellInProjectKey(B4 - 1)).toEqual({ name: 'Bb', octave: 4 });
 });
 
 test('a pitch for a tool plays the same semitone with movable do on', () => {
@@ -131,32 +95,15 @@ test('a pitch for a tool plays the same semitone with movable do on', () => {
   expect(semitoneOf(pitch, defaultTuning(settingsOfApi(api)))).toBe(B4 - 1);
 });
 
-test('a pitch for a tool in D minor spells the leading note C sharp', () => {
-  const { api } = makeFakeApi({ settings: { key: 'D', mode: 'minor', 'movable-do': true } });
+test('a tool shows B flat in F major as the pitch-names setting says, in solfège when none is saved', () => {
+  const shownWith = (settings: Record<string, string>) => {
+    const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major', ...settings } });
+    return makeKeyService(api).pitchWordsInProjectKey(B4 - 1);
+  };
 
-  expect(makeKeyService(api).spellInProjectKey(C_SHARP_5)).toEqual({ name: 'C#', octave: 5 });
-});
-
-test('a tool shows B flat in F major as ti flat with the default solfège names', () => {
-  const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major' } });
-
-  expect(makeKeyService(api).pitchWordsInProjectKey(B4 - 1)).toBe('ti♭ 4');
-});
-
-test('a tool shows B flat in F major in letters or East Indian names, as the pitch-names setting says', () => {
-  const letters = makeFakeApi({ settings: { key: 'F', mode: 'major', 'pitch-names': 'letters' } });
-  const eastIndian = makeFakeApi({
-    settings: { key: 'F', mode: 'major', 'pitch-names': 'east-indian' },
-  });
-
-  expect(makeKeyService(letters.api).pitchWordsInProjectKey(B4 - 1)).toBe('B♭ 4');
-  expect(makeKeyService(eastIndian.api).pitchWordsInProjectKey(B4 - 1)).toBe('ni♭ 4');
-});
-
-test('a tool shows the black key above F as F sharp in G major', () => {
-  const { api } = makeFakeApi({ settings: { key: 'G', mode: 'major', 'pitch-names': 'letters' } });
-
-  expect(makeKeyService(api).pitchWordsInProjectKey(F4 + 1)).toBe('F♯ 4');
+  expect(shownWith({})).toBe('ti♭ 4');
+  expect(shownWith({ 'pitch-names': 'letters' })).toBe('B♭ 4');
+  expect(shownWith({ 'pitch-names': 'east-indian' })).toBe('ni♭ 4');
 });
 
 test('an open tool hears each project change, and the spelling text follows the key', () => {

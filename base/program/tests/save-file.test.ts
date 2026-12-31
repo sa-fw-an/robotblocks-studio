@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { Project } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '../src/index';
 import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
@@ -105,14 +106,28 @@ test('a project can be built, changed, saved and reopened with no browser window
   expect(reopened.read()).toEqual({ ...program.read(), plugins: [{ name: 'logic', version: 1 }] });
 });
 
-test('saving adds every plugin the project uses to the plugin list, with its version', () => {
-  const { setup } = makeSetup();
+test('saving lists every plugin with blocks, settings or data in the project, with its version', () => {
+  const plugins = ['data', 'logic', 'sea', 'unused'].map((name, index) => ({
+    name,
+    version: index + 1,
+    upgrades: [],
+  }));
+  const { setup } = makeSetup(plugins);
   const project = makeProject({ b1: { name: 'logic.start' } }, [{ top: 'b1', x: 0, y: 0 }]);
-  const program = createProgram(setup, { ...project, plugins: [] });
+  const program = createProgram(setup, {
+    ...project,
+    plugins: [],
+    settings: { app: { seed: 1 }, sea: { calm: true } },
+    pluginData: { data: ['kept'] },
+  });
 
-  const saved: unknown = JSON.parse(program.save());
+  const saved = JSON.parse(program.save()) as Project;
 
-  expect(saved).toMatchObject({ plugins: [{ name: 'logic', version: 1 }] });
+  expect(saved.plugins).toEqual([
+    { name: 'data', version: 1 },
+    { name: 'logic', version: 2 },
+    { name: 'sea', version: 3 },
+  ]);
 });
 
 test('the same project always saves as the same text, whatever order its fields were made in', () => {

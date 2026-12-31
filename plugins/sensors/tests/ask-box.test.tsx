@@ -14,14 +14,9 @@ async function showAskBox() {
   return { ...world, state: findSensorState(world.api) };
 }
 
-test('nothing shows until a block asks', async () => {
-  await showAskBox();
-
-  expect(screen.queryByRole('dialog')).toBeNull();
-});
-
-test('a question shows with a labelled box that takes the focus', async () => {
+test('a question shows once a block asks, with a labelled box that takes the focus', async () => {
   const world = await showAskBox();
+  expect(screen.queryByRole('dialog')).toBeNull();
 
   act(() => {
     world.sensors.ask('What is your name?');

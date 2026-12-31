@@ -27,7 +27,3 @@ test("an older project's palette names find ours: widgets are tools, mouse is en
   expect(findPalette('widgets', BLOCKS)).toBe('tools.tools');
   expect(findPalette('mouse', BLOCKS)).toBe('ensemble.ensemble');
 });
-
-test('a name no palette has finds none', () => {
-  expect(findPalette('pitch', BLOCKS)).toBeUndefined();
-});

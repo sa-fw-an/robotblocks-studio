@@ -58,6 +58,8 @@ test('a caller over the day waits for tomorrow, and others may still ask', () =>
     'too-many-today',
   ]);
   expect(check('5.6.7.8')).toBeUndefined();
+  // One home has many IPv6 addresses, and they all count as one caller.
+  expect(['2001:db8::1', '2001:db8::2', '2001:db8::3'].map(check).at(-1)).toBe('too-many-today');
   time.wait(DAY_MS);
   expect(check('1.2.3.4')).toBeUndefined();
 });

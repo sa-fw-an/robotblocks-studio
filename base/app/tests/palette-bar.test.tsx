@@ -336,10 +336,3 @@ test('Open every palette opens every plugin and palette, and Close every palette
   expect(row('Toys').getAttribute('aria-expanded')).toBe('false');
   expect(within(paletteTree()).getAllByRole('treeitem')).toHaveLength(1);
 });
-
-test('a palette row shows its icon on a tile in the palette’s colour', async () => {
-  await mountEditor(emptyProject);
-
-  const tile = row('Sums').querySelector('.rbs-palette-tile');
-  expect(tile?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
-});

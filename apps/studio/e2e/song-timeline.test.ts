@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { openExample } from './open-project-page';
-import { middleOf } from './pointer-page';
+import { boxOf, middleOf, mouseDrag } from './pointer-page';
 import { showTool } from './tool-page';
 import { workspaceBlocks } from './workspace-page';
 
@@ -18,63 +18,50 @@ function boxNames(tool: Locator): Promise<string[]> {
   return tool.locator('.song-timeline-box-name').allInnerTexts();
 }
 
-test('a box dragged to the front plays first, and one undo puts it back', async ({ page }) => {
+test('a dragged box plays first until one undo, and Escape in the middle of a drag keeps the song', async ({
+  page,
+}) => {
   const tool = await openTimeline(page);
   const boxes = tool.getByRole('gridcell');
   await expect(boxes).toHaveCount(3);
-
   const from = await middleOf(boxes.nth(1));
   const to = await middleOf(boxes.nth(0));
-  await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
-  await page.mouse.move(to.x - 60, to.y, { steps: 8 });
-  await page.mouse.up();
+  await mouseDrag(page, from, { x: to.x - 60, y: to.y });
   await expect.poll(() => boxNames(tool)).toEqual(['part 2', 'part 1', 'part 1']);
-
   await tool.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(() => boxNames(tool)).toEqual(['part 1', 'part 2', 'part 1']);
-});
 
-test('Escape in the middle of a drag keeps the song and the window', async ({ page }) => {
-  const tool = await openTimeline(page);
-  const from = await middleOf(tool.getByRole('gridcell').nth(2));
-
-  await page.mouse.move(from.x, from.y);
+  const last = await middleOf(boxes.nth(2));
+  await page.mouse.move(last.x, last.y);
   await page.mouse.down();
-  await page.mouse.move(from.x - 200, from.y, { steps: 5 });
+  await page.mouse.move(last.x - 200, last.y, { steps: 5 });
   await page.keyboard.press('Escape');
   await page.mouse.up();
-
   await expect(tool).toBeVisible();
   expect(await boxNames(tool)).toEqual(['part 1', 'part 2', 'part 1']);
 });
 
-test('the playhead moves while the song plays', async ({ page }) => {
+test('the playhead moves while the song plays, and stays inside a part that loops', async ({
+  page,
+}) => {
   const tool = await openTimeline(page);
   const playhead = tool.locator('.song-timeline-playhead');
+  const playheadX = async () => (await playhead.boundingBox())?.x ?? 0;
   await expect(playhead).toBeHidden();
-
   await tool.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(playhead).toBeVisible();
-  const before = (await playhead.boundingBox())?.x ?? 0;
-  await expect.poll(async () => (await playhead.boundingBox())?.x ?? 0).toBeGreaterThan(before + 5);
-
+  const before = await playheadX();
+  await expect.poll(playheadX).toBeGreaterThan(before + 5);
   await tool.getByRole('button', { name: 'Stop' }).click();
   await expect(playhead).toBeHidden();
-});
 
-test('a part loops from the timeline, with the playhead inside it', async ({ page }) => {
-  const tool = await openTimeline(page);
   const box = tool.getByRole('gridcell').nth(1);
   await box.click();
-
   await tool.getByRole('button', { name: 'Loop' }).click();
-
   await expect(page.getByText('Looping', { exact: true })).toBeVisible();
-  const place = await box.boundingBox();
-  await expect
-    .poll(async () => (await tool.locator('.song-timeline-playhead').boundingBox())?.x ?? 0)
-    .toBeGreaterThan(place?.x ?? Infinity);
+  const place = await boxOf(box);
+  await expect.poll(playheadX).toBeGreaterThan(place.x);
+  expect(await playheadX()).toBeLessThanOrEqual(place.x + place.width);
 });
 
 test('Show its blocks brings them out from behind the tool', async ({ page }) => {

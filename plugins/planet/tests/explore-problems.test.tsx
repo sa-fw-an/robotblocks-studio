@@ -12,21 +12,19 @@ afterEach(() => {
 });
 
 const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
-const NO_ADDRESS: FeatureCheck = { isOn: false, reason: 'noAddress' };
 
-test('with no server, Explore says Planet is not connected, with nothing to press', async () => {
-  await showPlanet({ check: NO_ADDRESS });
+test.each([
+  ['no server', "Planet isn't connected", { isOn: false, reason: 'noAddress' }],
+  [
+    'a server that runs without Planet',
+    'This server has no Planet',
+    { isOn: false, reason: 'featureOff' },
+  ],
+] as const)('with %s, Explore says so, with nothing to press', async (_what, heading, check) => {
+  await showPlanet({ check });
 
-  expect(await screen.findByRole('heading', { name: "Planet isn't connected" })).toBeTruthy();
-  expect(screen.queryByText('No projects found')).toBeNull();
+  expect(await screen.findByRole('heading', { name: heading })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Most liked' })).toBeNull();
-  expect(within(screen.getByRole('alert')).queryByRole('button')).toBeNull();
-});
-
-test('a server that runs without Planet says so', async () => {
-  await showPlanet({ check: { isOn: false, reason: 'featureOff' } });
-
-  expect(await screen.findByRole('heading', { name: 'This server has no Planet' })).toBeTruthy();
   expect(within(screen.getByRole('alert')).queryByRole('button')).toBeNull();
 });
 

@@ -69,17 +69,6 @@ test('notes played a little early or late go to the nearest 1/16', () => {
   expect(notesOf(songOf(midiFile(0, [events])))).toEqual(['60 0 1/4']);
 });
 
-test('notes exactly on the triplet lines stay triplets: three in a quarter note are 1/12 each', () => {
-  const third = QUARTER / 3;
-  const events = [60, 62, 64].flatMap((key) => [...noteOn(0, key), ...noteOff(third, key)]);
-
-  expect(notesOf(songOf(midiFile(0, [events])))).toEqual([
-    '60 0 1/12',
-    '62 1/12 1/12',
-    '64 1/6 1/12',
-  ]);
-});
-
 // Notes one after another, each this many ticks long.
 function runOf(lengths: readonly number[]): number[] {
   return lengths.flatMap((length) => [...noteOn(0, 60), ...noteOff(length, 60)]);
@@ -91,22 +80,15 @@ test('a note shorter than any note value lasts a 1/16 note', () => {
   ]);
 });
 
-test('written 1/32 and 1/64 notes keep their lengths', () => {
-  const [thirtySecond, sixtyFourth] = [QUARTER / 8, QUARTER / 16];
+test('written short notes and triplets keep their exact lengths', () => {
+  const lengthsOf = (...parts: number[]) =>
+    notesOf(songOf(midiFile(0, [runOf(parts.map((part) => QUARTER / part))]))).map(
+      (note) => note.split(' ')[2],
+    );
 
-  const song = songOf(midiFile(0, [runOf([thirtySecond, sixtyFourth, sixtyFourth, QUARTER])]));
-
-  expect(notesOf(song)).toEqual(['60 0 1/32', '60 1/32 1/64', '60 3/64 1/64', '60 1/16 1/4']);
-});
-
-test('a triplet of 1/16 notes stays a triplet', () => {
-  const sixth = QUARTER / 6;
-
-  expect(notesOf(songOf(midiFile(0, [runOf([sixth, sixth, sixth])])))).toEqual([
-    '60 0 1/24',
-    '60 1/24 1/24',
-    '60 1/12 1/24',
-  ]);
+  expect(lengthsOf(8, 16, 16, 1)).toEqual(['1/32', '1/64', '1/64', '1/4']);
+  expect(lengthsOf(3, 3, 3)).toEqual(['1/12', '1/12', '1/12']);
+  expect(lengthsOf(6, 6, 6)).toEqual(['1/24', '1/24', '1/24']);
 });
 
 test('written notes that each end a little early still last to the next note', () => {

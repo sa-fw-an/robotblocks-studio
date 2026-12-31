@@ -2,24 +2,12 @@
 import type { Booking } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { StageDrawing, StageFilm, StagePictureService, StageSprite } from '../services';
-import { callNames, makeFakeContext } from './fake-context';
+import { callNames, FakeCanvas, makeFakeContext } from './fake-context';
 import type { FakeContext } from './fake-context';
 import { GIF_URL, RED_THEN_BLUE, stubBrowserGif } from './gif-world';
 import { startStageWorld } from './stage-world';
 
 const PEN = { color: { hue: 0, shade: 50, grey: 100 }, translucency: 0, size: 4 };
-
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
-class FakeCanvas {
-  static contexts: FakeContext[] = [];
-  readonly context = makeFakeContext();
-  constructor() {
-    FakeCanvas.contexts.push(this.context);
-  }
-  getContext() {
-    return this.context;
-  }
-}
 
 function lineAt(x: number, runTime: number): Booking {
   const drawing: StageDrawing = {
@@ -54,31 +42,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('a frame shows only the drawings booked at or before its run time', async () => {
-  const { film } = await startTestFilm([lineAt(0, 0), lineAt(10, 1), lineAt(20, 2)]);
+test('each frame adds the drawings due by its run time, in whatever order they were recorded', async () => {
+  const { film } = await startTestFilm([lineAt(20, 2), lineAt(0, 0), lineAt(10, 1)]);
+  const strokesAt = (runTime: number) => {
+    film.paintAt(runTime);
+    return strokesOn(FakeCanvas.contexts[1]);
+  };
 
-  film.paintAt(1);
-
-  expect(strokesOn(FakeCanvas.contexts[1])).toBe(2);
-});
-
-test('each frame paints only the drawings that are new since the frame before', async () => {
-  const { film } = await startTestFilm([lineAt(0, 0), lineAt(10, 1), lineAt(20, 2)]);
-  film.paintAt(1);
-  const drawingLayer = FakeCanvas.contexts[1];
-  if (drawingLayer !== undefined) drawingLayer.calls.length = 0;
-
-  film.paintAt(2);
-
-  expect(strokesOn(drawingLayer)).toBe(1);
-});
-
-test('bookings recorded out of time order show at their own run time', async () => {
-  const { film } = await startTestFilm([lineAt(10, 2), lineAt(0, 0)]);
-
-  film.paintAt(1);
-
-  expect(strokesOn(FakeCanvas.contexts[1])).toBe(1);
+  expect([strokesAt(1), strokesAt(2)]).toEqual([2, 3]);
 });
 
 test('a turtle wearing a costume shows in the film', async () => {
@@ -99,7 +70,9 @@ test('a turtle wearing a costume shows in the film', async () => {
 
   film.paintAt(1);
 
-  expect(FakeCanvas.contexts[2]?.drawnImages).toHaveLength(2);
+  const [plain, dressed] = FakeCanvas.contexts[2]?.drawnImages ?? [];
+  expect(dressed).toBeDefined();
+  expect(dressed).not.toBe(plain);
 });
 
 test('each frame copies the backdrop, the drawing, then the sprites on top, onto the canvas', async () => {

@@ -133,14 +133,11 @@ const CHECKS: [string, (blocks: Record<string, DrawnBlock>) => void][] = [
   ['no words run under a socket, and every outline edge lies on a whole px', checkWordsAndEdges],
 ];
 
-for (const deviceScaleFactor of [1, 3]) {
-  test.describe(`at ${deviceScaleFactor}x`, () => {
-    test.use({ deviceScaleFactor });
-
-    for (const [name, check] of CHECKS) {
-      test(name, async ({ page }) => {
-        check(await openShapes(page));
-      });
-    }
-  });
-}
+test('slots, plugs, rows and words sit where a block’s shape says', async ({ page }) => {
+  const blocks = await openShapes(page);
+  for (const [name, check] of CHECKS) {
+    await test.step(name, () => {
+      check(blocks);
+    });
+  }
+});

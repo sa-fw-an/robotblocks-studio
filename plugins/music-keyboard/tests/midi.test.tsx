@@ -46,21 +46,10 @@ test('with no device found, the button can be pressed again once one is plugged 
 
 test('a connected MIDI keyboard plays the keys: MIDI note 60 is do 4', async () => {
   const input: Partial<MIDIInput> = { onmidimessage: null };
-  vi.stubGlobal('navigator', {
-    requestMIDIAccess: () => Promise.resolve({ inputs: new Map([['in', input]]) }),
-  });
+  plugIn(new Map([['in', input]]));
   await showKeyboard();
-
-  await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Connect MIDI' }));
-    await Promise.resolve();
-  });
-  act(() => {
-    input.onmidimessage?.call(
-      input as MIDIInput,
-      { data: new Uint8Array([0x90, 60, 100]) } as MIDIMessageEvent,
-    );
-  });
+  await pressMidi('Connect MIDI');
+  pressMiddleC(input);
 
   expect(screen.getByRole('button', { name: 'MIDI connected' })).not.toBeNull();
   expect(screen.getByRole('button', { name: 'do 4' }).getAttribute('aria-pressed')).toBe('true');

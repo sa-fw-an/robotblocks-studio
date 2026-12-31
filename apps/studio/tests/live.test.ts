@@ -122,7 +122,34 @@ test('a listener that edits on every program.changed is stopped by the message l
   );
 });
 
-test('a clock a plugin hands over in start is used from the next run on', async () => {
+test.each(['finished', 'stopped'])(
+  'what a run changes is an undo step of its own after a run that %s',
+  async (end) => {
+    const base = await startWithProject('score.json');
+    const changeScore = (before: number) => {
+      base.program.apply({
+        label: 'edit',
+        source: 'run',
+        changes: [{ kind: 'setSlot', id: 'a1', slot: 'by', before, after: before + 1 }],
+        focus: [],
+      });
+    };
+    changeScore(1);
+    if (end === 'finished') await runLive(base);
+    else {
+      await base.engine.play(1);
+      base.engine.stop();
+      await messagesDelivered();
+    }
+    changeScore(2);
+
+    base.program.undo();
+
+    expect(base.program.read().blocks.a1?.slots?.by).toBe(2);
+  },
+);
+
+test('a clock a plugin hands over in start is used from the next run on, until the plugin is off', async () => {
   const audioClock = createTestClock();
   audioClock.advance(100);
   const clockPlugin = makeTestPlugin('clocks', [], {
@@ -135,6 +162,9 @@ test('a clock a plugin hands over in start is used from the next run on', async 
   await base.engine.play(1);
 
   expect(base.engine.time.now()).toBe(100);
+  const without = await base.rebuild({ chosen: [], presetSettings: {} });
+  await without.engine.play(1);
+  expect(without.engine.time.now()).toBe(0);
 });
 
 test("a plugin's api can hold the whole run while something loads", async () => {

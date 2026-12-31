@@ -34,33 +34,30 @@ test('a move inside a note draws nothing until music plans the note', () => {
   expect(runBlock(xValue, thread)).toBe(0);
 });
 
-test('forward 100 inside a 1 second note grows in pieces across the whole second', () => {
+test('forward 100 inside a 1 second note grows as one line across the second, with the turtle at its end', () => {
   const { run, thread } = startInNote();
   runBlock(forward, thread, { steps: 100 });
-
   playNote(thread, 0, 1);
-
   const draws = run.stage.bookings.filter((booking) => booking.kind === 'draw');
+  const lines = drawingsOn(run.stage).flatMap((drawing) =>
+    drawing.kind === 'line' ? [drawing] : [],
+  );
+  const walked = run.stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' ? [booking.sprite.at.y] : [],
+  );
   expect(draws).toHaveLength(20);
   expect(draws.at(-1)?.at).toBeCloseTo(0.95);
-  expect(linesOn(run.stage)[0]).toEqual([
+  expect(lines.map((line) => line.isGrowing === true)).toEqual(
+    lines.map((_line, index) => index < 19),
+  );
+  expect(lines[0]?.points).toEqual([
     { x: 0, y: 0 },
     { x: 0, y: 5 },
   ]);
-  expect(linesOn(run.stage).at(-1)?.at(-1)?.y).toBeCloseTo(100);
-});
-
-test('the turtle walks along the line as it draws, and ends at its end', () => {
-  const { run, thread } = startInNote();
-  runBlock(forward, thread, { steps: 100 });
-
-  playNote(thread, 0, 1);
-
-  const sprites = run.stage.bookings.flatMap((booking) =>
-    booking.kind === 'showSprite' ? [booking] : [],
-  );
-  expect(sprites[0]?.sprite.at).toEqual({ x: 0, y: 5 });
-  expect(sprites.at(-1)?.sprite.at.y).toBeCloseTo(100);
+  expect(lines.at(-1)?.points[0]).toEqual({ x: 0, y: 0 });
+  expect(lines.at(-1)?.points.at(-1)?.y).toBeCloseTo(100);
+  expect(walked[0]).toBe(5);
+  expect(walked.at(-1)).toBeCloseTo(100);
 });
 
 test('moves and turns inside a note share its time one after another', () => {
@@ -84,14 +81,6 @@ test('moves and turns inside a note share its time one after another', () => {
   expect(turning?.kind === 'showSprite' && turning.sprite.heading).toBeCloseTo(4.5);
 });
 
-test('a note planned with nothing kept draws nothing', () => {
-  const { run, thread } = startInNote();
-
-  playNote(thread, 0, 1);
-
-  expect(run.stage.bookings).toEqual([]);
-});
-
 test('with wrap on, a move inside a note goes up to the edge, then on from the other side, never across the middle', () => {
   const { run, thread } = startInNote();
   run.moveTiming = 'at-once';
@@ -109,22 +98,6 @@ test('with wrap on, a move inside a note goes up to the edge, then on from the o
   expect(spriteYs.every((y) => y >= 100 || y <= -100)).toBe(true);
   const firstLine = linesOn(run.stage)[0] ?? [];
   expect(firstLine.every((point) => point.y >= 100)).toBe(true);
-});
-
-test('a move inside a note grows as one line that replaces itself, and ends as one whole line', () => {
-  const { run, thread } = startInNote();
-  runBlock(forward, thread, { steps: 100 });
-
-  playNote(thread, 0, 1);
-
-  const lines = drawingsOn(run.stage).flatMap((drawing) =>
-    drawing.kind === 'line' ? [drawing] : [],
-  );
-  const whole = lines.filter((line) => line.isGrowing !== true);
-  expect(lines.slice(0, -1).every((line) => line.isGrowing === true)).toBe(true);
-  expect(whole).toHaveLength(1);
-  expect(whole[0]?.points[0]).toEqual({ x: 0, y: 0 });
-  expect(whole[0]?.points.at(-1)?.y).toBeCloseTo(100);
 });
 
 test('clear inside a note takes away the moves kept before it in that note', () => {

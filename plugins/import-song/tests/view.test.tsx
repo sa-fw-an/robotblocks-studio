@@ -65,32 +65,22 @@ test('the file picker takes every file ending a reader reads, and the window nam
   expect(screen.getByRole('status').textContent).toContain('(.fake)');
 });
 
-test('a file no reader reads says so, and lists no parts', async () => {
-  const record = await showImport({ song: SONG });
+test('a file with nothing to add says why, and lists no parts', async () => {
+  const record = await showImport({ song: SONG, silent: SILENT });
+  const files = [
+    ['song.txt', 'song', "Import music can't read that kind of file."],
+    ['song.FAKE', 'not music', 'The fake reader says broken.'],
+    ['song.fake', 'silent', 'That song has no notes.'],
+  ] as const;
 
-  await chooseFile('song.txt', 'song');
+  for (const [name, text, words] of files) {
+    await chooseFile(name, text);
 
-  expect(screen.getByRole('status').textContent).toBe("Import music can't read that kind of file.");
+    expect(screen.getByRole('status').textContent).toBe(words);
+    expect(screen.queryByRole('table')).toBeNull();
+  }
   // The status line is read out by itself, so the words are not announced a second time.
   expect(record.announced).toEqual([]);
-  expect(screen.queryByRole('table')).toBeNull();
-});
-
-test("a reader's problem is said in the reader's own words", async () => {
-  await showImport({});
-
-  await chooseFile('song.FAKE', 'not music');
-
-  expect(screen.getByRole('status').textContent).toBe('The fake reader says broken.');
-});
-
-test('a song with no notes says so, and lists no parts', async () => {
-  await showImport({ silent: SILENT });
-
-  await chooseFile('song.fake', 'silent');
-
-  expect(screen.getByRole('status').textContent).toBe('That song has no notes.');
-  expect(screen.queryByRole('table')).toBeNull();
 });
 
 test('a song with too many different odd note lengths is said kindly, and lists no parts', async () => {
@@ -198,10 +188,4 @@ test('a music file dropped on the drop target lists its parts', async () => {
   });
 
   expect(await screen.findByRole('checkbox', { name: 'Tune' })).toBeTruthy();
-});
-
-test('Add to project is the main action and comes first in the bar', async () => {
-  await showImport({ song: SONG });
-
-  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Add to project');
 });

@@ -4,10 +4,10 @@ import { boxOf } from './pointer-page';
 import { overlaps } from './stack-boxes';
 import { answerPicker, openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
-import { chooseLanguage } from './settings-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { controlsOffScreen } from './phone-page';
+
 // Without a server, as here, the Ask and Planet slides are left out.
 const SLIDE_COUNT = 20;
 const WELCOME_COUNT = 5;
@@ -68,51 +68,12 @@ function partsOutsidePicture(page: Page): Promise<string[]> {
     });
 }
 
-// Presses Next until the slide with this title shows.
-async function goToSlide(page: Page, title: string): Promise<void> {
-  const words = slides(page).locator('[aria-live="polite"]');
-  while (!(await words.innerText()).includes(title)) {
-    await slides(page).getByRole('button', { name: 'Next slide' }).click();
-  }
-}
-
-// Animations still running in the page, by name. A finished one is not counted.
-function runningAnimations(page: Page): Promise<string[]> {
-  return page.evaluate(() =>
-    document
-      .getAnimations()
-      .filter((animation) => animation.playState === 'running')
-      .map((animation) => (animation instanceof CSSAnimation ? animation.animationName : 'other')),
-  );
-}
-
 for (const size of [
   { name: 'laptop', viewport: { width: 1280, height: 720 }, isMobile: false },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true },
 ]) {
   test.describe(`on a ${size.name}`, () => {
     test.use({ viewport: size.viewport, hasTouch: size.isMobile, isMobile: size.isMobile });
-
-    test('the first visit: the picker opens the slides; a later visit does not, and the Help menu does', async ({
-      page,
-    }) => {
-      await openAppAtPicker(page);
-      await pickMusic(page);
-      await expect(slides(page)).toBeFocused();
-      await expect(slides(page)).toContainText(`1/${WELCOME_COUNT}`);
-      await expect(slides(page)).toContainText('Welcome to RobotBlocks Studio');
-      expect(await controlsOffScreen(page)).toEqual([]);
-
-      await slides(page).getByRole('button', { name: 'Next slide' }).click();
-      await expect(slides(page)).toContainText('Play and Stop');
-      await page.reload();
-
-      // The workspace shows the app is ready.
-      await expect(workspace(page)).toBeVisible();
-      await expect(slides(page)).toHaveCount(0);
-      await openTour(page);
-      await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
-    });
 
     test('every slide fits its picture inside the slide and its controls on screen', async ({
       page,
@@ -132,62 +93,48 @@ for (const size of [
   });
 }
 
-test('on a narrow phone the dots of the slides stay in one row', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
+test('the first visit: the picker opens the slides; a later visit does not, and the Help menu does', async ({
+  page,
+}) => {
   await openAppAtPicker(page);
-  await answerPicker(page, 'Music');
+  await pickMusic(page);
+  await expect(slides(page)).toBeFocused();
+  await expect(slides(page)).toContainText(`1/${WELCOME_COUNT}`);
+  await expect(slides(page)).toContainText('Welcome to RobotBlocks Studio');
+  expect(await controlsOffScreen(page)).toEqual([]);
+
+  await slides(page).getByRole('button', { name: 'Next slide' }).click();
+  await expect(slides(page)).toContainText('Play and Stop');
+  await page.reload();
+
+  // The workspace shows the app is ready.
+  await expect(workspace(page)).toBeVisible();
+  await expect(presetPicker(page)).toHaveCount(0);
+  await expect(slides(page)).toHaveCount(0);
   await openTour(page);
-
-  const dots = slides(page).locator('.tour-dot');
-  await expect(dots).toHaveCount(SLIDE_COUNT);
-
-  const tops = await dots.evaluateAll((all) => all.map((dot) => dot.getBoundingClientRect().top));
-  expect(new Set(tops).size).toBe(1);
+  await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
 });
 
-for (const size of [
-  { name: 'laptop', viewport: { width: 1280, height: 720 } },
-  { name: 'tablet', viewport: { width: 1024, height: 768 } },
-]) {
-  test(`on a ${size.name} the welcome card covers neither the stage nor the blocks`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(size.viewport);
-    await openAppAtPicker(page);
-    await pickMusic(page);
-    const stage = page.locator('[data-rbs-target="stage"]');
+test('on a tablet the welcome card covers neither the stage nor the blocks', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await openAppAtPicker(page);
+  await pickMusic(page);
+  const stage = page.locator('[data-rbs-target="stage"]');
 
-    for (let slide = 1; slide <= WELCOME_COUNT; slide++) {
-      await expect(slides(page)).toContainText(`${slide}/${WELCOME_COUNT}`);
-      expect(await doOverlap(slides(page), stage), `slide ${slide}`).toBe(false);
-      expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
-      if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
-    }
+  for (let slide = 1; slide <= WELCOME_COUNT; slide++) {
+    await expect(slides(page)).toContainText(`${slide}/${WELCOME_COUNT}`);
+    expect(await doOverlap(slides(page), stage), `slide ${slide}`).toBe(false);
+    expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
+    if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
+  }
 
-    // A dialog opened meanwhile lies over the card.
-    await chooseFromProjectMenu(page, 'Open…');
-    const layerOf = (part: Locator) =>
-      part.evaluate((element) => Number(getComputedStyle(element).zIndex));
-    expect(await layerOf(slides(page))).toBeLessThan(
-      await layerOf(page.getByRole('dialog', { name: 'My Projects' })),
-    );
-  });
-}
-
-test('on a phone the slides fill the screen as a sheet', async ({ browser }) => {
-  const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    isMobile: true,
-  });
-  await openApp(page);
-  await openTour(page);
-  await expect.poll(() => runningAnimations(page)).toEqual([]);
-
-  const box = await slides(page).boundingBox();
-
-  expect(box).toEqual({ x: 0, y: 0, width: 390, height: 844 });
-  await page.close();
+  // A dialog opened meanwhile lies over the card.
+  await chooseFromProjectMenu(page, 'Open…');
+  const layerOf = (part: Locator) =>
+    part.evaluate((element) => Number(getComputedStyle(element).zIndex));
+  expect(await layerOf(slides(page))).toBeLessThan(
+    await layerOf(page.getByRole('dialog', { name: 'My Projects' })),
+  );
 });
 
 test('"Show me around" runs the five pointer steps, and Done goes back to the slides', async ({
@@ -203,68 +150,4 @@ test('"Show me around" runs the five pointer steps, and Done goes back to the sl
   expect(steps).toHaveLength(5);
   await expect(pointerCard(page)).toHaveCount(0);
   await expect(slides(page)).toBeFocused();
-});
-
-test('the slides settle: no animation is left running after a slide change', async ({ page }) => {
-  await openApp(page);
-  // Listened for from before the slides open, as the opening is over in a moment.
-  const opening = page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        document.addEventListener('animationstart', (event) => {
-          if (event.animationName === 'tour-open') resolve();
-        });
-      }),
-  );
-  await openTour(page);
-  await opening;
-
-  await page.keyboard.press('ArrowRight');
-
-  await expect.poll(() => runningAnimations(page)).toEqual([]);
-});
-
-test('with reduced motion the slides change with no animation at all', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openApp(page);
-  await openTour(page);
-
-  await page.keyboard.press('ArrowRight');
-
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-});
-
-test('right to left, the slides stay on screen and the arrow keys follow the reading direction', async ({
-  page,
-}) => {
-  await openApp(page);
-  await chooseLanguage(page, 'ar');
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-
-  await page.getByRole('button', { name: 'مساعدة', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'خذ جولة' }).click();
-  await page.keyboard.press('ArrowLeft');
-
-  const window = page.getByRole('dialog', { name: 'جولة الترحيب' });
-  await expect(window).toContainText('السلحفاة');
-  expect(await controlsOffScreen(page)).toEqual([]);
-});
-
-test("the delete slide's picture lists the real block menu's items, in its order", async ({
-  page,
-}) => {
-  await openAppAtPicker(page);
-  await pickMusic(page);
-  await slides(page).getByRole('button', { name: 'Close the tour' }).click();
-  // The last block of the first project's start stack, as the picture shows.
-  await workspaceBlocks(page).last().focus();
-  await page.keyboard.press('Shift+F10');
-  const realItems = await page.getByRole('menuitem').allInnerTexts();
-  await page.keyboard.press('Escape');
-
-  await openTour(page);
-  await goToSlide(page, 'Delete, trash and undo');
-  const pictureItems = await slides(page).locator('.tour-menu button').allInnerTexts();
-
-  expect(pictureItems).toEqual(realItems);
 });

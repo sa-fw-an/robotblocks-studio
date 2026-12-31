@@ -82,17 +82,19 @@ test('a two-frame GIF gives each frame with its delay, and its loop count', () =
 test('a transparent pixel shows what the frame before left there', () => {
   const frames = framesOf({
     width: 2,
-    height: 1,
+    height: 2,
     colors: COLORS,
     images: [
-      { width: 2, height: 1, indices: [1, 1] },
-      { width: 2, height: 1, indices: [3, 2], transparentIndex: 3 },
+      { width: 2, height: 2, indices: [1, 1, 1, 1] },
+      { width: 2, height: 2, indices: [3, 2, 3, 3], transparentIndex: 3 },
     ],
   });
 
   expect(frames[1]).toEqual([
     [...RED, 255],
     [...BLUE, 255],
+    [...RED, 255],
+    [...RED, 255],
   ]);
 });
 

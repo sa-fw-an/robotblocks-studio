@@ -28,6 +28,7 @@ test('a cut song holds only the asked bars, with one quiet bar between two piece
   const cut = cutSong(songOfBars(8), [
     { first: 3, last: 4 },
     { first: 7, last: 7 },
+    { first: 20, last: 20 },
   ]);
 
   expect(cut.notes.map(({ at }) => at)).toEqual([0, 2, 6]);
@@ -38,10 +39,6 @@ test('a cut song holds only the asked bars, with one quiet bar between two piece
     [7, 6],
   ]);
   expect(cut.endAt).toBe(8);
-});
-
-test('bars that are not in the song cut nothing', () => {
-  expect(cutSong(songOfBars(2), [{ first: 9, last: 9 }]).notes).toEqual([]);
 });
 
 test('a part that comes in late starts one bar before its first note', () => {
@@ -100,6 +97,7 @@ test('the summary says which way the notes lean only when most of them do', () =
   expect(summarizeGo(songOfBars(4), [late, late, late, PLAYED]).leaning).toBe('late');
   expect(summarizeGo(songOfBars(4), [early, early, PLAYED, late]).leaning).toBe('early');
   expect(summarizeGo(songOfBars(4), [late, PLAYED, PLAYED, PLAYED]).leaning).toBeUndefined();
+  expect(summarizeGo(songOfBars(4), [early, PLAYED, PLAYED, PLAYED]).leaning).toBeUndefined();
   expect(summarizeGo(songOfBars(2), [late, late]).leaning).toBeUndefined();
 });
 

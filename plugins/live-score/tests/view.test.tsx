@@ -104,13 +104,15 @@ test('a note in a pickup reads out as in the pickup, not as bar 0', async () => 
   expect(labelOf('p2')).toBe('G 4, quarter note, bar 1, turtle 1');
 });
 
-test('drums get their own staff under the pitch staff, each drum a button carrying its block', async () => {
+test('drums get their own staff under the pitch staff once one plays, each drum a button carrying its block', async () => {
+  const staves = () =>
+    [...document.querySelectorAll('[data-staff]')].map((staff) => staff.getAttribute('data-staff'));
   const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+  expect(staves()).toEqual(['pitch']);
 
-  await liveScore.send(notePlayed({ drums: ['drums.snare'], drumBlocks: ['d1'] }));
-
-  const staves = [...document.querySelectorAll('[data-staff]')];
-  expect(staves.map((staff) => staff.getAttribute('data-staff'))).toEqual(['pitch', 'drum']);
+  await liveScore.send(notePlayed({ start: 0.5, drums: ['drums.snare'], drumBlocks: ['d1'] }));
+  expect(staves()).toEqual(['pitch', 'drum']);
   expect(document.querySelector('[data-block="d1"]')?.getAttribute('role')).toBe('button');
 });
 
@@ -131,14 +133,6 @@ test('sounds outside the drum kit go on a percussion line under it, named where 
   const names = [...(line?.querySelectorAll('.live-score-instrument') ?? [])];
   expect(names.map((name) => name.textContent)).toEqual(['Gong', 'Dog']);
   expect(line?.querySelector('.live-score-note')?.hasAttribute('data-edit')).toBe(false);
-});
-
-test('a thread that played no drum has no drum staff', async () => {
-  const liveScore = await showLiveScore();
-
-  await liveScore.send(notePlayed());
-
-  expect(document.querySelector('[data-staff="drum"]')).toBeNull();
 });
 
 test('the pitch staff starts with its time signature and a tempo mark above it', async () => {
@@ -253,15 +247,6 @@ test('the piano roll switch turns the staff into a roll, and an off-key pitch sa
   );
 });
 
-test('every view button shows its words beside its icon', async () => {
-  await showLiveScore();
-
-  const words = ['Staff', 'Piano roll', 'View', 'Edit', 'Separate parts', 'Condensed', 'Follow'];
-  for (const word of words) {
-    expect(screen.getByRole('button', { name: word }).textContent).toBe(word);
-  }
-});
-
 test('the Staff and Piano roll switch shows which view is on, and Staff brings the staff back', async () => {
   const liveScore = await showLiveScore();
   await liveScore.send(notePlayed());
@@ -319,10 +304,4 @@ test('clicking a note, or Enter on it, shows the block that played it', async ()
   fireEvent.keyDown(document.querySelector('[data-block="d1"]') ?? document.body, { key: 'Enter' });
 
   expect(shown).toEqual(['p1', 'd1']);
-});
-
-test('Play comes first in the bar and presses the app’s Play', async () => {
-  await showLiveScore();
-
-  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Play');
 });

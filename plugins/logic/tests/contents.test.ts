@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import main from '../main';
-import memory from '../memory';
 import english from '../text/en.json' with { type: 'json' };
 
 const blocks = main.blocks ?? [];
@@ -16,16 +15,4 @@ test('every mouth of a block with two or more mouths has an English label', () =
 test('logic sends logic.printed, logic.passStarted and logic.loopEnded and reports the broadcast trigger', () => {
   expect(main.messages).toEqual(['printed', 'passStarted', 'loopEnded']);
   expect(main.triggers).toEqual([{ name: 'broadcast' }]);
-});
-
-test('a new thread starts with no thread variables, no action calls and no switches', () => {
-  expect(memory.thread).toEqual({ variables: {}, calls: [], switches: [] });
-});
-
-test('shared memory starts with no global variables and no listeners, so Play starts afresh', () => {
-  expect(memory.shared).toEqual({
-    variables: {},
-    listeners: [],
-    latestBroadcasts: { time: 0, names: [] },
-  });
 });

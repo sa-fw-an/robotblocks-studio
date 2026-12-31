@@ -11,8 +11,8 @@ test('lines that start with "- " become a list, the others a paragraph', () => {
   ]);
 });
 
-test('an empty line starts a new paragraph, and ** marks bold words', () => {
-  expect(readAnswer('Look at **repeat**.\n\nWell done!')).toEqual([
+test('an empty line starts a new paragraph, a line end is only a space, and ** marks bold words', () => {
+  expect(readAnswer('Look at **repeat**.\n\nWell\ndone!')).toEqual([
     {
       kind: 'paragraph',
       words: [
@@ -21,7 +21,7 @@ test('an empty line starts a new paragraph, and ** marks bold words', () => {
         { text: '.', isBold: false },
       ],
     },
-    { kind: 'paragraph', words: [{ text: 'Well done!', isBold: false }] },
+    { kind: 'paragraph', words: ['Well', ' ', 'done!'].map((text) => ({ text, isBold: false })) },
   ]);
 });
 

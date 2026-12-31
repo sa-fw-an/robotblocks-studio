@@ -6,44 +6,21 @@ import { useChat } from '../tools/use-chat';
 
 const REPLY: ChatReply<SentMessage> = { message: { role: 'ai', text: 'A summary.' } };
 
-test("an ask with no message, like Reflection's summary, keeps what the learner is typing", async () => {
+test('sending what is in the box empties it, and any other ask keeps what the learner is typing', async () => {
   const { result } = renderHook(() => useChat<SentMessage>());
-  act(() => {
-    result.current.setDraft('Make a square');
-  });
+  const sendWhileTyping = async (message: SentMessage | undefined) => {
+    act(() => {
+      result.current.setDraft('Make a square');
+    });
+    await act(async () => {
+      result.current.send(message, () => Promise.resolve(REPLY));
+      await Promise.resolve();
+    });
+    return result.current.draft;
+  };
 
-  await act(async () => {
-    result.current.send(undefined, () => Promise.resolve(REPLY));
-    await Promise.resolve();
-  });
-
-  expect(result.current.draft).toBe('Make a square');
-});
-
-test('a message sent by a button keeps what the learner is typing', async () => {
-  const { result } = renderHook(() => useChat<SentMessage>());
-  act(() => {
-    result.current.setDraft('Make a sq');
-  });
-
-  await act(async () => {
-    result.current.send({ role: 'learner', text: 'Yes, do it' }, () => Promise.resolve(REPLY));
-    await Promise.resolve();
-  });
-
-  expect(result.current.draft).toBe('Make a sq');
-});
-
-test("sending the learner's message empties the box", async () => {
-  const { result } = renderHook(() => useChat<SentMessage>());
-  act(() => {
-    result.current.setDraft('Make a square');
-  });
-
-  await act(async () => {
-    result.current.send({ role: 'learner', text: 'Make a square' }, () => Promise.resolve(REPLY));
-    await Promise.resolve();
-  });
-
-  expect(result.current.draft).toBe('');
+  // Reflection's summary is asked for with no message, and some buttons send their own.
+  expect(await sendWhileTyping(undefined)).toBe('Make a square');
+  expect(await sendWhileTyping({ role: 'learner', text: 'Yes, do it' })).toBe('Make a square');
+  expect(await sendWhileTyping({ role: 'learner', text: 'Make a square' })).toBe('');
 });

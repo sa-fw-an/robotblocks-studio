@@ -22,13 +22,17 @@ test('file openers are listed in load order, with the plugin that added each', a
   ]);
 });
 
-test('the function addOpener gives back removes that opener', async () => {
+test('the functions addOpener and beforeReplace give back take away what they added', async () => {
   const kernel = await startTestPlugins([makePlugin('sea')], ['sea']);
+  const { files } = kernel.apiFor('sea');
 
-  const remove = kernel.apiFor('sea').files.addOpener(makeOpener('.wave'));
-  remove();
+  const removeOpener = files.addOpener(makeOpener('.wave'));
+  const removeKeeper = files.beforeReplace(() => Promise.resolve());
+  removeOpener();
+  removeKeeper();
 
   expect(listFileOpeners(kernel.registry)).toEqual([]);
+  expect(listReplaceKeepers(kernel.registry)).toEqual([]);
 });
 
 test('a rebuild stops the old plugins, so their file openers go even while the old registry stays', async () => {
@@ -50,14 +54,5 @@ test('replace keepers are listed in load order, and go when their plugin stops',
 
   expect(listReplaceKeepers(kernel.registry)).toEqual([keepSea, keepReef]);
   await kernel.rebuild([]);
-  expect(listReplaceKeepers(kernel.registry)).toEqual([]);
-});
-
-test('the function beforeReplace gives back removes that keeper', async () => {
-  const kernel = await startTestPlugins([makePlugin('sea')], ['sea']);
-
-  const remove = kernel.apiFor('sea').files.beforeReplace(() => Promise.resolve());
-  remove();
-
   expect(listReplaceKeepers(kernel.registry)).toEqual([]);
 });

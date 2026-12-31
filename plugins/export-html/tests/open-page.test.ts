@@ -30,15 +30,11 @@ test('a page this app exported reads back as a save file of its project and file
   expect(entries['assets/a123.png']).toEqual(new Uint8Array([1, 2, 3]));
 });
 
-test('a page with no project, or a broken one, is a problem so another opener may read it', () => {
+test('a page with no project, or a broken one, is a problem and not an error, so another opener may read it', () => {
+  const badFile = JSON.stringify({ project: PROJECT, assets: { a123: 'not base64!' } });
   const other = new TextEncoder().encode('<html><div class="code">[]</div></html>');
 
   expect(readPlayerPage(other)).toEqual({ problem: 'notOurPage' });
   expect(readPlayerPage(pageWith('{'))).toEqual({ problem: 'notOurPage' });
-});
-
-test('a file that is not base64 makes the page a problem, not an error', () => {
-  const data = JSON.stringify({ project: PROJECT, assets: { a123: 'not base64!' } });
-
-  expect(readPlayerPage(pageWith(data))).toEqual({ problem: 'notOurPage' });
+  expect(readPlayerPage(pageWith(badFile))).toEqual({ problem: 'notOurPage' });
 });

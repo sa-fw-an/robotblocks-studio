@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { expect, test, vi } from 'vitest';
 import { runHeadless } from '../src/index';
-import { makeProject, makeRunParts, saidWords } from './test-program';
+import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
 
 test('an error stops only its own thread; the others keep going', async () => {
   const project = makeProject(
@@ -57,6 +57,23 @@ test('recursion past the depth limit stops only that stack, with a friendly erro
   expect(error?.data).toMatchObject({ block: 'd2', code: 'tooDeep' });
   expect(error?.data).toHaveProperty('calledFrom.length', 100);
   expect(saidWords(result.messages)).toEqual(['unharmed']);
+});
+
+test('calling a stack many times in a row is not calling it too deep', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'r1' } },
+      r1: { name: 'test.repeat', slots: { times: 101 }, inside: { do: 'a1' } },
+      a1: { name: 'test.call', slots: { name: 'hop' } },
+      d1: { name: 'test.action', slots: { name: 'hop' }, inside: { do: 'd2' } },
+      d2: { name: 'test.say', slots: { words: 'hop' } },
+    },
+    ['s1', 'd1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toEqual([]);
+  expect(saidWords(result.messages)).toHaveLength(101);
 });
 
 test('running out of stack inside an action call fails as tooDeep', async () => {
@@ -175,6 +192,22 @@ test('the same error from the same block counts up instead of being new each tim
     { count: 2 },
     { count: 3 },
   ]);
+});
+
+test('the count of an error starts again at the next Play', async () => {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'f1' } }, f1: { name: 'test.fail' } },
+    ['s1'],
+  );
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+
+  for (const seed of [1, 2]) {
+    await engine.play(seed);
+    clock.advance(0);
+  }
+
+  const errors = messages.filter((message) => message.name === 'run.blockFailed');
+  expect(errors.map((error) => error.data)).toMatchObject([{ count: 1 }, { count: 1 }]);
 });
 
 test("a block that sends another plugin's message goes red and the message is not sent", async () => {

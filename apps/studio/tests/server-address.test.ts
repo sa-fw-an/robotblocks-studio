@@ -6,41 +6,26 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-// The address the app would use if it were built with this one.
-function addressBuiltWith(built: string | undefined): string | null {
-  vi.stubEnv('VITE_RBS_SERVER', built);
-  return chooseServerAddress();
-}
+// What the app is built with, and the address it uses: a plugin can add a path to it.
+const BUILT_WITH = new Map([
+  ['https://built.test', 'https://built.test'],
+  [' http://localhost:8787// ', 'http://localhost:8787'],
+  ['https://example.test/rbs/', 'https://example.test/rbs'],
+  ['http://me:secret@localhost:8787', 'http://localhost:8787'],
+  ['', null],
+  ['my server', null],
+  ['ftp://files.test', null],
+  ['http://localhost:8787/?key=1', null],
+  ['http://localhost:8787/#top', null],
+]);
 
-test('the server address is the one the app was built with', () => {
-  expect(addressBuiltWith('https://built.test')).toBe('https://built.test');
-});
+test('the server address is the one the app was built with, tidied, or none if it is no plain web address', () => {
+  const used = [...BUILT_WITH.keys()].map((built) => {
+    vi.stubEnv('VITE_RBS_SERVER', built);
+    return [built, chooseServerAddress()];
+  });
 
-test('an app built with no address has no server', () => {
-  expect(addressBuiltWith(undefined)).toBeNull();
-  expect(addressBuiltWith('')).toBeNull();
-});
-
-test('an address loses its last slashes and spaces, so a plugin can add a path', () => {
-  expect(addressBuiltWith(' http://localhost:8787// ')).toBe('http://localhost:8787');
-});
-
-test('words that are not a web address are skipped', () => {
-  expect(addressBuiltWith('my server')).toBeNull();
-  expect(addressBuiltWith('ftp://files.test')).toBeNull();
-});
-
-test('an address keeps its path, so a server can live in a folder', () => {
-  expect(addressBuiltWith('https://example.test/rbs/')).toBe('https://example.test/rbs');
-});
-
-test('an address with a query or a hash is skipped', () => {
-  expect(addressBuiltWith('http://localhost:8787/?key=1')).toBeNull();
-  expect(addressBuiltWith('http://localhost:8787/#top')).toBeNull();
-});
-
-test('a name and password in the address are left out', () => {
-  expect(addressBuiltWith('http://me:secret@localhost:8787')).toBe('http://localhost:8787');
+  expect(used).toEqual([...BUILT_WITH]);
 });
 
 // Starts a plugin that reads api.server.address(), for a person whose stored settings hold an address.

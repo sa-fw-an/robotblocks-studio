@@ -12,10 +12,11 @@ function spell(key: Key, chord: ChordName): string[] {
   });
 }
 
-test('the tonic is in octave 4', () => {
+test('the tonic is in octave 4, so C flat 4 sounds as B3', () => {
   expect(tonicSemitones('C')).toBe(48);
   expect(tonicSemitones('F#')).toBe(54);
   expect(tonicSemitones('Bb')).toBe(58);
+  expect(tonicSemitones('Cb')).toBe(47);
 });
 
 test.each<[Key['tonic'], Key['mode'], ChordName, string[]]>([
@@ -35,12 +36,8 @@ test.each<[Key['tonic'], Key['mode'], ChordName, string[]]>([
   expect(spell({ tonic, mode }, chord)).toEqual(spelled);
 });
 
-test('C flat major is offered, and its tonic is C flat 4, which sounds as B3', () => {
+test('each mode is offered on every tonic set-key can name: C flat major, but not E sharp phrygian', () => {
   expect(isKey('Cb', 'major')).toBe(true);
-  expect(tonicSemitones('Cb')).toBe(47);
-});
-
-test('the modes are offered on every tonic set-key can name, so E sharp phrygian is not', () => {
   expect(isKey('F#', 'mixolydian')).toBe(true);
   expect(isKey('E#', 'phrygian')).toBe(false);
 });

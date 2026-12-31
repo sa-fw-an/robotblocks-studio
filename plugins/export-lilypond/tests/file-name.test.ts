@@ -24,14 +24,9 @@ async function exportedName(typed: string): Promise<string | undefined> {
   return kernel.registry.exporters.get('export-lilypond.lilypond')?.fileName?.(PROJECT, ctx);
 }
 
-test('the file is named with the file name from Settings', async () => {
+test('the file takes the name from Settings without its .ly, or the project title when that is empty', async () => {
   expect(await exportedName('Spring concert')).toBe('Spring concert');
-});
-
-test('an empty file name names the file after the project title', async () => {
-  expect(await exportedName('  ')).toBe('Song');
-});
-
-test('a typed .ly is left off, since the base adds the extension', async () => {
+  // The base adds the extension.
   expect(await exportedName('concert.ly')).toBe('concert');
+  expect(await exportedName('  ')).toBe('Song');
 });

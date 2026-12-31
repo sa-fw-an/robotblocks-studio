@@ -71,16 +71,12 @@ test('a project with no notes to play says what to do', async () => {
   expect(screen.getByText(/There are no notes to play yet/)).toBeTruthy();
 });
 
-test('a song cut short says so', async () => {
-  await showPlayAlong(TUNE, { endReason: 'timeLimit' });
-
-  expect(status()).toContain('10 minutes');
-});
-
-test('a song a block error cut short says where to look', async () => {
-  await showPlayAlong(TUNE, { endReason: 'error' });
-
-  expect(status()).toContain('A block has a problem');
+test.each([
+  ['the time limit', 'timeLimit', '10 minutes'],
+  ['a block error', 'error', 'A block has a problem'],
+] as const)('a song cut short by %s says so', async (_why, endReason, words) => {
+  await showPlayAlong(TUNE, { endReason });
+  expect(status()).toContain(words);
 });
 
 test('the part is asked for only when there are two', async () => {

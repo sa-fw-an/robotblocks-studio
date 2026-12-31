@@ -95,24 +95,19 @@ function fakeOf(project: Project, render: HeadlessRender): FakeBase {
   return { project, render, announced: [] };
 }
 
-test('the chart has a bar for each plugin, labelled by its title, most blocks first', async () => {
+test('the chart has a bar for each plugin, most blocks first, with the same numbers as a table', async () => {
   await showStatistics(fakeOf(MELODY, renderOf([])));
-
   const labels = [...document.querySelectorAll('svg.statistics-chart text')].map(
     (text) => text.textContent,
   );
-  expect(labels).toEqual(['Music', '2', 'Logic', '1', 'other', '1']);
-  expect(document.querySelectorAll('svg.statistics-chart rect')).toHaveLength(3);
-});
-
-test('screen readers get the same numbers as a table', async () => {
-  await showStatistics(fakeOf(MELODY, renderOf([])));
-
   const table = screen.getByRole('table', { name: 'Blocks from each plugin' });
   const rows = within(table)
     .getAllByRole('row')
     .map((row) => row.textContent);
+
+  expect(labels).toEqual(['Music', '2', 'Logic', '1', 'other', '1']);
   expect(rows).toEqual(['PluginBlocks', 'Music2', 'Logic1', 'other1']);
+  expect(screen.getByText('4 blocks in the project')).not.toBeNull();
 });
 
 test('the numbers say what the run played and drew', async () => {
@@ -169,16 +164,12 @@ test('an empty project and a silent run say there is nothing to count', async ()
   ]);
 });
 
-test('a run cut at the time limit says only the start is counted', async () => {
-  await showStatistics(fakeOf(MELODY, renderOf(PLAYED, { endReason: 'timeLimit' })));
-
-  expect(screen.getByText(/more than 600 seconds/)).not.toBeNull();
-});
-
-test('a run with an error says some of it may be missing', async () => {
-  await showStatistics(fakeOf(MELODY, renderOf(PLAYED, { endReason: 'error' })));
-
-  expect(screen.getByText(/A block had an error/)).not.toBeNull();
+test.each([
+  ['cut at the time limit says only the start is counted', 'timeLimit', /more than 600 seconds/],
+  ['with an error says some of it may be missing', 'error', /A block had an error/],
+] as const)('a run %s', async (_what, endReason, words) => {
+  await showStatistics(fakeOf(MELODY, renderOf(PLAYED, { endReason })));
+  expect(screen.getByText(words)).not.toBeNull();
 });
 
 test('Refresh counts the changed project again and says when it is done', async () => {
@@ -199,21 +190,10 @@ test('Refresh counts the changed project again and says when it is done', async 
   expect(fake.announced).toEqual(['Statistics updated.', 'Statistics updated.']);
 });
 
-test('the status line says how many blocks were counted once the run is done', async () => {
-  await showStatistics(fakeOf(MELODY, renderOf(PLAYED)));
-
-  expect(await screen.findByText('4 blocks in the project')).not.toBeNull();
-});
-
-test('the rubric chart lists all eleven areas for screen readers', async () => {
-  await showStatistics(fakeOf(MELODY, renderOf([])));
-
-  const table = screen.getByRole('table', { name: 'How many kinds of block from each area' });
-  expect(within(table).getAllByRole('row')).toHaveLength(11);
-});
-
-test('a block counts for the area its palette names', async () => {
+test('a block counts for the area its palette names, in a table of all eleven areas', async () => {
   await showStatistics(fakeOf(projectOf({ s1: { name: 'music.staccato' } }), renderOf([])));
 
   expect(screen.getByRole('row', { name: 'Tone 1' })).not.toBeNull();
+  const table = screen.getByRole('table', { name: 'How many kinds of block from each area' });
+  expect(within(table).getAllByRole('row')).toHaveLength(11);
 });

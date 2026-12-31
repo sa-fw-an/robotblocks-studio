@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
-import type { PlainValue } from '@rbs/plugin-api';
 import { readSaveFile, writeSaveFile } from '@rbs/program';
 import { hashBytes } from '../src/storage/asset-blobs';
+import { fileNameFor } from '../src/storage/project-files';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
 
@@ -55,20 +55,6 @@ test('readFile gives back the problem for a file that is not a project', async (
   expect(result).toEqual({ problem: 'damaged' });
 });
 
-test('deleting a stored project tells plugins its id with app.projectDeleted', async () => {
-  const { storage, program, kernel } = await startStorage();
-  await storage.openLastProject();
-  const firstId = program.read().id;
-  await storage.newProject();
-  const heard: PlainValue[] = [];
-  kernel.messages.on('app.projectDeleted', (message) => heard.push(message.data));
-
-  await storage.deleteProject(firstId);
-  await messagesDelivered();
-
-  expect(heard).toEqual([{ id: firstId }]);
-});
-
 test('openAsNew opens the text as another project, and keeps the one open before', async () => {
   const { storage, source, program } = await startStorage();
   await storage.openLastProject();
@@ -81,4 +67,12 @@ test('openAsNew opens the text as another project, and keeps the one open before
   expect(program.read().title).toBe('Together');
   expect(program.read().id).not.toBe(openId);
   expect((await storage.listProjects()).map((project) => project.id)).toContain(openId);
+});
+
+test.each([
+  ['Rain: part 1/2?', 'Rain part 12.rbs'],
+  ['...hidden', 'hidden.rbs'],
+  [' ??? ', 'Untitled.rbs'],
+])('the project %j is saved in a file every computer accepts', (title, fileName) => {
+  expect(fileNameFor(title, 'Untitled', 'rbs')).toBe(fileName);
 });

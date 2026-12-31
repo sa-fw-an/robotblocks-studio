@@ -22,4 +22,5 @@ test('each plain value block gives back its own value', () => {
   expect(runBlock(numberBlock, world, { value: 7 })).toBe(7);
   expect(runBlock(fraction, world, { value: makeFraction(1, 4) })).toEqual(makeFraction(1, 4));
   expect(runBlock(text, world, { value: 'hello' })).toBe('hello');
+  expect(runBlock(yesNo, world, { value: true })).toBe(true);
 });

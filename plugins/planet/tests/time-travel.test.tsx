@@ -37,33 +37,17 @@ const HISTORY = {
   '/openPR': [],
 };
 
-test('for a project not tracked yet, the Planet menu offers Track my project', async () => {
-  fakeServer({});
-  await showPlanet({ shown: 'menu' });
-
-  expect(screen.getByRole('menuitem', { name: 'Track my project…' })).toBeTruthy();
-  expect(screen.queryByRole('menuitem', { name: 'Save this moment…' })).toBeNull();
-});
-
-test('for a tracked project, the menu says so and offers Save this moment and Time travel', async () => {
-  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
-  fakeServer({});
-  await showPlanet({ shown: 'menu' });
-
-  expect(screen.getByText('My project: My tune')).toBeTruthy();
-  expect(screen.getByRole('menuitem', { name: 'Save this moment…' })).toBeTruthy();
-  expect(screen.getByRole('menuitem', { name: 'Time travel' })).toBeTruthy();
-});
-
-test('a title with dollar signs shows as it was typed', async () => {
+test('for a tracked project, the menu names it as typed and offers Save this moment and Time travel', async () => {
   storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, title: 'Ca$$h' }] });
   fakeServer({});
   await showPlanet({ shown: 'menu' });
 
   expect(screen.getByText('My project: Ca$$h')).toBeTruthy();
+  expect(screen.getByRole('menuitem', { name: 'Save this moment…' })).toBeTruthy();
+  expect(screen.getByRole('menuitem', { name: 'Time travel' })).toBeTruthy();
 });
 
-test('the Planet menu has one item for Explore, not a second one that leads to the same place', async () => {
+test('for a project not tracked yet, the Planet menu offers Track my project, and nothing to save', async () => {
   fakeServer({});
   await showPlanet({ shown: 'menu' });
 
@@ -96,23 +80,9 @@ test('Track my project makes a repo of the open project for the signed-in accoun
   });
 });
 
-test('Time travel lists the saved moments newest first, with the first files as one start', async () => {
+test('Time travel lists the saved moments newest first, with the first files as one start and no new pictures', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
-  fakeServer(HISTORY);
-  await showPlanet({ shown: 'mine' });
-
-  const rows = await within(travelPanel()).findAllByRole('listitem');
-
-  expect(rows.map((row) => row.querySelector('strong')?.textContent)).toEqual([
-    'Faster drums',
-    'Added a loop',
-    'Where it started',
-  ]);
-  expect(within(rows[0] ?? document.body).getByText('You are here')).toBeTruthy();
-});
-
-test('Time travel leaves out the version that only saved a new picture when the project was shared', async () => {
-  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  // Sharing a project saves only its new picture as a version.
   const picture = {
     sha: 's4',
     commit: { message: 'Update thumbnail.png', author: { date: '2026-12-04T10:00:00Z' } },
@@ -276,6 +246,7 @@ test('Remove from Planet says first that nobody else can open it, and only then 
   storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, isShown: true }] });
   const calls = fakeServer({ ...HISTORY, '/toggleVisibility': { success: true, visible: false } });
   const { planet } = await showPlanet({ shown: 'mine' });
+  expect(within(travelPanel()).queryByRole('button', { name: 'Share on Planet…' })).toBeNull();
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Remove from Planet…' }));
   const question = screen.getByRole('alertdialog', { name: 'Remove from Planet?' });

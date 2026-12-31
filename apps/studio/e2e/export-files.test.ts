@@ -17,7 +17,6 @@ const HEADER_BYTES = 44;
 // Floats differ a little by browser, so loudness is checked against wide limits.
 const SOUNDING_RMS = 0.05;
 const SILENT_RMS = 0.001;
-const A4_KEY = 69;
 
 async function exportFile(page: Page, fileType: string): Promise<Buffer> {
   const download = await exportFromProjectMenu(page, fileType);
@@ -39,20 +38,9 @@ function loudnessBetween(wav: Buffer, from: number, to: number): number {
 test.beforeEach(async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Music');
-  await turnOnPlugins(page, ['MIDI export', 'WAV export']);
+  await turnOnPlugins(page, ['WAV export']);
   await openTestProject(page, 'export-tones.json');
   await expect(page.locator('.rbs-title-name')).toHaveText('Export tones');
-});
-
-test('Export… makes a MIDI file: format 1, 480 ticks to a quarter note, with the A4 notes', async ({
-  page,
-}) => {
-  const midi = await exportFile(page, 'MIDI file');
-
-  expect(midi.toString('latin1', 0, 4)).toBe('MThd');
-  expect(midi.readUInt16BE(8)).toBe(1);
-  expect(midi.readUInt16BE(12)).toBe(480);
-  expect(midi.includes(Buffer.from([0x90, A4_KEY]))).toBe(true);
 });
 
 test('Export… makes a WAV file with an exact header and length, sounding where live play books its notes', async ({

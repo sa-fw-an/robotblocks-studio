@@ -132,7 +132,8 @@ test('a room that ends gives its maker their memory back', async () => {
   stopClock();
   const address = await startRooms({ ROOMS_PROJECTS_MB: '4', ROOMS_ASSETS_MB: '4' });
   const project = 'x'.repeat(MEGABYTE);
-  const ada = await makeRoom(address, project);
+  const ada = await makeRoom(address, project.slice(200));
+  await sendSteps(address, ada, 0, ['a']);
   await sendAsset(address, ada, randomBytes(MEGABYTE));
   await callAs(address, ada, 'leave');
 
@@ -267,6 +268,29 @@ test('a body that goes quiet is answered as too slow, and its connection closes'
   await isClosed;
 
   expect(answer).toMatch(/^HTTP\/1.1 408 .*"too-slow"/s);
+});
+
+test('a slow body is read to its end as long as more of it keeps coming', async () => {
+  const address = await startRooms();
+  const { port, pathname } = new URL(address);
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  const socket = connect(Number(port), '127.0.0.1');
+  const body = JSON.stringify(ROOM);
+  socket.write(`POST ${pathname} HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\n`);
+  socket.write(`Content-Length: ${body.length}\r\n\r\n{`);
+  await expect.poll(() => vi.getTimerCount()).toBe(1);
+
+  vi.advanceTimersByTime(9000);
+  socket.write(body.slice(1, 5));
+  // The server has read that part by the time it has answered this.
+  await get(`${address}/none`);
+  vi.advanceTimersByTime(9000);
+  socket.write(body.slice(5));
+
+  expect(String(await once(socket, 'data'))).toContain('HTTP/1.1 201');
 });
 
 test('a packed body is refused, so a small one can never fill the memory', async () => {

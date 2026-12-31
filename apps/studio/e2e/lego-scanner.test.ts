@@ -5,6 +5,7 @@ import { openApp, pickPreset } from './app-page';
 import { turnOnPlugins } from './settings-page';
 import { showTool } from './tool-page';
 import { readTrackStates } from './media-streams';
+import { boxOf } from './pointer-page';
 
 // A PNG file starts with these 8 bytes.
 const PNG_START = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -15,9 +16,7 @@ function fakeCamera(): void {
   const streams: MediaStream[] = [];
   Reflect.set(window, 'rbsStreams', streams);
   navigator.mediaDevices.getUserMedia = () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 320;
-    canvas.height = 240;
+    const canvas = Object.assign(document.createElement('canvas'), { width: 320, height: 240 });
     const context = canvas.getContext('2d');
     if (context === null) throw new Error('No canvas');
     context.fillStyle = 'green';
@@ -54,48 +53,26 @@ async function openScanner(page: Page): Promise<Locator> {
   return showTool(page, 'LEGO scanner');
 }
 
-async function choosePicture(page: Page, scanner: Locator): Promise<void> {
+test('a chosen picture is scanned into cells drawn over it, and saved as a PNG', async ({
+  page,
+}) => {
+  const scanner = await openScanner(page);
   const buffer = await brickPicture(page);
   await scanner
     .locator('input[type="file"]')
     .setInputFiles({ name: 'bricks.png', mimeType: 'image/png', buffer });
   await expect(scanner.getByText('The picture is scanned')).toBeVisible();
-}
-
-test('zoom in and out shows the percent and scans the picture again', async ({ page }) => {
-  const scanner = await openScanner(page);
-  await choosePicture(page, scanner);
-  const zoom = scanner.getByRole('group', { name: 'Zoom' });
-
-  await zoom.getByRole('button', { name: 'Zoom in' }).click();
-  await expect(zoom.getByText('110%')).toBeVisible();
-  await zoom.getByRole('button', { name: 'Zoom out' }).click();
-  await zoom.getByRole('button', { name: 'Zoom out' }).click();
-
-  await expect(zoom.getByText('90%')).toBeVisible();
   await expect(scanner.locator('[data-cell="0:0"]')).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('a wide picture stays under the cells the scan read it into', async ({ page }) => {
-  const scanner = await openScanner(page);
-  await choosePicture(page, scanner);
-
-  const picture = await scanner.locator('.lego-scanner-picture').boundingBox();
-  const cells = await scanner.getByRole('group', { name: 'Notes', exact: true }).boundingBox();
-
-  expect(cells?.height).toBeCloseTo(picture?.height ?? 0, 0);
-});
-
-test('Save as .png file saves the grid as a PNG picture', async ({ page }) => {
-  const scanner = await openScanner(page);
-  await choosePicture(page, scanner);
+  const picture = await boxOf(scanner.locator('.lego-scanner-picture'));
+  const cells = await boxOf(scanner.getByRole('group', { name: 'Notes', exact: true }));
+  expect(cells.height).toBeCloseTo(picture.height, 0);
 
   await scanner.getByRole('button', { name: 'More actions' }).click();
-  const download = page.waitForEvent('download');
+  const downloading = page.waitForEvent('download');
   await scanner.getByRole('menuitem', { name: 'Save as .png file' }).click();
-  const file = await readFile(await (await download).path());
-
-  expect((await download).suggestedFilename()).toBe('bricks.png');
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('bricks.png');
+  const file = await readFile(await download.path());
   expect(file.subarray(0, PNG_START.length).equals(PNG_START)).toBe(true);
 });
 

@@ -15,11 +15,8 @@ const NOTES = [
 const ADDED = [{ kind: 'hertz' as const, hertz: 330 }];
 const WORK = { notes: NOTES, addedKeys: ADDED, bpm: 72, instrument: 'sound.flute', made: ['b1'] };
 
-test('kept notes read back as they were', () => {
+test('kept notes and added keys read back as they were', () => {
   expect(restoreNotes(workToSave(WORK))).toEqual(NOTES);
-});
-
-test('kept added keys read back as they were', () => {
   expect(restoreAddedKeys(workToSave(WORK))).toEqual(ADDED);
 });
 

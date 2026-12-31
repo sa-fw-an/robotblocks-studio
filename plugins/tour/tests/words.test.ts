@@ -14,21 +14,13 @@ function listWords(words: Words, before = ''): [string, string][] {
 }
 
 function readLanguage(file: string): Words {
-  // A words file is plain JSON of strings, checked by the test below.
+  // A words file is plain JSON of strings, checked by the app's translations test.
   return JSON.parse(readFileSync(new URL(`../text/${file}`, import.meta.url), 'utf8')) as Words;
 }
 
-const englishKeys = listWords(english).map(([key]) => key);
 const languageFiles = readdirSync(new URL('../text/', import.meta.url)).filter(
   (file) => file !== 'en.json',
 );
-
-test('every language file has exactly the words the English file has', () => {
-  for (const file of languageFiles) {
-    const keys = listWords(readLanguage(file)).map(([key]) => key);
-    expect(keys.toSorted(), file).toEqual(englishKeys.toSorted());
-  }
-});
 
 // A title may stay the same, as Italian's Home does; a slide's sentences never do.
 test("no language but British English keeps a slide's English sentences", () => {

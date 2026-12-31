@@ -28,22 +28,14 @@ function placeOfLast(notes: WrittenNote[], barBefore: WrittenNote[] = []) {
   return { place: restPlace(last, plan), range: plan.range };
 }
 
-test('a whole rest hangs from the fourth line', () => {
-  const { place, range } = placeOfLast([rest(1)]);
-
-  expect(place).toMatchObject({ figure: 'whole', y: stepY(range, D5) });
-});
-
-test('a half rest sits on the middle line', () => {
-  const { place, range } = placeOfLast([rest(2), rest(2)]);
-
-  expect(place).toMatchObject({ figure: 'half', y: stepY(range, B4) });
-});
-
-test('quarter and eighth rests are centred on the middle line, an eighth with one flag', () => {
+test('a whole rest hangs from the fourth line, and shorter ones sit on the middle line, an eighth with one flag', () => {
+  const whole = placeOfLast([rest(1)]);
+  const half = placeOfLast([rest(2), rest(2)]);
   const quarter = placeOfLast([rest(4)]);
   const eighth = placeOfLast([rest(2), rest(4), rest(8), rest(8)]);
 
+  expect(whole.place).toMatchObject({ figure: 'whole', y: stepY(whole.range, D5) });
+  expect(half.place).toMatchObject({ figure: 'half', y: stepY(half.range, B4) });
   expect(quarter.place).toMatchObject({ figure: 'flagged', flags: 0, y: stepY(quarter.range, B4) });
   expect(eighth.place).toMatchObject({ figure: 'flagged', flags: 1, y: stepY(eighth.range, B4) });
 });

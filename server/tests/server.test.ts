@@ -70,20 +70,16 @@ test('an address that is only slashes is not found, like any other wrong one', a
   expect(status).toBe(404);
 });
 
-test('GET /health says the server is up, with no features when none is on', async () => {
-  const { address } = await startOnFreePort({}, [ECHO]);
+test('GET /health lists the features whose variables are filled in', async () => {
+  const { address: without } = await startOnFreePort({}, [ECHO]);
+  const { address: filledIn } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
-  const response = await fetch(`${address}/health`);
+  const answers = [await fetch(`${without}/health`), await fetch(`${filledIn}/health`)];
 
-  expect(await response.json()).toEqual({ ok: true, features: [] });
-});
-
-test('GET /health lists a feature once its variables are filled in', async () => {
-  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
-
-  const response = await fetch(`${address}/health`);
-
-  expect(await response.json()).toEqual({ ok: true, features: ['echo'] });
+  expect(await Promise.all(answers.map((answer) => answer.json()))).toEqual([
+    { ok: true, features: [] },
+    { ok: true, features: ['echo'] },
+  ]);
 });
 
 test("a feature's route gets the body read as JSON", async () => {
@@ -128,14 +124,6 @@ test('a route that fails answers 500', async () => {
   const response = await fetch(`${address}/broken`);
 
   expect(response.status).toBe(500);
-});
-
-test("a route gets the caller's IP address", async () => {
-  const { address } = await startOnFreePort({}, [WHO]);
-
-  const response = await fetch(`${address}/who`);
-
-  expect(await response.text()).toMatch(/127\.0\.0\.1|::1/);
 });
 
 test("the browser's first ask from an allowed page gets the CORS headers", async () => {
@@ -245,26 +233,16 @@ test('a JSON POST from an allowed page runs', async () => {
   expect(response.status).toBe(200);
 });
 
-test("the last X-Forwarded-For address is the caller's only when the server trusts a proxy", async () => {
-  const forwarded = { 'x-forwarded-for': '203.0.113.7' };
+test("the caller's address is its own, or the one its proxy wrote last, never one the caller wrote", async () => {
+  const headers = { 'x-forwarded-for': '198.51.100.1, 203.0.113.7' };
   const { address: trusting } = await startOnFreePort({ TRUST_PROXY: 'yes' }, [WHO]);
   const { address: plain } = await startOnFreePort({}, [WHO]);
 
-  const viaProxy = await fetch(`${trusting}/who`, { headers: forwarded });
-  const direct = await fetch(`${plain}/who`, { headers: forwarded });
+  const viaProxy = await fetch(`${trusting}/who`, { headers });
+  const direct = await fetch(`${plain}/who`, { headers });
 
   expect(await viaProxy.json()).toBe('203.0.113.7');
-  expect(await direct.json()).not.toBe('203.0.113.7');
-});
-
-test('a caller cannot fake its address by writing its own X-Forwarded-For before the proxy', async () => {
-  const { address } = await startOnFreePort({ TRUST_PROXY: 'yes' }, [WHO]);
-
-  const response = await fetch(`${address}/who`, {
-    headers: { 'x-forwarded-for': '198.51.100.1, 203.0.113.7' },
-  });
-
-  expect(await response.json()).toBe('203.0.113.7');
+  expect(await direct.json()).toMatch(/127\.0\.0\.1|::1/);
 });
 
 test('every answer tells the browser to take it as data, never as a page', async () => {
@@ -274,6 +252,28 @@ test('every answer tells the browser to take it as data, never as a page', async
 
   expect(headers.get('x-content-type-options')).toBe('nosniff');
   expect(headers.get('content-security-policy')).toContain("default-src 'none'");
+});
+
+test('all routes share the limits on open calls and on bodies held in memory', async () => {
+  const big: RouterFeature = {
+    name: 'big',
+    path: '/echo',
+    makeRouter: () => express.Router().use(jsonBody({ mostBytes: 60_000_000 })),
+  };
+  const stuck: Feature = {
+    name: 'stuck',
+    makeRoutes: () => ({ 'GET /stuck': () => new Promise(() => undefined) }),
+  };
+  const { address, port } = await startOnFreePort({}, [big, stuck]);
+  const headers = { ...JSON_TYPE, 'content-length': '60000000' };
+
+  expect(await statusForUnfinishedBody(port, headers, 'x'.repeat(50_000_001))).toBe(503);
+  // Many calls on one connection are all open at once, like calls on connections of their own.
+  connect(port, '127.0.0.1')
+    .on('error', () => undefined)
+    .write('GET /stuck HTTP/1.1\r\nHost: x\r\n\r\n'.repeat(700));
+
+  await expect.poll(async () => (await fetch(`${address}/health`)).status).toBe(429);
 });
 
 test('a caller that sends slowly, and too many callers at once, are cut off', () => {

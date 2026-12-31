@@ -26,6 +26,11 @@ const CONTRIBUTIONS: ContributionCase[] = [
     contents: { templates: [{ name: 'big-wave', palette: 'waves', block: { name: 'sea.wave' } }] },
     addedName: 'sea.big-wave',
   },
+  {
+    contribution: 'projectTemplates',
+    contents: { projectTemplates: () => [{ name: 'sea.wave' }] },
+    addedName: 'sea',
+  },
   { contribution: 'colors', contents: { colors: { waves: 'blue' } }, addedName: 'sea.waves' },
   {
     contribution: 'slotTypes',
@@ -126,25 +131,17 @@ const CONTRIBUTIONS: ContributionCase[] = [
   },
 ];
 
-test.each(CONTRIBUTIONS)('$contribution are added as $addedName', async (example) => {
-  const kernel = await startTestPlugins(
-    [makePlugin('sea', { contents: example.contents })],
-    ['sea'],
-  );
+test.each(CONTRIBUTIONS)(
+  '$contribution are added as $addedName, and fully removed on stop',
+  async ({ contribution, contents, addedName }) => {
+    const kernel = await startTestPlugins([makePlugin('sea', { contents })], ['sea']);
+    expect(kernel.registry[contribution].has(addedName)).toBe(true);
 
-  expect(kernel.registry[example.contribution].has(example.addedName)).toBe(true);
-});
+    kernel.stopPlugins();
 
-test.each(CONTRIBUTIONS)('$contribution are fully removed on stop', async (example) => {
-  const kernel = await startTestPlugins(
-    [makePlugin('sea', { contents: example.contents })],
-    ['sea'],
-  );
-
-  kernel.stopPlugins();
-
-  expect(kernel.registry[example.contribution].size).toBe(0);
-});
+    expect(kernel.registry[contribution].size).toBe(0);
+  },
+);
 
 test('two plugins can each add a block with the same short name', async () => {
   const wave = { name: 'wave', palette: 'waves', shape: 'command' } as const;
@@ -233,14 +230,23 @@ test("a template can't sit in the palette of an optional need", async () => {
   expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
 });
 
-test("a template that uses a block of a plugin it doesn't need is switched off with its plugin", async () => {
-  const contents = { templates: [WAVE_IN_NET] };
-  const catalog = [makePlugin('sea'), makePlugin('net', { contents })];
+test.each([
+  ['inside it', WAVE_IN_NET],
+  [
+    'plugged into it',
+    { ...WAVE_IN_NET, block: { name: 'net.net', plugged: { far: { name: 'sea.wave' } } } },
+  ],
+])(
+  "a template with a block %s of a plugin it doesn't need is switched off",
+  async (_place, template) => {
+    const contents = { templates: [template] };
+    const catalog = [makePlugin('sea'), makePlugin('net', { contents })];
 
-  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+    const kernel = await startTestPlugins(catalog, ['sea', 'net']);
 
-  expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
-});
+    expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
+  },
+);
 
 test('tool groups keep the order their plugin lists them in', async () => {
   const toolGroups = [

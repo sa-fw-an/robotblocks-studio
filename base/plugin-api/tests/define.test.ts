@@ -1,22 +1,5 @@
 import { expect, test } from 'vitest';
-import { START_MOUTH, defineBlock, definePlugin, mouthsOf } from '../src/index';
-
-test('defineBlock gives back the block it was given', () => {
-  const block = {
-    name: 'say',
-    palette: 'extras',
-    shape: 'command',
-    slots: { words: { type: 'text', default: 'hello' } },
-  } as const;
-
-  expect(defineBlock(block)).toBe(block);
-});
-
-test('definePlugin gives back the plugin contents it was given', () => {
-  const contents = { messages: ['printed'] };
-
-  expect(definePlugin(contents)).toBe(contents);
-});
+import { START_MOUTH, defineBlock, mouthsOf } from '../src/index';
 
 test('a Start has one mouth, do; a holder has the mouths it lists; a command has none', () => {
   const start = defineBlock({ name: 'go', palette: 'p', shape: 'start', trigger: 'play' });

@@ -50,21 +50,13 @@ test('key code gives the code once, then 0 until the next key', async () => {
   expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
 });
 
-test('cursor x, cursor y and mouse button read the pointer on the stage', async () => {
+test('cursor x, cursor y and mouse button read the pointer, and are 0, 0 and up with it off the stage', async () => {
   const world = await startBlocks();
+  const readPointer = () =>
+    [mouseXBlock, mouseYBlock, mouseDownBlock].map((block) => runBlock(block, world.ctx));
+  expect(readPointer()).toEqual([0, 0, false]);
   world.stage.pointer = { at: { x: 120, y: -30 }, isDown: true };
-
-  expect(runBlock(mouseXBlock, world.ctx)).toBe(120);
-  expect(runBlock(mouseYBlock, world.ctx)).toBe(-30);
-  expect(runBlock(mouseDownBlock, world.ctx)).toBe(true);
-});
-
-test('with the pointer off the stage, cursor x and y are 0 and the button is up', async () => {
-  const world = await startBlocks();
-
-  expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
-  expect(runBlock(mouseYBlock, world.ctx)).toBe(0);
-  expect(runBlock(mouseDownBlock, world.ctx)).toBe(false);
+  expect(readPointer()).toEqual([120, -30, true]);
 });
 
 test('time gives the thread’s run time in seconds', async () => {
@@ -99,18 +91,6 @@ test('pixel colour in an action run for a stack reads under that stack’s turtl
   expect(world.stage.readAt).toEqual([{ x: 100, y: 50 }]);
 });
 
-test('pixel colour inside as-thread reads under the turtle this thread drives', async () => {
-  const world = await startBlocks();
-  const services = {
-    sensors: world.sensors,
-    turtle: { drivenStack: () => 's2', read: () => ({ x: -30, y: 20, heading: 0, hue: 0 }) },
-  };
-
-  runBlock(pixelColorBlock, makeFakeCtx(services));
-
-  expect(world.stage.readAt).toEqual([{ x: -30, y: 20 }]);
-});
-
 test('pixel red, green and blue give each part of the colour under the turtle, from 0 to 100', async () => {
   const world = await startBlocks();
 
@@ -120,42 +100,26 @@ test('pixel red, green and blue give each part of the colour under the turtle, f
   expect(world.stage.readAt).toEqual([HOME, HOME, HOME]);
 });
 
-test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
-  const memory = { answer: 0 };
-  const world = await startBlocks(memory);
-  const state = findSensorState(world.api);
-  let shownQuestion = '';
-
-  runBlock(askBlock, world.ctx, { question: 'How many?' }, () => {
-    const question = firstQuestion(state);
-    if (question === undefined) return;
-    shownQuestion = question.text;
-    answerQuestion(state, question.id, '12');
-  });
-
-  expect(shownQuestion).toBe('How many?');
-  expect(runBlock(answerBlock, world.ctx)).toBe(12);
-  expect(firstQuestion(state)).toBeUndefined();
-});
-
-test('an answer that is not a number stays text', async () => {
-  const memory = { answer: 0 };
-  const world = await startBlocks(memory);
-  const state = findSensorState(world.api);
-
-  runBlock(askBlock, world.ctx, { question: '' }, () => {
-    const question = firstQuestion(state);
-    if (question !== undefined) answerQuestion(state, question.id, 'yes');
-  });
-
-  expect(memory.answer).toBe('yes');
-});
-
-test('answer gives 0 before any question', async () => {
-  const world = await startBlocks({ answer: 0 });
-
-  expect(runBlock(answerBlock, world.ctx)).toBe(0);
-});
+test.each([
+  ['12', 12],
+  ['yes', 'yes'],
+])(
+  'ask waits, then answer gives the typed %s, as a number when it reads as one',
+  async (typed, answer) => {
+    const world = await startBlocks({ answer: 0 });
+    const state = findSensorState(world.api);
+    let shownQuestion = '';
+    runBlock(askBlock, world.ctx, { question: 'How many?' }, () => {
+      const question = firstQuestion(state);
+      if (question === undefined) return;
+      shownQuestion = question.text;
+      answerQuestion(state, question.id, typed);
+    });
+    expect(shownQuestion).toBe('How many?');
+    expect(runBlock(answerBlock, world.ctx)).toBe(answer);
+    expect(firstQuestion(state)).toBeUndefined();
+  },
+);
 
 test('Stop takes the waiting questions away', async () => {
   const world = await startBlocks();

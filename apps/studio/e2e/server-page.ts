@@ -10,9 +10,6 @@ export async function setServerAddress(page: Page, address: string): Promise<voi
   );
 }
 
-/** An address where no server answers. */
-export const SILENT_SERVER = 'http://127.0.0.1:9';
-
 /** Stands in for the app's connection to the server, an EventSource: a route can't hold a stream open. It says hello
  * with these features and stays open. Call it before the page opens. */
 export async function fakeConnection(page: Page, features: readonly string[]): Promise<void> {
@@ -27,7 +24,6 @@ export async function fakeConnection(page: Page, features: readonly string[]): P
           if (event instanceof CustomEvent) this.dispatchEvent(helloWith(event.detail as string[]));
         });
         document.documentElement.dataset.testServer = 'open';
-        window.addEventListener('test-server-lost', () => this.dispatchEvent(new Event('error')));
       }
       close = (): void => undefined;
     }
@@ -41,11 +37,4 @@ export async function changeOffer(page: Page, features: readonly string[]): Prom
   await page.evaluate((detail) => {
     window.dispatchEvent(new CustomEvent('test-server-offers', { detail }));
   }, features);
-}
-
-/** The fake server goes away. */
-export async function loseServer(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    window.dispatchEvent(new Event('test-server-lost'));
-  });
 }

@@ -22,6 +22,14 @@ function openWithFields(fileFields: Record<string, unknown>) {
 
 const FIELD_CASES: FieldCase[] = [
   {
+    name: 'missing settings become empty',
+    fileFields: { settings: undefined },
+    problems: [{ kind: 'badField', field: 'settings' }],
+    checkRepaired: (project) => {
+      expect(project.settings).toEqual({});
+    },
+  },
+  {
     name: 'settings that are not an object become empty',
     fileFields: { settings: 'loud' },
     problems: [{ kind: 'badField', field: 'settings' }],
@@ -137,16 +145,4 @@ describe('a wrongly typed or missing top-level field is repaired and reported, n
     expect(problems).toEqual(fieldCase.problems);
     fieldCase.checkRepaired(project);
   });
-});
-
-test('a file missing settings opens with a report entry', () => {
-  const fileText = JSON.stringify({ ...GOOD_FILE, settings: undefined });
-  expect(fileText).not.toContain('settings');
-  const { setup } = makeSetup();
-  const program = createProgram(setup, makeProject({}, []));
-
-  const problems = program.open(fileText);
-
-  expect(problems).toEqual([{ kind: 'badField', field: 'settings' }]);
-  expect(program.read().settings).toEqual({});
 });

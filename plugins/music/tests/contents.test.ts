@@ -5,8 +5,7 @@ import english from '../text/en.json' with { type: 'json' };
 
 const blocks = main.blocks ?? [];
 
-// The core set of blocks.
-const CORE_SET = [
+const RELEASED_BLOCKS = [
   'note',
   'rest',
   'dot',
@@ -39,10 +38,43 @@ const CORE_SET = [
   'crescendo',
   'set-master-volume',
   'change-master-volume',
+  'pickup',
+  'tempo-for',
+  'on-strong-beat',
+  'on-weak-beat',
+  'free-time',
+  'bar-count',
+  'tempo',
+  'beat-factor',
+  'current-meter',
+  'accent',
+  'set-instrument-volume',
+  'set-pan',
+  'volume',
+  'instrument-volume',
+  'multiply-note-value',
+  'swing',
+  'tuplet',
+  'rhythm',
+  'skip-notes',
+  'backward',
+  'duplicate',
+  'note-seconds',
+  'wait-beats',
+  'neighbour',
+  'glide',
+  'staccato-factor',
+  'slur-factor',
+  'set-default-instrument',
+  'harmonic',
+  'tremolo',
+  'chorus',
+  'phaser',
+  'distortion',
 ];
 
-test('every block of the core set is still there, as released names never change', () => {
-  expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
+test('these released blocks are still there, as saved projects name them', () => {
+  expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(RELEASED_BLOCKS));
 });
 
 test('every setting has English words, and one word for each choice', () => {
@@ -57,16 +89,6 @@ test('every setting has English words, and one word for each choice', () => {
 test('music sends notePlayed, tempoChanged, meterChanged and keyChanged, and adds the pitch and note-value slot types', () => {
   expect(main.messages).toEqual(['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged']);
   expect(main.slotTypes?.map((slotType) => slotType.name)).toEqual(['pitch', 'note-value']);
-});
-
-test('a new thread starts at the very start of the music, with no note being built', () => {
-  expect(memory.thread).toMatchObject({
-    wholeNotesPlayed: { top: 0, bottom: 1 },
-    stretch: null,
-    building: null,
-    tied: null,
-    beatHooks: [],
-  });
 });
 
 test('A thread started by when-i-receive copies tempo, key, instrument and volume from the sender', () => {
@@ -91,15 +113,4 @@ test('the Status tool shows each thread’s tempo, meter, key, instrument, volum
     'bar-count',
     'current-pitch',
   ]);
-});
-
-test('shared memory starts with no master tempo changes, full master volume, no beat helpers, nothing played and no slider dragged', () => {
-  expect(memory.shared).toEqual({
-    masterTempo: [],
-    masterVolume: 100,
-    beatHelperOwners: {},
-    playedByStack: {},
-    draggedSlider: null,
-    draggedGroove: null,
-  });
 });

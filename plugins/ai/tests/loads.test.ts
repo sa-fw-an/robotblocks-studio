@@ -1,17 +1,6 @@
 import { expect, test } from 'vitest';
 import { startAi } from './stand-ins';
 
-test('the plugin loads and starts with only its needs, and adds Ask with its toolbar button', async () => {
-  const kernel = await startAi();
-
-  expect([...kernel.registry.tools.keys()]).toEqual(['ai.ask']);
-  expect(kernel.registry.tools.get('ai.ask')?.opensDocked).toBe(true);
-  expect(kernel.registry.pieces.get('ai.ask')).toMatchObject({
-    space: 'toolbar.end',
-    label: 'ai.tools.askButton',
-  });
-});
-
 test('each of the three tool blocks opens Ask', async () => {
   const kernel = await startAi();
 

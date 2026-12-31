@@ -10,7 +10,6 @@
     "@rbs/plugin-api": "workspace:*"
   },
   "devDependencies": {
-    "@rbs/kernel": "workspace:*",
-    "happy-dom": "^21.0.4"
+    "@rbs/kernel": "workspace:*"
   }
 }

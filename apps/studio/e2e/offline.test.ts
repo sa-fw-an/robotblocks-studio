@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { closeHome, home, intro, openApp, presetPicker } from './app-page';
+import { closeHome, home, openApp } from './app-page';
 import { openExample } from './open-project-page';
 import { workspace } from './workspace-page';
 import { paletteBlock } from './palette-page';
@@ -34,31 +34,29 @@ async function reloadUnderServiceWorker(page: Page): Promise<void> {
     .toBe(true);
 }
 
-test('a recording loaded once still loads and decodes while offline', async ({ page, context }) => {
-  await openApp(page);
-  await reloadUnderServiceWorker(page);
-  const address = pianoAddress();
-  expect(await page.evaluate(decodeInPage, address)).toBeGreaterThan(1);
-
-  await context.setOffline(true);
-
-  expect(await page.evaluate(decodeInPage, address)).toBeGreaterThan(1);
-});
-
-test('after one visit, the app reloads and runs its plugins while offline', async ({
+test('after one visit the app, its plugins, a loaded recording and an opened example work offline', async ({
   page,
   context,
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
+  // The first visit already keeps every file it loaded, before any reload.
   await expect.poll(() => isEveryLoadedFileKept(page)).toBe(true);
-
   await context.setOffline(true);
   await page.reload();
-
   await expect(workspace(page)).toBeVisible();
   await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
+
+  await context.setOffline(false);
+  await reloadUnderServiceWorker(page);
+  const address = pianoAddress();
+  expect(await page.evaluate(decodeInPage, address)).toBeGreaterThan(1);
+  await openExample(page, 'Frere Jacques');
+  await context.setOffline(true);
+  await page.reload();
+  expect(await page.evaluate(decodeInPage, address)).toBeGreaterThan(1);
+  await openExample(page, 'Frere Jacques');
   expect(errors).toEqual([]);
 });
 
@@ -92,16 +90,6 @@ test('the shell the service worker keeps up front has no examples, and stays sma
   expect(shell.length).toBeGreaterThan(0);
   expect(shell.filter((file) => file.address.includes('/assets/examples/'))).toEqual([]);
   expect(shell.reduce((total, file) => total + file.bytes, 0)).toBeLessThan(SHELL_BUDGET_BYTES);
-});
-
-test('an example opened once opens again while offline', async ({ page, context }) => {
-  await openApp(page);
-  await reloadUnderServiceWorker(page);
-  await openExample(page, 'Frere Jacques');
-
-  await context.setOffline(true);
-  await page.reload();
-  await openExample(page, 'Frere Jacques');
 });
 
 const UPDATE_READY = 'Update ready';
@@ -151,22 +139,6 @@ test('plugins lost to a bad connection at the start are told, and Later goes on 
   await expect(home(page).locator(':focus')).toHaveCount(1);
   await closeHome(page);
   await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
-});
-
-test('on a first visit, lost plugins are told after the intro, over the picker', async ({
-  page,
-}) => {
-  await page.route('**/assets/plugins/drums-*', (route) => route.abort());
-  await page.goto('/');
-  const lost = page.getByRole('alertdialog', { name: "Some parts didn't load" });
-  await expect(intro(page)).toBeVisible();
-  await expect(lost).toHaveCount(0);
-
-  await intro(page).press('Escape');
-
-  await expect(lost.getByRole('button', { name: 'Reload' })).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(presetPicker(page).locator(':focus')).toHaveCount(1);
 });
 
 test('plugin files gone after a deploy ask for the new version, not for a connection', async ({

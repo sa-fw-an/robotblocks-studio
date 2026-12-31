@@ -81,6 +81,22 @@ test('Live camera shows the live picture, and the grid reads a new frame every h
   expect(cellState('re 4, column 1')).toBe('false');
 });
 
+test('the eye dropper makes a cell’s colour the background, and the next live frames keep it', async () => {
+  await goLive();
+  act(() => {
+    vi.advanceTimersByTime(LIVE_SCAN_MILLISECONDS);
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pick the background' }));
+  fireEvent.click(screen.getByRole('button', { name: /^do 4, column 1, / }));
+  act(() => {
+    vi.advanceTimersByTime(LIVE_SCAN_MILLISECONDS);
+  });
+
+  expect(cellState('do 4, column 1')).toBe('false');
+  expect(cellState('re 4, column 1')).toBe('true');
+});
+
 test('Capture keeps the frame as the picture, lets go of the camera and says so', async () => {
   const world = await goLive();
 
@@ -169,13 +185,6 @@ test("choosing a file takes the live camera's place", async () => {
   await chooseFile();
 
   expect(world.camera.events).toEqual(['start', 'stop']);
-});
-
-test('zoom waits until there is a picture', async () => {
-  await showScanner();
-
-  expect(screen.getByRole('slider', { name: 'Zoom' })).toHaveProperty('disabled', true);
-  expect(screen.getByRole('button', { name: 'Zoom in' })).toHaveProperty('disabled', true);
 });
 
 test('zoom in makes the picture 10% bigger and shows the zoom in percent', async () => {

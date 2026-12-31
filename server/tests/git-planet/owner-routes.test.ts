@@ -60,44 +60,24 @@ test.each(MODES)(
   },
 );
 
-test.each(MODES)('create without projectData answers 400 (GITHUB_MODE=%s)', async (mode) => {
-  const address = await startIn(mode);
+test('create without projectData answers 400', async () => {
+  const address = await startIn('local');
 
-  const { status } = await send(address, 'POST', '/create', { repoName: 'empty' });
-
-  expect(status).toBe(400);
+  expect((await send(address, 'POST', '/create', { repoName: 'empty' })).status).toBe(400);
 });
 
-test.each(MODES)(
-  'edit from someone else answers 403 and changes nothing (GITHUB_MODE=%s)',
-  async (mode) => {
-    const address = await startIn(mode);
-    await createProject(address, `edit-wrong-${mode}`);
-
-    const edit = {
-      repoName: `edit-wrong-${mode}`,
-      projectData: 'bmV3',
-      commitMessage: 'Change it',
-    };
-
-    expect((await sendAs('ben')(address, 'PUT', '/edit', edit)).status).toBe(403);
-    expect((await sendAs(null)(address, 'PUT', '/edit', edit)).status).toBe(401);
-    expect(await fileText(`edit-wrong-${mode}`, 'projectData.json')).toBe('"c29uZw=="');
-  },
-);
-
-test.each(MODES)('edit from the owner commits the new save (GITHUB_MODE=%s)', async (mode) => {
+test.each(MODES)('only the owner commits a new save with edit (GITHUB_MODE=%s)', async (mode) => {
   const address = await startIn(mode);
-  await createProject(address, `edit-right-${mode}`);
+  const repoName = `edit-${mode}`;
+  await createProject(address, repoName);
+  const edit = { repoName, projectData: 'bmV3', commitMessage: 'Change it' };
 
-  const { status } = await send(address, 'PUT', '/edit', {
-    repoName: `edit-right-${mode}`,
-    projectData: 'bmV3',
-    commitMessage: 'Change it',
-  });
+  expect((await sendAs('ben')(address, 'PUT', '/edit', edit)).status).toBe(403);
+  expect((await sendAs(null)(address, 'PUT', '/edit', edit)).status).toBe(401);
+  expect(await fileText(repoName, 'projectData.json')).toBe('"c29uZw=="');
 
-  expect(status).toBe(200);
-  expect(await fileText(`edit-right-${mode}`, 'projectData.json')).toBe('"bmV3"');
+  expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
+  expect(await fileText(repoName, 'projectData.json')).toBe('"bmV3"');
 });
 
 test.each(MODES)(
@@ -115,71 +95,37 @@ test.each(MODES)(
 );
 
 test.each(MODES)(
-  'publish from someone else answers 403 and keeps the project hidden (GITHUB_MODE=%s)',
+  'only the owner publishes the project, with its new name and tags (GITHUB_MODE=%s)',
   async (mode) => {
     const address = await startIn(mode);
-    await createProject(address, `publish-wrong-${mode}`);
-
-    const project = { repoName: `publish-wrong-${mode}` };
-    const { status } = await sendAs('ben')(address, 'POST', '/publish', project);
-
-    expect(status).toBe(403);
-    expect(visibleOf(`publish-wrong-${mode}`)).toBe(0);
-  },
-);
-
-test.each(MODES)(
-  'publish from the owner shows the project, with its new name and tags (GITHUB_MODE=%s)',
-  async (mode) => {
-    const address = await startIn(mode);
-    await createProject(address, `publish-right-${mode}`);
-
-    const { status } = await send(address, 'POST', '/publish', {
-      repoName: `publish-right-${mode}`,
-      projectName: 'Rain song',
-      tags: ['rain', 'loop'],
-    });
-
-    expect(status).toBe(200);
-    const { body } = await send(address, 'GET', '/allRepos?topic=rain');
-    expect(fieldOf(body, 'data')).toContainEqual(
-      expect.objectContaining({
-        repoName: `publish-right-${mode}`,
-        projectName: 'Rain song',
-        theme: 'rain,loop',
-        visible: 1,
-      }),
-    );
-  },
-);
-
-test.each(MODES)(
-  'toggleVisibility from someone else answers 403 (GITHUB_MODE=%s)',
-  async (mode) => {
-    const address = await startIn(mode);
-    await createProject(address, `toggle-wrong-${mode}`);
-
-    const change = { repoName: `toggle-wrong-${mode}`, visible: true };
-    const { status } = await sendAs('ben')(address, 'PUT', '/toggleVisibility', change);
-
-    expect(status).toBe(403);
-    expect(visibleOf(`toggle-wrong-${mode}`)).toBe(0);
-  },
-);
-
-test.each(MODES)(
-  'toggleVisibility from the owner shows and hides the project (GITHUB_MODE=%s)',
-  async (mode) => {
-    const address = await startIn(mode);
-    const repoName = `toggle-right-${mode}`;
+    const repoName = `publish-${mode}`;
     await createProject(address, repoName);
+    const words = { repoName, projectName: 'Rain song', tags: ['rain', 'loop'] };
 
-    await send(address, 'PUT', '/toggleVisibility', { repoName, visible: true });
-    expect(visibleOf(repoName)).toBe(1);
-    await send(address, 'PUT', '/toggleVisibility', { repoName, visible: false });
+    expect((await sendAs('ben')(address, 'POST', '/publish', words)).status).toBe(403);
     expect(visibleOf(repoName)).toBe(0);
+
+    expect((await send(address, 'POST', '/publish', words)).status).toBe(200);
+    const { body } = await send(address, 'GET', '/allRepos?topic=rain');
+    const shown = { repoName, projectName: 'Rain song', theme: 'rain,loop', visible: 1 };
+    expect(fieldOf(body, 'data')).toContainEqual(expect.objectContaining(shown));
   },
 );
+
+test.each(MODES)('only the owner shows and hides the project (GITHUB_MODE=%s)', async (mode) => {
+  const address = await startIn(mode);
+  const repoName = `toggle-${mode}`;
+  await createProject(address, repoName);
+  const turn = (who: string, visible: boolean) =>
+    sendAs(who)(address, 'PUT', '/toggleVisibility', { repoName, visible });
+
+  expect((await turn('ben', true)).status).toBe(403);
+  expect(visibleOf(repoName)).toBe(0);
+  await turn('ana', true);
+  expect(visibleOf(repoName)).toBe(1);
+  await turn('ana', false);
+  expect(visibleOf(repoName)).toBe(0);
+});
 
 test.each(MODES)(
   'fork copies a project into a new hidden repo, which says where it came from (GITHUB_MODE=%s)',

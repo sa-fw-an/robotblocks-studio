@@ -49,24 +49,17 @@ test('Next and Previous move one slide, and Previous is off on the first slide',
   expect(slidesWindow().textContent).toContain(`2/${LAST}`);
 });
 
-test('the right arrow key goes forward and the left one back', async () => {
+test('the right arrow key goes forward and the left one back, and the other way round right to left', async () => {
   await showTourButton();
   fireEvent.click(startButton());
-
   press('ArrowRight');
   press('ArrowRight');
   press('ArrowLeft');
-
   expect(liveWords()).toContain(english.slides.turtle.title);
-});
-
-test('right to left, the left arrow key goes forward', async () => {
   document.documentElement.dir = 'rtl';
-  await showTourButton();
-  fireEvent.click(startButton());
-
+  press('ArrowRight');
+  expect(liveWords()).toContain(english.slides.welcome.title);
   press('ArrowLeft');
-
   expect(liveWords()).toContain(english.slides.turtle.title);
 });
 

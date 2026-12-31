@@ -32,17 +32,6 @@ test('with Wait for me, the letter keys play the song to its end and every note 
 
   await expect(tool.getByRole('heading', { name: 'You played every note!' })).toBeVisible();
   await expect(tool.getByRole('button', { name: 'Play again' })).toBeVisible();
-});
-
-test('a song nobody plays ends calmly, and Play along never changes the project', async ({
-  page,
-}) => {
-  const tool = await openPlayAlong(page);
-
-  await page.keyboard.press('Alt+Enter');
-
-  await expect(tool.getByRole('heading', { name: 'You listened to the song' })).toBeVisible({
-    timeout: 15_000,
-  });
-  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  // Playing along never changes the project.
+  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
 });

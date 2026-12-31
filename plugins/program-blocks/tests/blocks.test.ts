@@ -66,6 +66,18 @@ test('make block makes any block by its full name, and waits a moment', () => {
   expect(world.now).toBe(1);
 });
 
+test('make block also knows the short names tempo, silence and start', () => {
+  const world = makeFakeWorld();
+  runBlock(makeBlock, world, { name: 'tempo', inputs: [120, 8] });
+  runBlock(makeBlock, world, { name: 'silence', inputs: [] });
+  runBlock(makeBlock, world, { name: 'start', inputs: [] });
+  expect(world.applied.map((step) => step.changes[0])).toMatchObject([
+    { block: { name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } } },
+    { block: { name: 'music.rest' } },
+    { block: { name: 'logic.start' } },
+  ]);
+});
+
 test('make block fails kindly for a name it does not know', () => {
   expect(() => runBlock(makeBlock, makeFakeWorld(), { name: 'banana', inputs: [] })).toThrow(
     new FakeFailure('unknownBlock'),
@@ -83,7 +95,7 @@ test('connect blocks hangs a loose stack below a block', () => {
   ]);
 });
 
-test('connect blocks fails kindly when the place is taken or the child is not loose', () => {
+test('connect blocks fails kindly when the place is taken the child is not loose, or it would hold itself', () => {
   const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
 
   expect(() =>
@@ -92,30 +104,17 @@ test('connect blocks fails kindly when the place is taken or the child is not lo
   expect(() =>
     runBlock(connectBlock, world, { parent: 'loose', place: 'next', child: 'w1' }),
   ).toThrow(new FakeFailure('notLoose'));
-});
-
-test('connect blocks never puts a stack inside itself', () => {
-  const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
-
   expect(() =>
     runBlock(connectBlock, world, { parent: 'loose', place: 'do', child: 'loose' }),
   ).toThrow(new FakeFailure('insideItself'));
 });
 
-test('run block runs any other block, with the blocks below it, inside this thread', () => {
+test('run block runs a block, with the blocks below it, inside this thread, and a start block as its own', () => {
   const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
-
   runBlock(runBlockBlock, world, { block: 'loose' });
-
-  expect(world.stackRuns).toEqual(['loose']);
-});
-
-test('run block starts a start block as its own thread', () => {
-  const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
-
+  expect([world.stackRuns, world.started]).toEqual([['loose'], []]);
   runBlock(runBlockBlock, world, { block: 's1' });
-
-  expect(world.started).toEqual(['s1']);
+  expect([world.stackRuns, world.started]).toEqual([['loose'], ['s1']]);
 });
 
 test('run block fails kindly for an id or name no block has', () => {
@@ -146,6 +145,7 @@ test.each(['turtle.pen-up', 'pen-up', 'Pen up'])(
       ['s1'],
     );
 
+    world.actions = [{ id: 'a1', slots: { name: 'Another action' } }];
     runBlock(runBlockBlock, world, { block: name });
 
     expect(world.stackRuns).toEqual(['first']);

@@ -15,26 +15,16 @@ function placeOf(thread: FakeThread) {
   return [runBlock(xValue, thread), runBlock(yValue, thread), runBlock(headingValue, thread)];
 }
 
-test('arc 90 with radius 100 curves right and ends facing right', () => {
+test.each([
+  ['right', 90, 100, 90],
+  ['left, for a negative angle', -90, -100, 270],
+])('arc curves %s, and the turtle ends facing along it', (_way, angle, endX, endHeading) => {
   const thread = makeFakeThread(makeFakeRun());
-
-  runBlock(arc, thread, { angle: 90, radius: 100 });
-
+  runBlock(arc, thread, { angle, radius: 100 });
   const [x, y, heading] = placeOf(thread);
-  expect(x).toBeCloseTo(100);
+  expect(x).toBeCloseTo(endX);
   expect(y).toBeCloseTo(100);
-  expect(heading).toBe(90);
-});
-
-test('arc with a negative angle curves left', () => {
-  const thread = makeFakeThread(makeFakeRun());
-
-  runBlock(arc, thread, { angle: -90, radius: 100 });
-
-  const [x, y, heading] = placeOf(thread);
-  expect(x).toBeCloseTo(-100);
-  expect(y).toBeCloseTo(100);
-  expect(heading).toBe(270);
+  expect(heading).toBe(endHeading);
 });
 
 test('an arc is booked as one line of many short steps', () => {
@@ -47,11 +37,6 @@ test('an arc is booked as one line of many short steps', () => {
   expect(lines[0]?.length).toBeGreaterThan(20);
   expect(lines[0]?.at(-1)?.x).toBeCloseTo(0);
   expect(lines[0]?.at(-1)?.y).toBeCloseTo(0);
-});
-
-test("arc can't take more than 45000 degrees, and the radius can't be below 0", () => {
-  expect(arc.slots?.angle.rules).toEqual({ min: -45000, max: 45000 });
-  expect(arc.slots?.radius.rules).toEqual({ min: 0 });
 });
 
 test('bezier curves to its end point and faces away from control point 2', () => {
@@ -103,4 +88,9 @@ test('a huge angle or a far away place gives at most 10,000 moves, so the page n
   expect(bezierMoves({ start, control1: control, control2: control, end: start })).toHaveLength(
     10_000,
   );
+});
+
+test("arc can't take more than 45000 degrees, and the radius can't be below 0", () => {
+  expect(arc.slots?.angle.rules).toEqual({ min: -45000, max: 45000 });
+  expect(arc.slots?.radius.rules).toEqual({ min: 0 });
 });

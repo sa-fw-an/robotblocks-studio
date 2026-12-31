@@ -1,18 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { boxOf, middleOf } from './pointer-page';
-
-/** The two phone sizes the app is checked at, in portrait. */
-export const PHONES = [
-  { name: 'iPhone-size', width: 390, height: 844 },
-  { name: 'Android-size', width: 360, height: 800 },
-];
-
-/** The dialogs the project menu opens that fill a phone's screen, by menu item and title. */
-export const PROJECT_DIALOGS = [
-  { action: 'Open…', title: 'My Projects' },
-  { action: 'Examples…', title: 'Examples' },
-];
+import { boxOf } from './pointer-page';
 
 /** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
@@ -26,12 +14,6 @@ export async function openPalettes(page: Page): Promise<void> {
 
 export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Tools'): Promise<void> {
   await bottomBar(page).getByRole('tab', { name }).tap();
-}
-
-/** Taps the middle of an element, as a finger would. */
-export async function tap(page: Page, target: Locator): Promise<void> {
-  const at = await middleOf(target);
-  await page.touchscreen.tap(at.x, at.y);
 }
 
 /** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name. */

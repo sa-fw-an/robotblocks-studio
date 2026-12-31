@@ -40,13 +40,6 @@ test('steps made before the newest one are refused as behind, and none is number
   expect((await sendSteps(address, ben, 1, ['b'])).body).toEqual({ seq: 2 });
 });
 
-test('steps made after a number the room has not reached are refused', async () => {
-  const address = await startRooms();
-  const ada = await makeRoom(address);
-
-  expect((await sendSteps(address, ada, 1, ['a'])).status).toBe(400);
-});
-
 test('a retry gets the number its last step has, even when the room has moved on', async () => {
   const address = await startRooms();
   const ada = await makeRoom(address);

@@ -44,20 +44,12 @@ test("a line is drawn with the turtle's pen: colour, size and translucency", () 
 
 test('set colour reads its slot through the stage and sets hue, shade and grey', () => {
   const { thread } = startThread();
-
-  runBlock(setColor, thread, { color: { hue: 40, shade: 20, grey: 60 } });
-
+  const color = { hue: 40, shade: 20, grey: 60 };
+  runBlock(setColor, thread, { color });
   expect([colorValue, shadeValue, greyValue].map((block) => runBlock(block, thread))).toEqual([
     40, 20, 60,
   ]);
-});
-
-test('pen colour gives hue, shade and grey together', () => {
-  const { thread } = startThread();
-
-  runBlock(setColor, thread, { color: { hue: 40, shade: 20, grey: 60 } });
-
-  expect(runBlock(penColor, thread)).toEqual({ hue: 40, shade: 20, grey: 60 });
+  expect(runBlock(penColor, thread)).toEqual(color);
 });
 
 test("set colour with something that isn't a colour stops with a kind error", () => {
@@ -67,7 +59,7 @@ test("set colour with something that isn't a colour stops with a kind error", ()
   expect(() => runBlock(setColor, thread, { color: 'nope' })).toThrow("ctx.fail('notColor')");
 });
 
-test('Hue, shade or grey outside 0 to 100: hue wraps around', () => {
+test('a hue outside 0 to 100 wraps around', () => {
   const { thread } = startThread();
 
   runBlock(setHue, thread, { hue: 110 });
@@ -75,18 +67,6 @@ test('Hue, shade or grey outside 0 to 100: hue wraps around', () => {
   runBlock(setHue, thread, { hue: -10 });
 
   expect(runBlock(colorValue, thread)).toBe(90);
-});
-
-test('Hue, shade or grey outside 0 to 100: shade, grey and translucency are clamped', () => {
-  const clampedSlots = [
-    setShade.slots?.shade,
-    setGrey.slots?.grey,
-    setTranslucency.slots?.translucency,
-  ];
-
-  for (const slot of clampedSlots) {
-    expect(slot).toMatchObject({ rules: { min: 0, max: 100 }, whenBroken: 'fix' });
-  }
 });
 
 test('pen down after pen up draws again', () => {
@@ -127,4 +107,16 @@ test('red, green and blue give each part of the pen colour from 0 to 100', () =>
   expect([penRed, penGreen, penBlue].map((block) => runBlock(block, thread))).toEqual([
     20, 40, 100,
   ]);
+});
+
+test('shade, grey and translucency outside 0 to 100 are clamped', () => {
+  const clampedSlots = [
+    setShade.slots?.shade,
+    setGrey.slots?.grey,
+    setTranslucency.slots?.translucency,
+  ];
+
+  for (const slot of clampedSlots) {
+    expect(slot).toMatchObject({ rules: { min: 0, max: 100 }, whenBroken: 'fix' });
+  }
 });

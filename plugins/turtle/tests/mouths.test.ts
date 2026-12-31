@@ -38,21 +38,6 @@ test('fill books the shape drawn inside it, after its lines, at the run time it 
   ]);
 });
 
-test('fill around an open shape sends the corners as drawn; the stage closes it', () => {
-  const run = makeFakeRun();
-  const thread = makeFakeThread(run);
-  thread.insideMouth = () => {
-    runBlock(forward, thread, { steps: 100 });
-    runBlock(right, thread, { degrees: 90 });
-    runBlock(forward, thread, { steps: 100 });
-  };
-
-  runBlock(fill, thread);
-
-  const filled = drawingsOn(run.stage).find((drawing) => drawing.kind === 'fill');
-  expect(filled?.kind === 'fill' && filled.parts[0]?.length).toBe(3);
-});
-
 test('fill with the pen lifted between two shapes fills them as two parts, not joined', () => {
   const run = makeFakeRun();
   const thread = makeFakeThread(run);

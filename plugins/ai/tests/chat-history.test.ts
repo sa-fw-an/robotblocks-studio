@@ -10,20 +10,13 @@ const CHAT = [
 ];
 const ROOMY = { mostMessages: 20, mostCharacters: 1_000 };
 
-test('a short chat is sent whole', () => {
-  expect(newestMessages(CHAT, 'learner', ROOMY)).toEqual(CHAT);
-});
+test('a chat over the count or the characters drops its oldest messages, and starts with the learner', () => {
+  const keptOf = (limits: Parameters<typeof newestMessages>[2]) =>
+    newestMessages(CHAT, 'learner', limits).map((message) => message.text);
 
-test('a chat over the count keeps its newest messages, starting with the learner', () => {
-  const kept = newestMessages(CHAT, 'learner', { mostMessages: 4, mostCharacters: 1_000 });
-
-  expect(kept.map((message) => message.text)).toEqual(['three', 'four', 'five']);
-});
-
-test('a chat over the characters drops its oldest messages first', () => {
-  const kept = newestMessages(CHAT, 'learner', { mostMessages: 20, mostCharacters: 13 });
-
-  expect(kept.map((message) => message.text)).toEqual(['three', 'four', 'five']);
+  expect(keptOf(ROOMY)).toEqual(['one', 'two', 'three', 'four', 'five']);
+  expect(keptOf({ ...ROOMY, mostMessages: 4 })).toEqual(['three', 'four', 'five']);
+  expect(keptOf({ ...ROOMY, mostCharacters: 13 })).toEqual(['three', 'four', 'five']);
 });
 
 test('the newest message is kept even when it is long on its own', () => {

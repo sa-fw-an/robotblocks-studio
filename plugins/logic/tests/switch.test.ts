@@ -12,66 +12,36 @@ function insideSwitch(world: FakeWorld, value: number | string) {
   world.ctx.memory(memory).switches.push({ value, isMatched: false });
 }
 
-test('switch runs its mouth once and passes its signal up', () => {
+test('switch runs its mouth once, passes its signal up and forgets its value', () => {
   const world = makeFakeWorld({ mouthSignals: ['break'] });
-
   const signal = runBlock(switchBlock, world, { value: 2 });
-
   expect(world.mouthRuns).toEqual(['do']);
   expect(signal).toBe('break');
-});
-
-test('switch forgets its value when its mouth is done', () => {
-  const world = makeFakeWorld();
-
-  runBlock(switchBlock, world, { value: 2 });
-
   expect(world.ctx.memory(memory).switches).toEqual([]);
 });
 
-test("case runs its mouth when its value is the same as the switch's value", () => {
+test.each([
+  ['2', 2, 2, ['do']],
+  ['3', 2, 3, []],
+  ['the fraction 1/2', 0.5, makeFraction(1, 2), ['do']],
+  ['the text "2"', 2, '2', ['do']],
+  ['the text "1/4"', 0.25, '1/4', ['do']],
+])(
+  'case %s in a switch on %d runs its mouth only when they are equal',
+  (_name, switched, value, runs) => {
+    const world = makeFakeWorld();
+    insideSwitch(world, switched);
+    runBlock(caseBlock, world, { value });
+    expect(world.mouthRuns).toEqual(runs);
+  },
+);
+
+test('only the first matching case runs, and default does not after it', () => {
   const world = makeFakeWorld();
   insideSwitch(world, 2);
-
-  runBlock(caseBlock, world, { value: 2 });
-
-  expect(world.mouthRuns).toEqual(['do']);
-});
-
-test("case skips its mouth when its value is not the switch's value", () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 2);
-
-  runBlock(caseBlock, world, { value: 3 });
-
-  expect(world.mouthRuns).toEqual([]);
-});
-
-test('case matches numbers by size, so 1/2 matches 0.5', () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 0.5);
-
-  runBlock(caseBlock, world, { value: makeFraction(1, 2) });
-
-  expect(world.mouthRuns).toEqual(['do']);
-});
-
-test('case matches text that reads the same, so "2" matches 2', () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 2);
-
-  runBlock(caseBlock, world, { value: '2' });
-
-  expect(world.mouthRuns).toEqual(['do']);
-});
-
-test('only the first matching case runs', () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 2);
-
   runBlock(caseBlock, world, { value: 2 });
   runBlock(caseBlock, world, { value: 2 });
-
+  runBlock(defaultBlock, world);
   expect(world.mouthRuns).toEqual(['do']);
 });
 
@@ -94,38 +64,13 @@ test('default runs its mouth when no case matched', () => {
   expect(world.mouthRuns).toEqual(['do']);
 });
 
-test('default skips its mouth when a case already matched', () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 2);
-
-  runBlock(caseBlock, world, { value: 2 });
-  runBlock(defaultBlock, world);
-
-  expect(world.mouthRuns).toEqual(['do']);
-});
-
-test('case outside a switch stops the thread with a kind message', () => {
-  expect(() => runBlock(caseBlock, makeFakeWorld(), { value: 1 })).toThrow(
-    new FakeFailure('notInSwitch', undefined),
-  );
-});
-
-test('default outside a switch stops the thread with a kind message', () => {
-  expect(() => runBlock(defaultBlock, makeFakeWorld())).toThrow(
-    new FakeFailure('notInSwitch', undefined),
-  );
+test('case and default outside a switch stop the thread with a kind message', () => {
+  const fails = new FakeFailure('notInSwitch');
+  expect(() => runBlock(caseBlock, makeFakeWorld(), { value: 1 })).toThrow(fails);
+  expect(() => runBlock(defaultBlock, makeFakeWorld())).toThrow(fails);
 });
 
 test('case and default say they belong inside switch', () => {
   expect(caseBlock.belongsInside).toEqual(['logic.switch']);
   expect(defaultBlock.belongsInside).toEqual(['logic.switch']);
-});
-
-test('case matches a typed fraction with the same number', () => {
-  const world = makeFakeWorld();
-  insideSwitch(world, 0.25);
-
-  runBlock(caseBlock, world, { value: '1/4' });
-
-  expect(world.mouthRuns).toEqual(['do']);
 });

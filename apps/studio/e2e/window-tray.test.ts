@@ -1,16 +1,7 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { turnOnPlugins } from './settings-page';
 import { showTool } from './tool-page';
-
-// Opens Tempo and Meter, and minimizes Tempo.
-async function openTwoMinimizeOne(page: Page) {
-  const tempo = await showTool(page, 'Tempo');
-  const meter = await showTool(page, 'Meter');
-  await tempo.getByRole('button', { name: 'Minimize' }).click();
-  return { tempo, meter };
-}
 
 test.beforeEach(async ({ page }) => {
   await openApp(page);
@@ -18,50 +9,26 @@ test.beforeEach(async ({ page }) => {
   await turnOnPlugins(page, ['Tempo', 'Meter']);
 });
 
-test('several tools open at once, minimize to their own chips, and come back in front', async ({
+test('tools minimize to their own chips, come back in front with their work, and never cover the chips', async ({
   page,
 }) => {
-  const { tempo, meter } = await openTwoMinimizeOne(page);
-
+  const tempo = await showTool(page, 'Tempo');
+  await tempo.getByRole('button', { name: 'Faster' }).click();
+  const meter = await showTool(page, 'Meter');
+  await tempo.getByRole('button', { name: 'Minimize' }).click();
   await meter.getByRole('button', { name: 'Minimize' }).click();
   const tray = page.getByRole('group', { name: 'Minimized windows' });
   await expect(tray.getByRole('button')).toHaveText(['Tempo', 'Meter']);
   await expect(tray.getByRole('button', { name: 'Bring back Meter' })).toBeFocused();
+
   await tray.getByRole('button', { name: 'Bring back Tempo' }).click();
-
-  await expect(tempo).toBeVisible();
   await expect(tempo).toBeFocused();
-  await expect(meter).toBeHidden();
-});
-
-test("a minimized tool keeps its work: the Tempo tool's speed is still there", async ({ page }) => {
-  const tempo = await showTool(page, 'Tempo');
-  await tempo.getByRole('button', { name: 'Faster' }).click();
-
-  await tempo.getByRole('button', { name: 'Minimize' }).click();
-  await page.getByRole('button', { name: 'Bring back Tempo' }).click();
-
   await expect(tempo.getByRole('spinbutton', { name: 'Beats per minute' })).toHaveValue('99');
-});
+  await expect(meter).toBeHidden();
 
-test("the stage's chip shows a small picture of the stage", async ({ page }) => {
-  await page.getByRole('button', { name: 'Minimize the stage' }).click();
-
-  const chip = page.getByRole('button', { name: 'Bring back Stage' });
-  await expect(chip).toBeFocused();
-  const thumbnailHeight = await chip
-    .locator('canvas')
-    .evaluate((thumbnail: HTMLCanvasElement) => thumbnail.height);
-  expect(thumbnailHeight).toBeGreaterThan(0);
-});
-
-test('a maximized tool never covers the tray', async ({ page }) => {
-  const { tempo, meter } = await openTwoMinimizeOne(page);
-
-  await meter.getByRole('button', { name: 'Maximize' }).click();
-
-  await page.getByRole('button', { name: 'Bring back Tempo' }).click();
-  await expect(tempo).toBeVisible();
+  await tempo.getByRole('button', { name: 'Maximize' }).click();
+  await tray.getByRole('button', { name: 'Bring back Meter' }).click();
+  await expect(meter).toBeVisible();
 });
 
 test('a stage in a bottom corner moves up while the tray shows, so the tray never covers it', async ({

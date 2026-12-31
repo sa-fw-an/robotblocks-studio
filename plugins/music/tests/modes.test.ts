@@ -8,12 +8,6 @@ test('every mode is a choice, from the 7-note modes to the pentatonics and custo
   );
 });
 
-test('modes keep their steps: harmonic minor, minor blues and the minor pentatonic', () => {
-  expect(modeOffsets('harmonic-minor')).toEqual([0, 2, 3, 5, 7, 8, 11]);
-  expect(modeOffsets('minor-blues')).toEqual([0, 3, 5, 6, 7, 10]);
-  expect(modeOffsets('minor-pentatonic')).toEqual([0, 3, 5, 7, 10]);
-});
-
 // Each scale's notes above its tonic as music theory books give them, rooted on C.
 test.each([
   { mode: 'major', notes: 'C D E F G A B', semitones: [0, 2, 4, 5, 7, 9, 11] },

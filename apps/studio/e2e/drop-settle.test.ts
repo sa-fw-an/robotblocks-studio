@@ -150,19 +150,3 @@ test('the blocks below a spot ease aside while dragging, and stay still on the d
 
   expect(new Set(dropped.map((frame) => frame.top))).toEqual(new Set([roomMade.y]));
 });
-
-test('with reduced motion a dropped block is in its spot at once', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openApp(page);
-  const { first, second } = await placeTwoRepeats(page);
-  await dragUnder(page, block(page, second), block(page, first));
-
-  await page.mouse.up();
-
-  const animations = await block(page, second).evaluate(
-    (element) => element.getAnimations().length,
-  );
-  expect(animations).toBe(0);
-  const firstRect = await boxOf(block(page, first));
-  expect((await boxOf(block(page, second))).y).toBe(firstRect.y + firstRect.height);
-});

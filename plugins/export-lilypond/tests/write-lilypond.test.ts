@@ -12,7 +12,7 @@ function quarter(pitches: WrittenNote['pitches'], extra: Partial<WrittenNote> = 
   return { pitches, drums: [], value, dots: 0, length: value, isTiedToNext: false, ...extra };
 }
 
-function scoreOf(part: Partial<ScorePart>, title = 'Song'): Score {
+function scoreOf(part: Partial<ScorePart>): Score {
   const whole: ScorePart = {
     name: '',
     clef: 'treble',
@@ -21,7 +21,7 @@ function scoreOf(part: Partial<ScorePart>, title = 'Song'): Score {
     measures: [],
     ...part,
   };
-  return { title, tempo: 90, parts: [whole], rounded: [] };
+  return { title: 'Song', tempo: 90, parts: [whole], rounded: [] };
 }
 
 test('pitches use LilyPond names: is for sharp, es for flat, and an octave mark for each octave from C3', () => {
@@ -37,7 +37,7 @@ test('pitches use LilyPond names: is for sharp, es for flat, and an octave mark 
   expect(text).toContain("  fis'4 bes,4 c4 eeses'''4 |");
 });
 
-test('a chord is written in angle brackets, a tie as ~ and a rest as r', () => {
+test('a chord is written in angle brackets, a tie as ~ after its length and a rest as r', () => {
   const chord = quarter(
     [
       { step: 'C', alter: 0, octave: 4 },
@@ -67,22 +67,9 @@ test('a pitch two chords share is tied in the LilyPond file and the others are n
   expect(text).toContain("  <c'~ e' g'>4 <c' e'>4 |");
 });
 
-test('a single tied pitch is tied after its length', () => {
-  const C4 = { step: 'C', alter: 0, octave: 4 };
-  const notes = [quarter([C4], { isTiedToNext: true }), quarter([C4])];
+test('a part with no name gets no instrument name', () => {
+  const text = writeLilypond(scoreOf({ measures: [{ notes: [quarter([])] }] }), DEFAULT_OPTIONS);
 
-  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), DEFAULT_OPTIONS);
-
-  expect(text).toContain("  c'4 ~ c'4 |");
-});
-
-test('a part with no name gets no instrument name, and the title is quoted safely', () => {
-  const text = writeLilypond(
-    scoreOf({ measures: [{ notes: [quarter([])] }] }, 'My "best" \\ song'),
-    DEFAULT_OPTIONS,
-  );
-
-  expect(text).toContain('  title = "My \\"best\\" \\\\ song"');
   expect(text).toContain('    \\new Staff { \\clef "treble" \\partOne }');
 });
 

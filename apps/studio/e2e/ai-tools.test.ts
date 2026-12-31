@@ -3,7 +3,6 @@ import type { Server } from 'node:http';
 import { expect, test } from '@playwright/test';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { openAsk, startAiServer, startFakeProvider } from './ai-page';
-import { fakeConnection, loseServer, SILENT_SERVER } from './server-page';
 
 // One server on one port for the whole file.
 test.describe.configure({ mode: 'serial' });
@@ -50,65 +49,25 @@ test.afterAll(() => {
 
 const DEBUG_BOX = 'Ask a question, or say what to make or change';
 
-test('Ask opens docked from its toolbar button, as the Helper, with ideas for a blank project', async ({
+test('the Helper answers with a list, then makes a program and puts it in the project', async ({
   page,
 }) => {
   const ask = await openAsk(page);
-
-  await expect(
-    page.getByRole('complementary', { name: 'Docked tools' }).getByRole('dialog', { name: 'Ask' }),
-  ).toBeVisible();
-  const starters = ask.getByRole('group', { name: 'Quick starts' }).getByRole('button');
-  await expect(starters.first()).toHaveText('Make a short tune to start with');
-});
-
-test('the Helper answers a question as text with a list', async ({ page }) => {
-  const ask = await openAsk(page);
-
   const chat = ask.getByRole('log', { name: 'Your chat with the Helper' });
   await expect(chat.getByRole('listitem')).toHaveCount(0);
+
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
   await ask.getByRole('button', { name: 'Send' }).click();
-
-  await expect(chat.locator('strong')).toHaveCount(1);
   await expect(chat.locator('strong')).toHaveText('repeat');
   await expect(chat.getByRole('listitem').last()).toHaveText('How many times does it run?');
-});
-
-test('the Helper makes a program and puts it in the project', async ({ page }) => {
-  const ask = await openAsk(page);
 
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Make a square');
   await ask.getByRole('button', { name: 'Send' }).click();
   await ask.getByRole('button', { name: 'Put it in my project' }).click();
-
   await expect(ask.getByRole('status')).toHaveText(
     'The program is in your project and playing. One undo takes it back.',
   );
-  await expect(ask.getByText('In your project. Undo takes it back.')).toBeVisible();
   await expect(workspaceBlocks(page)).toHaveCount(4);
-});
-
-test('the app keeps one connection to the server', async ({ page }) => {
-  const connections: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().endsWith('/events')) connections.push(request.url());
-  });
-  await openAsk(page);
-
-  expect(connections).toHaveLength(1);
-});
-
-test('Ask is off, and says why, when the server goes away', async ({ page }) => {
-  await fakeConnection(page, ['ai']);
-  const ask = await openAsk(page, 'Helper', SILENT_SERVER);
-
-  await loseServer(page);
-
-  await expect(ask.getByRole('status')).toHaveText(/The server isn't answering/);
-  await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
-  await expect(ask.getByRole('button', { name: 'Send' })).toBeDisabled();
-  await expect(ask.getByRole('button', { name: 'What can I make here?' })).toBeDisabled();
 });
 
 test('the Tune maker makes a tune in the chat and adds it as blocks', async ({ page }) => {

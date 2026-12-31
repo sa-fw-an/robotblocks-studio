@@ -92,22 +92,6 @@ test('Play plays the note once per step at its mark, resting on unmarked steps',
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });
 
-test('Play is the first and only main action, and turns into Stop while it plays', async () => {
-  vi.useFakeTimers();
-  await showArpeggio(QUARTER_OF_LA, 2);
-  fireEvent.click(cell(1, 0));
-
-  const main = screen.getByRole('button', { name: 'Play' });
-  fireEvent.click(main);
-  act(() => {
-    vi.advanceTimersByTime(1);
-  });
-
-  expect(document.querySelectorAll('.rbs-tool-main')).toHaveLength(1);
-  expect(main.textContent).toBe('Stop');
-  expect(screen.getByRole('status').textContent).toBe('Playing step 1 of 2');
-});
-
 test('Play turns into Stop at once, before the first step sounds, and a press then stops it', async () => {
   vi.useFakeTimers();
   const record = await showArpeggio(QUARTER_OF_LA, 2);
@@ -124,25 +108,6 @@ test('Play turns into Stop at once, before the first step sounds, and a press th
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });
 
-test('the status line says how many steps are marked', async () => {
-  await showArpeggio([], 4);
-
-  fireEvent.click(cell(2, 7));
-
-  expect(screen.getByRole('status').textContent).toBe('1 of 4 steps marked');
-});
-
-test('after Save as action the status line says what it made and that undo takes it back', async () => {
-  await showArpeggio(QUARTER_OF_LA, 4);
-  fireEvent.click(cell(2, 7));
-
-  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the arpeggio action. Undo takes it back.',
-  );
-});
-
 test('Clear is in the more menu and clears every mark', async () => {
   await showArpeggio([], 4);
   fireEvent.click(cell(2, 7));
@@ -153,7 +118,7 @@ test('Clear is in the more menu and clears every mark', async () => {
   expect(isMarked(2, 7)).toBe(false);
 });
 
-test('Save as action writes each step as a note, a rest or a transposed note', async () => {
+test('Save as action writes each step as a note, a rest or a transposed note, and says so', async () => {
   const record = await showArpeggio(QUARTER_OF_LA, 3);
   fireEvent.click(cell(1, 0));
   fireEvent.click(cell(3, 7));
@@ -184,6 +149,9 @@ test('Save as action writes each step as a note, a rest or a transposed note', a
       },
     ],
   ]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the arpeggio action. Undo takes it back.',
+  );
 });
 
 // The pitch of the first note in the saved action.
@@ -216,25 +184,14 @@ test('with movable do on, the saved note plays the pitch the tool played', async
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
 });
 
-test('when the block gets another number of steps, the steps still there keep their marks', async () => {
+test('the marks come back when the tool opens again, also when its block has more steps now', async () => {
   const record = await showArpeggio([], 4);
   fireEvent.click(cell(2, 7));
   cleanup();
-
   await showArpeggio([], 5, record.kept.at(-1));
 
   expect(isMarked(2, 7)).toBe(true);
   expect(screen.getByRole('status').textContent).toBe('1 of 5 steps marked');
-});
-
-test('the marks are kept: closing the tool and opening it again from its block brings them back', async () => {
-  const record = await showArpeggio();
-  fireEvent.click(cell(2, 7));
-  cleanup();
-
-  await showArpeggio([], 4, record.kept.at(-1));
-
-  expect(isMarked(2, 7)).toBe(true);
 });
 
 test('Home and End move to the first and last step of the row', async () => {

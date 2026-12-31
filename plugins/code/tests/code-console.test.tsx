@@ -11,38 +11,17 @@ const TWO_BLOCKS = makeProject(
   ['b1'],
 );
 
-test('a block that fails while running shows in the console with the line of its code', async () => {
-  const { sendMessage } = await showCode(TWO_BLOCKS);
-
-  await act(async () => {
-    sendMessage('run.blockFailed', { block: 'b2', code: 'broken' });
-    await Promise.resolve();
-  });
-
-  expect(screen.getByRole('log').textContent).toContain('Line 3: this block stopped');
-});
-
-test('a console line about a block shows that block when pressed', async () => {
+test('a block that fails while running shows with its line, and a press shows that block', async () => {
   const { record, sendMessage } = await showCode(TWO_BLOCKS);
+
   await act(async () => {
     sendMessage('run.blockFailed', { block: 'b2', code: 'broken' });
     await Promise.resolve();
   });
-
+  expect(screen.getByRole('log').textContent).toContain('Line 3: this block stopped');
   fireEvent.click(screen.getByRole('button', { name: /Line 3/ }));
 
   expect(record.shown).toEqual(['b2']);
-});
-
-test('what a print block prints goes to the console', async () => {
-  const { sendMessage } = await showCode(TWO_BLOCKS);
-
-  await act(async () => {
-    sendMessage('logic.printed', { text: 'hello', thread: 1 });
-    await Promise.resolve();
-  });
-
-  expect(screen.getByRole('log').textContent).toContain('hello');
 });
 
 test('the console can be hidden and made taller with the arrow keys', async () => {

@@ -22,7 +22,7 @@ function upgradeToVersion2(project: Project): Project {
   return runUpgradesTo(2, project);
 }
 
-test('a version 1 tuplet, 3 notes in the time of 2, becomes multiply note value 2/3, so it sounds the same', () => {
+test('a version 1 tuplet, 5 notes in the time of 4, becomes multiply note value 4/5, so it sounds the same', () => {
   const project = upgradeToVersion2(
     projectWith({
       b1: { name: 'music.tuplet', slots: { notes: 5, 'in-time-of': 4 }, inside: { do: 'b2' } },

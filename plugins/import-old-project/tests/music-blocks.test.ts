@@ -1,18 +1,23 @@
 import { expect, test } from 'vitest';
 import { openAsProject } from './old-files';
 
-test('an old rhythm2 of 3 × 1/8 plays three eighth notes, since its second value is a note value', async () => {
+test('an old rhythm2 reads its second value as a note value, the older rhythm as the bottom of one', async () => {
   const blocks = [
-    [0, ['rhythm2', {}], 0, 0, [null, 1, 2, null]],
+    [0, ['rhythm2', {}], 0, 0, [null, 1, 2, 5]],
     [1, ['number', { value: 3 }], 0, 0, [0]],
     [2, ['divide', {}], 0, 0, [0, 3, 4]],
     [3, ['number', { value: 1 }], 0, 0, [2]],
     [4, ['number', { value: 8 }], 0, 0, [2]],
+    [5, ['rhythm', {}], 0, 0, [0, 6, 7, null]],
+    [6, ['number', { value: 3 }], 0, 0, [5]],
+    [7, ['number', { value: 8 }], 0, 0, [5]],
   ];
 
   const { project } = await openAsProject('rhythm.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b0).toEqual({ name: 'music.rhythm', slots: { count: 3, value: '1/8' } });
+  const rhythm = { name: 'music.rhythm', slots: { count: 3, value: '1/8' } };
+  expect(project.blocks.b0).toEqual({ ...rhythm, next: 'b5' });
+  expect(project.blocks.b5).toEqual(rhythm);
 });
 
 test('an old noise name, saved as noise2, becomes our brown noise', async () => {
@@ -56,43 +61,20 @@ test('an old number to pitch joins a worked-out octave by its name alone', async
   expect(project.blocks.b1o?.slots).toEqual({ left: { block: 'b1n' }, right: { block: 'b3' } });
 });
 
-test('the old 50 cents transpose moves by half a semitone', async () => {
+test('an old transpose moves by its semitones, and by half of one for 50 cents', async () => {
   const blocks = [
-    [0, ['settransposition', {}], 0, 0, [null, 1, null, null]],
+    [0, ['settransposition', {}], 0, 0, [null, 1, null, 4]],
     [1, ['divide', {}], 0, 0, [0, 2, 3]],
     [2, ['number', { value: 50 }], 0, 0, [1]],
     [3, ['number', { value: 100 }], 0, 0, [1]],
+    [4, ['settransposition', {}], 0, 0, [0, 5, null, null]],
+    [5, ['number', { value: 2 }], 0, 0, [4]],
   ];
 
-  const { project } = await openAsProject('cents.tb', JSON.stringify(blocks));
+  const { project } = await openAsProject('transpose.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b0).toEqual({
-    name: 'music.transpose',
-    slots: { semitones: 0.5 },
-  });
-});
-
-test('an old transpose by whole semitones stays our semitone transpose', async () => {
-  const blocks = [
-    [0, ['settransposition', {}], 0, 0, [null, 1, null, null]],
-    [1, ['number', { value: 2 }], 0, 0, [0]],
-  ];
-
-  const { project } = await openAsProject('semitones.tb', JSON.stringify(blocks));
-
-  expect(project.blocks.b0).toEqual({ name: 'music.transpose', slots: { semitones: 2 } });
-});
-
-test('the older rhythm block still reads its second value as the bottom of a fraction', async () => {
-  const blocks = [
-    [0, ['rhythm', {}], 0, 0, [null, 1, 2, null]],
-    [1, ['number', { value: 3 }], 0, 0, [0]],
-    [2, ['number', { value: 8 }], 0, 0, [0]],
-  ];
-
-  const { project } = await openAsProject('rhythm.tb', JSON.stringify(blocks));
-
-  expect(project.blocks.b0).toEqual({ name: 'music.rhythm', slots: { count: 3, value: '1/8' } });
+  expect(project.blocks.b0).toMatchObject({ name: 'music.transpose', slots: { semitones: 0.5 } });
+  expect(project.blocks.b4).toEqual({ name: 'music.transpose', slots: { semitones: 2 } });
 });
 
 test('an old ppp, saved as a set synth volume holder of 10, becomes our instrument volume for', async () => {

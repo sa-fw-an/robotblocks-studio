@@ -3,13 +3,18 @@ import { addressHash, answerPicker, home, openApp, openAppAtPicker } from './app
 import { openSettings } from './settings-page';
 import { workspace } from './workspace-page';
 
-test('Continue from Home opens the project at its own address, and Back returns to Home', async ({
+test('a project has its own address: Back closes Settings, then goes Home, and Forward opens it again', async ({
   page,
 }) => {
   await openApp(page);
-  await expect(workspace(page)).toBeVisible();
   expect(addressHash(page)).toMatch(/^#project\/.+/);
+  await openSettings(page);
+  const settings = page.getByRole('dialog', { name: 'Settings' });
+  await expect(settings).toBeVisible();
 
+  await page.goBack();
+  await expect(settings).toHaveCount(0);
+  await expect(home(page)).toHaveCount(0);
   await page.goBack();
   await expect(home(page)).toBeVisible();
   expect(addressHash(page)).toBe('#home');
@@ -17,20 +22,6 @@ test('Continue from Home opens the project at its own address, and Back returns 
   await page.goForward();
   await expect(home(page)).toHaveCount(0);
   await expect(workspace(page)).toBeVisible();
-});
-
-test('Back with Settings open closes only Settings, and a second Back goes to Home', async ({
-  page,
-}) => {
-  await openApp(page);
-  await openSettings(page);
-
-  await page.goBack();
-
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
-  await expect(home(page)).toHaveCount(0);
-  await page.goBack();
-  await expect(home(page)).toBeVisible();
 });
 
 test('on a first visit too, Back from the first project goes to Home', async ({ page }) => {

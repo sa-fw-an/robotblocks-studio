@@ -62,6 +62,17 @@ test('an answer given while the stream was closed is told when it opens again', 
   expect((await (await openEvents(doorUrl(address, ada.room, ben))).next())?.name).toBe('let-in');
 });
 
+test('someone who opens their stream again while they wait hears the answer there', async () => {
+  const { address, ada } = await startAskRoom();
+  const ben = await askToJoin(address, ada.room);
+  await openEvents(doorUrl(address, ada.room, ben));
+  const newer = await openEvents(doorUrl(address, ada.room, ben));
+
+  await callAs(address, ada, 'answer', { waiting: ben.waiting, isLetIn: true });
+
+  expect((await newer.next())?.name).toBe('let-in');
+});
+
 test('someone who stops waiting is gone from the list the host sees at once', async () => {
   const { address, ada } = await startAskRoom();
   const adaStream = await openStream(address, ada);

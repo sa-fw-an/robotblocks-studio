@@ -34,16 +34,11 @@ test('a thread started for another home stack uses that stack heap', () => {
   expect(runBlockToEnd(pop, listener)).toBe(7);
 });
 
-test('push puts values on top, and pop takes the top one off first', () => {
+test('push puts values on top, and pop takes the top one off first, then gives 0', () => {
   const { ctx } = ctxWithHeap(1, 'do');
 
   expect(runBlockToEnd(pop, ctx)).toBe('do');
   expect(runBlockToEnd(pop, ctx)).toBe(1);
-});
-
-test('pop on an empty heap gives 0', () => {
-  const { ctx } = ctxWithHeap();
-
   expect(runBlockToEnd(pop, ctx)).toBe(0);
 });
 

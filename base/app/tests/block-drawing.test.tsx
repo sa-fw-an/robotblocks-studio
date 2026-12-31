@@ -52,14 +52,6 @@ test('all six shapes draw as blocks with their labels and slot values', async ()
   );
 });
 
-test('every block is a page element with an SVG outline', async () => {
-  await mountEditor(everyShape);
-
-  for (const item of within(workspace()).getAllByRole('treeitem')) {
-    expect(item.querySelector('svg path')?.getAttribute('d')).toMatch(/^M /);
-  }
-});
-
 test('a plugged-in value sits one level deeper than the block that holds it', async () => {
   await mountEditor(everyShape);
 

@@ -59,6 +59,7 @@ test('Remove asks first, then a waiting moment goes and its changes count as uns
 test('Remove on a project that waits to be made stops tracking it, with all its moments', async () => {
   const { planet } = await showOffline(WAITING);
   const actions = within(travelPanel()).getByRole('group', { name: WAITING.title });
+  expect(within(actions).queryByRole('button', { name: 'Share on Planet…' })).toBeNull();
 
   fireEvent.click(within(actions).getByRole('button', { name: 'Remove' }));
   answer('Remove', 'Remove this project?');

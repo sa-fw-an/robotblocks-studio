@@ -33,13 +33,13 @@ test('the status bar piece shows the last printed text', async () => {
   expect(findPrintedLine(api).read()).toBe('11');
 });
 
-test('Play clears the printed text', async () => {
+test('Play clears the printed text, and a headless run, like an export, leaves it alone', async () => {
   const api = await startLogic();
   api.messages.send('logic.printed', { text: 'hello', thread: 1 });
   await waitForMessages();
-
+  contents.run?.reset?.(api, { isHeadless: true });
+  expect(findPrintedLine(api).read()).toBe('hello');
   contents.run?.reset?.(api, { isHeadless: false });
-
   expect(findPrintedLine(api).read()).toBe('');
 });
 
@@ -50,16 +50,6 @@ test("the logic service prints for another plugin's block, in that block's threa
   api.services.get<LogicService>('logic').print(world.ctx, '[1,2]');
 
   expect(world.sent).toEqual([{ name: 'logic.printed', data: { text: '[1,2]', thread: 1 } }]);
-});
-
-test('a headless run, like an export, leaves the printed text on screen alone', async () => {
-  const api = await startLogic();
-  api.messages.send('logic.printed', { text: 'hello', thread: 1 });
-  await waitForMessages();
-
-  contents.run?.reset?.(api, { isHeadless: true });
-
-  expect(findPrintedLine(api).read()).toBe('hello');
 });
 
 test('another plugin can say how its values print, and anything else prints as its JSON', async () => {

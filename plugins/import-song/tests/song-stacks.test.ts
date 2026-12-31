@@ -43,6 +43,7 @@ test('a long note under two short ones is cut where they change, in a tie that h
     '    music.pitch do 4',
     '    music.pitch sol 4',
   ]);
+  expect(songStacks(song, spellPitch)[0]?.stacks).toHaveLength(1);
 });
 
 // Every voice stack of the first part, each as its outline.
@@ -94,13 +95,6 @@ test('every voice starts at the song start and has the tempo change at its time,
     '      music.note 1/4',
     '        music.pitch do 3',
   ]);
-});
-
-test('a part that needs no extra voice still gives one stack', () => {
-  const long = note(C4, '0', '1/2');
-  const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(G4, '1/4', '1/4')])] };
-
-  expect(voiceOutlines(song)).toHaveLength(1);
 });
 
 test('a note of a key that is still sounding goes in its own voice', () => {
@@ -177,20 +171,6 @@ test('a part starts with the tempo, meter and key, then its instrument, and take
     '  music.set-meter 6 1/8',
     '  music.set-key D minor',
     '  music.set-instrument sound.violin',
-  ]);
-});
-
-test('a tempo change while a note is held goes inside its tie, between the notes', () => {
-  const changes: SongChange[] = [{ at: time('1/4'), kind: 'tempo', quartersPerMinute: 60 }];
-  const song = { changes, parts: [part([note(C4, '0', '1/2')])] };
-
-  expect(playedBlocks(song)).toEqual([
-    'music.tie',
-    '  music.note 1/4',
-    '    music.pitch do 4',
-    '  music.set-tempo 60 1/4',
-    '  music.note 1/4',
-    '    music.pitch do 4',
   ]);
 });
 

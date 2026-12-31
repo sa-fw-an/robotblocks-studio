@@ -36,7 +36,7 @@ const ELSE_IF_CHAIN: Record<BlockId, ProjectBlock> = {
   p3: print('three'),
 };
 
-test('an if-else whose else holds only an if is written as else if', () => {
+test('an if-else whose else holds only an if is written as else if, and reads back the same', () => {
   expect(linesOf(ELSE_IF_CHAIN).slice(1, -1)).toEqual([
     '  if (true) {',
     "    await mouse.print('one');",
@@ -46,9 +46,6 @@ test('an if-else whose else holds only an if is written as else if', () => {
     "    await mouse.print('three');",
     '  }',
   ]);
-});
-
-test('else if reads back as the same blocks', () => {
   expectReadsBack(ELSE_IF_CHAIN);
 });
 

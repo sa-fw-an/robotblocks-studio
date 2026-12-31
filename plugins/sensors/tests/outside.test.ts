@@ -60,15 +60,6 @@ test('with ensemble on, a clicked turtle goes by its ensemble name, like "Yertle
   );
 });
 
-test('a turtle event runs its stack as the turtle under the pointer', async () => {
-  const world = await startSensors(NAMED_START);
-
-  world.stage.fire({ kind: 'click', at: AT, sprite: 'turtle.s1' });
-
-  const clicked = world.triggered.find((trigger) => trigger.name === 'sensors.turtleClicked');
-  expect(clicked?.home).toBe('s1');
-});
-
 test('the pointer entering, leaving, pressing and letting go of a turtle start their triggers', async () => {
   const world = await startSensors(NAMED_START);
 

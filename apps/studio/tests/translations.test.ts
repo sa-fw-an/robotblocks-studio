@@ -46,11 +46,11 @@ function marksOf(words: string | undefined): string[] {
   return [...(words ?? '').matchAll(MARK)].map((found) => found[0]).toSorted();
 }
 
-// The keys a rule finds wrong in every words file of a language, each with its file, so one test names them all.
-function findWrong(language: string, findKeys: (translation: Translation) => string[]): string[] {
-  return listTranslations(language).flatMap((translation) =>
-    findKeys(translation).map((key) => `${translation.path} ${key}`),
-  );
+// The keys a rule finds wrong in every words file of these languages, each with its file, so one test names them all.
+function findWrong(languages: string[], findKeys: (translation: Translation) => string[]) {
+  return languages
+    .flatMap(listTranslations)
+    .flatMap((translation) => findKeys(translation).map((key) => `${translation.path} ${key}`));
 }
 
 const keysOf = (words: PlainObject) => listEntries(words).map(([key]) => key);
@@ -105,25 +105,27 @@ test('every words folder has a file for each language the base offers, and no ot
   expect(Object.keys(WORDS_FILES).toSorted()).toEqual(wanted.toSorted());
 });
 
-test.each(LANGUAGES)('%s has only keys that English has', (language) => {
-  expect(findWrong(language, ({ words, english }) => keysMissingIn(english, words))).toEqual([]);
+test('every language has only keys that English has', () => {
+  expect(findWrong(LANGUAGES, ({ words, english }) => keysMissingIn(english, words))).toEqual([]);
 });
 
-test.each(COMPLETE_LANGUAGES)('%s has every key that English has', (language) => {
-  expect(findWrong(language, ({ words, english }) => keysMissingIn(words, english))).toEqual([]);
+test('Spanish and Arabic have every key that English has', () => {
+  expect(
+    findWrong(COMPLETE_LANGUAGES, ({ words, english }) => keysMissingIn(words, english)),
+  ).toEqual([]);
 });
 
-test.each(LANGUAGES)('%s keeps every {mark} of the English words', (language) => {
-  expect(findWrong(language, changedMarks)).toEqual([]);
+test('every language keeps every {mark} of the English words', () => {
+  expect(findWrong(LANGUAGES, changedMarks)).toEqual([]);
 });
 
 // A translation must give a name for every slot, so a screen reader can say it.
-test.each(LANGUAGES)('%s names every slot of each block it labels', (language) => {
-  expect(findWrong(language, unnamedSlots)).toEqual([]);
+test('every language names every slot of each block it labels', () => {
+  expect(findWrong(LANGUAGES, unnamedSlots)).toEqual([]);
 });
 
-test.each(LANGUAGES)('%s gives different words to different choices side by side', (language) => {
-  expect(findWrong(language, sharedChoices)).toEqual([]);
+test('every language gives different words to different choices side by side', () => {
+  expect(findWrong(LANGUAGES, sharedChoices)).toEqual([]);
 });
 
 // Japanese in kana is for children who can't read kanji yet.
@@ -133,5 +135,5 @@ test('Japanese in kana uses no kanji', () => {
       .filter(([, text]) => /\p{Script=Han}/u.test(text))
       .map(([key]) => key);
 
-  expect(findWrong('ja-kana', withKanji)).toEqual([]);
+  expect(findWrong(['ja-kana'], withKanji)).toEqual([]);
 });

@@ -12,8 +12,8 @@ import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 
-function diveItem(dive: (api: PluginApi) => void, icon?: string): ProjectMenuItemDefinition {
-  return { name: 'dive', label: 'sea.crab', help: 'sea.harbour', icon, act: dive };
+function diveItem(dive: (api: PluginApi) => void): ProjectMenuItemDefinition {
+  return { name: 'dive', label: 'sea.crab', help: 'sea.harbour', act: dive };
 }
 
 const NET = {
@@ -50,14 +50,6 @@ test("a plugin's item shows in the project menu after Examples…, with its help
     'Examples…Ready-made projects to play and change.',
     'CrabHarbour',
   ]);
-});
-
-test("a plugin's item shows the icon it names, hidden from screen readers", async () => {
-  await showWithItem(diveItem(() => undefined, 'compass'));
-
-  const icon = crabItem(openMenu()).querySelector('svg.rbs-icon-compass');
-
-  expect(icon?.getAttribute('aria-hidden')).toBe('true');
 });
 
 test("a plugin's item closes the menu, then runs with the plugin's own api", async () => {

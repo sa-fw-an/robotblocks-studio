@@ -33,8 +33,10 @@ test('Enter saves the new name, trimmed, closes the menu and gives the focus bac
   const shown = await startRenaming();
 
   fireEvent.change(shown.field, { target: { value: '  Rain song  ' } });
-  fireEvent.keyDown(shown.field, { key: 'Enter' });
+  const isLeftToTheTitle = fireEvent.keyDown(shown.field, { key: 'Enter' });
 
+  // An Enter that went on would press the title, which has the focus now, and open the menu again.
+  expect(isLeftToTheTitle).toBe(false);
   expect(screen.queryByRole('dialog', { name: 'Project' })).toBeNull();
   expect(await screen.findByRole('button', { name: 'Rain song, project menu' })).toBe(
     document.activeElement,
@@ -43,15 +45,6 @@ test('Enter saves the new name, trimmed, closes the menu and gives the focus bac
     expect(shown.program.read().title).toBe('Rain song');
   });
   expect(await storedTitle(shown)).toBe('Rain song');
-});
-
-test('Enter is used up by the name box, so it does not press the title again', async () => {
-  const shown = await startRenaming();
-
-  fireEvent.change(shown.field, { target: { value: 'Rain song' } });
-  const isNotUsedUp = fireEvent.keyDown(shown.field, { key: 'Enter' });
-
-  expect(isNotUsedUp).toBe(false);
 });
 
 test('Escape keeps the old name, closes the menu and gives the focus back to the title', async () => {

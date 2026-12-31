@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { listPalettes, makeFindText } from '@rbs/app';
 import { choosePlugins, isBlockShown, keepPluginsOff, readPresetFile } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
 import { DEFAULT_PRESET_ID, findPreset } from '../src/presets/shipped-presets';
@@ -25,14 +23,24 @@ function withNeeds(chosen: readonly string[]): string[] {
   return [...set];
 }
 
-test.each(SHIPPED_PRESETS)('the shipped %s preset file has its own id', (id) => {
-  expect(readPresetFile(readShippedFile(id)).id).toBe(id);
-});
+test.each(SHIPPED_PRESETS)(
+  'the shipped %s preset has its own id, and names only plugins and blocks we have',
+  async (id) => {
+    const preset = readPresetFile(readShippedFile(id));
 
-test.each(SHIPPED_PRESETS)('the shipped %s preset picks only plugins in the catalog', (id) => {
-  const preset = readPresetFile(readShippedFile(id));
-  expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
-});
+    expect(preset.id).toBe(id);
+    expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
+    for (const [plugin, choice] of Object.entries(preset.blocks)) {
+      const contents = await catalog.find((entry) => entry.info.name === plugin)?.load();
+      const names = (contents?.blocks ?? []).map((block) => block.name);
+      const listed = 'only' in choice ? choice.only : choice.hide;
+      expect(
+        listed.filter((name) => !names.includes(name)),
+        plugin,
+      ).toEqual([]);
+    }
+  },
+);
 
 test('the picker starts on Music, which Skip and a preset that is gone give too', () => {
   expect(DEFAULT_PRESET_ID).toBe('music');
@@ -44,32 +52,6 @@ test('the Studio preset picks exactly the plugins in the catalog', () => {
   expect(studio.plugins.toSorted()).toEqual(CATALOG_NAMES.toSorted());
   expect(studio.blocks).toEqual({});
 });
-
-test.each(SHIPPED_PRESETS)(
-  'the shipped %s preset never gives a plugin both only and hide',
-  (id) => {
-    // JSON.parse only ever makes plain values.
-    const file = JSON.parse(readShippedFile(id)) as PlainValue;
-    const blocks = isPlainObject(file) && isPlainObject(file.blocks) ? file.blocks : {};
-    const both = Object.values(blocks).filter(
-      (choice) => isPlainObject(choice) && 'only' in choice && 'hide' in choice,
-    );
-    expect(both).toEqual([]);
-  },
-);
-
-test.each(SHIPPED_PRESETS)(
-  'every block the shipped %s preset names is a real block',
-  async (id) => {
-    const preset = readPresetFile(readShippedFile(id));
-    for (const [plugin, choice] of Object.entries(preset.blocks)) {
-      const contents = await catalog.find((entry) => entry.info.name === plugin)?.load();
-      const names = (contents?.blocks ?? []).map((block) => block.name);
-      const listed = 'only' in choice ? choice.only : choice.hide;
-      expect(listed.filter((name) => !names.includes(name))).toEqual([]);
-    }
-  },
-);
 
 test("Music's palettes hide its advanced blocks, which still load", async () => {
   const music = readPresetFile(readShippedFile('music'));

@@ -7,6 +7,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// Long enough for a tab that comes back to have read the stored project and opened it, were it to.
+function wouldHaveCaughtUp(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 20));
+}
+
 // Two tabs with the same project open, and `b1` added and saved in the second one.
 async function editInSecondTab() {
   const first = await startStorage();
@@ -36,7 +41,7 @@ test('a change here that still waits to be saved is not thrown away', async () =
   await messagesDelivered();
 
   window.dispatchEvent(new Event('focus'));
-  await messagesDelivered();
+  await wouldHaveCaughtUp();
 
   expect(first.program.read().blocks.b2).toBeDefined();
 });
@@ -94,7 +99,7 @@ test('coming back to a tab changes nothing when no other tab saved', async () =>
   const before = first.program.read();
 
   window.dispatchEvent(new Event('focus'));
-  await messagesDelivered();
+  await wouldHaveCaughtUp();
 
   expect(first.program.read()).toBe(before);
 });
@@ -104,7 +109,7 @@ test('coming back to a tab never takes its project out of a room it is shared in
   const shared = first.program.share({ seq: 0, onWaiting: () => undefined });
 
   window.dispatchEvent(new Event('focus'));
-  await messagesDelivered();
+  await wouldHaveCaughtUp();
 
   expect(shared.isOn()).toBe(true);
 });

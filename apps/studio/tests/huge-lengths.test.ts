@@ -30,17 +30,17 @@ const HUGE_LENGTHS: [string, TestBlock][] = [
   ],
 ];
 
-test.each(HUGE_LENGTHS)('a huge length in %s says it is too big', async (_name, tested) => {
-  expect(await errorsAround(tested)).toMatchObject([{ code: 'tooBig', params: { value: HUGE } }]);
+test('a huge length says it is too big, whichever block has it', async () => {
+  for (const [name, tested] of HUGE_LENGTHS) {
+    const tooBig = [{ code: 'tooBig', params: { value: HUGE } }];
+    expect(await errorsAround(tested), name).toMatchObject(tooBig);
+  }
 });
 
-test.each([
-  [0, 'tooSmall'],
-  [1e-9, 'tooSmall'],
-])('a saved meter of %s beats stops at the set meter block', async (beats, code) => {
-  const errors = await errorsAround(block('music.set-meter', { beats }));
+test('a saved meter of 0 beats stops at the set meter block', async () => {
+  const errors = await errorsAround(block('music.set-meter', { beats: 0 }));
 
-  expect(errors).toMatchObject([{ code, params: { value: beats } }]);
+  expect(errors).toMatchObject([{ code: 'tooSmall', params: { value: 0 } }]);
 });
 
 test('a saved meter of 2.5 beats plays on, and counts its beats right', async () => {

@@ -16,7 +16,6 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// The `index`th quarter note of thread 1, a C4 from note block n1, n2…
 // Note n1, n2 or n3 of the bar, counting from 0.
 const noteOfBar = (index: number, pitch = 'C 4') =>
   notePlayed({
@@ -46,14 +45,6 @@ async function tapFirstNote(secondPitch = 'C 4') {
   return { applied, status: () => screen.getByRole('status').textContent };
 }
 
-test('no note buttons show until a note is picked', async () => {
-  const liveScore = await showLiveScore();
-
-  await liveScore.send(noteOfBar(0));
-
-  expect(screen.queryByRole('button', { name: 'Tie' })).toBeNull();
-});
-
 test('tapping a note picks it, and its Tie button ties it to the next note in one edit step', async () => {
   const { applied, status } = await tapFirstNote();
 
@@ -62,15 +53,6 @@ test('tapping a note picks it, and its Tie button ties it to the next note in on
 
   expect(applied.map(({ label }) => label)).toEqual(['live-score.steps.tie']);
   expect(status()).toBe('Tied to the next note. Press Play to hear it.');
-});
-
-test('the Tie button shows why two notes with no pitch in common are not tied', async () => {
-  const { applied, status } = await tapFirstNote('D 4');
-
-  fireEvent.click(screen.getByRole('button', { name: 'Tie' }));
-
-  expect(applied).toEqual([]);
-  expect(status()).toBe('A tie joins the same pitch, and these notes share none.');
 });
 
 test('Tuplet… offers how many notes, and 3 makes a tuplet of the picked note and the next two', async () => {

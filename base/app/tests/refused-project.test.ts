@@ -50,7 +50,10 @@ async function openOverBlocks(projectText: string) {
   const keep = vi.fn(() => Promise.resolve());
   kernel.apiFor('sea').files.beforeReplace(keep);
   const opening = storage.openFromFile(writeSaveFile({ projectText, assetFiles: new Map() }));
-  const error: unknown = await opening.catch((caught: unknown) => caught);
+  const error: unknown = await opening.then(
+    () => undefined,
+    (caught: unknown) => caught,
+  );
   return { error, keep, handle: database.stores.get('fileHandles')?.get(id) };
 }
 
@@ -69,4 +72,14 @@ test('a file whose project is not JSON is refused with its own problem', async (
   const { error } = await openOverBlocks('{oops');
 
   expect(error).toBeInstanceOf(ProjectFileError);
+});
+
+test('a file opened over the project forgets the old device file, so Save never writes over it', async () => {
+  const { program, storage } = await startStorage();
+  await storage.openLastProject();
+
+  const opened = await openOverBlocks(JSON.stringify(program.read()));
+
+  expect(opened.error).toBeUndefined();
+  expect(opened.handle).toBeUndefined();
 });

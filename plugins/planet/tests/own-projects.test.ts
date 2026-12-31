@@ -91,3 +91,16 @@ test('a session the server ended is forgotten, but not whose it was or their pro
   expect(planet.readMemory().account).toEqual({ username: 'ana', token: null });
   expect(myProjects(planet.readMemory())).toEqual([TRACKED]);
 });
+
+test('a list that comes in after signing out brings no projects', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  fakeServer({ '/mine': { data: [MY_ROW] } });
+  const kernel = await startPlanet({ isOn: true, address: ADDRESS });
+  const planet = findPlanet(kernel.apiFor('planet'));
+
+  const bringing = bringOwnProjects({ server: SERVER, planet });
+  planet.remember((memory) => ({ ...memory, account: null }));
+  await bringing;
+
+  expect(planet.readMemory().mine).toEqual([]);
+});

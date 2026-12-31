@@ -92,13 +92,13 @@ test('a note becomes a note on and a note off on its exact ticks, with volume 50
   ]);
 });
 
-test('a stack turned down in the Mixer is written softer, and one at 0 is left out', () => {
+test('a stack turned down in the Mixer is written softer, and a silent note or stack is left out', () => {
   const mixed = (at: number, mixVolume: number): Booking => {
     const plain = note({ hz: MIDDLE_C_HZ, at });
     // Cast: `note` makes this data as an object.
     return { ...plain, data: { ...(plain.data as object), mixVolume } };
   };
-  const file = readWritten([mixed(0, 50), mixed(2, 0)]);
+  const file = readWritten([mixed(0, 50), mixed(2, 0), note({ at: 3, volume: 0 })]);
 
   const noteOns = file.tracks[1]?.filter(({ bytes }) => bytes[0] === 0x90);
   expect(noteOns).toEqual([{ tick: 0, bytes: [0x90, 60, 32] }]);
@@ -165,27 +165,18 @@ test('each tempo is a tempo event on its tick', () => {
   expect(file.tracks[1]?.[3]).toEqual({ tick: 960, bytes: [0x90, 69, 64] });
 });
 
-test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cannot write is left out', () => {
+test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and those MIDI cannot write are left out', () => {
+  const meter = (at: number, beatsPerBar: number, beatValue: string) =>
+    message('music.meterChanged', at, { thread: 1, beatsPerBar, beatValue });
   const file = readWritten(
     [note({ length: 3 })],
-    [
-      message('music.meterChanged', 1, { thread: 1, beatsPerBar: 2, beatValue: '3/8' }),
-      message('music.meterChanged', 2, { thread: 1, beatsPerBar: 3, beatValue: '1/3' }),
-    ],
+    [meter(1, 2, '3/8'), meter(2, 3, '1/3'), meter(2.5, 300, '1/4')],
   );
 
-  expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x58, 4, 6, 3, 24, 8] });
-  expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
-});
-
-test('a meter of more than 255 beats, which MIDI cannot write, is left out', () => {
-  const file = readWritten(
-    [note()],
-    [message('music.meterChanged', 0.5, { thread: 1, beatsPerBar: 300, beatValue: '1/4' })],
-  );
-
-  const meters = file.tracks[0]?.filter((event) => event.bytes[1] === 0x58);
-  expect(meters).toEqual([{ tick: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] }]);
+  expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toEqual([
+    { tick: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] },
+    { tick: 480, bytes: [0xff, 0x58, 4, 6, 3, 24, 8] },
+  ]);
 });
 
 test('a run whose notes are all silent or out of range writes no file', () => {
@@ -236,13 +227,6 @@ test('a note that ends as the next one on its key starts is turned off first, so
     { tick: 480, bytes: [0x80, 69, 0] },
     { tick: 480, bytes: [0x90, 69, 64] },
   ]);
-});
-
-test('a silent note, at volume 0, is not written, so it is not heard at velocity 1', () => {
-  const file = readWritten([note({ hz: MIDDLE_C_HZ }), note({ at: 1, volume: 0 })]);
-
-  const noteOns = file.tracks[1]?.filter((event) => event.bytes[0] === 0x90);
-  expect(noteOns).toEqual([{ tick: 0, bytes: [0x90, 60, 64] }]);
 });
 
 test('other bookings, like drawings, are not written', () => {

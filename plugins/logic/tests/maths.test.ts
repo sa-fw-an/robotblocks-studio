@@ -1,3 +1,4 @@
+import type { BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import acos from '../blocks/acos';
@@ -14,68 +15,31 @@ import toDegrees from '../blocks/to-degrees';
 import toRadians from '../blocks/to-radians';
 import { makeFakeWorld, runBlock } from './fake-ctx';
 
-test('round gives back the nearest whole number', () => {
-  expect(runBlock(round, makeFakeWorld(), { value: 2.4 })).toBe(2);
-  expect(runBlock(round, makeFakeWorld(), { value: 2.5 })).toBe(3);
+test.each<{ name: string; block: BlockDefinition; value: number; answer: number }>([
+  { name: 'round', block: round, value: 2.4, answer: 2 },
+  { name: 'round', block: round, value: 2.5, answer: 3 },
+  { name: 'round, away from zero,', block: round, value: -2.5, answer: -3 },
+  { name: 'round-up', block: roundUp, value: 2.1, answer: 3 },
+  { name: 'round-up', block: roundUp, value: -2.5, answer: -2 },
+  { name: 'sin, in radians,', block: sin, value: Math.PI / 2, answer: 1 },
+  { name: 'cos', block: cos, value: 0, answer: 1 },
+  { name: 'tan', block: tan, value: Math.PI / 4, answer: 1 },
+  { name: 'asin', block: asin, value: 1, answer: Math.PI / 2 },
+  { name: 'acos', block: acos, value: -1, answer: Math.PI },
+  { name: 'atan', block: atan, value: 1, answer: Math.PI / 4 },
+  { name: 'to-degrees', block: toDegrees, value: Math.PI, answer: 180 },
+  { name: 'to-radians', block: toRadians, value: 180, answer: Math.PI },
+  { name: 'pi, which takes nothing,', block: piBlock, value: 0, answer: Math.PI },
+  { name: 'e, which takes nothing,', block: eBlock, value: 0, answer: Math.E },
+])('$name of $value is $answer', ({ block, value, answer }) => {
+  expect(runBlock(block, makeFakeWorld(), { value })).toBeCloseTo(answer, 12);
 });
 
-test('round takes a negative half away from zero: -2.5 becomes -3', () => {
-  expect(runBlock(round, makeFakeWorld(), { value: -2.5 })).toBe(-3);
-});
-
-test('round-up gives back the whole number at or above', () => {
-  expect(runBlock(roundUp, makeFakeWorld(), { value: 2.1 })).toBe(3);
-  expect(runBlock(roundUp, makeFakeWorld(), { value: -2.5 })).toBe(-2);
-});
-
-test('sin reads its angle in radians: half of π gives 1', () => {
-  expect(runBlock(sin, makeFakeWorld(), { value: Math.PI / 2 })).toBe(1);
-});
-
-test('cos of 0 is 1', () => {
-  expect(runBlock(cos, makeFakeWorld(), { value: 0 })).toBe(1);
-});
-
-test('tan of a quarter of π is about 1', () => {
-  expect(runBlock(tan, makeFakeWorld(), { value: Math.PI / 4 })).toBeCloseTo(1);
-});
-
-test('asin of 1 is half of π', () => {
-  expect(runBlock(asin, makeFakeWorld(), { value: 1 })).toBe(Math.PI / 2);
-});
-
-test('asin fails kindly for a number outside −1 to 1', () => {
+test('asin and acos fail kindly for a number outside −1 to 1', () => {
   expect(() => runBlock(asin, makeFakeWorld(), { value: 2 })).toThrow(
     new FakeFailure('notFromMinusOneToOne', { value: 2 }),
   );
-});
-
-test('acos of -1 is π', () => {
-  expect(runBlock(acos, makeFakeWorld(), { value: -1 })).toBe(Math.PI);
-});
-
-test('acos fails kindly for a number outside −1 to 1', () => {
   expect(() => runBlock(acos, makeFakeWorld(), { value: -1.5 })).toThrow(
     new FakeFailure('notFromMinusOneToOne', { value: -1.5 }),
   );
-});
-
-test('atan of 1 is a quarter of π', () => {
-  expect(runBlock(atan, makeFakeWorld(), { value: 1 })).toBe(Math.PI / 4);
-});
-
-test('to-degrees turns π into 180', () => {
-  expect(runBlock(toDegrees, makeFakeWorld(), { value: Math.PI })).toBe(180);
-});
-
-test('to-radians turns 180 into π', () => {
-  expect(runBlock(toRadians, makeFakeWorld(), { value: 180 })).toBe(Math.PI);
-});
-
-test('pi gives back π', () => {
-  expect(runBlock(piBlock, makeFakeWorld())).toBe(Math.PI);
-});
-
-test('e gives back the number e', () => {
-  expect(runBlock(eBlock, makeFakeWorld())).toBe(Math.E);
 });

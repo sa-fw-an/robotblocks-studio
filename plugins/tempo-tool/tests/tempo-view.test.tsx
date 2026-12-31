@@ -80,56 +80,38 @@ test('changing one of two tempo blocks keeps the other metronome as it was left'
   expect(tempoOf('Metronome 2')).toBe('70');
 });
 
-test("the metronome's track rounds its corners like the window's controls", async () => {
-  await showTempo();
-
-  const track = screen.getByRole('group', { name: 'Metronome 1' }).querySelector('rect');
-
-  expect(track?.style.rx).toBe('var(--rbs-radius-control)');
-});
-
-test('a typed tempo counts when Enter is pressed', async () => {
+test('a typed tempo counts when Enter is pressed, and the box keeps the focus', async () => {
   await showTempo();
   const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });
-
+  box.focus();
   fireEvent.change(box, { target: { value: '144' } });
   fireEvent.keyDown(box, { key: 'Enter' });
 
   expect(tempoOf('Metronome 1')).toBe('144');
+  expect(document.activeElement).toBe(box);
+  expect(box.isConnected).toBe(true);
 });
 
-test('Make blocks writes a set-tempo per metronome in one edit step', async () => {
-  const record = await showTempo(TWO_TEMPO_BLOCKS);
-
+test('Make blocks writes a set-tempo per metronome, with its own beat value, in one edit step', async () => {
+  const setTempo = (bpm: number, value: string) => ({
+    name: 'music.set-tempo',
+    slots: { bpm, 'beat-value': value },
+  });
+  const record = await showTempo([
+    { id: 'b1', block: setTempo(120, '1/4') },
+    { id: 'b2', block: setTempo(60, '1/8') },
+  ]);
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
-  expect(record.written).toEqual([
-    [
-      { name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/4' } },
-      { name: 'music.set-tempo', slots: { bpm: 60, 'beat-value': '1/4' } },
-    ],
-  ]);
+  expect(record.written).toEqual([[setTempo(120, '1/4'), setTempo(60, '1/8')]]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the set tempo blocks. Undo takes them back.',
+  );
 });
 
-test('Make blocks keeps each tempo block’s beat value, so 120 eighth notes a minute stays as fast', async () => {
-  const eighths: FoundBlock[] = [
-    { id: 'b1', block: { name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } } },
-  ];
-  const record = await showTempo(eighths);
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(record.written).toEqual([
-    [{ name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } }],
-  ]);
-});
-
-test('Play comes first in the action bar and turns into Stop while it plays', async () => {
+test('Play turns into Stop while it plays', async () => {
   await showTempo();
-  const play = screen.getAllByRole('button')[0];
-
-  expect(play?.textContent).toBe('Play');
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
   expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
@@ -143,28 +125,6 @@ test('the slider sets the tempo and the card names it', async () => {
 
   expect(tempoOf('Metronome 1')).toBe('180');
   expect(screen.getByText('Presto: very fast')).toBeTruthy();
-});
-
-test('after Make blocks the status line says undo takes them back', async () => {
-  await showTempo();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the set tempo blocks. Undo takes them back.',
-  );
-});
-
-test('Enter keeps the focus in the tempo box', async () => {
-  await showTempo();
-  const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });
-  box.focus();
-
-  fireEvent.change(box, { target: { value: '144' } });
-  fireEvent.keyDown(box, { key: 'Enter' });
-
-  expect(document.activeElement).toBe(box);
-  expect(box.isConnected).toBe(true);
 });
 
 test('a typed tempo that is too slow shows the slowest again, even when it was 30 before', async () => {

@@ -5,7 +5,7 @@ import { AXIS_COLOR } from '../colors';
 import { paintBackdrop } from '../paint-backdrop';
 import { paintDrawing, setStageUnits } from '../paint-drawing';
 import { paintSpritesOnTop } from '../paint-sprites';
-import type { StageDrawing, StageSprite } from '../services';
+import type { StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 
 const MIDDLE = { x: 0, y: 0 };
@@ -21,28 +21,14 @@ function frameOf(width: number, height: number, middle = MIDDLE) {
   return { context: makeFakeContext(), width, height, middle };
 }
 
-test('stage units have the origin in the middle and y going up', () => {
-  const frame = frameOf(1200, 900);
-
+test.each([
+  ['the origin is in the middle and y goes up', frameOf(1200, 900), '1, 0, 0, -1, 600, 450'],
+  ['a sharper screen gets more pixels a unit', frameOf(2400, 1800), '2, 0, 0, -2, 1200, 900'],
+  ['a scroll moves it all', frameOf(1200, 900, { x: 100, y: 50 }), '1, 0, 0, -1, 500, 500'],
+])('in stage units, %s', (_rule, frame, transform) => {
   setStageUnits(frame);
 
-  expect(frame.context.calls).toEqual(['setTransform(1, 0, 0, -1, 600, 450)']);
-});
-
-test('on a high-DPI screen one stage unit covers more device pixels, so lines stay sharp', () => {
-  const frame = frameOf(2400, 1800);
-
-  setStageUnits(frame);
-
-  expect(frame.context.calls).toEqual(['setTransform(2, 0, 0, -2, 1200, 900)']);
-});
-
-test('a scrolled view moves the drawing the other way', () => {
-  const frame = frameOf(1200, 900, { x: 100, y: 50 });
-
-  setStageUnits(frame);
-
-  expect(frame.context.calls).toEqual(['setTransform(1, 0, 0, -1, 500, 500)']);
+  expect(frame.context.calls).toEqual([`setTransform(${transform})`]);
 });
 
 test('a line is stroked through its points in its pen colour, size and translucency', () => {
@@ -64,46 +50,18 @@ test('a line is stroked through its points in its pen colour, size and transluce
   ]);
 });
 
-test('a fill around an open shape is closed from the last point to the first', () => {
+test('a fill of two open parts is one path, each part closed, filled once in its colour', () => {
   const context = makeFakeContext();
-  const drawing: StageDrawing = {
-    kind: 'fill',
-    parts: [SQUARE],
-    color: PEN.color,
-    translucency: 0,
-  };
+  const color = PEN.color;
 
-  paintDrawing(context, drawing);
+  paintDrawing(context, { kind: 'fill', parts: [SQUARE, SQUARE], color, translucency: 0 });
 
-  expect(callNames(context)).toEqual([
-    'beginPath',
-    'moveTo',
-    'lineTo',
-    'lineTo',
-    'closePath',
-    'fill',
-  ]);
-  expect(context.fillStyle).toBe(colorToCss(PEN.color));
+  const part = ['moveTo', 'lineTo', 'lineTo', 'closePath'];
+  expect(callNames(context)).toEqual(['beginPath', ...part, ...part, 'fill']);
+  expect(context.fillStyle).toBe(colorToCss(color));
 });
 
-test('a fill of two parts is one path, each part closed, filled once', () => {
-  const context = makeFakeContext();
-  const drawing: StageDrawing = {
-    kind: 'fill',
-    parts: [SQUARE, SQUARE],
-    color: PEN.color,
-    translucency: 0,
-  };
-
-  paintDrawing(context, drawing);
-
-  const names = callNames(context);
-  expect(names.filter((name) => name === 'beginPath')).toHaveLength(1);
-  expect(names.filter((name) => name === 'closePath')).toHaveLength(2);
-  expect(names.filter((name) => name === 'fill')).toHaveLength(1);
-});
-
-test('text is written at its point, turned to its heading, the right way up', () => {
+test('text is written at its point, turned to its heading, the right way up, in the colour of its pen', () => {
   const context = makeFakeContext();
   const at = { x: 5, y: 6 };
 
@@ -126,6 +84,7 @@ test('text is written at its point, turned to its heading, the right way up', ()
     'restore()',
   ]);
   expect(context.font).toBe('20px serif');
+  expect(context.fillStyle).toBe(colorToCss(PEN.color));
 });
 
 test('the backdrop fills the canvas with the background colour', () => {
@@ -137,20 +96,14 @@ test('the backdrop fills the canvas with the background colour', () => {
   expect(frame.context.fillStyle).toBe(colorToCss(WHITE));
 });
 
-test('the Cartesian grid draws a line every 50 stage units, plus the two axes', () => {
+test('the Cartesian grid draws a line every 50 stage units, then the two axes in their own colour', () => {
   const frame = frameOf(1200, 900);
 
   paintBackdrop(frame, WHITE, 'cartesian');
 
   const lines = callNames(frame.context).filter((name) => name === 'lineTo');
   expect(lines).toHaveLength(25 + 19 + 2);
-});
-
-test('the grid takes its colours from colors.ts, with the axes drawn last', () => {
-  const frame = frameOf(1200, 900);
-
-  paintBackdrop(frame, WHITE, 'cartesian');
-
+  expect(callNames(frame.context).filter((name) => name === 'stroke')).toHaveLength(2);
   expect(frame.context.strokeStyle).toBe(colorToCss(AXIS_COLOR));
 });
 

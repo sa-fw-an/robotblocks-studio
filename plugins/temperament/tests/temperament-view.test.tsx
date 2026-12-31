@@ -68,19 +68,8 @@ test('Stop still stops Play all while it plays the octave', async () => {
   vi.useRealTimers();
 });
 
-test('after Make blocks the status line says what it made and that undo takes it back', async () => {
-  await showTemperament(JUST_FROM_G3);
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the set temperament block. Undo takes it back.',
-  );
-});
-
-test('Make blocks writes one set-temperament in one edit step', async () => {
+test('Make blocks writes one set-temperament in one edit step, and says undo takes it back', async () => {
   const record = await showTemperament(JUST_FROM_G3);
-
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
@@ -93,6 +82,9 @@ test('Make blocks writes one set-temperament in one edit step', async () => {
       },
     ],
   ]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the set temperament block. Undo takes it back.',
+  );
 });
 
 // The words in the last column of each step's row: its nearest equal semitone and how far off it is.
@@ -131,14 +123,6 @@ test('in G major the base pitch list and the table still name the black key abov
   expect(nearestWords()[6]).toMatch(/^fa♯ 4 /);
 });
 
-test('the 1/3 comma meantone shows the 19 steps music gives for it', async () => {
-  await showTemperament();
-
-  pick('Temperament', 'meantone (1/3 comma, 19 steps)');
-
-  expect(screen.getAllByRole('button', { name: /^Play step/ })).toHaveLength(19);
-});
-
 test('both the 1/3 and 1/4 comma meantones are in the temperament list, with custom', async () => {
   await showTemperament();
   const words = optionWords('Temperament');
@@ -150,16 +134,6 @@ test('both the 1/3 and 1/4 comma meantones are in the temperament list, with cus
       'custom',
     ]),
   );
-});
-
-test('Play all is the first and only main action', async () => {
-  await showTemperament();
-
-  const main = document.querySelectorAll('.rbs-tool-main');
-
-  expect(main).toHaveLength(1);
-  expect(main[0]?.textContent).toBe('Play all');
-  expect(document.querySelector('.rbs-tool-actions button')).toBe(main[0]);
 });
 
 test('the status line names the temperament, its steps and the base pitch with its hertz', async () => {

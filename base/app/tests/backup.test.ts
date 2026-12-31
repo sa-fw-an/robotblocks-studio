@@ -2,11 +2,12 @@
 import { strToU8, zipSync } from 'fflate';
 import { expect, test, vi } from 'vitest';
 import { ProjectFileError } from '@rbs/program';
+import { checkBackup } from '../src/storage/backup';
 import type { ChooseForSameProject } from '../src/storage/index';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
-import { makeHugeLookingBackup } from './zip-sizes';
+import { makeHugeLookingBackup, makeHugeLookingSaveFile } from './zip-sizes';
 
 const keepBoth: ChooseForSameProject = () => Promise.resolve({ copyTitle: 'Copy of Waves' });
 const replace: ChooseForSameProject = () => Promise.resolve('replace');
@@ -29,8 +30,19 @@ test('a backup with more than 1000 entries is refused before unpacking', async (
   expect(await importProblem(zipSync(entries))).toBe('tooManyFiles');
 });
 
-test('a backup that would unpack to more than 500 MB is refused before unpacking', async () => {
-  expect(await importProblem(makeHugeLookingBackup())).toBe('backupTooBig');
+test.each([
+  ['more than 500 MB in all', 5, 110],
+  ['one project of more than 120 MB', 1, 121],
+])('a backup that would unpack to %s is refused before unpacking', async (_size, count, each) => {
+  expect(await importProblem(makeHugeLookingBackup(count, each))).toBe('backupTooBig');
+});
+
+test('a backup with a project that could not be opened again fails its check', () => {
+  const backup = zipSync({ 'projects/p1.rbs': makeHugeLookingSaveFile() });
+
+  expect(() => {
+    checkBackup(backup);
+  }).toThrow(ProjectFileError);
 });
 
 test('Export all includes a change that was still waiting to be saved', async () => {
