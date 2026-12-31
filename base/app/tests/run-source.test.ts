@@ -12,9 +12,11 @@ const DEPTH = defineBlock({
   gives: 'number',
   run: () => 3,
 });
+const IS_WET = defineBlock({ name: 'is-wet', palette: 'waves', shape: 'yes-no', run: () => true });
 const BLOCKS = new Map([
   ['sea.start', START],
   ['sea.depth', DEPTH],
+  ['sea.is-wet', IS_WET],
 ]);
 
 function setUp(project: Project = makeStartProject()) {
@@ -198,14 +200,17 @@ test('while an export works, Play, Step and a tapped stack start no run', async 
   expect(calls.map(([name]) => name)).toEqual(['stop', 'play']);
 });
 
-test('a tap on a value block that stands alone runs nothing', async () => {
-  const { run, calls } = setUp({ ...makeStartProject(), blocks: { b1: { name: 'sea.depth' } } });
+test.each(['sea.depth', 'sea.is-wet'])(
+  'a tap on %s, a value that stands alone, runs nothing',
+  async (name) => {
+    const { run, calls } = setUp({ ...makeStartProject(), blocks: { b1: { name } } });
 
-  await run.runStack('b1');
+    await run.runStack('b1');
 
-  expect(calls).toEqual([]);
-  expect(run.read().status).toBe('stopped');
-});
+    expect(calls).toEqual([]);
+    expect(run.read().status).toBe('stopped');
+  },
+);
 
 test('a block that takes long to find is shown as being found, and a quick one is not', async () => {
   vi.useFakeTimers();
@@ -232,6 +237,27 @@ test('a block that takes long to find is shown as being found, and a quick one i
 
   expect(await answer).toBe('notReached');
   expect(run.read().isFinding).toBe(false);
+});
+
+test('a start that a newer one cancelled leaves the newer one shown as starting', async () => {
+  const { run, engine } = setUp();
+  const finishes: (() => void)[] = [];
+  engine.playFrom = () =>
+    new Promise((resolve) => {
+      finishes.push(() => {
+        resolve('cancelled');
+      });
+    });
+  const older = run.playFrom('b1', false);
+  const newer = run.playFrom('b1', false);
+
+  finishes[0]?.();
+  await older;
+  expect(run.read().isStarting).toBe(true);
+
+  finishes[1]?.();
+  await newer;
+  expect(run.read().isStarting).toBe(false);
 });
 
 test('nothing plays from a block while an export works', async () => {

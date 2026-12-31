@@ -67,6 +67,40 @@ test('moving just this block leaves the blocks below it in its place', async () 
   expect(project.blocks.a2?.next).toBeUndefined();
 });
 
+test('moving just the top block of a stack leaves the blocks below it as a stack', async () => {
+  const { program, kernel } = await moveAndApply(existing('a2'), {
+    kind: 'newStack',
+    x: 0,
+    y: 400,
+  });
+
+  const spot: Spot = { kind: 'newStack', x: 500, y: 400 };
+  const step = makeMoveStep(program.read(), kernel.registry, existing('a2', true), spot);
+  if (step !== undefined) program.apply(step);
+
+  expect(program.read().blocks.a2?.next).toBeUndefined();
+  expect(program.read().stacks.map((stack) => stack.top)).toEqual(
+    expect.arrayContaining(['a2', 'a3']),
+  );
+});
+
+test('a value can move from one item of a list to another', async () => {
+  const project = makeToyProject(
+    {
+      s1: { name: 'toy.sum', slots: { items: [{ block: 'p1' }, 5] } },
+      p1: { name: 'toy.plus' },
+    },
+    [{ top: 's1', x: 0, y: 0 }],
+  );
+  const { program, kernel } = await makeToyWorld(project);
+  const spot: Spot = { kind: 'slot', block: 's1', slot: 'items', index: 1 };
+
+  const step = makeMoveStep(program.read(), kernel.registry, existing('p1'), spot);
+  if (step !== undefined) program.apply(step);
+
+  expect(program.read().blocks.s1?.slots?.items).toEqual([null, { block: 'p1' }]);
+});
+
 test('dropping blocks back on the spot they came from makes no edit step', async () => {
   const { step } = await moveAndApply(existing('a2'), { kind: 'next', block: 'a1' });
 
