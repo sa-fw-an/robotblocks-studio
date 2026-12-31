@@ -1,3 +1,4 @@
+import { ownField } from '@rbs/plugin-api';
 import type { BlockId, Project, Stack } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
 import { cutLink, makeOwnStacks } from './cut-link';
@@ -11,7 +12,7 @@ function removeBrokenLinks(project: Project): OpenProblem[] {
   const problems: OpenProblem[] = [];
   for (const [id, block] of sortedBlocks(project)) {
     for (const link of listLinks(block)) {
-      if (project.blocks[link.child] !== undefined) continue;
+      if (ownField(project.blocks, link.child) !== undefined) continue;
       cutLink(block, link.spot);
       problems.push({ kind: 'brokenLink', block: id });
     }
@@ -24,7 +25,7 @@ function removeBadStacks(project: Project): OpenProblem[] {
   const keptStacks: Stack[] = [];
   const keptTops = new Set<BlockId>();
   for (const stack of project.stacks) {
-    if (project.blocks[stack.top] === undefined) {
+    if (ownField(project.blocks, stack.top) === undefined) {
       problems.push({ kind: 'brokenLink', block: stack.top });
     } else if (keptTops.has(stack.top)) {
       problems.push({ kind: 'twoParents', block: stack.top });

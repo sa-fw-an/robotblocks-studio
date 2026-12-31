@@ -59,7 +59,8 @@ again. The frame painted is the one due that long after (`sprite-frames.ts`):
   playing on screen.
 - A delay of 0 or 1 hundredths shows for 10, as in browsers.
 - No loop count plays once, a loop count of 0 plays forever, and a count of N plays N + 1 times, as
-  in browsers. A GIF that has finished keeps its last frame.
+  in browsers. Both looping marks count, `NETSCAPE2.0` and the older `ANIMEXTS1.0`. A GIF that has
+  finished keeps its last frame.
 - The PNG export shows the frame at the render's end time; a video shows the frame due at each of
   its frames.
 

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
+import { ownField } from '@rbs/plugin-api';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStackGroup } from '../access/access-hooks';
 import { overlaps, worldArea } from './area';
@@ -106,9 +107,10 @@ export const StackView = memo(function StackView(props: StackViewProps) {
     >
       {layout.boxes
         .filter((box) => isDrawn(area, layout, box))
-        .map((box) =>
+        .map((box) => {
+          const failure = ownField(status.failures, box.id);
           // The dragged blocks show faded where they would drop, as a picture: they are not there yet.
-          status.moving.has(box.id) ? (
+          return status.moving.has(box.id) ? (
             <BlockPicture key={box.id} box={box} isPreview />
           ) : (
             <BlockView
@@ -116,9 +118,9 @@ export const StackView = memo(function StackView(props: StackViewProps) {
               box={box}
               stackPlace={layout}
               isRunning={running.has(box.id)}
-              failure={status.failures[box.id]}
-              failureButton={status.failures[box.id] && status.turnOnButton(box)}
-              hiddenFailure={status.hiddenFailures[box.id]}
+              failure={failure}
+              failureButton={failure && status.turnOnButton(box)}
+              hiddenFailure={ownField(status.hiddenFailures, box.id)}
               isMisplaced={status.misplaced.has(box.id)}
               isSelected={status.selected.has(box.id)}
               loopedWords={status.loopedBlock === box.id ? status.loopedWords : undefined}
@@ -127,8 +129,8 @@ export const StackView = memo(function StackView(props: StackViewProps) {
               warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
               expandWords={status.expandWords}
             />
-          ),
-        )}
+          );
+        })}
     </div>
   );
 }, isSameStack);

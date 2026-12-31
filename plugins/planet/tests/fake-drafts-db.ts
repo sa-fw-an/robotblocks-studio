@@ -50,17 +50,23 @@ class FakeTransaction {
 export function makeFakeDraftsDb() {
   const rows = new Map<string, unknown>();
   const database = {
+    // A test sets this to close the connection as a browser does by itself. Opening again clears it.
+    isClosed: false,
     createObjectStore: () => ({}),
-    transaction: () => new FakeTransaction(rows),
+    transaction: () => {
+      if (database.isClosed) throw new DOMException('It is closing', 'InvalidStateError');
+      return new FakeTransaction(rows);
+    },
   };
   const open = () => {
     const request = new FakeRequest();
     request.result = database;
     setTimeout(() => {
+      database.isClosed = false;
       request.onupgradeneeded?.();
       request.onsuccess?.();
     });
     return request;
   };
-  return { indexedDB: { open }, rows };
+  return { indexedDB: { open }, database, rows };
 }

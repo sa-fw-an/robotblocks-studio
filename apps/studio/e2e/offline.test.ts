@@ -60,6 +60,20 @@ test('after one visit the app, its plugins, a loaded recording and an opened exa
   expect(errors).toEqual([]);
 });
 
+test('offline, an address with a link in it opens the app and keeps the link', async ({
+  page,
+  context,
+}) => {
+  await openApp(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+
+  await page.goto('/?utm_source=mail&InURL=numbers.json');
+
+  await expect(workspace(page)).toBeVisible();
+  expect(new URL(page.url()).search).toBe('?utm_source=mail&InURL=numbers.json');
+});
+
 // Room for the shell to grow, but not to take in the examples, which are bigger than this.
 const SHELL_BUDGET_BYTES = 1.5 * 1024 * 1024;
 

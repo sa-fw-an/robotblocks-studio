@@ -100,3 +100,10 @@ test('a write the browser aborts, like on a full disk, fails instead of waiting 
 
   await expect(storage.add(savePointNumber(1), SAVE_FILE)).rejects.toThrow('The disk is full');
 });
+
+test('a save point is kept after the browser closed the database by itself', async () => {
+  const { storage, database } = await openOnFake();
+  database.isClosed = true;
+
+  expect(await storage.add(savePointNumber(1), SAVE_FILE)).toEqual([savePointNumber(1)]);
+});

@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, ownField } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import { isSameValue } from './same-value';
 
@@ -17,7 +17,11 @@ function joinFields(
 ): PlainObject | undefined {
   const joined: PlainObject = {};
   for (const field of Object.keys({ ...now, ...after })) {
-    const part = joinPluginData(now[field], before[field], after[field]);
+    const part = joinPluginData(
+      ownField(now, field),
+      ownField(before, field),
+      ownField(after, field),
+    );
     if (part === undefined) return undefined;
     if (part.value !== undefined) joined[field] = part.value;
   }

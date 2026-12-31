@@ -8,7 +8,9 @@ const IMAGE = 0x2c;
 const TRAILER = 0x3b;
 const GRAPHIC_CONTROL = 0xf9;
 const APPLICATION = 0xff;
-const LOOPING_APP = 'NETSCAPE2.0';
+// Two apps' names mark the same looping block, and browsers loop on both.
+const LOOPING_APPS = ['NETSCAPE2.0', 'ANIMEXTS1.0'];
+const APP_NAME_LENGTH = 11;
 const HAS_COLOR_TABLE = 0x80;
 const IS_INTERLACED = 0x40;
 const TABLE_SIZE_BITS = 0x07;
@@ -100,13 +102,12 @@ function readControl(bytes: Bytes): Control {
   };
 }
 
-// The looping block is the app name `NETSCAPE2.0`, then the byte 1 and the loop count.
+// The looping block is the app's name, then the byte 1 and the loop count.
 function readLoopCount(bytes: Bytes): number | undefined {
   const data = readSubBlocks(bytes);
-  const name = new TextDecoder().decode(data.subarray(0, LOOPING_APP.length));
-  const after = LOOPING_APP.length;
-  if (name !== LOOPING_APP || data[after] !== 1) return undefined;
-  return numberAt(data, after + 1);
+  const name = new TextDecoder().decode(data.subarray(0, APP_NAME_LENGTH));
+  if (!LOOPING_APPS.includes(name) || data[APP_NAME_LENGTH] !== 1) return undefined;
+  return numberAt(data, APP_NAME_LENGTH + 1);
 }
 
 // Interlaced rows come in four passes: every 8th row from 0, every 8th from 4, every 4th from 2, every 2nd from 1.

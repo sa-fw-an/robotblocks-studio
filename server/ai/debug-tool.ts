@@ -30,14 +30,26 @@ import { asData } from './prompt-text.ts';
 import { takeLinks } from './take-links.ts';
 
 // The first fenced code block in the answer, like ```js … ```. Models also forget its end, or use ~~~.
-const CODE_BLOCK = /(?:```|~~~)[a-z]*\s([\s\S]*?)(?:```|~~~|(?=\[\[\s*(?:do|title):)|$)/i;
+// It also ends where another block opens, as a fence with a language on its line never closes one.
+const CODE_BLOCK =
+  /(?:```|~~~)(?:[ \t]+(?:js|javascript)(?=\s)|[a-z]*)\s([\s\S]*?)(?:(?=(?:```|~~~)[ \t]*(?:js|javascript)[ \t]*\n)|```|~~~|(?=\[\[\s*(?:do|title):)|$)/i;
 // A program with no fence around it: from its first stack to the last line that ends one.
 const BARE_PROGRAM = /^[ \t]*(async function[\s\S]*^\})/m;
+// What is left of a code block once its program is taken out: only its fences.
+const EMPTY_BLOCK = /^(?:```|~~~)[^\n]*\s*(?:```|~~~)?$/;
 // Models often leave out the empty list of inputs, and the app can't read the call without it.
 const BARE_DO_ACTION = /\.doAction\(('[^'\n]*')\)/g;
 
 // The marks a model counts bars with: the learner didn't ask for these comments.
 const BAR_MARK = /^[ \t]*\/\/ bar \d+[ \t]*\n/gim;
+
+// The program with the fences around it, when a snippet before it kept CODE_BLOCK from finding them.
+function withFences(text: string, program: string): string {
+  const blocks = [...text.matchAll(new RegExp(CODE_BLOCK, 'gi'))].map(([block]) => block);
+  const isAround = (block: string) =>
+    block.includes(program) && EMPTY_BLOCK.test(block.replace(program, ''));
+  return blocks.find(isAround) ?? program;
+}
 
 /** The model's words split into the words to show and the program, when it wrote one. */
 export function splitProgram(words: string): { answer: string; code?: string } {
@@ -49,7 +61,7 @@ export function splitProgram(words: string): { answer: string; code?: string } {
     .replace(BARE_DO_ACTION, '.doAction($1, [])')
     .replace(BAR_MARK, '');
   if (found === null || code === undefined) return { answer: text };
-  const answer = text.replace(found[0], '').trim();
+  const answer = text.replace(withFences(text, found[0]), '').trim();
   return { answer, code };
 }
 

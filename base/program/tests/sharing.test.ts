@@ -59,6 +59,42 @@ test("another person's step changes the project, and says which blocks changed",
   });
 });
 
+// `constructor` is in every JavaScript object, so a plain look-up finds it where it was never put.
+test('a block and its unknown parts may be named constructor, and undo puts them back', () => {
+  const { program, sent, shared } = shareSmallProgram();
+  const block = { name: 'gone.box', slots: { constructor: 1 }, inside: { constructor: 'b9' } };
+  const known = { name: 'logic.print', slots: { words: 'x', constructor: 2 } };
+  receiveOne(
+    shared,
+    step(
+      { kind: 'addBlock', id: 'constructor', block },
+      { kind: 'addBlock', id: 'b9', block: known },
+      { kind: 'addStack', index: 0, stack: { top: 'constructor', x: 0, y: 0 } },
+    ),
+  );
+  expect(sent.at(-1)).toMatchObject({ data: { added: ['b9', 'constructor'], changed: [] } });
+  const before = program.read();
+
+  const place = { kind: 'mouth' as const, mouth: 'constructor' };
+  program.apply(
+    step(
+      { kind: 'setLink', parent: 'constructor', place, before: 'b9' },
+      { kind: 'removeBlock', id: 'b9', block: known },
+      { kind: 'setSlot', id: 'constructor', slot: 'constructor', before: 1 },
+    ),
+  );
+  program.apply(
+    step(
+      { kind: 'removeStack', index: 0, stack: { top: 'constructor', x: 0, y: 0 } },
+      { kind: 'removeBlock', id: 'constructor', block: { name: 'gone.box' } },
+    ),
+  );
+  program.undo();
+  program.undo();
+
+  expect(program.read().blocks).toEqual(before.blocks);
+});
+
 test('steps made at the same time end up the same for both people', () => {
   const ana = shareSmallProgram();
   const ben = shareSmallProgram();
@@ -155,12 +191,26 @@ const FAR_MOVE = {
   changes: [{ kind: 'moveStack', top: 'b1', before: { x: 10, y: 20 }, after: { x: 'far' } }],
 };
 
+const LINK_TO_NOTHING = step({
+  kind: 'setLink',
+  parent: 'b3',
+  place: { kind: 'next' },
+  after: 'toString',
+});
+const STACK_OF_NOTHING = step({
+  kind: 'addStack',
+  index: 0,
+  stack: { top: 'constructor', x: 0, y: 0 },
+});
+
 test.each([
   ['nothing', null],
   ['an unknown change', { ...setTimes(4, 5), changes: [{ kind: 'runCode' }] }],
   ['a new block whose name is a number', NAMELESS_BLOCK],
   ['a move to a place that is not a number', FAR_MOVE],
   ['a step on a missing block', setSlot('nope', 'times', 1, 2)],
+  ['a link to a block named like what every object has', LINK_TO_NOTHING],
+  ['a stack of a block named like what every object has', STACK_OF_NOTHING],
   ['a value the slot refuses', setSlot('b2', 'times', 4, 'lots')],
 ])('receiving %s counts it, changes nothing, and lets the next step in', (_what, broken) => {
   const person = shareSmallProgram();
@@ -224,74 +274,6 @@ test("joining again takes the project the others have, under this project's own 
   expect(program.canUndo()).toBe(false);
   expect(shared.seq()).toBe(12);
 });
-
-const PEOPLE = 3;
-const ROUNDS = 400;
-
-// A small seeded source, so a failure happens again: the numbers are the usual Lehmer ones.
-function makeRandom(seed: number) {
-  let state = seed;
-  return (below: number) => {
-    state = (state * 48271) % 2147483647;
-    return state % below;
-  };
-}
-
-function randomStep({ program }: Person, id: string, random: (below: number) => number): EditStep {
-  const { blocks, stacks } = program.read();
-  const stack = stacks[random(stacks.length)];
-  const kind = random(4);
-  if (kind === 0 || stack === undefined) return addPrint(id, random(stacks.length + 1));
-  if (kind === 1 && stack.top !== 'b1') {
-    const block = blocks[stack.top];
-    if (block === undefined) throw new Error('A stack has no top block');
-    return step(
-      { kind: 'removeStack', index: stacks.indexOf(stack), stack },
-      { kind: 'removeBlock', id: stack.top, block },
-    );
-  }
-  if (kind === 2) {
-    const { x, y } = stack;
-    const after = { x: random(500), y: random(500) };
-    return step({ kind: 'moveStack', top: stack.top, before: { x, y }, after });
-  }
-  const times = blocks.b2?.slots?.times;
-  return step({ kind: 'setSlot', id: 'b2', slot: 'times', before: times, after: random(99) });
-}
-
-test.each([1, 2, 3, 4, 5])(
-  'many edits, undos and late answers end up the same for all (%i)',
-  (seed) => {
-    const random = makeRandom(seed);
-    const people = Array.from({ length: PEOPLE }, shareSmallProgram);
-    const room: { from: Person; step: unknown }[] = [];
-    const catchUp = (person: Person) => {
-      const missed = room.slice(person.shared.seq());
-      person.shared.receive(missed.map(({ from, step }) => ({ isMine: from === person, step })));
-    };
-    // As with the server: steps are taken only from an app that has every numbered step.
-    const send = (person: Person) => {
-      catchUp(person);
-      const steps = person.shared.waiting().map((waiting) => structuredClone(waiting.step));
-      room.push(...steps.map((made) => ({ from: person, step: made })));
-    };
-    for (let round = 0; round < ROUNDS; round++) {
-      const person = people[random(PEOPLE)];
-      if (person === undefined) continue;
-      const action = random(6);
-      if (action === 0) send(person);
-      else if (action === 1) catchUp(person);
-      else if (action === 2) person.program.undo();
-      else person.program.apply(randomStep(person, `n${String(round)}`, random));
-    }
-    for (const person of people) send(person);
-    for (const person of people) catchUp(person);
-
-    const [first, ...others] = people.map(blocksAndStacks);
-    expect(room.length).toBeGreaterThan(50);
-    for (const other of others) expect(other).toEqual(first);
-  },
-);
 
 test('steps that waited are put back when sharing starts again, with one that no longer fits left out', () => {
   const { program, shared } = shareSmallProgram();

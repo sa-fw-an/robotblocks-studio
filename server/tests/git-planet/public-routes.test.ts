@@ -114,6 +114,50 @@ test('search finds published projects by the start of a word, and never hidden o
   expect(body).toMatchObject({ data: [{ repoName: 'drum-loop' }], meta: { total: 1 } });
 });
 
+test.each([
+  ['in-hindi', 'हिन्दी गीत', 'गीत'],
+  ['in-tamil', 'தமிழ் பாடல்', 'பாட'],
+  ['whole-letters', 'Tiếng Việt', 'việt'.normalize('NFD')],
+  ['letters-in-parts', 'Nhạc điện tử'.normalize('NFD'), 'điện'],
+])('search finds words with vowel signs or accents: %s', async (repoName, projectName, typed) => {
+  const address = await startPlanet();
+  addProject(repoName, { projectName });
+
+  const { body } = await send(address, 'GET', `/search?q=${encodeURIComponent(typed)}`);
+
+  expect(body).toMatchObject({ data: [{ repoName }], meta: { total: 1 } });
+});
+
+test('search finds a Chinese, Japanese or Thai word inside a phrase, a page at a time, and never a hidden project', async () => {
+  const address = await startPlanet();
+  addProject('taiko-1', { projectName: '和太鼓ループ' });
+  addProject('taiko-2', { projectName: 'Drums 速い太鼓の曲' });
+  addProject('taiko-hidden', { projectName: '和太鼓', visible: 0 });
+  addProject('thai-drums', { projectName: 'เพลงกลองเร็ว' });
+  const find = async (query: string) =>
+    (await send(address, 'GET', `/search?${new URLSearchParams(query).toString()}`)).body;
+
+  expect(await find('q=太鼓&limit=1&page=2')).toMatchObject({
+    data: [{ repoName: expect.stringMatching(/^taiko-[12]$/) as unknown }],
+    meta: { total: 2, totalPages: 2 },
+  });
+  expect(await find('q=drum 太鼓')).toMatchObject({
+    data: [{ repoName: 'taiko-2' }],
+    meta: { total: 1 },
+  });
+  expect(await find('q=กลอง')).toMatchObject({ data: [{ repoName: 'thai-drums' }] });
+});
+
+test('an underscore typed beside a Japanese word stands for itself', async () => {
+  const address = await startPlanet();
+  addProject('any-letter', { projectName: '夜の雨x音' });
+  addProject('underscore', { projectName: '夜の雨_音' });
+
+  const { body } = await send(address, 'GET', `/search?q=${encodeURIComponent('雨_音')}`);
+
+  expect(body).toMatchObject({ data: [{ repoName: 'underscore' }], meta: { total: 1 } });
+});
+
 test('search with only marks in it finds nothing instead of failing', async () => {
   const address = await startPlanet();
 

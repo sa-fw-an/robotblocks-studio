@@ -1,4 +1,4 @@
-import { BrokenMidiError, makeByteReader } from './midi-bytes';
+import { BrokenMidiError, EndsTooSoonError, makeByteReader } from './midi-bytes';
 import type { ByteReader } from './midi-bytes';
 
 /** One event of a MIDI track that the import uses, at its tick counted from the start of the song.
@@ -102,8 +102,8 @@ function readChannelEvent(
 }
 
 // An event that leaves out its status byte (running status) repeats the last channel event's.
-function readTrack(reader: ByteReader): MidiEvent[] {
-  const events: MidiEvent[] = [];
+function readEvents(chunk: Uint8Array, events: MidiEvent[]): void {
+  const reader = makeByteReader(chunk, 0, chunk.length);
   let tick = 0;
   let runningStatus: number | undefined;
   while (!reader.isAtEnd()) {
@@ -126,6 +126,24 @@ function readTrack(reader: ByteReader): MidiEvent[] {
     }
     if (event !== undefined) events.push(event);
   }
+}
+
+function readTrack(chunk: Uint8Array): MidiEvent[] {
+  const events: MidiEvent[] = [];
+  readEvents(chunk, events);
+  return events;
+}
+
+// Some files lose their last bytes. Every event before the cut is whole, so they still play.
+function readCutTrack(chunk: Uint8Array): MidiEvent[] {
+  const events: MidiEvent[] = [];
+  try {
+    readEvents(chunk, events);
+  } catch (error) {
+    if (!(error instanceof EndsTooSoonError)) throw error;
+  }
+  const hasNotes = events.some((event) => event.kind === 'note' && event.velocity > 0);
+  if (!hasNotes) throw new EndsTooSoonError('The last track ends before its first note');
   return events;
 }
 
@@ -134,8 +152,14 @@ function readTracks(reader: ByteReader, trackCount: number): MidiEvent[][] {
   const tracks: MidiEvent[][] = [];
   while (tracks.length < trackCount) {
     const name = reader.text(CHUNK_NAME_LENGTH);
-    const chunk = reader.take(reader.number(CHUNK_LENGTH_BYTES));
-    if (name === 'MTrk') tracks.push(readTrack(makeByteReader(chunk, 0, chunk.length)));
+    const length = reader.number(CHUNK_LENGTH_BYTES);
+    const isLastTrack = name === 'MTrk' && tracks.length === trackCount - 1;
+    if (isLastTrack && length > reader.bytesLeft()) {
+      tracks.push(readCutTrack(reader.take(reader.bytesLeft())));
+      break;
+    }
+    const chunk = reader.take(length);
+    if (name === 'MTrk') tracks.push(readTrack(chunk));
   }
   return tracks;
 }

@@ -17,6 +17,19 @@ test('an IPv4 address is its own caller, even on an IPv6 socket', () => {
   expect(callerGroup('::ffff:10.0.0.1')).toBe('10.0.0.1');
 });
 
+test('an IPv4 address on an IPv6 socket is the same caller however it is written', () => {
+  expect(callerGroup('::ffff:102:304')).toBe('1.2.3.4');
+  expect(callerGroup('0:0:0:0:0:FFFF:0102:0304')).toBe('1.2.3.4');
+  expect(callerGroup('0:0:0:0:0:ffff:1.2.3.4')).toBe('1.2.3.4');
+  expect(callerGroup('::ffff:0:ff')).toBe('0.0.0.255');
+});
+
+test('an IPv6 address that only looks like IPv4 at its end is still grouped by its /56', () => {
+  expect(callerGroup('::102:304')).toBe('0:0:0:0::/56');
+  expect(callerGroup('::1.2.3.4')).toBe('0:0:0:0::/56');
+  expect(callerGroup('2001:db8::ffff:102:304')).toBe('2001:db8:0:0::/56');
+});
+
 test('a zone after % is left out', () => {
   expect(callerGroup('fe80::1%eth0')).toBe('fe80:0:0:0::/56');
 });

@@ -29,7 +29,7 @@ export function useHiddenFailures(
       const failure = failed[problem.block];
       const outermost = problem.hiding[0];
       if (failure === undefined || outermost === undefined) continue;
-      badges[outermost] ??= failureSentence(editor, failure);
+      if (!Object.hasOwn(badges, outermost)) badges[outermost] = failureSentence(editor, failure);
     }
     return badges;
   }, [editor, project, failed]);

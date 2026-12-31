@@ -42,6 +42,17 @@ const STEP_CASES: [string, Change[], (project: Project) => void][] = [
     },
   ],
   [
+    'saving the first data and setting of a plugin named constructor',
+    [
+      { kind: 'setPluginData', plugin: 'constructor', after: 1 },
+      { kind: 'setSetting', plugin: 'constructor', setting: 'name', after: 2 },
+    ],
+    (project) => {
+      expect(project.pluginData).toEqual({ constructor: 1 });
+      expect(project.settings).toEqual({ constructor: { name: 2 } });
+    },
+  ],
+  [
     'changing a slot value',
     [{ kind: 'setSlot', id: 'b2', slot: 'times', before: 4, after: 8 }],
     (project) => {

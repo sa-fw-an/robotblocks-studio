@@ -1,5 +1,7 @@
 import type { Booking } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
+import { BEND_SEMITONES, bendSetup, NO_BEND, spreadBends } from './bend-channels';
+import type { PlacedSound, TickSound } from './bend-channels';
 import type { MidiEvent } from './midi-file';
 import { trackNameEvents } from './track-names';
 
@@ -12,7 +14,6 @@ type SoundTrack = { channel: string; instrument: string; isDrum: boolean; sounds
 const NOTE_OFF = 0x80;
 const NOTE_ON = 0x90;
 const PROGRAM_CHANGE = 0xc0;
-const PITCH_BEND = 0xe0;
 // MIDI counts channels from 0, so General MIDI's drum channel 10 is 9.
 const DRUM_CHANNEL = 9;
 const MIDI_CHANNELS = 16;
@@ -20,9 +21,6 @@ const MIDDLE_A_KEY = 69;
 const MIDDLE_A_HZ = 440;
 const SEMITONES_PER_OCTAVE = 12;
 const HIGHEST_KEY = 127;
-// A bend of 8192 is none. General MIDI bends up to 2 semitones each way.
-const NO_BEND = 8192;
-const BEND_SEMITONES = 2;
 // Closer than a hundredth of a semitone sounds in tune, so it needs no bend.
 const IN_TUNE_SEMITONES = 0.01;
 const LOUDEST_VOLUME = 100;
@@ -113,40 +111,53 @@ function velocityOf(volume: number): number {
   return Math.min(Math.max(velocity, 1), HIGHEST_VELOCITY);
 }
 
-function bendEvent(tick: number, channel: number, bend: number): MidiEvent {
-  return { tick, bytes: [PITCH_BEND | channel, bend & 0x7f, bend >>> 7] };
-}
-
 // At one tick, a note ends before the next one starts, so a repeated key is heard twice.
 function inPlayOrder(first: MidiEvent, second: MidiEvent): number {
   const isOff = (event: MidiEvent): number => (((event.bytes[0] ?? 0) & 0xf0) === NOTE_OFF ? 0 : 1);
   return first.tick - second.tick || isOff(first) - isOff(second);
 }
 
-function trackEvents(
-  track: SoundTrack,
-  opening: MidiEvent[],
-  channel: number,
-  tickAt: (seconds: number) => number,
-): MidiEvent[] {
-  const events: MidiEvent[] = [...opening];
-  let bend = NO_BEND;
-  for (const sound of track.sounds) {
-    const start = tickAt(sound.at);
-    const end = Math.max(tickAt(sound.at + sound.length), start + 1);
-    if (sound.bend !== bend) events.push(bendEvent(start, channel, sound.bend));
-    bend = sound.bend;
-    events.push({ tick: start, bytes: [NOTE_ON | channel, sound.key, velocityOf(sound.volume)] });
-    events.push({ tick: end, bytes: [NOTE_OFF | channel, sound.key, 0] });
-  }
-  return events.sort(inPlayOrder);
+function tickSounds(track: SoundTrack, tickAt: (seconds: number) => number): TickSound[] {
+  return track.sounds.map(({ key, bend, at, length, volume }) => {
+    const start = tickAt(at);
+    const end = Math.max(tickAt(at + length), start + 1);
+    return { key, bend, velocity: velocityOf(volume), start, end };
+  });
 }
 
-// Each tuned track gets a channel of its own, skipping the drum channel; after 15, they share.
-function tunedChannel(tunedIndex: number): number {
-  const channel = tunedIndex % (MIDI_CHANNELS - 1);
-  return channel < DRUM_CHANNEL ? channel : channel + 1;
+function trackEvents(opening: readonly MidiEvent[], placed: readonly PlacedSound[]): MidiEvent[] {
+  const events = placed.flatMap(({ sound, channel, before }) => [
+    ...before,
+    { tick: sound.start, bytes: [NOTE_ON | channel, sound.key, sound.velocity] },
+    { tick: sound.end, bytes: [NOTE_OFF | channel, sound.key, 0] },
+  ]);
+  return [...opening, ...events].sort(inPlayOrder);
 }
+
+function onOneChannel(sounds: readonly TickSound[], channel: number): PlacedSound[] {
+  return sounds.map((sound) => ({ sound, channel, before: [] }));
+}
+
+// Every channel the track plays on starts with its instrument, so a chord spread over channels sounds as one.
+function tunedEvents(
+  sounds: readonly TickSound[],
+  program: number,
+  home: number,
+  spareChannels: number[],
+): MidiEvent[] {
+  const isBent = sounds.some((sound) => sound.bend !== NO_BEND);
+  const placed = isBent ? spreadBends(sounds, home, spareChannels) : onOneChannel(sounds, home);
+  const channels = [...new Set(placed.map(({ channel }) => channel))];
+  const opening = channels.flatMap((channel): MidiEvent[] => [
+    { tick: 0, bytes: [PROGRAM_CHANGE | channel, program] },
+    ...(isBent ? bendSetup(channel) : []),
+  ]);
+  return trackEvents(opening, placed);
+}
+
+const TUNED_CHANNELS = Array.from({ length: MIDI_CHANNELS }, (_unused, channel) => channel).filter(
+  (channel) => channel !== DRUM_CHANNEL,
+);
 
 /** One MIDI track for each thread and instrument, from a render's sound bookings, with drums on channel 10, named after its thread by `threadNames`. */
 export function soundTracks(
@@ -155,15 +166,18 @@ export function soundTracks(
   generalMidi: GeneralMidi,
   threadNames: ReadonlyMap<string, string>,
 ): MidiEvent[][] {
+  const tracks = groupByChannel(bookings, generalMidi.drumKeyOf);
+  // Each tuned track has a channel of its own; after 15, they share.
+  const spareChannels = TUNED_CHANNELS.slice(tracks.filter((track) => !track.isDrum).length);
   let tunedCount = 0;
-  return groupByChannel(bookings, generalMidi.drumKeyOf).map((track) => {
+  return tracks.map((track) => {
     // A channel starts with its thread's id and a slash, like `3/sound.piano`.
     const nameEvents = trackNameEvents(threadNames.get(track.channel.split('/')[0] ?? '') ?? '');
-    if (track.isDrum) return trackEvents(track, nameEvents, DRUM_CHANNEL, tickAt);
-    const channel = tunedChannel(tunedCount);
+    const sounds = tickSounds(track, tickAt);
+    if (track.isDrum) return trackEvents(nameEvents, onOneChannel(sounds, DRUM_CHANNEL));
+    const home = TUNED_CHANNELS[tunedCount % TUNED_CHANNELS.length] ?? 0;
     tunedCount += 1;
     const program = generalMidi.programOf(track.instrument);
-    const programChange = { tick: 0, bytes: [PROGRAM_CHANGE | channel, program] };
-    return trackEvents(track, [...nameEvents, programChange], channel, tickAt);
+    return [...nameEvents, ...tunedEvents(sounds, program, home, spareChannels)];
   });
 }

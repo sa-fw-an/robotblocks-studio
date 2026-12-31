@@ -1,3 +1,4 @@
+import { ownField } from '@rbs/plugin-api';
 import type { BlockDefinition, BlockId, Project } from '@rbs/plugin-api';
 import { listLinks, markStack } from './links';
 import type { Link } from './links';
@@ -39,7 +40,7 @@ function checkLink(
   findDefinition: DefinitionFinder,
 ): void {
   const parent = project.blocks[parentId];
-  const child = project.blocks[link.child];
+  const child = ownField(project.blocks, link.child);
   if (parent === undefined || child === undefined) {
     throw new Error(`Block ${parentId} links to missing block ${link.child}`);
   }
@@ -67,7 +68,7 @@ function findParents(project: Project, setup: ProgramSetup): Set<BlockId> {
 function checkStackTops(project: Project, hasParent: Set<BlockId>): void {
   const tops = new Set<BlockId>();
   for (const { top } of project.stacks) {
-    if (project.blocks[top] === undefined) throw new Error(`Stack top ${top} is missing`);
+    if (ownField(project.blocks, top) === undefined) throw new Error(`Stack top ${top} is missing`);
     if (hasParent.has(top)) throw new Error(`Stack top ${top} also has a parent`);
     if (tops.has(top)) throw new Error(`Block ${top} is the top of two stacks`);
     tops.add(top);

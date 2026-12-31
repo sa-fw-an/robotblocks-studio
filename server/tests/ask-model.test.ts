@@ -1,7 +1,11 @@
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, expect, onTestFinished, test, vi } from 'vitest';
 import type { AiProvider } from '../ai/ai-config.ts';
 import { askModel } from '../ai/ask-model.ts';
 import { CALLER_STAYS, OPENAI, REQUEST } from './ask-model-parts.ts';
+
+// The wait is kept instead of waited: fake timers don't reach this module.
+const waitFake = vi.hoisted(() => vi.fn<(ms: number) => Promise<void>>(() => Promise.resolve()));
+vi.mock('node:timers/promises', () => ({ setTimeout: waitFake }));
 
 const ANTHROPIC: AiProvider = { ...OPENAI, style: 'anthropic' };
 
@@ -120,6 +124,32 @@ test('an answer of another shape, or with no words, is a bad answer', async () =
   });
 });
 
+test.each([
+  ['before the answer', '<think>\nA draft: {"a": 1}\n</think>\n\nHi', 'Hi'],
+  ['in two parts', '<think>One</think>\n<think></think>Hi', 'Hi'],
+])('thinking %s is left out', async (_where, content, text) => {
+  providerAnswers({ choices: [{ message: { content } }] });
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toEqual({ text });
+
+  providerAnswers({ content: [{ type: 'text', text: content }] });
+  expect(await askModel([ANTHROPIC], REQUEST, CALLER_STAYS)).toEqual({ text });
+});
+
+test('an answer that is only thinking has no words', async () => {
+  providerAnswers({ choices: [{ message: { content: '<think>Hmm</think>' } }] });
+
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'bad-answer' });
+});
+
+test.each([
+  ["in a program's own text", "mouse.print('<think>Hmm</think>');"],
+  ['with no end', '<think>Use a repeat block.'],
+])('a thinking tag %s stays', async (_where, content) => {
+  providerAnswers({ choices: [{ message: { content } }] });
+
+  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toEqual({ text: content });
+});
+
 test('an answer cut short by the token limit is too-long, not half a sentence', async () => {
   providerAnswers({
     choices: [
@@ -181,28 +211,46 @@ test('an account with no credit left is no-credit, not busy, whatever the provid
   expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'no-credit' });
 });
 
-test('a busy provider that says to wait a short while is asked once more after the wait', async () => {
-  vi.useFakeTimers();
-  const busy = Response.json({}, { status: 429, headers: { 'retry-after': '2' } });
+/** A provider that is busy once, with these headers, and answers `Hi` after that. */
+function busyOnce(headers: Record<string, string>) {
   const fetchFake = vi
     .fn<(url: string, init: RequestInit) => Promise<Response>>()
-    .mockResolvedValueOnce(busy)
+    .mockResolvedValueOnce(Response.json({}, { status: 429, headers }))
     .mockResolvedValue(Response.json({ choices: [{ message: { content: 'Hi' } }] }));
   vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
 
-  const answer = askModel([OPENAI], REQUEST, CALLER_STAYS);
-  await vi.advanceTimersByTimeAsync(2_000);
+test.each([
+  ['seconds', { 'retry-after': '2' }],
+  ['a date', { 'retry-after': 'Thu, 31 Dec 2026 12:00:02 GMT' }],
+  ['exact milliseconds, before the seconds', { 'retry-after-ms': '2000', 'retry-after': '3' }],
+  ['seconds, when the milliseconds make no sense', { 'retry-after-ms': 'x', 'retry-after': '2' }],
+])(
+  'a busy provider that says to wait a short while, in %s, is asked once more then',
+  async (_form, headers) => {
+    vi.useFakeTimers({ now: new Date('2026-12-31T12:00:00Z') });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const fetchFake = busyOnce(headers);
 
-  expect(await answer).toEqual({ text: 'Hi' });
-  expect(fetchFake).toHaveBeenCalledTimes(2);
-  vi.useRealTimers();
-});
+    const answer = await askModel([OPENAI], REQUEST, CALLER_STAYS);
 
-test('a busy provider that says to wait long is not asked again', async () => {
-  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
-    Promise.resolve(Response.json({}, { status: 429, headers: { 'retry-after': '600' } })),
-  );
-  vi.stubGlobal('fetch', fetchFake);
+    expect(waitFake.mock.lastCall?.[0]).toBe(2_000);
+    expect(answer).toEqual({ text: 'Hi' });
+    expect(fetchFake).toHaveBeenCalledTimes(2);
+  },
+);
+
+test.each([
+  ['long', { 'retry-after': '600' }],
+  ['long, in milliseconds', { 'retry-after-ms': '40001' }],
+  ['until a date long after', { 'retry-after': 'Fri, 31 Dec 2100 12:00:00 GMT' }],
+  ['until a date gone by', { 'retry-after': 'Thu, 31 Dec 2020 12:00:00 GMT' }],
+  ['in words nobody can read', { 'retry-after': 'soon' }],
+])('a busy provider that says to wait %s is not asked again', async (_wait, headers) => {
+  const fetchFake = busyOnce(headers);
 
   expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toEqual({
     problem: 'provider-busy',

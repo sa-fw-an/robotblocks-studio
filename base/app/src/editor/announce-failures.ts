@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ownField } from '@rbs/plugin-api';
 import { useAccess } from '../access/access-provider';
 import type { BlockEditor } from './block-editor';
 import { failureSentence } from './run-feedback';
@@ -10,7 +11,7 @@ export function useAnnounceFailures(editor: BlockEditor): void {
     () =>
       editor.feedback.store.subscribe((state, before) => {
         for (const [block, failure] of Object.entries(state.failures)) {
-          if (before.failures[block] !== undefined) continue;
+          if (ownField(before.failures, block) !== undefined) continue;
           const words = failureSentence(editor, failure);
           announcer.announce(words, 'assertive');
         }

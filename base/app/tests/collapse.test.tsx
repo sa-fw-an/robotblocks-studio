@@ -220,6 +220,31 @@ test('a failure inside a collapsed block shows a red badge on it, which a screen
   );
 });
 
+test('a collapsed block whose id is constructor shows the red badge only once a block inside fails', async () => {
+  const mounted = await mountEditor(
+    makeToyProject(
+      {
+        constructor: {
+          name: 'toy.repeat',
+          slots: { times: 2 },
+          inside: { do: 'a1' },
+          collapsed: true,
+        },
+        a1: { name: 'toy.say', slots: { words: 'hi' } },
+      },
+      [{ top: 'constructor', x: 0, y: 0 }],
+    ),
+  );
+  const badge = () => findBlock('repeat 2').querySelector('.rbs-hidden-failure');
+  expect(badge()).toBeNull();
+
+  act(() => {
+    mounted.run.send('run.blockFailed', { block: 'a1', code: 'pluginBug', params: {} });
+  });
+
+  expect(badge()).not.toBeNull();
+});
+
 test('"Show me" expands every block hiding the failure, as one edit step, and focuses it', async () => {
   const mounted = await mountEditor(makeProject(['go', 'r1']));
   render(<HiddenProblemNotice editor={mounted.editor} showBlocks={() => undefined} />);

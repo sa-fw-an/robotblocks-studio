@@ -20,7 +20,7 @@ Which model to choose, thinking models, and **backup** models for when the first
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
-  seconds, or 45 (at most half of `AI_SECONDS_PER_ASK`) when another model can take over, and gives the model's words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
+  seconds, or 45 (at most half of `AI_SECONDS_PER_ASK`) when another model can take over, and gives the model's words, without a closed `<think>` part at their start, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
   `no-credit` or `stopped`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
   Anthropic's `billing_error`): asking again won't help, unlike `provider-busy`. The key and the
@@ -45,7 +45,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
   the first words.
 - With no other model left to ask, `ask-model.ts` also waits when a busy provider (429) says to come
-  back within 40 seconds (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+  back within 40 seconds (`Retry-After` or `retry-after-ms`), then asks once more. Free tiers count tokens a minute, so a second ask often
   needs this.
 - `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
   model's messages. It must end with the learner's message; too many messages, one of the learner's
@@ -70,7 +70,8 @@ Which model to choose, thinking models, and **backup** models for when the first
   without meanings: then blocks go by their short names, and the check says nothing about unknown ones.
 - `search.ts`, `search-words.ts`: finds the blocks, tools or examples that best match a question (BM25 search), by
   their labels, help and search words. For the Builder, a tool comes with the mark that opens it. To make "faster" find a block, add it to that block's `searchWords`. Only a
-  few everyday words are translated here, for languages whose blocks have no search words of their own.
+  few everyday words are translated here, for languages whose blocks have no search words of their own. Chinese,
+  Japanese and Thai have no spaces between words, so Node's `Intl.Segmenter` splits them.
 - `examples.ts`: the app's example projects, read from `apps/studio/examples` when the server starts, so there is no
   copy. The two that best match go to the model as outlines, never one that uses a block that is off.
 - `project-reader.ts`, `render-project.ts`, `project-check.ts`: a project file read as a tree, then

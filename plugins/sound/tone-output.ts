@@ -1,5 +1,6 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { ThreadId } from '@rbs/plugin-api';
+import { setAudioSession } from './microphone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
 import {
   disposeThreadGains,
@@ -15,6 +16,7 @@ import { startSampleVoice, trimSilentStart } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
 import { disposeToneVoice } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
+import { forgetWavesOfOtherRates } from './tone-wave-cache';
 
 // Without a click the browser never answers the unlock, so the run goes on silently.
 const UNLOCK_WAIT_SECONDS = 1;
@@ -54,16 +56,8 @@ function readOutputDelay(): number {
   return browserDelay() + LIMITER_DELAY_SECONDS;
 }
 
-// Safari's audio session is newer than TypeScript's list of browser parts.
-type AudioSessionNavigator = Navigator & { audioSession: { type: string } };
-
-function hasAudioSession(browser: Navigator): browser is AudioSessionNavigator {
-  return 'audioSession' in browser;
-}
-
 async function unlockSound(): Promise<boolean> {
-  // "Playback" sound plays even with the iPhone silent switch on, where Safari allows it.
-  if (hasAudioSession(navigator)) navigator.audioSession.type = 'playback';
+  setAudioSession();
   await Promise.race([start(), waitSeconds(UNLOCK_WAIT_SECONDS)]);
   return getContext().state === 'running';
 }
@@ -112,6 +106,7 @@ function outputFor(voices: ToneVoices, request: VoiceRequest): Gain {
 function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
   const { sound } = request;
   const output = outputFor(voices, request);
+  forgetWavesOfOtherRates(getContext().sampleRate);
   if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, output);
   if (sound.kind === 'designed-synth') return startDesignedVoice(sound.design, request, output);
   const recording = voices.recordings.get(sound.url);

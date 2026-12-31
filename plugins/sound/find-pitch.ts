@@ -1,8 +1,9 @@
 import type { SoundPitchService } from './services';
 
 // The YIN pitch finder, the usual way to find the pitch of a played note.
-// 2048 samples is about 46 ms at 44.1 kHz, long enough for a few waves of a low note.
+// 2048 samples is about 43 ms at 48 kHz, long enough for a few waves of a low note.
 const WINDOW = 2048;
+const WINDOW_RATE = 48_000;
 // The first lag whose normalised difference dips below this is the period.
 const THRESHOLD = 0.1;
 // For a voice in a noisy room: a wave this unlike itself still counts, when it is the best there is.
@@ -12,12 +13,19 @@ const ABOUT_AS_LOW = 1.8;
 // Files decode at this rate, so every sound is measured the same way.
 const DECODE_RATE = 44100;
 
+/** How many samples a pitch is found in: a power of two, as the browser's analyser needs, that lasts long enough for a low note. */
+export function pitchWindow(sampleRate: number): number {
+  let window = WINDOW;
+  for (let rate = WINDOW_RATE; rate < sampleRate; rate *= 2) window *= 2;
+  return window;
+}
+
 // The loudest stretch of the sound, where its pitch is clearest. Undefined if it is too short.
-function loudestWindow(samples: Float32Array): Float32Array | undefined {
+function loudestWindow(samples: Float32Array, length: number): Float32Array | undefined {
   let loudest: Float32Array | undefined;
   let loudestPower = -1;
-  for (let start = 0; start + WINDOW <= samples.length; start += WINDOW) {
-    const window = samples.subarray(start, start + WINDOW);
+  for (let start = 0; start + length <= samples.length; start += length) {
+    const window = samples.subarray(start, start + length);
     const power = window.reduce((sum, sample) => sum + sample * sample, 0);
     if (power > loudestPower) {
       loudest = window;
@@ -76,7 +84,7 @@ function findPeriod(values: Float64Array): number | undefined {
 
 /** The main pitch of a sound in hertz, or undefined when it has none, like silence or noise. */
 export function findPitch(samples: Float32Array, sampleRate: number): number | undefined {
-  const window = loudestWindow(samples);
+  const window = loudestWindow(samples, pitchWindow(sampleRate));
   if (window === undefined) return undefined;
   const period = findPeriod(normalise(differences(window)));
   return period === undefined ? undefined : sampleRate / period;

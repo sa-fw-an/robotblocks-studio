@@ -5,6 +5,7 @@ import type { KeyChange } from '../key-changes';
 import { writeMidi } from '../write-midi';
 import type { StartTiming } from '../write-midi';
 import { readMidi } from './read-midi';
+import type { ReadMidi } from './read-midi';
 
 // At 60 quarter notes a minute, one second is one quarter note: 480 ticks.
 const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
@@ -205,6 +206,88 @@ test('a pitch between two keys plays the nearest key, bent to the pitch', () => 
 
   expect(file.tracks[1]).toContainEqual({ tick: 0, bytes: [0xe0, 0, 72] });
   expect(file.tracks[1]).toContainEqual({ tick: 480, bytes: [0xe0, 0, 64] });
+});
+
+// Every hertz each tuned note sounds at while it lasts, from its key and its channel's bends, in the order they start.
+function hertzHeard(file: ReadMidi): number[][] {
+  const bends = new Map<number, number>();
+  let sounding: { channel: number; key: number; hertz: number[] }[] = [];
+  const heard: number[][] = [];
+  const hertzOf = (channel: number, key: number): number =>
+    A4_HZ * 2 ** ((key - 69 + (((bends.get(channel) ?? 8192) - 8192) / 8192) * 2) / 12);
+  const events = file.tracks.flat().toSorted((first, second) => first.tick - second.tick);
+  for (const { bytes } of events) {
+    const [status = 0, key = 0, high = 0] = bytes;
+    const channel = status & 0x0f;
+    if (status >> 4 === 0x9 && channel !== 9) {
+      const hertz = [hertzOf(channel, key)];
+      sounding.push({ channel, key, hertz });
+      heard.push(hertz);
+    }
+    if (status >> 4 === 0x8) {
+      sounding = sounding.filter((on) => on.channel !== channel || on.key !== key);
+    }
+    if (status >> 4 === 0xe) {
+      bends.set(channel, key + high * 128);
+      for (const on of sounding.filter((note) => note.channel === channel))
+        on.hertz.push(hertzOf(channel, on.key));
+    }
+  }
+  return heard;
+}
+
+// Each note sounds at one pitch only, within a tenth of a cent of the one asked for.
+function expectPitches(file: ReadMidi, asked: readonly number[]): void {
+  const heard = hertzHeard(file);
+  expect(heard.map((hertz) => hertz.length)).toEqual(asked.map(() => 1));
+  heard.forEach(([hertz = 0], index) => {
+    expect(Math.abs(1200 * Math.log2(hertz / (asked[index] ?? 0)))).toBeLessThan(0.1);
+  });
+}
+
+const JUST_TRIAD = [264, 330, 396];
+
+test('each note of a just chord keeps its own pitch, on channels that all play the same instrument', () => {
+  const chord = JUST_TRIAD.map((hz) => note({ hz, instrument: 'sound.violin' }));
+  const other = note({ thread: 2, instrument: 'sound.flute' });
+  const file = readWritten([...chord, other, hit('3/drums.snare', 'drums.snare', 0)]);
+
+  expectPitches(file, [...JUST_TRIAD, A4_HZ]);
+  // The other track keeps channel 2 and the drums channel 10, so the chord takes 1, 3 and 4.
+  const openings = file.tracks[1]?.filter(({ bytes }) => [0xb, 0xc].includes((bytes[0] ?? 0) >> 4));
+  expect(openings?.map(({ tick, bytes }) => [tick, ...bytes])).toEqual(
+    [0, 2, 3].flatMap((channel) => [
+      [0, 0xc0 | channel, 40],
+      [0, 0xb0 | channel, 7, 100],
+      [0, 0xb0 | channel, 101, 0],
+      [0, 0xb0 | channel, 100, 0],
+      [0, 0xb0 | channel, 6, 2],
+      [0, 0xb0 | channel, 38, 0],
+    ]),
+  );
+  expect(file.tracks[3]?.[0]?.bytes).toEqual([0x99, 38, 127]);
+});
+
+test('bent notes that overlap only in part, or come out of order, keep their pitches', () => {
+  const [low = 0, middle = 0, high = 0] = JUST_TRIAD;
+  const file = readWritten([
+    note({ hz: high, at: 1, length: 2 }),
+    note({ hz: low, at: 0, length: 1.5 }),
+    note({ hz: middle, at: 1.5, length: 1 }),
+    note({ hz: low, at: 3 }),
+  ]);
+
+  expectPitches(file, [low, high, middle, low]);
+});
+
+test('when a chord needs more than 15 channels, the notes left over never move the others', () => {
+  const closePitches = Array.from({ length: 17 }, (_unused, step) => 300 * 2 ** (step / 100));
+  const heard = hertzHeard(readWritten(closePitches.map((hz) => note({ hz }))));
+
+  expect(heard.map((hertz) => hertz.length)).toEqual(closePitches.map(() => 1));
+  heard.slice(0, 15).forEach(([hertz = 0], index) => {
+    expect(hertz).toBeCloseTo(closePitches[index] ?? 0, 1);
+  });
 });
 
 test('notes of a temperament that repeats at 3/1 play the nearest key, bent to the pitch', () => {

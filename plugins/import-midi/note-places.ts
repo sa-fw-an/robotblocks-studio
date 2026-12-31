@@ -10,6 +10,8 @@ import type { MidiPart } from './midi-parts';
 
 // How far from an end, in steps, to look for the start of a later note.
 const NEAR_OFFSETS = [0, -1, 1, -2, 2, -3, 3];
+// Real music sounds a few dozen notes at once. Each note more can need a Start stack of its own.
+const MOST_AT_ONCE = 1000;
 
 /** The steps a note starts and ends on. */
 export type NotePlace = { start: number; end: number };
@@ -59,4 +61,15 @@ export function placeNotes(part: MidiPart, ticksPerQuarter: number): NotePlace[]
   return isWrittenRhythm(starts, ticksPerQuarter)
     ? finePlaces(part, ticksPerQuarter)
     : widePlaces(part, ticksPerQuarter);
+}
+
+/** Whether more notes sound at once than any music has, as only a broken file's do. */
+export function hasTooManyAtOnce(places: readonly NotePlace[]): boolean {
+  const starts = places.map((place) => place.start).toSorted((first, second) => first - second);
+  const ends = places.map((place) => place.end).toSorted((first, second) => first - second);
+  let endedCount = 0;
+  return starts.some((start, index) => {
+    while ((ends[endedCount] ?? Infinity) <= start) endedCount += 1;
+    return index + 1 - endedCount > MOST_AT_ONCE;
+  });
 }

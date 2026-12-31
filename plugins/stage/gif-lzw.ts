@@ -5,54 +5,93 @@ const BITS_PER_BYTE = 8;
 // A pixel's color index is one byte, so its codes never start wider than this.
 const MAX_MIN_CODE_SIZE = 8;
 
-/** Where the next code starts in the packed data, counted in bits. */
-type CodeReader = { data: Uint8Array; bitPosition: number };
+/** The packed data, the next byte to take, and the bits taken but not yet used, lowest first. */
+type CodeReader = { data: Uint8Array; nextByte: number; bits: number; bitCount: number };
 
 // GIF packs each code lowest bit first, and a code may run across two or three bytes.
-function readCode(reader: CodeReader, bitCount: number): number | undefined {
-  if (reader.bitPosition + bitCount > reader.data.length * BITS_PER_BYTE) return undefined;
-  let code = 0;
-  for (let bit = 0; bit < bitCount; bit++) {
-    const position = reader.bitPosition + bit;
-    const byte = reader.data[Math.floor(position / BITS_PER_BYTE)] ?? 0;
-    const value = (byte >> (position % BITS_PER_BYTE)) & 1;
-    code += value * 2 ** bit;
+function readCode(reader: CodeReader, codeBits: number): number | undefined {
+  while (reader.bitCount < codeBits) {
+    const byte = reader.data[reader.nextByte];
+    if (byte === undefined) return undefined;
+    reader.nextByte += 1;
+    reader.bits |= byte << reader.bitCount;
+    reader.bitCount += BITS_PER_BYTE;
   }
-  reader.bitPosition += bitCount;
+  const code = reader.bits & (2 ** codeBits - 1);
+  reader.bits >>= codeBits;
+  reader.bitCount -= codeBits;
   return code;
 }
 
-/** The code table so far, how wide codes are now, and the run the last code gave. */
-type Decoding = { table: number[][]; codeBits: number; previous: number[] | undefined };
+/** The runs of color indices the codes stand for. A run is the run of another code, `before`, and one more color,
+ * `last`, so an entry never holds a copy of its run. */
+type CodeTable = {
+  before: Uint16Array;
+  last: Uint8Array;
+  first: Uint8Array;
+  runLength: Uint16Array;
+};
 
-// One entry per color, then two empty ones that stand for the clear code and the end code.
-function startDecoding(minCodeSize: number): Decoding {
-  const table: number[][] = [];
-  for (let color = 0; color < 2 ** minCodeSize; color++) table.push([color]);
-  table.push([], []);
-  return { table, codeBits: minCodeSize + 1, previous: undefined };
-}
-
-// A code one past the table's end is the previous run plus its own first color (the "KwKwK" case).
-function runFor(decoding: Decoding, code: number): number[] | undefined {
-  const { table, previous } = decoding;
-  if (code < table.length) return table[code];
-  const first = previous?.[0];
-  if (code > table.length || previous === undefined || first === undefined) return undefined;
-  return [...previous, first];
-}
-
-// Each code adds the run before it plus its own first color; codes widen once the table fills their width.
-function learn(decoding: Decoding, run: number[]): void {
-  const { table, previous } = decoding;
-  const first = run[0];
-  if (previous !== undefined && first !== undefined && table.length < MAX_TABLE_SIZE) {
-    table.push([...previous, first]);
+// Each color is a run of its own. The entries after the colors are written before they are read.
+function makeTable(colorCount: number): CodeTable {
+  const table = {
+    before: new Uint16Array(MAX_TABLE_SIZE),
+    last: new Uint8Array(MAX_TABLE_SIZE),
+    first: new Uint8Array(MAX_TABLE_SIZE),
+    runLength: new Uint16Array(MAX_TABLE_SIZE),
+  };
+  for (let color = 0; color < colorCount; color++) {
+    table.last[color] = color;
+    table.first[color] = color;
+    table.runLength[color] = 1;
   }
-  if (table.length === 2 ** decoding.codeBits && decoding.codeBits < MAX_CODE_BITS) {
+  return table;
+}
+
+// A new entry is the previous run plus the first color of the run after it. When that is the new entry
+// itself, it starts with the previous run's first color (the "KwKwK" case).
+function addEntry(table: CodeTable, entry: number, previous: number, code: number): void {
+  table.before[entry] = previous;
+  table.first[entry] = table.first[previous] ?? 0;
+  table.last[entry] = table.first[code] ?? 0;
+  table.runLength[entry] = (table.runLength[previous] ?? 0) + 1;
+}
+
+// A run is found from its last color back to its first. Colors past the last pixel fall outside `indices`.
+function writeRun(table: CodeTable, code: number, indices: Uint8Array, start: number): number {
+  const end = start + (table.runLength[code] ?? 0);
+  let entry = code;
+  for (let at = end - 1; at >= start; at--) {
+    indices[at] = table.last[entry] ?? 0;
+    entry = table.before[entry] ?? 0;
+  }
+  return end;
+}
+
+/** How many entries the table has, how wide codes are now, and the code before this one. */
+type Decoding = { tableSize: number; codeBits: number; previous: number | undefined };
+
+function startDecoding(minCodeSize: number): Decoding {
+  // The colors, then two entries that stand for the clear code and the end code.
+  return { tableSize: 2 ** minCodeSize + 2, codeBits: minCodeSize + 1, previous: undefined };
+}
+
+// Only the entry a code is about to add may be used before it is in the table.
+function isKnown({ tableSize, previous }: Decoding, code: number): boolean {
+  return code < tableSize || (code === tableSize && previous !== undefined);
+}
+
+// Each code after the first adds an entry; codes widen once the table fills their width.
+function learn(decoding: Decoding, table: CodeTable, code: number): void {
+  const { previous } = decoding;
+  if (previous !== undefined && decoding.tableSize < MAX_TABLE_SIZE) {
+    addEntry(table, decoding.tableSize, previous, code);
+    decoding.tableSize += 1;
+  }
+  if (decoding.tableSize === 2 ** decoding.codeBits && decoding.codeBits < MAX_CODE_BITS) {
     decoding.codeBits += 1;
   }
-  decoding.previous = run;
+  decoding.previous = code;
 }
 
 /** Unpacks one image's LZW data into a color index per pixel. Pixels a short file leaves out stay 0. */
@@ -61,7 +100,8 @@ export function decodeLzw(data: Uint8Array, minCodeSize: number, pixelCount: num
   const clearCode = 2 ** minCodeSize;
   const endCode = clearCode + 1;
   const indices = new Uint8Array(pixelCount);
-  const reader: CodeReader = { data, bitPosition: 0 };
+  const reader: CodeReader = { data, nextByte: 0, bits: 0, bitCount: 0 };
+  const table = makeTable(clearCode);
   let decoding = startDecoding(minCodeSize);
   let written = 0;
   while (written < pixelCount) {
@@ -71,12 +111,9 @@ export function decodeLzw(data: Uint8Array, minCodeSize: number, pixelCount: num
       decoding = startDecoding(minCodeSize);
       continue;
     }
-    const run = runFor(decoding, code);
-    if (run === undefined) break;
-    learn(decoding, run);
-    const kept = run.slice(0, pixelCount - written);
-    indices.set(kept, written);
-    written += kept.length;
+    if (!isKnown(decoding, code)) break;
+    learn(decoding, table, code);
+    written = writeRun(table, code, indices, written);
   }
   return indices;
 }

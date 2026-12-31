@@ -1,4 +1,4 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { isList, isPlainObject, ownField } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 
 /** Where a tool's work belongs: the tool's full name, and the tool block that opened it, if one did. */
@@ -25,7 +25,7 @@ export function hasToolWork(project: Project): boolean {
 
 /** The work a tool keeps in the project for its tool block, or undefined when there is none. */
 export function readWork(project: Project, place: WorkPlace): PlainValue | undefined {
-  return asObject(allWork(project)[place.tool])[place.openedFrom ?? NO_BLOCK];
+  return ownField(asObject(allWork(project)[place.tool]), place.openedFrom ?? NO_BLOCK);
 }
 
 /** The edit step that keeps a tool's work in the project. The work of blocks that are gone goes too. */
@@ -36,7 +36,7 @@ export function makeWorkStep(
   label: string,
 ): EditStep {
   const kept = Object.entries(asObject(allWork(project)[place.tool])).filter(
-    ([block]) => block === NO_BLOCK || project.blocks[block] !== undefined,
+    ([block]) => block === NO_BLOCK || Object.hasOwn(project.blocks, block),
   );
   const ofTool = { ...Object.fromEntries(kept), [place.openedFrom ?? NO_BLOCK]: work };
   const before = project.pluginData[OWNER];

@@ -26,10 +26,14 @@ music programs.
   on the drum channel, 10.
 - Each instrument plays as the General MIDI program, and each drum as the General MIDI drum key,
   the score service gives from its one table, so a file this writes reads back as the same sounds.
-- A pitch between two MIDI keys plays the nearest key with a pitch bend. Bends assume
-  General MIDI's range of 2 semitones each way, and a bend belongs to the whole channel. So
-  notes of one track that sound at the same time but need different bends share the newest
-  bend, and tracks that share a channel after 15 tracks share their bends too.
+- A pitch between two MIDI keys plays the nearest key with a pitch bend. A bend moves every note its
+  channel is sounding, so notes of one track that overlap with different bends, like a chord in just
+  intonation, go on different channels. The track takes them from the channels no other track has,
+  and starts each with the same instrument, volume and bend range (2 semitones each way). Import
+  music reads each channel as a part of its own.
+- There are 15 channels for tuned notes. When a track needs more than are left, a note with no channel
+  takes the closest bend its track has, a little out of tune, and the notes already sounding stay in
+  tune. Tracks that share a channel after 15 tracks share their bends too.
 - A MIDI file has no mixer, so a stack or song turned down in the Mixer is written with softer notes:
   at 50, half the velocity.
 - Volume 1 to 100 becomes velocity 1 to 127. A sound at volume 0 is left out, since velocity 0
