@@ -3,6 +3,7 @@ import type { FocusEvent, KeyboardEvent, ReactNode } from 'react';
 import { Icon } from './icons';
 import type { IconName } from './icons';
 import { useKeepFocus } from './keep-focus';
+import { MENU_ITEMS, moveMenuFocus } from './menu-keys';
 
 /** One thing a tool can do: its words, an icon if it has one, and what pressing it does. */
 export type ToolAction = {
@@ -15,8 +16,6 @@ export type ToolAction = {
 
 // These keys type nothing in a box, and neither the editor nor the app uses them.
 const TOOL_PLAY_KEYS = 'Alt+Enter';
-
-const MENU_ITEMS = '[role="menuitem"]:not(:disabled)';
 
 // The base's tool window presses the first `rbs-tool-play` button on Alt+Enter, so every tool plays and stops from the keyboard.
 function ActionButton({ action, className = '' }: { action: ToolAction; className?: string }) {
@@ -38,30 +37,6 @@ function ActionButton({ action, className = '' }: { action: ToolAction; classNam
       <span className="rbs-tool-words">{action.label}</span>
     </button>
   );
-}
-
-// Where the focus goes in a menu of `count` items: the arrows wrap round, Home and End go to the ends.
-function itemAfterKey(key: string, index: number, count: number): number | undefined {
-  if (key === 'Home') return 0;
-  if (key === 'End') return count - 1;
-  if (key === 'ArrowDown') return (index + 1) % count;
-  if (key === 'ArrowUp') return (index - 1 + count) % count;
-  return undefined;
-}
-
-function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
-  if (event.key === 'Escape') {
-    // Escape closes the menu only; it must not also close the tool window or stop the program.
-    event.preventDefault();
-    close();
-    return;
-  }
-  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(MENU_ITEMS)];
-  const index = items.findIndex((item) => item === document.activeElement);
-  const next = itemAfterKey(event.key, index, items.length);
-  if (next === undefined) return;
-  event.preventDefault();
-  items[next]?.focus();
 }
 
 type MoreListProps = { label: string; items: ToolAction[]; close: () => void };
@@ -109,7 +84,12 @@ export function ToolMoreMenu({ label, items }: ToolMoreMenuProps): ReactNode {
   };
   // With every action off, the focus stays on the button, so its keys count too.
   const pressKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (isOpen) pressMenuKey(event, closeAndFocusButton);
+    if (!isOpen) return;
+    moveMenuFocus(event);
+    if (event.key !== 'Escape') return;
+    // Escape closes the menu only; it must not also close the tool window or stop the program.
+    event.preventDefault();
+    closeAndFocusButton();
   };
   // Safari gives a pressed button no focus but its parent, if that can have it. So this can, or the menu would close
   // before the press on one of its actions counts.

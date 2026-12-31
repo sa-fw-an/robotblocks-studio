@@ -69,7 +69,7 @@ test('switches are menu checkboxes and one-of choices are menu radios, under the
   expect(document.getElementById(headingId)?.textContent).toBe('Lines');
 });
 
-test('the arrows, Home and End move the focus through every group', () => {
+test('the arrows move the focus through every group and wrap round, and Home and End go to the ends', () => {
   showOpenMenu();
   expect(document.activeElement?.textContent).toBe('labels');
 
@@ -79,6 +79,8 @@ test('the arrows, Home and End move the focus through every group', () => {
   expect(document.activeElement?.textContent).toBe('squares');
   pressKey('Home');
   expect(document.activeElement?.textContent).toBe('labels');
+  pressKey('ArrowUp');
+  expect(document.activeElement?.textContent).toBe('squares');
 });
 
 test('choosing a row acts, closes the menu and gives the button its focus back', () => {

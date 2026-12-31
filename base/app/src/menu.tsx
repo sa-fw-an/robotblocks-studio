@@ -2,7 +2,7 @@ import './menu.css';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, RefObject } from 'react';
 import type { Position } from '@rbs/plugin-api';
-import { Icon, useContractOnClose, useFocusReturn } from '@rbs/plugin-api';
+import { Icon, moveMenuFocus, useContractOnClose, useFocusReturn } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { placeMenu } from './editor/menu-place';
 import { growOrigin } from './popup-motion';
@@ -15,20 +15,13 @@ export type MenuItem = { words: string; icon: IconName; act: () => void; isTicke
 // An item that can be ticked is a menu checkbox, so a screen reader says whether it is on.
 const ITEM_ROLES = '[role="menuitem"], [role="menuitemcheckbox"]';
 
-function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
-  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(ITEM_ROLES)];
-  const index = items.findIndex((item) => item === document.activeElement);
-  const step = event.key === 'ArrowDown' ? 1 : -1;
-  items[(index + step + items.length) % items.length]?.focus();
-}
-
 // Escape closes the menu only; it must not also stop the program.
 function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
   if (event.key === 'Escape') {
     event.preventDefault();
     close();
   }
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+  moveMenuFocus(event);
 }
 
 // Measured before the first paint, so the menu never shows off screen, and it grows from the point it opened at.

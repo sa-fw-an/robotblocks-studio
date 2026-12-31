@@ -29,6 +29,7 @@ It imports nothing from the other layers.
 | `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for plugins that keep their own database |
 | `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
 | `choice-menu.tsx` | `ChoiceMenu`: an icon button for a small header that opens a menu of on/off switches and one-of choices, with what is on ticked. It shares the dropdown's look |
+| `menu-keys.ts` | `moveMenuFocus`: moves the focus in an open menu. Every menu uses it, so the arrows wrap round, and Home and End go to the ends |
 | `pieces.ts` | buttons, panels, status items and Home tiles (`home`) a plugin puts in the window; buttons in the stage window's header (`stage.buttons`); items of the Help menu (`help.menu`) and of the side panel's Add menu (`add.menu`); a toolbar or stage button can be ready, greyed with a reason, or hidden (`watchButton`); the first-visit intro (`intro` space, `IntroProps`: the base owns Skip, the fade into the next screen, reduced motion and the still fallback) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
 | `project-menu-items.ts` | `ProjectMenuItemDefinition`: items a plugin adds to the project menu. `watchItem` can grey or hide one |

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { choiceAfterKey } from './dropdown-keys';
 import {
   closeWhenFocusLeaves,
   focusOnPress,
@@ -10,6 +9,7 @@ import {
 } from './dropdown-list';
 import { Icon } from './icons';
 import type { IconName } from './icons';
+import { MENU_ITEMS, moveMenuFocus } from './menu-keys';
 
 /** One row of a choice menu: `name` tells it apart from the others, and `isOn` shows a tick. */
 export type MenuChoice = { name: string; words: string; isOn: boolean; choose: () => void };
@@ -34,17 +34,6 @@ type OpenMenuProps = Omit<ChoiceMenuProps, 'icon'> & {
   close: () => void;
   closeAndFocusButton: () => void;
 };
-
-const ROWS = '[role="menuitemradio"], [role="menuitemcheckbox"]';
-
-function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
-  const rows = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(ROWS)];
-  const index = rows.findIndex((row) => row === document.activeElement);
-  const next = choiceAfterKey(event.key, index, rows.length);
-  if (next === undefined) return;
-  event.preventDefault();
-  rows[next]?.focus();
-}
 
 function ChoiceRow(props: {
   choice: MenuChoice;
@@ -105,7 +94,7 @@ function OpenMenu(props: OpenMenuProps): ReactNode {
   // The sheet stays where it is when its button moves, so only a menu beside its button closes.
   useCloseOnPageMove(menu, isSheet ? null : button.current, close);
   useEffect(() => {
-    menu.current?.querySelector<HTMLButtonElement>(ROWS)?.focus();
+    menu.current?.querySelector<HTMLButtonElement>(MENU_ITEMS)?.focus();
   }, []);
   return (
     <div
@@ -120,7 +109,7 @@ function OpenMenu(props: OpenMenuProps): ReactNode {
         // Escape closes the menu only; it must not also stop the program. Tab goes on from the button.
         if (event.key === 'Escape') event.preventDefault();
         if (event.key === 'Escape' || event.key === 'Tab') closeAndFocusButton();
-        else moveFocus(event);
+        else moveMenuFocus(event);
       }}
       onBlur={(event) => {
         closeWhenFocusLeaves(event, button.current, close);

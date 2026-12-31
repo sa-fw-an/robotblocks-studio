@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { FeatureCheck } from '../../server-check/services';
 import type { PieceButtonState, ServerConnection } from '@rbs/plugin-api';
@@ -97,4 +97,20 @@ test('moving the focus out of the Planet menu closes it', async () => {
 
   expect(planet.readShown()).toBe('nothing');
   outside.remove();
+});
+
+test('End and Home go to the ends of the Planet menu, and the arrows wrap round', async () => {
+  fakeServer(LIST);
+  await showPlanet({ shown: 'menu' });
+  const items = screen.getAllByRole('menuitem');
+  const press = (key: string) => {
+    fireEvent.keyDown(document.activeElement ?? document.body, { key });
+  };
+
+  press('End');
+  expect(document.activeElement).toBe(items.at(-1));
+  press('Home');
+  expect(document.activeElement).toBe(items[0]);
+  press('ArrowUp');
+  expect(document.activeElement).toBe(items.at(-1));
 });
