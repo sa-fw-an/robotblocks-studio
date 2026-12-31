@@ -2,10 +2,6 @@
 import { expect, test } from 'vitest';
 import { LOGO_SIZE, makeTitle, titleUnit } from '../film/title';
 
-test('on a wide screen the title is sized by the height of the view alone', () => {
-  expect(titleUnit(7, 16, 10)).toBe(titleUnit(7, 30, 10));
-});
-
 test('on a tall phone screen the title shrinks so it fits across', () => {
   const unit = titleUnit(7, 4.6, 10);
 

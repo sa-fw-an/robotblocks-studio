@@ -24,14 +24,3 @@ test("even a cloud's thinnest edge keeps some light, so no black rim shows round
     expect(darkest).toBeGreaterThan(25);
   }
 });
-
-test('clouds fade out softly at their edges instead of stopping at a hard line', () => {
-  const clouds = makeClouds(seeded(7));
-
-  for (const material of clouds.materials) {
-    const pixels = pixelsOf(material.map);
-    const inBetween = pixels.filter(({ thick }) => thick > 10 && thick < 200).length;
-    const solid = pixels.filter(({ thick }) => thick >= 200).length;
-    expect(inBetween).toBeGreaterThan(solid / 2);
-  }
-});

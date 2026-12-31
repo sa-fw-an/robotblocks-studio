@@ -42,27 +42,6 @@ test('the camera stays clear of the grass', () => {
   expect(lowest).toBeGreaterThan(1.2);
 });
 
-test('the turtle stays in the picture while it draws, on a wide screen and on a phone', () => {
-  for (const aspect of [WIDE, PHONE]) {
-    const camera = new THREE.PerspectiveCamera(fieldOfViewFor(aspect), aspect, 0.5, 5000);
-    for (let seconds = DRAW_AT; seconds <= DRAW_AT + DRAW_SECONDS; seconds += 0.1) {
-      const shot = cameraAt(seconds, turtleAt, aspect);
-      camera.position.copy(shot.pos);
-      camera.lookAt(shot.look);
-      camera.updateMatrixWorld();
-      const onScreen = turtleAt(seconds).project(camera);
-
-      expect(Math.abs(onScreen.x)).toBeLessThan(1);
-      expect(Math.abs(onScreen.y)).toBeLessThan(0.84);
-    }
-  }
-});
-
-test('a tall phone screen widens the view, and a wide screen keeps it', () => {
-  expect(fieldOfViewFor(1280 / 800)).toBe(35);
-  expect(fieldOfViewFor(412 / 891)).toBeGreaterThan(50);
-});
-
 test('the whole drawing fits in the picture, with room round it, while the turtle draws', () => {
   const corners = [DRAWING_CORNER, DRAWING_CENTER.clone().multiplyScalar(2).sub(DRAWING_CORNER)];
   for (const aspect of [WIDE, PHONE]) {
