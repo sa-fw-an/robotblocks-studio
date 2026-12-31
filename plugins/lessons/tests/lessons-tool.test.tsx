@@ -119,7 +119,7 @@ test('a lesson that could not open says so, as the old project could not be kept
   expect(await screen.findByText(/The lesson couldn't open/)).toBeTruthy();
 });
 
-test('the main button starts the quest, and continues it once a lesson is done', () => {
+test('the main button starts the quest, and continues it at the first lesson not done', () => {
   showLessons();
   expect(screen.getByRole('button', { name: 'Start the quest' })).toBeTruthy();
   cleanup();
@@ -127,6 +127,8 @@ test('the main button starts the quest, and continues it once a lesson is done',
   showLessons({ saved: { progress: { lessons: { '1': { isDone: true, badges: [] } } } } });
 
   expect(screen.getByRole('button', { name: 'Continue the quest' })).toBeTruthy();
+  press('Continue the quest');
+  expect(screen.getByRole('heading', { name: findEnglish('levels.2.title') })).toBeTruthy();
 });
 
 const MEMORY = { id: 't1', text: 'Kick first', changed: '2026-10-01T09:00:00Z' };
@@ -139,6 +141,14 @@ function showDrumsNote() {
   const readNotes = () => readKept(shown.kept.at(-1)).journal.notePages;
   return { ...shown, readNotes };
 }
+
+test('an edited thought is kept with its new words', () => {
+  const { readNotes } = showDrumsNote();
+  press('Edit');
+  fireEvent.change(screen.getByLabelText('Edit'), { target: { value: 'Snare first ' } });
+  press('Save edit');
+  expect(readNotes()[0]?.thoughts.map((thought) => thought.text)).toEqual(['Snare first']);
+});
 
 test('deleting a thought asks first, and Cancel keeps it', () => {
   const { kept, readNotes } = showDrumsNote();

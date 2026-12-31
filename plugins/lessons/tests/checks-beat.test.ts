@@ -45,39 +45,27 @@ function solvedLesson10(keyName = 'la') {
   return project;
 }
 
-test('lesson 9 is done when the loop plays two different drums', () => {
+test('lesson 9 is done when the loop plays two different drums, not when the second is outside it', () => {
   expect(isLessonDone(solvedLesson9(), LESSON_9)).toBe(true);
-});
-
-test('lesson 9 is not done when the second drum is outside the loop', () => {
   const project = fromStarter(LEVEL_9);
   putAboveLoop(project, { name: 'drums.play-drum', slots: { drum: 'kick' } });
   expect(isLessonDone(project, LESSON_9)).toBe(false);
 });
 
-test('lessonGoal is earned once the metronome ticks and tocks', () => {
+test('lessonGoal is earned once the lesson is done', () => {
+  expect(hasBadgeEvidence(fromStarter(LEVEL_9), 'lessonGoal', LESSON_9)).toBe(false);
   expect(hasBadgeEvidence(solvedLesson9(), 'lessonGoal', LESSON_9)).toBe(true);
 });
 
-test('swungThePendulum is earned by a set-heading block in a stack', () => {
+test.each<[Criterion, ProjectBlock]>([
+  ['swungThePendulum', { name: 'turtle.set-heading', slots: { degrees: 45 } }],
+  ['changedTempo', { name: 'music.master-tempo', slots: { bpm: 120, 'beat-value': '1/4' } }],
+  ['setTheMeter', { name: 'music.set-meter', slots: { beats: 3, value: '1/4' } }],
+])('%s is earned by its block in a stack', (badge, block) => {
   const project = solvedLesson9();
-  expect(hasBadgeEvidence(project, 'swungThePendulum', LESSON_9)).toBe(false);
-  putAboveLoop(project, { name: 'turtle.set-heading', slots: { degrees: 45 } });
-  expect(hasBadgeEvidence(project, 'swungThePendulum', LESSON_9)).toBe(true);
-});
-
-test('changedTempo is earned by a tempo block in a stack', () => {
-  const project = solvedLesson9();
-  expect(hasBadgeEvidence(project, 'changedTempo', LESSON_9)).toBe(false);
-  putAboveLoop(project, { name: 'music.master-tempo', slots: { bpm: 120, 'beat-value': '1/4' } });
-  expect(hasBadgeEvidence(project, 'changedTempo', LESSON_9)).toBe(true);
-});
-
-test('setTheMeter is earned by a set-meter block in a stack', () => {
-  const project = solvedLesson9();
-  expect(hasBadgeEvidence(project, 'setTheMeter', LESSON_9)).toBe(false);
-  putAboveLoop(project, { name: 'music.set-meter', slots: { beats: 3, value: '1/4' } });
-  expect(hasBadgeEvidence(project, 'setTheMeter', LESSON_9)).toBe(true);
+  expect(hasBadgeEvidence(project, badge, LESSON_9)).toBe(false);
+  putAboveLoop(project, block);
+  expect(hasBadgeEvidence(project, badge, LESSON_9)).toBe(true);
 });
 
 test('paintedTheBeat is earned by reading the beat count', () => {
@@ -90,10 +78,6 @@ test('paintedTheBeat is earned by reading the beat count', () => {
 
 test('lesson 10 is done with a second key that plays a note', () => {
   expect(isLessonDone(solvedLesson10(), LESSON_10)).toBe(true);
-});
-
-test('lessonGoal is earned once there are two keys', () => {
-  expect(hasBadgeEvidence(solvedLesson10(), 'lessonGoal', LESSON_10)).toBe(true);
 });
 
 test('namedTheKeys is earned when the keys have different names', () => {

@@ -59,32 +59,21 @@ test('a call that differs from the action only in capitals and spaces still coun
   expect(isLessonDone(project, LESSON_1)).toBe(true);
 });
 
-test('lesson 1 is not done when the repeat runs less than once', () => {
-  const project = solvedLesson1();
-  project.blocks.b56 = { ...project.blocks.b56, name: 'logic.repeat', slots: { times: 0.5 } };
-  expect(isLessonDone(project, LESSON_1)).toBe(false);
-});
-
-test('a repeat of 2.7 runs twice', () => {
+test('a repeat counts its whole number of times: 2.7 runs twice, and 0.5 never', () => {
   const project = solvedLesson1();
   project.blocks.b56 = { ...project.blocks.b56, name: 'logic.repeat', slots: { times: 2.7 } };
   expect(isLessonDone(project, LESSON_1)).toBe(true);
+  project.blocks.b56 = { ...project.blocks.b56, slots: { times: 0.5 } };
+  expect(isLessonDone(project, LESSON_1)).toBe(false);
 });
 
 test('lesson 2 is done when Start repeats the Sakura phrase 4 times', () => {
   expect(isLessonDone(solvedLesson2(), LESSON_2)).toBe(true);
 });
 
-test('a pattern matches with other names that keep its shape', () => {
+test('a pattern matches with other names that keep its shape, but not when two names share one action', () => {
   expect(matchesPattern(['x', 'x', 'y', 'x'], ['A', 'A', 'B', 'A'])).toBe(true);
-});
-
-test('a pattern does not match when two of its names share one action', () => {
   expect(matchesPattern(['x', 'x', 'x', 'x'], ['A', 'A', 'B', 'A'])).toBe(false);
-});
-
-test('lessonGoal is earned once the pattern plays', () => {
-  expect(hasBadgeEvidence(solvedLesson1(), 'lessonGoal', LESSON_1)).toBe(true);
 });
 
 test('renamedChunks is earned when an action gets a new name', () => {
@@ -106,17 +95,12 @@ test('a new default action name is not a rename when the lesson starts from defa
   expect(hasBadgeEvidence(project, 'renamedChunks', twinkle)).toBe(false);
 });
 
-test('changedOctave is earned when a note moves to another octave', () => {
+test('changedOctave is earned when a note moves to another octave, not by only deleting one', () => {
   const project = solvedLesson1();
+  delete project.blocks.b6;
   expect(hasBadgeEvidence(project, 'changedOctave', LESSON_1)).toBe(false);
   project.blocks.b12 = { name: 'music.pitch', slots: { pitch: { name: 'ti', octave: 5 } } };
   expect(hasBadgeEvidence(project, 'changedOctave', LESSON_1)).toBe(true);
-});
-
-test('changedOctave is not earned by only deleting a note', () => {
-  const project = solvedLesson2();
-  delete project.blocks.b6;
-  expect(hasBadgeEvidence(project, 'changedOctave', LESSON_2)).toBe(false);
 });
 
 test('usedTranspose is earned once the transpose block is snapped in', () => {
