@@ -16,7 +16,7 @@ import type { ExampleProject, GroupChoice } from './example-groups';
 import { ExampleCards } from './ExampleCards';
 import { ListSearch } from './ListSearch';
 
-type ExamplesListProps = {
+export type ExamplesListProps = {
   examples: readonly ExampleProject[];
   storage: ProjectStorage;
   findText: FindText;
