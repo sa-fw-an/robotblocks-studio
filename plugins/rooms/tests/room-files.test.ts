@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { ServerRequest } from '../../server-check/services';
 import { makeRoom } from '../room-actions';
-import { sendFiles } from '../room-files';
+import { fetchFiles, sendFiles } from '../room-files';
 import { findRoomState } from '../room-state';
 import { startRooms } from './start-rooms';
 
@@ -34,6 +34,26 @@ test('a file that is too big does not stop the files after it', async () => {
 
   expect(await sendFiles(state, seat, files)).toBe('too-big');
   expect(sent).toEqual(['a', 'big', 'c']);
+});
+
+test('someone who joins fetches only the files their browser lacks, and keeps them', async () => {
+  const { assets } = makeBaseStandIns();
+  const store = vi.fn(() => Promise.reject(new Error('full')));
+  const read = ({ hash }: { hash: string }) =>
+    Promise.resolve(hash === 'a' ? new Uint8Array(1) : undefined);
+  const kernel = await startRooms(undefined, { assets: { ...assets, read, store } });
+  const state = findRoomState(kernel.apiFor('rooms'));
+  const asked: string[] = [];
+  state.server.call = (path) => {
+    asked.push(path);
+    return Promise.resolve({ isOk: true, value: { data: btoa('hi') } });
+  };
+
+  await fetchFiles(state, { room: 'r', member: 'm', key: 'k', pass: 'p' }, files);
+
+  expect(asked.map((path) => /assets\/(\w+)/.exec(path)?.[1])).toEqual(['big', 'c']);
+  const bytes = new TextEncoder().encode('hi');
+  expect(store).toHaveBeenCalledWith({ name: 'c', type: 'image/png', bytes });
 });
 
 const PROJECT: Project = { ...EMPTY_PROJECT, assets: files };
