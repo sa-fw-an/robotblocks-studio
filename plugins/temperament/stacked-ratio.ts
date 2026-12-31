@@ -1,10 +1,10 @@
 // The "ratio repeated" change: stack one ratio again and again, like 3/2 to build a scale of fifths.
 import { greatestCommonDivisor, readFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { ratioOfCents, writeRatio } from './custom-ratios';
+import { CENTS_PER_OCTAVE, ratioOfCents, writeRatio } from './custom-ratios';
 import type { StepCents } from './custom-ratios';
+import { centsOf } from './temperament-steps';
 
-const CENTS_PER_OCTAVE = 1200;
 // Two steps this close, in cents, count as the same step.
 const SAME_CENTS = 0.001;
 // A fraction with a part bigger than this is written as a decimal instead, so it stays readable.
@@ -27,7 +27,7 @@ function foldedPower({ top, bottom }: Fraction, times: number): string | undefin
 
 // One stacked step, folded into the octave: an exact fraction when the octave is 2/1 and it stays small, else a decimal.
 function stackedStep(ratio: Fraction, octaveCents: number, times: number) {
-  const ratioCents = CENTS_PER_OCTAVE * Math.log2(ratio.top / ratio.bottom);
+  const ratioCents = centsOf(ratio.top / ratio.bottom);
   const cents = (ratioCents * times) % octaveCents;
   const isOctaveTwo = Math.abs(octaveCents - CENTS_PER_OCTAVE) < SAME_CENTS;
   const exact = isOctaveTwo ? foldedPower(ratio, times) : undefined;
@@ -38,7 +38,7 @@ function stackedStep(ratio: Fraction, octaveCents: number, times: number) {
 export function readStackRatio(typed: string, octaveCents: number): Fraction | undefined {
   const ratio = readFraction(typed);
   if (ratio === undefined || ratio.top <= ratio.bottom) return undefined;
-  return CENTS_PER_OCTAVE * Math.log2(ratio.top / ratio.bottom) < octaveCents ? ratio : undefined;
+  return centsOf(ratio.top / ratio.bottom) < octaveCents ? ratio : undefined;
 }
 
 /** The list with the ratio stacked `times` times added, each folded into the octave, steps already there kept. */

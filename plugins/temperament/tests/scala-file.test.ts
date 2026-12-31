@@ -18,11 +18,10 @@ function stepOf(ratioText: string, ratio: number): TemperamentStep {
   return { ratio, ratioText, cents: 1200 * Math.log2(ratio) };
 }
 
-test('a .scl file reads its description and its pitches, leaving out comments and notes after a pitch', () => {
+test('a .scl file reads its pitches, leaving out its description, comments and notes after a pitch', () => {
   const read = readScala(JUST_FIVE);
 
   expect(read).toEqual({
-    description: 'Five notes of just intonation',
     ratios: ['1/1', '9/8', '5/4', '3/2', '5/3'],
     octave: '2/1',
   });
@@ -31,7 +30,7 @@ test('a .scl file reads its description and its pitches, leaving out comments an
 test('a pitch in cents reads as its ratio, and a whole number like 2 reads as 2/1', () => {
   const read = readScala('Two steps\n2\n700.0\n2\n');
 
-  expect(read).toEqual({ description: 'Two steps', ratios: ['1/1', '1.498307'], octave: '2/1' });
+  expect(read).toEqual({ ratios: ['1/1', '1.498307'], octave: '2/1' });
 });
 
 test('steps written to a .scl file read back the same: ratio lines as ratios, others as cents', () => {
@@ -41,7 +40,6 @@ test('steps written to a .scl file read back the same: ratio lines as ratios, ot
 
   expect(text).toBe('! mine.scl\n!\nMy tuning\n3\n!\n99.999846\n9/8\n2/1\n');
   expect(readScala(text)).toEqual({
-    description: 'My tuning',
     ratios: ['1/1', '1.059463', '9/8'],
     octave: '2/1',
   });
@@ -54,7 +52,6 @@ test('a scale that repeats at 3/1 is saved ending with 3/1, and reads back with 
 
   expect(text).toBe('! tritave.scl\n!\nTritave\n3\n!\n5/3\n5/2\n3/1\n');
   expect(readScala(text)).toEqual({
-    description: 'Tritave',
     ratios: ['1/1', '5/3', '5/2'],
     octave: '3/1',
   });

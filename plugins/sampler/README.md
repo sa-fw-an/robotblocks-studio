@@ -34,8 +34,9 @@ plays it at any pitch.
 - When blocks are pasted or merged in, a sample whose name is taken gets the first free name, and the
   incoming blocks that play it follow (`incoming.ts`).
 - When a sample is typed another name, every block that picks its instrument by name follows in the
-  same edit step; the name of another sample becomes the first free one. An instrument name that
-  comes from a plugged block can't follow, so change that block yourself.
+  same edit step; the name of another sample becomes the first free one. A text
+  block plugged in for the name follows too; a name worked out as the program plays can't, so change
+  that yourself.
 
 ## The Sampler tool
 

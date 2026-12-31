@@ -159,6 +159,7 @@ export type { HelpPageDefinition, HelpPagePart } from './help-pages';
 export type { ProjectMenuItemDefinition } from './project-menu-items';
 export type { ShortcutDefinition } from './shortcuts';
 export { assetIdOf, pluggedBlockId } from './slot-ids';
+export { findTypedText } from './typed-text';
 export { defaultSlotValue } from './slots';
 export type {
   AnySlotValues,

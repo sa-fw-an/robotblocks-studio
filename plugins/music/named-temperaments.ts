@@ -2,6 +2,7 @@ import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { Change, PlainValue, Project } from '@rbs/plugin-api';
 import type { TemperamentChoice } from './memory';
 import type { PitchValue } from './pitch-names';
+import { musicDataChange, readMusicData } from './saved-data';
 import { readCustomRatios, TEMPERAMENT_NAMES } from './temperaments';
 import type { CustomTemperamentText } from './temperaments';
 
@@ -28,10 +29,9 @@ function readEntry(entry: PlainValue): NamedTemperament | undefined {
 // Plugin data comes from a project file, so an entry is left out when its name is not free or music can't read its ratios.
 /** The named temperaments in music's plugin data, in the order they were made. */
 export function readNamedTemperaments(project: Project): NamedTemperament[] {
-  const data = project.pluginData.music;
-  const saved = isPlainObject(data) && isList(data.temperaments) ? data.temperaments : [];
+  const { temperaments } = readMusicData(project);
   const read: NamedTemperament[] = [];
-  for (const entry of saved) {
+  for (const entry of isList(temperaments) ? temperaments : []) {
     const temperament = readEntry(entry);
     if (temperament === undefined || !isTemperamentNameFree(temperament.name, read)) continue;
     if (readCustomRatios(temperament) !== undefined) read.push(temperament);
@@ -51,18 +51,11 @@ export function choiceByName(project: Project, name: string, base: PitchValue): 
   return { name, base, custom: { ratios: named.ratios, octave: named.octave } };
 }
 
-/** The change that saves this list of named temperaments, in one `setPluginData` that keeps music's other plugin data. */
+/** The change that saves this list of named temperaments. */
 export function namedTemperamentsChange(
   project: Project,
   temperaments: readonly NamedTemperament[],
 ): Change {
-  const before = project.pluginData.music;
-  const others = isPlainObject(before) ? before : {};
   const saved = temperaments.map(({ name, ratios, octave }) => ({ name, ratios, octave }));
-  return {
-    kind: 'setPluginData',
-    plugin: 'music',
-    before,
-    after: { ...others, temperaments: saved },
-  };
+  return musicDataChange(project, { temperaments: saved });
 }

@@ -56,8 +56,9 @@ effect blocks too. A value outside the slot's limits is kept to them.
 - When blocks are pasted or merged in, a timbre whose instrument the project already makes gets the
   first free name, and the incoming blocks that play it follow (`incoming.ts`).
 - When a timbre is typed another name, every block that picks its instrument by name follows in the
-  same edit step; the name of another timbre becomes the first free one. An instrument name that
-  comes from a plugged block can't follow, so change that block yourself. Play warns about an
+  same edit step; the name of another timbre becomes the first free one. A text
+  block plugged in for the name follows too; a name worked out as the program plays can't, so change
+  that yourself. Play warns about an
   instrument no timbre makes.
 
 ## The Timbre tool
