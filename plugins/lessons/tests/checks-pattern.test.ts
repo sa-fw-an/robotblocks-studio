@@ -71,9 +71,11 @@ test('lesson 2 is done when Start repeats the Sakura phrase 4 times', () => {
   expect(isLessonDone(solvedLesson2(), LESSON_2)).toBe(true);
 });
 
-test('a pattern matches with other names that keep its shape, but not when two names share one action', () => {
-  expect(matchesPattern(['x', 'x', 'y', 'x'], ['A', 'A', 'B', 'A'])).toBe(true);
-  expect(matchesPattern(['x', 'x', 'x', 'x'], ['A', 'A', 'B', 'A'])).toBe(false);
+test('a pattern matches with other names that keep its shape, and with no others', () => {
+  const pattern = ['A', 'A', 'B', 'A'];
+  expect(matchesPattern(['x', 'x', 'y', 'x'], pattern)).toBe(true);
+  expect(matchesPattern(['x', 'x', 'x', 'x'], pattern), 'one action for two names').toBe(false);
+  expect(matchesPattern(['x', 'z', 'y', 'x'], pattern), 'two actions for one name').toBe(false);
 });
 
 test('renamedChunks is earned when an action gets a new name', () => {

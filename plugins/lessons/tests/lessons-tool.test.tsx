@@ -84,6 +84,7 @@ test('a finished lesson is kept as done, with its badge and a journal page', () 
   const kept = readKept(shown.kept.at(-1));
   expect(kept.progress.lessons['9']).toEqual({ isDone: true, badges: ['beaconKeeper'] });
   expect(Object.keys(kept.journal.lessonPages)).toEqual(['9']);
+  expect(screen.getByText(findEnglish('levels.9.badges.beaconKeeper.message'))).toBeTruthy();
 });
 
 test('a hidden badge is found while building, without pressing Check my work', () => {
