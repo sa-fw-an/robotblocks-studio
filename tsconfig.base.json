@@ -13,6 +13,8 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    // Vite bundles CSS, and TypeScript can't find a type for `import './x.css'`.
+    "noUncheckedSideEffectImports": false,
     "skipLibCheck": true,
     "noEmit": true
   }

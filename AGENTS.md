@@ -43,7 +43,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
 - The server (`server/`) uses Node's built-in parts and only these libraries: express, express-rate-limit, octokit, and jsonwebtoken (only in `server/git-planet/`). Nothing outside `server/` imports it or them, and it imports nothing from the app. Lint checks this.
 - No new library without an agreed issue that says why. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin), three.js (only inside the `intro` plugin, loaded only when the intro plays), express, express-rate-limit and octokit (only in `server/`), jsonwebtoken (only in `server/git-planet/`).
-- Dev tools (only for development and CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2, React Testing Library with happy-dom (tests that draw a page), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
+- Dev tools (only for development and CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2, React Testing Library with happy-dom (tests that draw a page), @testing-library/user-event (only in `base/app`), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.
 
@@ -58,7 +58,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 
 ## Architecture rules (lint checks most of these)
 
-- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these whole words (and their plurals) inside any name, text or comment in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast. So `noteLength` fails, but `heartbeat`, `notebook` and the browser's `BroadcastChannel` pass.
+- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word, like `note` or `turtle`, in any name, text or comment. Lint fails on them: the list is in [base/AGENTS.md](base/AGENTS.md#no-feature-words).
 - A plugin imports only: `@rbs/plugin-api`, its own files, allowed libraries, and `import type` from another plugin's `services.ts`.
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
@@ -96,5 +96,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 - [ ] Did you add anything that nothing uses yet? Remove it.
 - [ ] Does any comment say what the code already says? Remove it.
 - [ ] Did you touch anything outside the task? Undo it.
+- [ ] Does a test fail without your change and pass with it?
 - [ ] Is every new word in `handbook/words.md`, and every changed rule in its page?
+- [ ] Does the plugin's README match the code?
 - [ ] Does `pnpm check` pass?

@@ -7,4 +7,5 @@ export default {
   title: '__name__.title',
   description: '__name__.description',
   needs: [],
+  group: 'blocks',
 } satisfies PluginInfo;

@@ -85,14 +85,7 @@ One commit, one idea. Every commit must pass `pnpm check` on its own.
 
 ## Before you open a pull request
 
-- [ ] `pnpm check` passes.
-- [ ] Every file you touched is easy to follow from top to bottom.
-- [ ] Nothing you added is unused.
-- [ ] No comment says what the code already says.
-- [ ] Nothing outside your task changed.
-- [ ] Your plugin's README says what changed.
-
-The full list is in [handbook/code-style.md](handbook/code-style.md).
+Go through the checklist at the end of [AGENTS.md](AGENTS.md#before-you-say-youre-done).
 
 ## Licence
 

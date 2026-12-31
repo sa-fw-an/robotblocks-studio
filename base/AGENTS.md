@@ -22,7 +22,9 @@ Lint fails on these whole words, and their plurals, in any name, text or comment
 note  pitch  tempo  beat  turtle  drum  instrument  music  broadcast
 ```
 
-Write in general words: thread, booking, sprite, value, trigger.
+So `noteLength` fails, but `heartbeat`, `notebook` and the browser's `BroadcastChannel` pass.
+
+Write in general words: thread, booking, sprite, value, trigger. If you can't explain a change without a feature word, it belongs in a plugin.
 
 ## The Plugin API
 

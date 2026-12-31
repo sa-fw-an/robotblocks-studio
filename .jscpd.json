@@ -3,15 +3,7 @@
   "minLines": 5,
   "threshold": 0,
   "format": ["typescript", "tsx", "javascript", "css"],
-  "ignore": [
-    "**/node_modules/**",
-    "**/dist/**",
-    "Context/**",
-    "docs/**",
-    "scripts/fixtures/**",
-    "scripts/plugin-template/**",
-    "**/tests/**"
-  ],
+  "ignore": ["scripts/fixtures/**", "scripts/plugin-template/**", "**/tests/**"],
   "gitignore": true,
   "reporters": ["console"]
 }
