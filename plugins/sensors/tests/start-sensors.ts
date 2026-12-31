@@ -16,7 +16,6 @@ export type FakeStage = {
   // Each place a colour was read at, oldest first.
   readAt: { x: number; y: number }[];
   fire(event: StagePointerEvent): void;
-  listenerCount(): number;
 };
 
 function listenWith<Hear>(listeners: Set<Hear>, hear: Hear): () => void {
@@ -39,7 +38,6 @@ function makeFakeStage(): {
     fire: (event) => {
       for (const hear of listeners) hear(event);
     },
-    listenerCount: () => listeners.size,
   };
   const pointer: StagePointerService = {
     read: () => stage.pointer,
