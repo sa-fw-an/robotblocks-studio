@@ -15,13 +15,12 @@ import type { SignedIn } from '../services/sessions.ts';
 
 function readCreateBody(body: unknown) {
   const repoName = textOrDefault(body, 'repoName', new Date().toISOString());
-  const thumbnail = textField(body, 'thumbnail') ?? textField(body, 'ProjectImage');
   return {
     repoName,
     theme: textOrDefault(body, 'theme', 'default'),
     description: textField(body, 'description')?.trim() ?? '',
     projectName: textOrDefault(body, 'projectName', repoName).trim(),
-    thumbnail: readPicture(thumbnail),
+    thumbnail: readPicture(textField(body, 'thumbnail')),
   };
 }
 
