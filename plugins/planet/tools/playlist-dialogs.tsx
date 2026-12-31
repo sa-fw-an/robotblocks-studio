@@ -7,14 +7,19 @@ import { reportPlaylistTask } from './playlist-tasks';
 import { useFormTask } from './use-form-task';
 import { WordsDialog } from './words-dialog';
 
+const PLAYLIST_KINDS = [
+  'playlistWords',
+  'addToPlaylist',
+  'deletePlaylist',
+  'reportPlaylist',
+] as const;
+
 /** The dialogs about a playlist. */
-export type PlaylistKind = 'playlistWords' | 'addToPlaylist' | 'deletePlaylist' | 'reportPlaylist';
+export type PlaylistKind = (typeof PLAYLIST_KINDS)[number];
 
 /** True when a dialog is about a playlist. */
 export function isAboutPlaylist(dialog: Dialog): dialog is Extract<Dialog, { kind: PlaylistKind }> {
-  return ['playlistWords', 'addToPlaylist', 'deletePlaylist', 'reportPlaylist'].includes(
-    dialog.kind,
-  );
+  return PLAYLIST_KINDS.some((kind) => kind === dialog.kind);
 }
 
 type Props = Omit<DialogProps<PlaylistKind>, 'showMaker'>;
