@@ -98,16 +98,20 @@ function planGrandStaff(parts: readonly PitchedPart[], first: PitchedPart): Cond
   const bass = staffPartsOf(parts, false);
   markStaffAccidentals(treble);
   markStaffAccidentals(bass);
-  const voices = [...planStaffVoices(treble, TREBLE_MIDDLE), ...planStaffVoices(bass, BASS_MIDDLE)];
   const steps = parts.flatMap((part) =>
     part.notes.flatMap((note) => note.sounds.map(({ step }) => step)),
   );
   const plain = staffRange('grand', steps);
+  const range = { ...plain, top: plain.top + MARKS_ABOVE_STEPS };
+  const voices = [
+    ...planStaffVoices(treble, TREBLE_MIDDLE, range),
+    ...planStaffVoices(bass, BASS_MIDDLE, range),
+  ];
   const { key, meter } = first.part;
   const plan: WrittenStaffPlan = {
     kind: 'pitch',
     clef: 'grand',
-    range: { ...plain, top: plain.top + MARKS_ABOVE_STEPS },
+    range,
     notes: [],
     beams: [],
     stemUp: new Map(),

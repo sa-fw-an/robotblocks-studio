@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { HeardScore } from '../../score/services';
 import type { BarLine } from '../bars';
+import { clearSigns } from '../change-room';
 import { planCondensedScore } from '../condensed-score';
 import type { CondensedGrandStaff } from '../condensed-score';
 import type { LiveScore, LiveThread } from '../live-score';
@@ -31,18 +32,18 @@ function GrandRow({ api, grand, first, width, labelsOf }: GrandRowProps) {
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
   // The key comes from the first part, as the grand staff's signatures do.
   const keyPlan = { ...grand.plan, notes: grand.firstNotes };
+  const notes = grand.voices.flatMap((voice) => voice.notes);
+  const bars = clearSigns(first.bars, notes);
   return (
     <StaffRow
       thread={first.thread.id}
       name={name}
       kind="pitch"
-      sign={
-        <ClefSign clef="grand" range={grand.plan.range} keys={keyPlaces(keyPlan, first.bars)} />
-      }
+      sign={<ClefSign clef="grand" range={grand.plan.range} keys={keyPlaces(keyPlan, bars)} />}
     >
       <CondensedStaff
         grand={grand}
-        barLines={first.bars}
+        barLines={bars}
         width={width}
         labels={labels}
         labelsOf={labelsOf}

@@ -1,5 +1,7 @@
 import type { ScoreChange, ScoreKey } from '../score/services';
 import { keyChangeSigns } from './key-signature-signs';
+import type { BarLine } from './bars';
+import { signRoom } from './chord-places';
 import type { PlannedNote } from './written-notes';
 
 /** How wide one sign of a key signature is drawn, in pixels. */
@@ -26,4 +28,11 @@ export function changeRoom(notes: readonly PlannedNote[], index: number, hasKey:
   if (note === undefined || change === undefined || note.place.top !== 0) return 0;
   const width = changeWidth(change, notes[index - 1]?.key ?? note.key, hasKey);
   return width === 0 ? 0 : width + AFTER_CHANGE;
+}
+
+/** Bar lines moved left to clear the accidentals of the chords after them; `notes` are all the notes on the staff. */
+export function clearSigns(barLines: readonly BarLine[], notes: readonly PlannedNote[]): BarLine[] {
+  const rooms = new Map<number, number>();
+  for (const { at, sounds } of notes) rooms.set(at, Math.max(rooms.get(at) ?? 0, signRoom(sounds)));
+  return barLines.map((line) => ({ ...line, room: line.room + (rooms.get(line.at) ?? 0) }));
 }

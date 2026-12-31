@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { ScoreDrum } from '../../score/services';
+import { HEAD_RADIUS_X, HEAD_RADIUS_Y, SIGN_X } from '../chord-places';
 import { writtenLabel, writtenPitchName } from '../note-labels';
 import type { Labels } from '../note-labels';
 import { isSameData } from '../same-data';
@@ -12,11 +13,7 @@ import type { PlannedNote, PlannedSound } from '../written-notes';
 import { AccidentalSign } from './accidental-sign';
 import { LedgerLines, NoteTail } from './staff-frame';
 
-// Half the width and height of an oval note head, in pixels.
-const HEAD_RADIUS_X = 4.5;
-const HEAD_RADIUS_Y = 3.5;
 const DRUM_HEAD_SIZE = 4;
-const ACCIDENTAL_GAP = 11;
 const DOT_GAP = 4;
 const DOT_RADIUS = 1.2;
 // Whole and half notes have hollow heads.
@@ -83,7 +80,11 @@ export function drawnHead({ note, sound, range, clef, labels, thread }: SoundPro
     isHollow: note.written.value.bottom < LONGEST_FILLED_BOTTOM,
     dots: note.written.dots,
     step: sound.step,
+    headX: sound.headX ?? 0,
     sign: sound.sign,
+    signX: sound.signX ?? SIGN_X,
+    dotX: sound.dotX ?? 0,
+    dotStep: sound.dotStep ?? dotStep(sound.step),
     block: sound.block,
     edit: editOf(sound),
     drumHead: sound.drum?.head,
@@ -94,14 +95,13 @@ export function drawnHead({ note, sound, range, clef, labels, thread }: SoundPro
 
 type DrawnHead = ReturnType<typeof drawnHead>;
 
-// A head on a line has its dots in the space above it.
 function OvalHead({ head, x, y }: { head: DrawnHead; x: number; y: number }) {
   const dots = [...Array(head.dots).keys()].map((index) => index + 1);
   return (
     <>
       <ellipse
         className={head.isHollow ? 'live-score-head is-hollow' : 'live-score-head'}
-        cx={x}
+        cx={x + head.headX}
         cy={y}
         rx={HEAD_RADIUS_X}
         ry={HEAD_RADIUS_Y}
@@ -110,8 +110,8 @@ function OvalHead({ head, x, y }: { head: DrawnHead; x: number; y: number }) {
         <circle
           key={dot}
           className="live-score-head"
-          cx={x + HEAD_RADIUS_X + dot * DOT_GAP}
-          cy={stepY(head.range, dotStep(head.step))}
+          cx={x + head.dotX + HEAD_RADIUS_X + dot * DOT_GAP}
+          cy={stepY(head.range, head.dotStep)}
           r={DOT_RADIUS}
         />
       ))}
@@ -126,7 +126,7 @@ export const SoundHead = memo(function SoundHead({ head }: { head: DrawnHead }) 
   const y = stepY(head.range, head.step);
   return (
     <g data-thread={head.thread}>
-      <NoteTail start={head.start} length={head.seconds} y={y} />
+      <NoteTail start={head.start} length={head.seconds} headX={head.headX} y={y} />
       <g
         role="button"
         className="live-score-note"
@@ -138,10 +138,8 @@ export const SoundHead = memo(function SoundHead({ head }: { head: DrawnHead }) 
         aria-label={head.label}
       >
         <title>{head.name}</title>
-        <LedgerLines x={x} step={head.step} clef={head.clef} range={head.range} />
-        {head.sign !== undefined && (
-          <AccidentalSign alter={head.sign} x={x - ACCIDENTAL_GAP} y={y} />
-        )}
+        <LedgerLines x={x + head.headX} step={head.step} clef={head.clef} range={head.range} />
+        {head.sign !== undefined && <AccidentalSign alter={head.sign} x={x + head.signX} y={y} />}
         {head.drumHead === undefined ? (
           <OvalHead head={head} x={x} y={y} />
         ) : (

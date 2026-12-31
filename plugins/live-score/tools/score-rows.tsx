@@ -4,7 +4,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicSettingsService } from '../../music/services';
 import type { HeardScore, ScoreService } from '../../score/services';
 import { barStarts } from '../bars';
-import { changeRoom } from '../change-room';
+import { changeRoom, clearSigns } from '../change-room';
 import type { BarLine } from '../bars';
 import { heardNotes } from '../heard-notes';
 import { instrumentChanges, instrumentName } from '../instrument-names';
@@ -35,6 +35,8 @@ type StaffParts = {
   thread: LiveThread;
   written: HeardScore;
   bars: BarLine[];
+  // The pitch staff, when it is written as notes and not as a piano roll.
+  pitchPlan?: WrittenStaffPlan;
   width: number;
   labels: Labels;
 };
@@ -76,11 +78,10 @@ function instrumentWords(parts: StaffParts): { first?: string; marks: Instrument
 }
 
 // One switch turns every pitch staff into a piano roll.
-function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined {
-  const { api, thread, written, bars, width, labels } = parts;
+function pitchStaff(parts: StaffParts): Staff | undefined {
+  const { api, thread, written, bars, pitchPlan: plan, width, labels } = parts;
   if (written.pitch === undefined) return undefined;
-  if (!isPianoRoll) {
-    const plan = planWrittenStaff(written.pitch, 'pitch', written.tempo);
+  if (plan !== undefined) {
     const { first, marks } = instrumentWords(parts);
     return {
       kind: 'pitch',
@@ -119,7 +120,7 @@ function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined
 }
 
 // A thread's staves, top to bottom; a staff shows only once something lands on it.
-function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
+function threadStaves(parts: StaffParts): Staff[] {
   const { thread, bars, width, labels } = parts;
   const staves: Staff[] = [];
   const brackets = findLoopBrackets(thread);
@@ -130,7 +131,7 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
       drawing: <LoopBrackets brackets={brackets} width={width} labels={labels} />,
     });
   }
-  const pitch = pitchStaff(parts, isPianoRoll);
+  const pitch = pitchStaff(parts);
   if (pitch !== undefined) staves.push(pitch);
   if (parts.written.kit !== undefined) {
     const plan = planWrittenStaff(parts.written.kit, 'drum', parts.written.tempo);
@@ -186,8 +187,13 @@ export function writeThread(
 function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
   const name = threadName(api, thread);
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
-  const parts = { api, thread, ...writeThread(api, thread), width, labels };
-  return threadStaves(parts, isPianoRoll).map((staff, index) => (
+  const { written, bars } = writeThread(api, thread);
+  const { pitch, tempo } = written;
+  const hasPlan = pitch !== undefined && !isPianoRoll;
+  const pitchPlan = hasPlan ? planWrittenStaff(pitch, 'pitch', tempo) : undefined;
+  const clearBars = clearSigns(bars, pitchPlan?.notes ?? []);
+  const parts = { api, thread, written, bars: clearBars, pitchPlan, width, labels };
+  return threadStaves(parts).map((staff, index) => (
     <StaffRow
       key={staff.kind}
       thread={thread.id}

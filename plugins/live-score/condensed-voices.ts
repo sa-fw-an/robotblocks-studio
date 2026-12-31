@@ -1,5 +1,8 @@
 import { compareFractions, fractionToText } from '@rbs/plugin-api';
 import { findBeams, isStemUp, stemDirections } from './beams';
+import { doHeadsMeet, HEAD_WIDTH, placeChord } from './chord-places';
+import type { ChordNote } from './chord-places';
+import type { StaffRange } from './staff-layout';
 import { findTuplets } from './written-notes';
 import type { PlannedNote, PlannedSound } from './written-notes';
 
@@ -9,13 +12,13 @@ export type StaffPart = { thread: number; notes: PlannedNote[] };
 /** One head of the condensed score: a sound, the part's own written note it is in, and the thread that played it. */
 type CondensedHead = { thread: number; note: PlannedNote; sound: PlannedSound };
 
-/** One voice of one bar on one staff: its notes (a chord when parts are merged), beams, stems and tuplets, the notes moved right a head's width, and each note's heads. */
+/** One voice of one bar on one staff: its notes (a chord when parts are merged), beams, stems and tuplets, how far right a note is moved, in pixels, and each note's heads. */
 export type CondensedVoice = {
   notes: PlannedNote[];
   beams: PlannedNote[][];
   stemUp: Map<PlannedNote, boolean>;
   tuplets: PlannedNote[][];
-  shifted: Set<PlannedNote>;
+  shifted: Map<PlannedNote, number>;
   heads: Map<PlannedNote, CondensedHead[]>;
 };
 
@@ -76,7 +79,14 @@ function makeVoice(part: BarPart, isUp: boolean | undefined, middle: number, isS
   const heads = new Map(notes.map((note) => [note, part.headsOf(note)]));
   // Alone on its staff, a beamed group or a note points its stem by its farthest note from the middle line.
   const stemUp = stemDirections(notes, beams, (steps) => isUp ?? isStemUp(steps, middle));
-  return { notes, beams, stemUp, tuplets, shifted: new Set(isShifted ? notes : []), heads };
+  return {
+    notes,
+    beams,
+    stemUp,
+    tuplets,
+    shifted: new Map(isShifted ? notes.map((note) => [note, HEAD_WIDTH]) : []),
+    heads,
+  };
 }
 
 // A group with one rhythm is one voice of chords; otherwise each part is its own voice, the later
@@ -87,24 +97,45 @@ function groupVoices(parts: readonly BarPart[], isUp: boolean, middle: number): 
   return parts.map((part, index) => makeVoice(part, isUp, middle, index > 0));
 }
 
-// A unison of two values can't share a head: the lower voice's note, with its beam, moves right.
-function shiftUnisons(upVoices: readonly CondensedVoice[], downVoice: CondensedVoice): void {
-  const upNotes = upVoices.flatMap((voice) => voice.notes);
-  for (const note of downVoice.notes) {
-    const steps = note.sounds.map(({ step }) => step);
-    const unison = upNotes.find(
+type VoiceNote = { voice: CondensedVoice; note: PlannedNote };
+
+function chordNoteOf({ voice, note }: VoiceNote): ChordNote {
+  const isUp = voice.stemUp.get(note) ?? true;
+  return { sounds: note.sounds, isUp, shift: voice.shifted.get(note) ?? 0 };
+}
+
+// A unison of two values can't share a head, and notes a second apart can't stand in one column: the
+// lower voice's note, with its beam, moves right until it is clear.
+function shiftCloseNotes(
+  upVoices: readonly CondensedVoice[],
+  downVoice: CondensedVoice,
+  range: StaffRange,
+): void {
+  const upNotes = upVoices.flatMap((voice) => voice.notes.map((note) => ({ voice, note })));
+  const isInWay = (down: PlannedNote) =>
+    upNotes.some(
       (up) =>
-        compareFractions(up.place, note.place) === 0 &&
-        up.sounds.some(({ step }) => steps.includes(step)),
+        compareFractions(up.note.place, down.place) === 0 &&
+        doHeadsMeet(
+          chordNoteOf(up),
+          chordNoteOf({ voice: downVoice, note: down }),
+          range,
+          valueOf(up.note) === valueOf(down),
+        ),
     );
-    if (unison === undefined || valueOf(unison) === valueOf(note)) continue;
-    const beam = downVoice.beams.find((group) => group.includes(note)) ?? [note];
-    for (const moved of beam) downVoice.shifted.add(moved);
+  const beamed = new Set(downVoice.beams.flat());
+  const alone = downVoice.notes.filter((note) => !beamed.has(note)).map((note) => [note]);
+  for (const group of [...downVoice.beams, ...alone]) {
+    while (group.some(isInWay)) {
+      for (const note of group) {
+        downVoice.shifted.set(note, (downVoice.shifted.get(note) ?? 0) + HEAD_WIDTH);
+      }
+    }
   }
 }
 
 // The higher half of the parts point their stems up, the lower half down: voice 1 up, voice 2 down.
-function barVoices(parts: BarPart[], middle: number): CondensedVoice[] {
+function barVoices(parts: BarPart[], middle: number, range: StaffRange): CondensedVoice[] {
   if (parts.length === 1 && parts[0] !== undefined) return [makeVoice(parts[0], undefined, middle)];
   const ranked = parts.toSorted(
     (first, second) => averageStep(second.notes) - averageStep(first.notes),
@@ -112,7 +143,7 @@ function barVoices(parts: BarPart[], middle: number): CondensedVoice[] {
   const upCount = Math.ceil(ranked.length / 2);
   const upVoices = groupVoices(ranked.slice(0, upCount), true, middle);
   const downVoices = groupVoices(ranked.slice(upCount), false, middle);
-  for (const voice of downVoices) shiftUnisons(upVoices, voice);
+  for (const voice of downVoices) shiftCloseNotes(upVoices, voice, range);
   return [...upVoices, ...downVoices];
 }
 
@@ -128,9 +159,27 @@ function partsInBar(parts: readonly StaffPart[], bar: number): BarPart[] {
     .filter((part) => part.notes.some(hasSounds));
 }
 
-/** The voices of one staff of the condensed grand staff, bar by bar, with their stems; `middle` is the staff's middle line. */
-export function planStaffVoices(parts: readonly StaffPart[], middle: number): CondensedVoice[] {
+// Notes that start together are placed together, so no voice covers another.
+function placeVoices(voices: readonly CondensedVoice[], range: StaffRange): void {
+  const starts = new Map<string, ChordNote[]>();
+  for (const voice of voices) {
+    for (const note of voice.notes) {
+      const start = `${String(note.bar)} ${fractionToText(note.place)}`;
+      starts.set(start, [...(starts.get(start) ?? []), chordNoteOf({ voice, note })]);
+    }
+  }
+  for (const together of starts.values()) placeChord(together, range);
+}
+
+/** The voices of one staff of the condensed grand staff, bar by bar, with their stems and every head's place; `middle` is the staff's middle line. */
+export function planStaffVoices(
+  parts: readonly StaffPart[],
+  middle: number,
+  range: StaffRange,
+): CondensedVoice[] {
   const bars = new Set(parts.flatMap((part) => part.notes.filter(hasSounds).map(({ bar }) => bar)));
   const inOrder = [...bars].toSorted((first, second) => first - second);
-  return inOrder.flatMap((bar) => barVoices(partsInBar(parts, bar), middle));
+  const voices = inOrder.flatMap((bar) => barVoices(partsInBar(parts, bar), middle, range));
+  placeVoices(voices, range);
+  return voices;
 }

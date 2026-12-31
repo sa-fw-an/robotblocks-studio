@@ -1,4 +1,5 @@
 import type { BarLine } from '../bars';
+import { HEAD_WIDTH } from '../chord-places';
 import type { CondensedGrandStaff } from '../condensed-score';
 import type { CondensedVoice } from '../condensed-voices';
 import type { Labels } from '../note-labels';
@@ -11,25 +12,22 @@ import { drawnHead, SoundHead } from './written-heads';
 import { WrittenMarks } from './written-marks';
 import { WrittenStems } from './written-stems';
 
-// A voice moved right, for a unison of two values or a third voice, moves by one head's width.
-const SHIFT_PIXELS = 9;
-
 type LayerProps = {
   grand: CondensedGrandStaff;
   voice: CondensedVoice;
-  isShifted: boolean;
+  shift: number;
   labelsOf: (thread: number) => Labels;
 };
 
-// The notes of a voice that are moved right, or those that are not, as a plan the written staff's parts can draw.
-function layerPlan({ grand, voice, isShifted }: LayerProps): WrittenStaffPlan {
-  const isInLayer = (note: PlannedNote) => voice.shifted.has(note) === isShifted;
+// The notes of a voice that are moved right this far, as a plan the written staff's parts can draw.
+function layerPlan({ grand, voice, shift }: LayerProps): WrittenStaffPlan {
+  const isInLayer = (note: PlannedNote) => (voice.shifted.get(note) ?? 0) === shift;
   return {
     ...grand.plan,
     notes: voice.notes.filter(isInLayer),
     beams: voice.beams.filter((group) => group.some(isInLayer)),
     stemUp: voice.stemUp,
-    tuplets: isShifted ? [] : voice.tuplets,
+    tuplets: shift > 0 ? [] : voice.tuplets,
   };
 }
 
@@ -50,7 +48,7 @@ function LayerHeads({ plan, props }: { plan: WrittenStaffPlan; props: LayerProps
 function VoiceLayer(props: LayerProps) {
   const plan = layerPlan(props);
   return (
-    <g transform={props.isShifted ? `translate(${String(SHIFT_PIXELS)} 0)` : undefined}>
+    <g transform={props.shift > 0 ? `translate(${String(props.shift)} 0)` : undefined}>
       <WrittenMarks plan={plan} />
       <WrittenStems plan={plan} />
       <LayerHeads plan={plan} props={props} />
@@ -85,12 +83,12 @@ export function CondensedStaff(props: CondensedStaffProps) {
       />
       <WrittenMarks plan={tiePlan} />
       {grand.voices.flatMap((voice, index) =>
-        [false, true].map((isShifted) => (
+        [...new Set([0, HEAD_WIDTH, ...voice.shifted.values()])].map((shift) => (
           <VoiceLayer
-            key={`${String(index)}-${String(isShifted)}`}
+            key={`${String(index)}-${String(shift)}`}
             grand={grand}
             voice={voice}
-            isShifted={isShifted}
+            shift={shift}
             labelsOf={labelsOf}
           />
         )),

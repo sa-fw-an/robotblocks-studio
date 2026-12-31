@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { BarLine } from '../bars';
+import { HEAD_RADIUS_X } from '../chord-places';
 import type { Labels } from '../note-labels';
 import { ledgerSteps, staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
@@ -9,8 +10,6 @@ import { timeX } from '../timeline';
 const BEFORE_NOTE = 16;
 const NUMBER_ABOVE = 4;
 const LEDGER_HALF_WIDTH = 7;
-// A note's faint tail starts just after its head.
-const HEAD_HALF_WIDTH = 4.5;
 
 /** Where a bar line is drawn for a bar starting at this run time: just before its note's accidental, and before the room a key or meter change there takes. */
 export function barLineX(at: number, room: number): number {
@@ -108,12 +107,12 @@ export function LedgerLines({ x, step, clef, range }: NotePlaceProps) {
 }
 
 /** A faint line after a head, as long as the note sounds. */
-export function NoteTail(props: { start: number; length: number; y: number }) {
-  const { start, length, y } = props;
+export function NoteTail(props: { start: number; length: number; headX: number; y: number }) {
+  const { start, length, headX, y } = props;
   return (
     <line
       className="live-score-tail"
-      x1={timeX(start) + HEAD_HALF_WIDTH}
+      x1={timeX(start) + headX + HEAD_RADIUS_X}
       x2={timeX(start + length)}
       y1={y}
       y2={y}
