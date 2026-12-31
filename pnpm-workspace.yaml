@@ -11,6 +11,6 @@ ignoredBuiltDependencies:
 # These raise a library to a version without known holes, where its parent has no release with it. ESLint has one,
 # but with it `pnpm lint` runs out of memory.
 overrides:
-  workbox-build>glob: ^14.0.6
+  workbox-build>glob: ^15.0.14
   minimatch@10: ^11.0.8
   micromark-extension-math>katex: ^0.18.2
