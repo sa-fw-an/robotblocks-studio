@@ -102,7 +102,8 @@ function OpenMenu(props: OpenMenuProps): ReactNode {
   // A phone shows the menu along the bottom of the screen, where a thumb reaches it.
   const [isSheet] = useState(() => button.current?.closest('[data-phone-view]') != null);
   const spot = useListSpot(menu, button.current);
-  useCloseOnPageMove(menu, button.current, close);
+  // The sheet stays where it is when its button moves, so only a menu beside its button closes.
+  useCloseOnPageMove(menu, isSheet ? null : button.current, close);
   useEffect(() => {
     menu.current?.querySelector<HTMLButtonElement>(ROWS)?.focus();
   }, []);
