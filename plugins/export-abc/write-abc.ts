@@ -1,11 +1,4 @@
-import type {
-  MeterNumbers,
-  Score,
-  ScoreChange,
-  ScoreKey,
-  ScoreMeter,
-  ScorePart,
-} from '../score/services';
+import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart } from '../score/services';
 import { lyricLines } from './abc-lyrics';
 import { abcText, measureText, UNIT_BOTTOM } from './abc-notes';
 import type { PartPlace } from './abc-notes';
@@ -49,8 +42,8 @@ function keyField(key: ScoreKey): string {
   return tonic.step + (ACCIDENTAL_ENDINGS[tonic.alter] ?? '') + (MODE_ENDINGS[mode] ?? '');
 }
 
-function meterField(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
-  const { top, bottom } = meterNumbers(meter);
+function meterField(meter: ScoreMeter): string {
+  const { top, bottom } = meter;
   return `[M:${String(top)}/${String(bottom)}]`;
 }
 
@@ -60,14 +53,10 @@ function keyFieldWithClef(key: ScoreKey, clef: ScorePart['clef']): string {
 }
 
 // A change in the middle of a part is written as inline fields just before its note.
-function changeFields(
-  change: ScoreChange,
-  clef: ScorePart['clef'],
-  meterNumbers: MeterNumbers,
-): string {
+function changeFields(change: ScoreChange, clef: ScorePart['clef']): string {
   const fields = [
     change.key === undefined ? '' : keyFieldWithClef(change.key, clef),
-    change.meter === undefined ? '' : meterField(change.meter, meterNumbers),
+    change.meter === undefined ? '' : meterField(change.meter),
     change.tempo === undefined ? '' : `[Q:1/4=${String(Math.round(change.tempo))}]`,
   ];
   return fields.join('');
@@ -78,10 +67,10 @@ function voiceLine(part: ScorePart, index: number): string {
   return `V:${String(index + 1)} clef=${CLEFS[part.clef]}${name}`;
 }
 
-function partBody(part: ScorePart, index: number, meterNumbers: MeterNumbers): string {
+function partBody(part: ScorePart, index: number): string {
   const place: PartPlace = {
     key: part.key,
-    changeFields: (change) => changeFields(change, part.clef, meterNumbers),
+    changeFields: (change) => changeFields(change, part.clef),
     octavesWrittenAbove: OCTAVES_WRITTEN_ABOVE[part.clef] ?? 0,
   };
   const bars = part.measures.map((measure) => measureText(measure, place));
@@ -93,12 +82,12 @@ function partBody(part: ScorePart, index: number, meterNumbers: MeterNumbers): s
       ...lyricLines(part.measures.slice(first, first + BARS_PER_LINE)),
     );
   }
-  const head = `${meterField(part.meter, meterNumbers)} ${keyFieldWithClef(part.key, part.clef)}`;
+  const head = `${meterField(part.meter)} ${keyFieldWithClef(part.key, part.clef)}`;
   return [`[V:${String(index + 1)}] ${head}`, ...lines].join('\n');
 }
 
-/** Writes a score as ABC text: one voice for each part, each bar ending in a bar line. `meterNumbers` is the score service's. */
-export function writeAbc(score: Score, meterNumbers: MeterNumbers): string {
+/** Writes a score as ABC text: one voice for each part, each bar ending in a bar line. */
+export function writeAbc(score: Score): string {
   const firstKey = score.parts[0]?.key;
   const header = [
     'X:1',
@@ -109,5 +98,5 @@ export function writeAbc(score: Score, meterNumbers: MeterNumbers): string {
     ...score.parts.map(voiceLine),
     `K:${firstKey === undefined ? 'C' : keyField(firstKey)}`,
   ];
-  return `${[...header, ...score.parts.map((part, index) => partBody(part, index, meterNumbers))].join('\n')}\n`;
+  return `${[...header, ...score.parts.map((part, index) => partBody(part, index))].join('\n')}\n`;
 }

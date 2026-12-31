@@ -1,6 +1,6 @@
 import { isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
-import { canWriteMeter } from './measures';
+import { canWriteMeter, scoreMeter } from './measures';
 import type { HeardChange } from './services';
 
 // Messages come from the music plugin, so each field is checked before it is used.
@@ -17,7 +17,7 @@ function readMeter(data: PlainObject): HeardChange | undefined {
   if (beat === undefined) return undefined;
   const meter = { beatsPerBar, beatValue: beat };
   // The part keeps the meter it had.
-  return canWriteMeter(meter) ? { meter } : undefined;
+  return canWriteMeter(meter) ? { meter: scoreMeter(meter) } : undefined;
 }
 
 function readTempo(data: PlainObject): HeardChange | undefined {

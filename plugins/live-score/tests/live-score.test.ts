@@ -22,7 +22,7 @@ function hearAll(heard: Heard[]): LiveScore {
   return score;
 }
 
-const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
+const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4), top: 3, bottom: 4 };
 
 const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
 

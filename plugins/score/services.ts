@@ -1,5 +1,6 @@
 import type { ExportCtx, Fraction, Project, SentMessage } from '@rbs/plugin-api';
 import type { KitPlace } from '../drums/services';
+import type { StartingMusic } from '../music/services';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
@@ -91,11 +92,11 @@ export type ScoreMeasure = { notes: WrittenNote[]; isCutShort?: boolean };
 /** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). `mode` is `major`, `minor`, `ionian`, `dorian`, `phrygian`, `lydian`, `mixolydian`, `aeolian` or `locrian`; any other mode is written as major or minor. */
 export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; fifths: number };
 
-/** A time signature, like 3 beats of 1/4. */
-export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
+/** A time signature, like 3 beats of 1/4, and the numbers it shows: 2 beats of 3/8 shows 6 over 8. */
+export type ScoreMeter = StartingMusic['meter'] & { top: number; bottom: number };
 
-/** Gives the numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
-export type MeterNumbers = (meter: ScoreMeter) => { top: number; bottom: number };
+/** Gives the numbers a time signature shows for one of music's meters. */
+export type MeterNumbers = (meter: StartingMusic['meter']) => { top: number; bottom: number };
 
 /** The pitches or the drums of one thread, as one staff. */
 export type ScorePart = {
@@ -198,7 +199,7 @@ export type ScoreService = {
   placeDrum(instrument: string): ScoreDrum;
   /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
   keySignature(tonic: string, mode: string): ScoreKey;
-  /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
+  /** The numbers a time signature shows for one of music's meters, by the same rule as a part's meters, for the MIDI exporter. */
   meterNumbers: MeterNumbers;
   /** The General MIDI program (0 to 127) an instrument plays as, like 40 for `sound.violin`, for the MIDI exporter. */
   programOf(instrument: string): number;

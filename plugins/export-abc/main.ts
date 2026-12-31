@@ -14,7 +14,7 @@ export default definePlugin({
       async run(project, ctx) {
         const scoreService = ctx.api.services.get<ScoreService>('score');
         const score = await scoreService.read(project, ctx);
-        return score === undefined ? undefined : writeAbc(score, scoreService.meterNumbers);
+        return score === undefined ? undefined : writeAbc(score);
       },
     },
   ],

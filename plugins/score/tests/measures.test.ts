@@ -1,11 +1,11 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { canWriteMeter, layOutMeasures } from '../measures';
+import { canWriteMeter, layOutMeasures, scoreMeter } from '../measures';
 import type { ScoreMeasure } from '../services';
 import type { ScoreEvent } from '../tuplets';
 
 const C4 = { step: 'C', alter: 0, octave: 4 };
-const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
+const THREE_FOUR = scoreMeter({ beatsPerBar: 3, beatValue: makeFraction(1, 4) });
 
 function note(top: number, bottom: number): ScoreEvent {
   return { pitches: [C4], drums: [], length: makeFraction(top, bottom) };
@@ -95,7 +95,7 @@ test('a pickup of 1/4 is a short first bar, and bar 1 starts after it', () => {
   expect(describe(measures)).toEqual(['c1/4', 'c1/2.']);
 });
 
-const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const FOUR_FOUR = scoreMeter({ beatsPerBar: 4, beatValue: makeFraction(1, 4) });
 
 test('a rest from beat 2 to the end of a 4/4 bar is a quarter rest and a half rest, so the beats show', () => {
   const measures = layOutMeasures([note(1, 4), rest(3, 4)], FOUR_FOUR, undefined);
@@ -111,8 +111,8 @@ test('a rest filling a whole bar of 3/4 is one whole-bar rest', () => {
   expect(barRest?.length).toEqual(makeFraction(3, 4));
 });
 
-const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8) };
-const TWELVE_EIGHT = { beatsPerBar: 12, beatValue: makeFraction(1, 8) };
+const SIX_EIGHT = scoreMeter({ beatsPerBar: 6, beatValue: makeFraction(1, 8) });
+const TWELVE_EIGHT = scoreMeter({ beatsPerBar: 12, beatValue: makeFraction(1, 8) });
 
 test('a rest of a whole beat in 6/8 is one dotted quarter rest', () => {
   const measures = layOutMeasures([note(3, 8), rest(3, 8)], SIX_EIGHT, undefined);

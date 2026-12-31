@@ -12,7 +12,7 @@ export default defineBlock({
     const scoreService = ctx.service<ScoreService>('score');
     const options = readLilypondOptions({ read: (setting) => ctx.setting(setting) });
     scoreService.readWhenHeard(ctx.now(), (score) => {
-      const text = writeLilypond(score, scoreService.meterNumbers, options);
+      const text = writeLilypond(score, options);
       downloadFile(file, text, 'text/x-lilypond');
     });
   },

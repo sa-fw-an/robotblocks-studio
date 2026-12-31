@@ -1,8 +1,9 @@
 import { divideFractions, makeFraction, readFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction, Project, SentMessage } from '@rbs/plugin-api';
+import type { StartingMusic } from '../music/services';
 import { findLyrics, makeSyllableReader } from './lyrics';
 import type { LyricsOf } from './lyrics';
-import { barLengthOf } from './measures';
+import { barLengthOf, scoreMeter } from './measures';
 import { isSameMeter } from './part-events';
 import { pickupIn, pickupOfStack } from './pickup';
 import { readChange } from './played-changes';
@@ -78,14 +79,14 @@ function sungNote(thread: SingingThread, played: ReadNote, lines: string[]): Sun
 /** Reads one run's messages in order, and gives each played note with the words sung on it. `meter` is the one the project starts in. */
 export function readSungNotes(
   readProject: () => Project,
-  meter: ScoreMeter,
+  meter: StartingMusic['meter'],
 ): (message: SentMessage) => SungNote | undefined {
   const lyricsOf = followLyrics(readProject);
   // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.
   const threads: SingingThread[] = [];
   return (message) => {
     if (message.name === 'run.threadStarted') {
-      threads.push(makeThread(readProject(), meter, message));
+      threads.push(makeThread(readProject(), scoreMeter(meter), message));
       return undefined;
     }
     const changed = readChange(message);

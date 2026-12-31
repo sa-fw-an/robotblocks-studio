@@ -2,7 +2,6 @@ import { addFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   HairpinKind,
-  MeterNumbers,
   NoteMarks,
   Score,
   ScoreChange,
@@ -56,8 +55,8 @@ function keyText(key: ScoreKey): string {
   return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${key.mode}`;
 }
 
-function meterText(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
-  const { top, bottom } = meterNumbers(meter);
+function meterText(meter: ScoreMeter): string {
+  const { top, bottom } = meter;
   return `\\time ${String(top)}/${String(bottom)}`;
 }
 
@@ -67,15 +66,11 @@ function tempoText(tempo: number): string {
 }
 
 // A change in the middle of a part is written just before its note; a drum staff has no key.
-function changeText(
-  change: ScoreChange | undefined,
-  part: ScorePart,
-  meterNumbers: MeterNumbers,
-): string {
+function changeText(change: ScoreChange | undefined, part: ScorePart): string {
   if (change === undefined) return '';
   const words = [
     change.key === undefined || isDrumPart(part) ? '' : keyText(change.key),
-    change.meter === undefined ? '' : meterText(change.meter, meterNumbers),
+    change.meter === undefined ? '' : meterText(change.meter),
     change.tempo === undefined ? '' : tempoText(change.tempo),
   ];
   return words
@@ -140,13 +135,9 @@ function cutShortText(measure: ScoreMeasure): string {
   return `${partialText(lengths.reduce(addFractions))} `;
 }
 
-function partHead(
-  part: ScorePart,
-  tempo: number | undefined,
-  meterNumbers: MeterNumbers,
-): string[] {
+function partHead(part: ScorePart, tempo: number | undefined): string[] {
   const head = isDrumPart(part) ? [] : [keyText(part.key)];
-  head.push(meterText(part.meter, meterNumbers));
+  head.push(meterText(part.meter));
   // After the meter, since LilyPond prefers the meter before a partial.
   const isPickupCut = part.measures[0]?.isCutShort === true;
   if (part.pickup !== undefined && !isPickupCut) head.push(partialText(part.pickup));
@@ -154,20 +145,13 @@ function partHead(
   return head;
 }
 
-function partMusic(
-  part: ScorePart,
-  index: number,
-  tempo: number | undefined,
-  meterNumbers: MeterNumbers,
-): string {
+function partMusic(part: ScorePart, index: number, tempo: number | undefined): string {
   const opening = isDrumPart(part) ? '\\drummode {' : '{';
   const bars = part.measures.map((measure) => {
-    const notes = measure.notes.map((note) =>
-      noteText(note, changeText(note.change, part, meterNumbers)),
-    );
+    const notes = measure.notes.map((note) => noteText(note, changeText(note.change, part)));
     return `  ${cutShortText(measure)}${notes.join(' ')} |`;
   });
-  const head = partHead(part, tempo, meterNumbers).map((line) => `  ${line}`);
+  const head = partHead(part, tempo).map((line) => `  ${line}`);
   const lines = [`${partIdentifier(index)} = ${opening}`, ...head, ...bars, '  \\bar "|."', '}'];
   return lines.join('\n');
 }
@@ -194,12 +178,8 @@ function headerBlock(score: Score, options: LilypondOptions): string[] {
   ];
 }
 
-/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. `meterNumbers` is the score service's; `options` set the header words, leave out MIDI or add guitar tablature. */
-export function writeLilypond(
-  score: Score,
-  meterNumbers: MeterNumbers,
-  options: LilypondOptions,
-): string {
+/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. `options` set the header words, leave out MIDI or add guitar tablature. */
+export function writeLilypond(score: Score, options: LilypondOptions): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,
     ...score.rounded.map((line) => `% ${line}`),
@@ -207,7 +187,7 @@ export function writeLilypond(
     ...headerBlock(score, options),
   ];
   const parts = score.parts.flatMap((part, index) => [
-    partMusic(part, index, index === 0 ? score.tempo : undefined, meterNumbers),
+    partMusic(part, index, index === 0 ? score.tempo : undefined),
     ...verseWords(part, index),
   ]);
   return `${[header.join('\n'), ...parts, scoreBlock(score.parts, options)].join('\n\n')}\n`;

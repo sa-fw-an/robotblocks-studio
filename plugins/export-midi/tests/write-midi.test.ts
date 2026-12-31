@@ -1,6 +1,6 @@
 import type { Booking, HeadlessRender, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { ScoreMeter } from '../../score/services';
+import type { MeterNumbers } from '../../score/services';
 import type { KeyChange } from '../key-changes';
 import { writeMidi } from '../write-midi';
 import type { StartTiming } from '../write-midi';
@@ -14,7 +14,7 @@ const A4_HZ = 440;
 const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
 const PROGRAMS: Record<string, number> = { 'sound.violin': 40, 'sound.flute': 73 };
 const programOf = (instrument: string) => PROGRAMS[instrument] ?? 0;
-const meterNumbers = (meter: ScoreMeter) => ({
+const meterNumbers: MeterNumbers = (meter) => ({
   top: meter.beatsPerBar * meter.beatValue.top,
   bottom: meter.beatValue.bottom,
 });

@@ -1,6 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { StartingMusic } from '../../music/services';
+import { scoreMeter } from '../measures';
 import type { HeardNote } from '../services';
 import { writeHeard } from '../write-heard';
 import { writeDrum } from './drum-names';
@@ -89,7 +90,7 @@ test('heard drums split into the kit and the percussion line, each keeping its o
 test('the key, meter and tempo set before the first heard note are where the parts start', () => {
   const change = {
     key: { tonic: 'D', mode: 'major' },
-    meter: { beatsPerBar: 3, beatValue: makeFraction(1, 4) },
+    meter: scoreMeter({ beatsPerBar: 3, beatValue: makeFraction(1, 4) }),
     tempo: 120,
   };
 

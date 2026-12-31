@@ -11,13 +11,12 @@ import {
   startWithBase,
 } from '../../../base/kernel/tests/test-plugins';
 import type { StartingMusic } from '../../music/services';
-import type { ScoreMeter } from '../../score/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
-import { countWaits, meterNumbers, pickupOf, placeDrum, writeHeard } from './fake-score';
+import { countWaits, pickupOf, placeDrum, writeHeard } from './fake-score';
 
 const findEnglish = makeFindWords({ 'live-score': english });
 
@@ -38,7 +37,7 @@ const START_BLOCK = defineBlock({
   trigger: 'play',
 });
 
-function musicStandIn(meter: ScoreMeter): CatalogEntry {
+function musicStandIn(meter: StartingMusic['meter']): CatalogEntry {
   return makePlugin('music', {
     contents: {
       start: (api) => {
@@ -69,13 +68,13 @@ function makeSoundStandIn(played: PlayedSound[]) {
 }
 
 // What the plugin needs, as stand-ins.
-function standInNeeds(meter: ScoreMeter, played: PlayedSound[]): CatalogEntry[] {
+function standInNeeds(meter: StartingMusic['meter'], played: PlayedSound[]): CatalogEntry[] {
   return [
     makePlugin('tools'),
     musicStandIn(meter),
     makePlugin('logic', { contents: { blocks: [START_BLOCK] } }),
     makeServicePlugin('score', {
-      score: { placeDrum, writeHeard, pickupOf, countWaits, meterNumbers },
+      score: { placeDrum, writeHeard, pickupOf, countWaits },
     }),
     makeServicePlugin('sound', { sound: makeSoundStandIn(played) }),
   ];

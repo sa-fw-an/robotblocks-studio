@@ -1,6 +1,7 @@
 import { addFractions, compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
-import type { HeardChange, ScoreMeter, ScoreService } from '../score/services';
+import type { StartingMusic } from '../music/services';
+import type { HeardChange, ScoreService } from '../score/services';
 import { barAt, barLengthOf, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
 import type { BarCount } from './bars';
 import {
@@ -28,7 +29,7 @@ export type LiveLoopEnd = {
 };
 
 // A thread not heard starting is taken to be in 4/4.
-const FIRST_METER: ScoreMeter = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const FIRST_METER: StartingMusic['meter'] = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
@@ -48,7 +49,7 @@ export type LiveThread = {
   countWaits?: ReturnType<ScoreService['countWaits']>;
   bars: BarCount;
   // The meter last set, so setting the same one again starts no new bar.
-  meter: ScoreMeter;
+  meter: StartingMusic['meter'];
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
   // A key, meter or tempo set since the last note: sheet music writes it at the next note.
@@ -139,7 +140,7 @@ function hearNote(score: LiveScore, message: SentMessage): void {
   thread.notes.push(change === undefined ? { ...played, bar } : { ...played, bar, change });
 }
 
-function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
+function isSameMeter(first: StartingMusic['meter'], second: StartingMusic['meter']): boolean {
   return (
     first.beatsPerBar === second.beatsPerBar &&
     compareFractions(first.beatValue, second.beatValue) === 0

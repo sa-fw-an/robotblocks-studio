@@ -1,16 +1,13 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { ScoreMeter } from '../services';
+import { scoreMeter } from '../measures';
 import { cutAtBars, haveSameBars } from '../shared-bars';
 import type { BarPlan } from '../shared-bars';
 import type { ScoreEvent } from '../tuplets';
 
 const START = makeFraction(0, 1);
-const inBeats = (beatsPerBar: number): ScoreMeter => ({
-  beatsPerBar,
-  beatValue: makeFraction(1, 4),
-});
+const inBeats = (beatsPerBar: number) => scoreMeter({ beatsPerBar, beatValue: makeFraction(1, 4) });
 
 function planIn(beatsPerBar: number, end: Fraction, change?: { at: Fraction; beats: number }) {
   const meters = [{ place: START, meter: inBeats(beatsPerBar) }];
