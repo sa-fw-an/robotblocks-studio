@@ -17,7 +17,7 @@ import { isDrumPart } from './lilypond-drums';
 import type { LilypondOptions } from './lilypond-score';
 import { verseWords } from './lilypond-lyrics';
 import { lilypondString, partIdentifier } from './lilypond-names';
-import { DEFAULT_OPTIONS, scoreBlock } from './lilypond-score';
+import { scoreBlock } from './lilypond-score';
 
 const LILYPOND_VERSION = '2.24.0';
 // LilyPond's plain `c` is C3; each ' goes an octave up and each , an octave down.
@@ -198,7 +198,7 @@ function headerBlock(score: Score, options: LilypondOptions): string[] {
 export function writeLilypond(
   score: Score,
   meterNumbers: MeterNumbers,
-  options: LilypondOptions = DEFAULT_OPTIONS,
+  options: LilypondOptions,
 ): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,

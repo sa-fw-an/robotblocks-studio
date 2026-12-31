@@ -2,6 +2,7 @@ import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Score, ScoreDrum, ScoreMeter, ScorePart, WrittenNote } from '../../score/services';
 import { writeLilypond } from '../write-lilypond';
+import { DEFAULT_OPTIONS } from './default-options';
 
 const C_MAJOR = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
 const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
@@ -37,7 +38,7 @@ test('pitches use LilyPond names: is for sharp, es for flat, and an octave mark 
     quarter([{ step: 'E', alter: -2, octave: 6 }]),
   ];
 
-  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers);
+  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain("  fis'4 bes,4 c4 eeses'''4 |");
 });
@@ -54,6 +55,7 @@ test('a chord is written in angle brackets, a tie as ~ and a rest as r', () => {
   const text = writeLilypond(
     scoreOf({ measures: [{ notes: [chord, quarter([])] }] }),
     meterNumbers,
+    DEFAULT_OPTIONS,
   );
 
   expect(text).toContain("  <c' e'>4 ~ r4 |");
@@ -67,7 +69,7 @@ test('a pitch two chords share is tied in the LilyPond file and the others are n
   ];
   const notes = [quarter([C4, E4, G4], { tiedPitches: [0] }), quarter([C4, E4])];
 
-  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers);
+  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain("  <c'~ e' g'>4 <c' e'>4 |");
 });
@@ -76,7 +78,7 @@ test('a single tied pitch is tied after its length', () => {
   const C4 = { step: 'C', alter: 0, octave: 4 };
   const notes = [quarter([C4], { isTiedToNext: true }), quarter([C4])];
 
-  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers);
+  const text = writeLilypond(scoreOf({ measures: [{ notes }] }), meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain("  c'4 ~ c'4 |");
 });
@@ -85,6 +87,7 @@ test('a part with no name gets no instrument name, and the title is quoted safel
   const text = writeLilypond(
     scoreOf({ measures: [{ notes: [quarter([])] }] }, 'My "best" \\ song'),
     meterNumbers,
+    DEFAULT_OPTIONS,
   );
 
   expect(text).toContain('  title = "My \\"best\\" \\\\ song"');
@@ -97,6 +100,7 @@ test("a whole-bar rest is LilyPond's R, as long as the bar", () => {
   const text = writeLilypond(
     scoreOf({ measures: [{ notes: [{ ...barRest, isWholeBarRest: true }] }] }),
     meterNumbers,
+    DEFAULT_OPTIONS,
   );
 
   expect(text).toContain('  R1*3/4 |');
@@ -111,7 +115,7 @@ test('a bar a meter change cuts short says how long it is, so the later bar line
     { notes: [quarter([C5], { change })] },
   ];
 
-  const text = writeLilypond(scoreOf({ measures }), meterNumbers);
+  const text = writeLilypond(scoreOf({ measures }), meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain("  \\partial 1*1/2 c''4 c''4 |\n  \\time 3/4 c''4 |");
 });
@@ -122,6 +126,7 @@ test('a pickup of one triplet eighth is a length LilyPond can read', () => {
   const text = writeLilypond(
     scoreOf({ pickup, measures: [{ notes: [quarter([C5])] }] }),
     meterNumbers,
+    DEFAULT_OPTIONS,
   );
 
   expect(text).toContain('  \\partial 1*1/12\n');
@@ -130,7 +135,11 @@ test('a pickup of one triplet eighth is a length LilyPond can read', () => {
 test('a pickup a meter change cuts short is written once, as long as it is', () => {
   const measures = [{ notes: [quarter([C5])], isCutShort: true }];
 
-  const text = writeLilypond(scoreOf({ pickup: makeFraction(1, 2), measures }), meterNumbers);
+  const text = writeLilypond(
+    scoreOf({ pickup: makeFraction(1, 2), measures }),
+    meterNumbers,
+    DEFAULT_OPTIONS,
+  );
 
   expect(text.match(/\\partial \S+/g)).toEqual(['\\partial 1*1/4']);
 });
@@ -158,7 +167,11 @@ const GONG: ScoreDrum = {
 test('a drum part brings its own drum key: each drum with its head and place from the middle line', () => {
   const notes = [quarter([], { drums: [SNARE, HI_HAT] })];
 
-  const text = writeLilypond(scoreOf({ clef: 'percussion', measures: [{ notes }] }), meterNumbers);
+  const text = writeLilypond(
+    scoreOf({ clef: 'percussion', measures: [{ notes }] }),
+    meterNumbers,
+    DEFAULT_OPTIONS,
+  );
 
   expect(text).toContain('  <snare hihat>4 |');
   expect(text).toContain(
@@ -175,6 +188,7 @@ test('a percussion line has one staff line and names its sound above the note wh
   const text = writeLilypond(
     scoreOf({ clef: 'percussion-line', measures: [{ notes }] }),
     meterNumbers,
+    DEFAULT_OPTIONS,
   );
 
   expect(text).toContain('  hiwoodblock4^\\markup \\small "gong" hiwoodblock4 |');

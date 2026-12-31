@@ -14,17 +14,6 @@ export type LilypondOptions = {
   includesTablature: boolean;
 };
 
-/** No header words but the score's title, MIDI on, no tablature. */
-export const DEFAULT_OPTIONS: LilypondOptions = {
-  title: '',
-  author: '',
-  dedication: '',
-  copyright: '',
-  tagline: '',
-  includesMidi: true,
-  includesTablature: false,
-};
-
 // LilyPond's clef names; an octave clef keeps the notes at their sounding pitch. Drum staffs write no clef.
 const CLEF_NAMES: Record<ScorePart['clef'], string> = {
   treble: 'treble',

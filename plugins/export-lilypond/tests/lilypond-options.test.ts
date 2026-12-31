@@ -1,8 +1,8 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Score, ScoreDrum, ScoreMeter, ScorePart, WrittenNote } from '../../score/services';
-import { DEFAULT_OPTIONS } from '../lilypond-score';
 import { writeLilypond } from '../write-lilypond';
+import { DEFAULT_OPTIONS } from './default-options';
 
 const QUARTER = makeFraction(1, 4);
 const C4 = { step: 'C', alter: 0, octave: 4 };
@@ -51,8 +51,8 @@ const SCORE: Score = {
   rounded: [],
 };
 
-test('with no options the file has MIDI, no composer and no tablature', () => {
-  const text = writeLilypond(SCORE, meterNumbers);
+test('with the default options the file has MIDI, no composer and no tablature', () => {
+  const text = writeLilypond(SCORE, meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain('  \\midi { }');
   expect(text).not.toContain('composer');
@@ -104,7 +104,7 @@ test('a dedication and a copyright are written in the header, quoted safely', ()
 
 test('a tagline replaces the usual footer line, and an empty one keeps the usual line', () => {
   const own = writeLilypond(SCORE, meterNumbers, { ...DEFAULT_OPTIONS, tagline: 'Class 4B' });
-  const usual = writeLilypond(SCORE, meterNumbers);
+  const usual = writeLilypond(SCORE, meterNumbers, DEFAULT_OPTIONS);
 
   expect(own).toContain('  tagline = "Class 4B"');
   expect(usual).toContain('  tagline = "Made with RobotBlocks Studio"');
@@ -120,7 +120,7 @@ test('a title from Settings is written in the header in place of the project tit
 });
 
 test('an empty title keeps the project title', () => {
-  const text = writeLilypond(SCORE, meterNumbers);
+  const text = writeLilypond(SCORE, meterNumbers, DEFAULT_OPTIONS);
 
   expect(text).toContain('  title = "Song"');
 });
