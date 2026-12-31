@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
-import type { PluginApi, ToolAction, ToolPlayer, ToolProps } from '@rbs/plugin-api';
+import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
 import type { MusicModesService, MusicWordsService } from '../music/services';
 import { gapsOf } from './mode-files';
 import { clearSteps, findModeName, toggleStep } from './mode-pattern';
@@ -18,18 +18,6 @@ import { listRatioTunings, modesOf, stepNamesOf, temperamentOf } from './wheel-t
 const DEFAULT_NAME = 'custom';
 
 type ModeState = ReturnType<typeof useModeSteps>;
-
-function playAction(api: PluginApi, mode: ModeState, player: ToolPlayer): ToolAction {
-  return {
-    name: 'play',
-    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
-    icon: player.isPlaying ? 'stop' : 'play',
-    act: () => {
-      if (player.isPlaying) player.stop();
-      else player.play((showStep) => playMode(api, mode.mode, showStep));
-    },
-  };
-}
 
 function otherActions(
   props: ToolProps,
@@ -114,12 +102,19 @@ function useModeWheel({ api, toolWindow }: ToolProps) {
       setName(file.name);
     },
   });
+  const togglePlay = () => {
+    if (player.isPlaying) player.stop();
+    else player.play((showStep) => playMode(api, mode.mode, showStep));
+  };
   // The made words stay until the steps change, since every change makes a new list of steps.
   const isMade = madeSteps === mode.steps;
   const markMade = () => {
     setMadeSteps(mode.steps);
   };
-  return { mode, player, name, setName, modes, modeName, modeWords, share, isMade, markMade };
+  return {
+    ...{ mode, player, togglePlay, name, setName, modes, modeName, modeWords },
+    ...{ share, isMade, markMade },
+  };
 }
 
 // Music plays a mode only in its own temperaments, so equal steps it has none for can't become blocks.
@@ -130,6 +125,15 @@ function noBlocksWords(api: PluginApi): string {
 }
 
 type Wheel = ReturnType<typeof useModeWheel>;
+
+function playAction(api: PluginApi, { player, togglePlay }: Wheel): ToolAction {
+  return {
+    name: 'play',
+    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
+    icon: player.isPlaying ? 'stop' : 'play',
+    act: togglePlay,
+  };
+}
 
 // What went wrong with a file, and why Make blocks is off when it is.
 function WheelNotes({ api, wheel }: { api: PluginApi; wheel: Wheel }): ReactNode {
@@ -153,7 +157,7 @@ export function ModeWheelView(props: ToolProps): ReactNode {
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
-        main={playAction(api, mode, player)}
+        main={playAction(api, wheel)}
         others={otherActions(props, mode, name, wheel.markMade)}
         more={{ label: api.text.find('more'), items: [clearAction(api, mode), ...share.items] }}
       />

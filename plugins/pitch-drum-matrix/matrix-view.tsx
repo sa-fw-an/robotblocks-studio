@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { applyAndShow, ToolActions, ToolStatusLine, useToolPlayer } from '@rbs/plugin-api';
-import type {
-  BlockId,
-  PluginApi,
-  ToolAction,
-  ToolPlayer,
-  ToolProps,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolAction, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { drumWords, MatrixGrid } from './matrix-grid';
@@ -56,15 +49,12 @@ function hasMarks(matrix: Matrix): boolean {
   return matrix.drumOfRow.some((drum) => drum !== undefined);
 }
 
-function playAction(api: PluginApi, matrix: Matrix, player: ToolPlayer): ToolAction {
+function playAction(api: PluginApi, isPlaying: boolean, togglePlay: () => void): ToolAction {
   return {
     name: 'play',
-    label: api.text.find(player.isPlaying ? 'stop' : 'play'),
-    icon: player.isPlaying ? 'stop' : 'play',
-    act: () => {
-      if (player.isPlaying) player.stop();
-      else player.play((showRow) => playRows(api, matrix, showRow));
-    },
+    label: api.text.find(isPlaying ? 'stop' : 'play'),
+    icon: isPlaying ? 'stop' : 'play',
+    act: togglePlay,
   };
 }
 
@@ -124,10 +114,14 @@ export function MatrixView(props: ToolProps): ReactNode {
     keepMatrix(marked);
     playRow(api, marked, row);
   };
+  const togglePlay = () => {
+    if (player.isPlaying) player.stop();
+    else player.play((showRow) => playRows(api, matrix, showRow));
+  };
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
-        main={playAction(api, matrix, player)}
+        main={playAction(api, player.isPlaying, togglePlay)}
         others={[makeBlocksAction(props, kept)]}
         more={{ label: api.text.find('more'), items: [clearAction(props, kept)] }}
       />
