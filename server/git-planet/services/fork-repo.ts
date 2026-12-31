@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { fieldOf } from '../../json.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import type { GitHost } from '../lib/git-host.ts';
-import { createMetaData } from '../lib/hash.ts';
 import { statusOf } from '../lib/http-error.ts';
+import { createMetaData } from '../lib/meta-data.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
 import { orUndoRepo } from './undo-new-repo.ts';
 

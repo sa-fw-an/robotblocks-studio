@@ -1,11 +1,10 @@
-import type { AddressInfo } from 'node:net';
-import { onTestFinished } from 'vitest';
 import { readConfig } from '../../config.ts';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { fieldOf } from '../../json.ts';
 import { planet } from '../../routes/planet.ts';
 import { planetPlaylists } from '../../routes/planet-playlists.ts';
 import { makeServer } from '../../start-server.ts';
+import { listenOnFreePort } from '../listen-on-free-port.ts';
 import { sendAs } from './planet-server.ts';
 
 /** Starts the server with Planet and its playlists, on a free port, and gives back where Planet's routes start. */
@@ -13,13 +12,7 @@ export async function startWithPlaylists(): Promise<string> {
   // Each test's callers come through a proxy, so the hourly limits can tell them apart.
   const config = readConfig({ GIT_PLANET: 'on', TRUST_PROXY: 'yes' });
   const server = makeServer(config, [planetPlaylists, planet]);
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  onTestFinished(() => {
-    server.close();
-  });
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
-  return `http://127.0.0.1:${port}/api/github`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}/api/github`;
 }
 
 /** Adds projects others can see, straight into the lists: a playlist never reads their repos. */

@@ -1,6 +1,7 @@
 import { checkPublicSettings, isPublicServer } from './public-check.ts';
 
-const DEFAULT_PORT = 8787;
+/** The port the server listens on without PORT. */
+export const DEFAULT_PORT = 8787;
 // Only this computer can reach the server, unless HOST says otherwise.
 const DEFAULT_HOST = '127.0.0.1';
 const HIGHEST_PORT = 65535;

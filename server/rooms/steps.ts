@@ -1,7 +1,6 @@
 // Adapted from ProseMirror's collaborative editing server, MIT, see NOTICE.md.
 import { fieldOf } from '../json.ts';
 import type { JsonValue, Reply } from '../json.ts';
-import { countBytes, hasSpace } from './memory.ts';
 import { sendToRoom } from './member-streams.ts';
 import { BAD_REQUEST, BEHIND, DONE, OLD_SNAPSHOT, SERVER_FULL } from './replies.ts';
 import { TOO_BIG, TOO_MANY } from './replies.ts';
@@ -56,7 +55,7 @@ function changeProject(rooms: Rooms, room: Room, change: () => void): void {
   const bytesBefore = room.project.length + room.history.bytes;
   change();
   const addedBytes = room.project.length + room.history.bytes - bytesBefore;
-  countBytes(rooms, room, 'projectBytes', addedBytes);
+  rooms.projectMemory.add(room.maker.caller, addedBytes);
 }
 
 function isRoomFullOfSteps(room: Room, count: number, bytes: number): boolean {
@@ -66,7 +65,7 @@ function isRoomFullOfSteps(room: Room, count: number, bytes: number): boolean {
 
 // Says why there is no space for more steps, after dropping the ones the snapshot already holds.
 function findNoSpace(rooms: Rooms, room: Room, count: number, bytes: number): Reply | undefined {
-  const isServerFull = () => !hasSpace(rooms, room.maker, 'projectBytes', bytes);
+  const isServerFull = () => !rooms.projectMemory.hasLeft(room.maker.caller, bytes);
   if (!isRoomFullOfSteps(room, count, bytes) && !isServerFull()) return undefined;
   changeProject(rooms, room, () => {
     room.history.dropUpTo(room.projectSeq);
@@ -140,7 +139,7 @@ export function saveSnapshot(rooms: Rooms, room: Room, body: unknown): Reply {
   const project = Buffer.from(text);
   if (project.length > MOST_PROJECT_BYTES) return TOO_BIG;
   const addedBytes = project.length - room.project.length;
-  if (!hasSpace(rooms, room.maker, 'projectBytes', addedBytes)) return SERVER_FULL;
+  if (!rooms.projectMemory.hasLeft(room.maker.caller, addedBytes)) return SERVER_FULL;
   changeProject(rooms, room, () => {
     // Steps since the snapshot before this one stay, so a stream that reconnects now can still go on.
     room.history.dropUpTo(room.projectSeq);

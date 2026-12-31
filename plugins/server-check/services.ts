@@ -19,6 +19,6 @@ export type ServerCheckService = {
   watchFeature(feature: string, show: (check: FeatureCheck) => void): () => void;
   /** Words in the app's language that say why a feature is off, to show in a tool or a notification. */
   whyOff(reason: OffReason): string;
-  /** Calls one route of the server like `/planet/projects`. Never throws. */
+  /** Calls one route of the server like `/api/github/allRepos`. Never throws. */
   call(path: string, request: ServerRequest): Promise<ServerAnswer>;
 };

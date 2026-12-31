@@ -1,4 +1,4 @@
-import { getDb, numberOf } from '../lib/db.ts';
+import { countRows, getDb } from '../lib/db.ts';
 import type { Pagination } from '../lib/pagination.ts';
 import { pageOf } from './get-all-repos.ts';
 import { PUBLIC_PROJECT_COLUMNS } from './project-columns.ts';
@@ -34,13 +34,11 @@ function isSearchSyntaxError(error: unknown): boolean {
 export function searchProjects(queryText: string, pagination: Pagination) {
   const safeQuery = buildFtsQuery(queryText);
   if (safeQuery === '') return pageOf([], pagination, 0);
-  const db = getDb();
   try {
-    const projects = db
+    const projects = getDb()
       .prepare(`SELECT ${PUBLIC_PROJECT_COLUMNS} ${MATCHES} ORDER BY rank LIMIT ? OFFSET ?`)
       .all(safeQuery, pagination.limit, pagination.offset);
-    const countRow = db.prepare(`SELECT count(*) AS total ${MATCHES}`).get(safeQuery);
-    return pageOf(projects, pagination, countRow === undefined ? 0 : numberOf(countRow, 'total'));
+    return pageOf(projects, pagination, countRows(MATCHES, safeQuery));
   } catch (error) {
     if (isSearchSyntaxError(error)) return pageOf([], pagination, 0);
     throw error;

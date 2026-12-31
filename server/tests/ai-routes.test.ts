@@ -1,16 +1,13 @@
-import type { Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test, vi } from 'vitest';
 import { readConfig } from '../config.ts';
 import { ai } from '../routes/ai.ts';
 import { makeServer } from '../start-server.ts';
+import { listenOnFreePort } from './listen-on-free-port.ts';
 
 const PROVIDER = 'http://provider.test/v1';
 const realFetch = fetch;
-const running: Server[] = [];
 
 afterEach(() => {
-  for (const server of running.splice(0)) server.close();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -26,11 +23,7 @@ async function startAiServer(): Promise<string> {
   );
   const environment = { AI_BASE_URL: PROVIDER, AI_MODEL: 'small' };
   const server = makeServer(readConfig(environment), [ai]);
-  await new Promise<void>((resolve) => server.listen(0, resolve));
-  running.push(server);
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
-  return `http://localhost:${String(port)}`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}`;
 }
 
 function postJson(url: string, body: unknown, signal?: AbortSignal) {
