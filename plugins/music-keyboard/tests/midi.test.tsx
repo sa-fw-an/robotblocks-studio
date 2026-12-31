@@ -76,3 +76,51 @@ test('a keyboard drawn again, as after an undo, is still connected to MIDI', asy
 
   expect(await screen.findByRole('button', { name: 'MIDI connected' })).not.toBeNull();
 });
+
+// Inputs that come and go while the tool is open, as the browser tells them.
+function plugInLive(...connected: Partial<MIDIInput>[]) {
+  const access: { inputs: Map<string, Partial<MIDIInput>>; onstatechange: (() => void) | null } = {
+    inputs: new Map(connected.map((input, index) => [String(index), input])),
+    onstatechange: null,
+  };
+  vi.stubGlobal('navigator', { requestMIDIAccess: () => Promise.resolve(access) });
+  return access;
+}
+
+function pressMiddleC(input: Partial<MIDIInput>): void {
+  act(() => {
+    const event = { data: new Uint8Array([0x90, 60, 100]) } as MIDIMessageEvent;
+    input.onmidimessage?.call(input as MIDIInput, event);
+  });
+}
+
+test('a MIDI keyboard plugged in after connecting plays the keys too', async () => {
+  const access = plugInLive({ state: 'connected', onmidimessage: null });
+  await showKeyboard();
+  await screen.findByRole('button', { name: 'MIDI connected' });
+
+  const second: Partial<MIDIInput> = { state: 'connected', onmidimessage: null };
+  access.inputs.set('second', second);
+  act(() => access.onstatechange?.());
+  pressMiddleC(second);
+
+  expect(screen.getByRole('button', { name: 'do 4' }).getAttribute('aria-pressed')).toBe('true');
+});
+
+test('unplugging a MIDI keyboard lets go of the keys it held', async () => {
+  const input: { -readonly [Key in keyof MIDIInput]?: MIDIInput[Key] } = {
+    state: 'connected',
+    onmidimessage: null,
+  };
+  const access = plugInLive(input);
+  const { released } = await showKeyboard();
+  await screen.findByRole('button', { name: 'MIDI connected' });
+  pressMiddleC(input);
+
+  input.state = 'disconnected';
+  act(() => access.onstatechange?.());
+
+  expect(screen.getByRole('button', { name: 'do 4' }).getAttribute('aria-pressed')).toBe('false');
+  expect(released).toHaveLength(1);
+  expect(screen.getByRole('button', { name: 'No MIDI keyboard found' })).not.toBeNull();
+});
