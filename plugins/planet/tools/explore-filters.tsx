@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { listTags, ORDERS } from '../explore-calls';
 import type { ListQuery } from '../explore-calls';
 import type { TagChoice } from '../read-projects';
 import type { Planet } from './use-planet';
+import { usePromised } from './use-promised';
 
 type FiltersProps = { planet: Planet; query: ListQuery; search: (query: ListQuery) => void };
 
@@ -12,17 +12,8 @@ type Chip = { value: string; words: string };
 
 // The tags Planet shows first, as the server picks them. Explore works with none, so a failure shows none.
 function useShownTags(planet: Planet): TagChoice[] {
-  const [tags, setTags] = useState<TagChoice[]>([]);
-  useEffect(() => {
-    let isShown = true;
-    void listTags(planet.server).then((answer) => {
-      if (isShown && answer.isOk) setTags(answer.value.filter((tag) => tag.isShownFirst));
-    });
-    return () => {
-      isShown = false;
-    };
-  }, [planet.server]);
-  return tags;
+  const tags = usePromised(() => listTags(planet.server), 'tags');
+  return tags?.isOk === true ? tags.value.filter((tag) => tag.isShownFirst) : [];
 }
 
 type ChipsProps = { label: string; chips: Chip[]; chosen: string; choose: (value: string) => void };

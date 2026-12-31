@@ -6,7 +6,7 @@ import { readToken } from '../own-projects';
 import { StandInBlocks } from './stand-in-picture';
 import type { TaskParts } from './task-parts';
 import { topStackOnly } from './top-stack';
-import { usePromised } from './use-picture';
+import { usePromised } from './use-promised';
 
 /** A project's first blocks. They may come from someone else, so they are shown as an image, which runs nothing. */
 export function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {
