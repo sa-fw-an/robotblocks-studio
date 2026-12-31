@@ -105,6 +105,17 @@ test.each([
   expect(splitProgram(`A square.\n${written}`)).toEqual({ answer: 'A square.', code: PROGRAM });
 });
 
+test.each([
+  ['in a block', `\`\`\`js\n${PROGRAM}\n\`\`\``],
+  ['in a block with a space before js', `\`\`\` js\n\n${PROGRAM}\n\n\`\`\``],
+  ['in a block with no end', `~~~\n${PROGRAM}`],
+  ['with no fence', PROGRAM],
+])('a program %s after a snippet leaves the snippet, and no empty block', (_name, written) => {
+  const words = 'Turn:\n```js\nmouse.right(90)\n```';
+
+  expect(splitProgram(`${words}\n${written}`)).toEqual({ answer: words, code: PROGRAM });
+});
+
 test('the reply holds the program only when there is one', () => {
   expect(debugTool.toReply('Look at repeat.', BODY)).toEqual({
     status: 200,
