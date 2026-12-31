@@ -69,18 +69,21 @@ const PHONE_TOOLS = [
   'Phrase maker',
 ];
 
-test('on a phone every tool is a full-screen sheet with full touch targets and no sideways scroll', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await openApp(page);
-  await pickPreset(page, 'Studio');
-  await openTestProject(page, 'pitch-tools.json');
-  for (const title of PHONE_TOOLS) {
-    const tool = await showTool(page, title);
-    await expect(tool).toHaveAttribute('data-mode', 'sheet');
-    expect(await sidewaysOverflow(page), title).toBe(0);
-    expect(await smallControls(page), title).toEqual([]);
-    await closeTool(tool);
-  }
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
+
+  test('every tool is a full-screen sheet with full touch targets and no sideways scroll', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await pickPreset(page, 'Studio');
+    await openTestProject(page, 'pitch-tools.json');
+    for (const title of PHONE_TOOLS) {
+      const tool = await showTool(page, title);
+      await expect(tool).toHaveAttribute('data-mode', 'sheet');
+      expect(await sidewaysOverflow(page), title).toBe(0);
+      expect(await smallControls(page), title).toEqual([]);
+      await closeTool(tool);
+    }
+  });
 });

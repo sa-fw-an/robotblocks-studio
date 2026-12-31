@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
+import { openApp, pickPreset, waitForStillPage } from './app-page';
 import { openTour } from './help-page';
 import {
   bottomBar,
@@ -37,6 +37,7 @@ async function openStudio(page: Page): Promise<void> {
 }
 
 async function expectFits(page: Page, where: string): Promise<void> {
+  await waitForStillPage(page);
   expect(await sidewaysOverflow(page), where).toBe(0);
   expect(await dialogsThatDontFit(page), where).toEqual([]);
   expect(await smallControls(page), where).toEqual([]);
