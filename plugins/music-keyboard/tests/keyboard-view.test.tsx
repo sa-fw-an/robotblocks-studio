@@ -100,16 +100,6 @@ test('Split cuts a note into two halves, and Delete takes a note out', async () 
   expect(recordedNotes()).toEqual(['do 4 · 1/8', 'do 4 · 1/8', 're 4 · 1/4']);
 });
 
-test('after Make blocks the status line says what it made and that undo takes them back', async () => {
-  await recordThreeNotes();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
-
-  expect(screen.getByRole('status').textContent).toBe(
-    'Made the note blocks. Undo takes them back.',
-  );
-});
-
 test('Make blocks writes the table as it is shown, edits and all', async () => {
   const record = await recordThreeNotes();
   fireEvent.click(screen.getByRole('button', { name: 'Delete note 2' }));

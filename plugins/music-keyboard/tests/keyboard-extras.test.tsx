@@ -105,12 +105,14 @@ test('an added key is kept with the notes, so it comes back when the keyboard op
   fireEvent.click(screen.getByRole('button', { name: 'Add a key' }));
   const form = screen.getByRole('form', { name: 'Add a key' });
   fireEvent.click(within(form).getByRole('button', { name: 'Drum' }));
+  fireEvent.click(within(form).getByRole('button', { name: /snare$/ }));
+  fireEvent.click(screen.getByRole('option', { name: 'kick' }));
   fireEvent.click(within(form).getByRole('button', { name: 'Add the key' }));
   cleanup();
 
   await showKeyboard([], 90, undefined, record.kept.at(-1));
 
-  expect(screen.getByRole('button', { name: 'snare' })).not.toBeNull();
+  expect(screen.getByRole('button', { name: 'kick' })).not.toBeNull();
 });
 
 test('Add puts a copy of a recorded note just after it', async () => {
