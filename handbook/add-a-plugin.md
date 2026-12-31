@@ -134,11 +134,7 @@ The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours t
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
 
-If a test can't see files you just added, clear the test cache once:
-
-```sh
-pnpm vitest --clearCache
-```
+If a test can't see files you just added, [clear the test cache](testing.md#run-tests).
 
 ## 8. Write the README
 

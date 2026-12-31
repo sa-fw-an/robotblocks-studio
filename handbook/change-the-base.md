@@ -31,17 +31,9 @@ Plugin API   base/plugin-api  the types and helpers plugins use
 
 A layer may import only layers below it. The base never imports a plugin. `pnpm lint` checks this.
 
-## Banned words
+## No feature words
 
-The base knows nothing about features. Lint fails if any name, text or comment in `base/` uses one of these whole words, or their plurals:
-
-```text
-note  pitch  tempo  beat  turtle  drum  instrument  music  broadcast
-```
-
-So `noteLength` fails. `heartbeat` and `notebook` pass, because they are other words.
-
-Write the base in general words: *thread*, *booking*, *sprite*, *value*. If you can't explain the change without a feature word, it belongs in a plugin.
+The base knows nothing about features, so lint fails on words like `note` in it. The list, and what to write instead: [base/AGENTS.md](../base/AGENTS.md#no-feature-words).
 
 ## The Plugin API is a promise
 
