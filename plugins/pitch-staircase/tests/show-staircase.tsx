@@ -76,12 +76,12 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
 function fakeSound(record: ToolRecord): Pick<SoundService, 'playPreview'> {
   return {
     playPreview(steps, showStep) {
-      steps.forEach((step, place) => {
-        record.played.push(...step.notes);
-        showStep(place);
-      });
-      showStep(undefined);
-      return () => undefined;
+      for (const step of steps) record.played.push(...step.notes);
+      showStep(0);
+      // The first stair keeps sounding until it is stopped.
+      return () => {
+        showStep(undefined);
+      };
     },
   };
 }
