@@ -62,7 +62,9 @@ function makeFakeSound(asked: Asked): SoundService {
 
 // Music's stand-in gives only the project tempo, which the preview plays at.
 function musicAt(bpm: number): CatalogEntry {
-  return makeServicePlugin('music', { 'music.tempo': { projectTempo: () => bpm } });
+  return makeServicePlugin('music', {
+    'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / bpm },
+  });
 }
 
 // The drums' stand-in names a drum by its id in words, like `hi hat`.

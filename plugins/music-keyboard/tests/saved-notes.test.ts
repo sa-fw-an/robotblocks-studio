@@ -6,6 +6,7 @@ import {
   restoreTempo,
   workToSave,
 } from '../saved-notes';
+import { isTempo } from './is-tempo';
 
 const NOTES = [
   { keys: [{ kind: 'pitch' as const, semitone: 48 }], sixteenths: 4 },
@@ -40,8 +41,8 @@ test('kept notes with a broken key or length read as none', () => {
 test('the kept tempo and instrument read back, but not an instrument no plugin has now', () => {
   const kept = workToSave(WORK);
 
-  expect(restoreTempo(kept)).toBe(72);
+  expect(restoreTempo(kept, isTempo)).toBe(72);
   expect(restoreInstrument(kept, ['sound.flute'])).toBe('sound.flute');
   expect(restoreInstrument(kept, ['sound.piano'])).toBeUndefined();
-  expect(restoreTempo({ bpm: 5 })).toBeUndefined();
+  expect(restoreTempo({ bpm: 5 }, isTempo)).toBeUndefined();
 });

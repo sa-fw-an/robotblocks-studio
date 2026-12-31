@@ -10,6 +10,7 @@ import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { KeyboardView } from '../keyboard-view';
+import { isTempo } from './is-tempo';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
@@ -127,7 +128,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, { bpm, key, drums }:
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
       makeServicePlugin('music', {
-        'music.tempo': { projectTempo: () => bpm },
+        'music.tempo': { projectTempo: () => bpm, isTempo },
         'music.pitches': PITCHES,
         'music.key': key,
       }),

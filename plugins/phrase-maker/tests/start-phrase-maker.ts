@@ -84,7 +84,7 @@ function playInTime(
 // Music's stand-in gives the project tempo, which the preview plays at, its pitch reader and its key speller.
 function musicAt(bpm: number, musicKey: MusicKeyService): CatalogEntry {
   return makeServicePlugin('music', {
-    'music.tempo': { projectTempo: () => bpm },
+    'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / bpm },
     'music.pitches': PITCHES,
     'music.key': musicKey,
   });

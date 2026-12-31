@@ -28,7 +28,7 @@ export function useRulerPreview(sound: SoundService, tempo: MusicTempoService) {
   const play = useCallback(
     (rulers: { index: number; ruler: Ruler }[]) => {
       stop();
-      playing.current = playRulers(sound, tempo.projectTempo(), rulers, showPiece);
+      playing.current = playRulers(sound, tempo, rulers, showPiece);
     },
     [sound, tempo, showPiece, stop],
   );

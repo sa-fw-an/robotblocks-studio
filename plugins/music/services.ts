@@ -136,6 +136,10 @@ export type MusicNotesService = {
 export type MusicTempoService = {
   /** The project's starting tempo, in quarter notes a minute: the tempo setting, 90 unless changed. */
   projectTempo(): number;
+  /** How many seconds this many quarter notes last at the project's starting tempo. */
+  secondsOf(quarterNotes: number): number;
+  /** Whether music plays at this many quarter notes a minute: 30 to 1000. */
+  isTempo: (bpm: number) => boolean;
 };
 
 /** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key, instrument by full name, and the hertz of A4. */

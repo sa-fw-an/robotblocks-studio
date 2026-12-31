@@ -7,7 +7,6 @@ import type { PreviewStep, SoundService } from '../sound/services';
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'pitch-staircase';
 const PREVIEW_VOLUME = 50;
-const SECONDS_PER_MINUTE = 60;
 
 /** What is playing now: nothing, one stair, the chord of all stairs, or the scale up and down. */
 export type Playing = 'stair' | 'chord' | 'scale' | undefined;
@@ -29,11 +28,6 @@ export function scaleSteps(stairCount: number): Steps {
   return [...lowestFirst, ...lowestFirst.toReversed().slice(1)].map((place) => [place]);
 }
 
-// Each stair sounds for one beat at the project's tempo.
-function beatSeconds(api: PluginApi): number {
-  return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
-}
-
 function previewStep(places: number[], hertz: readonly number[], seconds: number): PreviewStep {
   const notes = places.map((place) => ({
     channel: PREVIEW_CHANNEL,
@@ -51,7 +45,8 @@ export function useStairPlayer(api: PluginApi) {
   const [started, setStarted] = useState<{ kind: Playing; steps: Steps }>();
   const play = (kind: Playing, steps: Steps, hertz: readonly number[]) => {
     setStarted({ kind, steps });
-    const seconds = beatSeconds(api);
+    // Each stair sounds for one beat at the project's tempo.
+    const seconds = api.services.get<MusicTempoService>('music.tempo').secondsOf(1);
     const previewSteps = steps.map((places) => previewStep(places, hertz, seconds));
     const sound = api.services.get<SoundService>('sound');
     player.play((showStep) => sound.playPreview(previewSteps, showStep));

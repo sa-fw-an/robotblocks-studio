@@ -2,7 +2,6 @@ import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
-import { isTempo } from './tempo-limits';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
@@ -54,7 +53,10 @@ export function readInstrument(setup: readonly FoundBlock[]): string | undefined
 }
 
 /** The tempo of the first `set-tempo` in the tool block's mouth, in quarter notes a minute; undefined when there is none, or a plugged block gives it. */
-export function readTempo(setup: readonly FoundBlock[]): number | undefined {
+export function readTempo(
+  setup: readonly FoundBlock[],
+  isTempo: (bpm: number) => boolean,
+): number | undefined {
   const slots = setup.find(({ block }) => block.name === 'music.set-tempo')?.block.slots;
   const { bpm, 'beat-value': beatValue = '1/4' } = slots ?? {};
   if (typeof bpm !== 'number') return undefined;

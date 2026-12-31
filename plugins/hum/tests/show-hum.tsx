@@ -56,7 +56,7 @@ function spell(semitones: number): { name: string; octave: number } {
 }
 
 const MUSIC_SERVICES = {
-  'music.tempo': { projectTempo: () => 90 },
+  'music.tempo': { projectTempo: () => 90, isTempo: (bpm: number) => bpm >= 30 && bpm <= 1000 },
   'music.settings': {
     startingMusic: () => ({ meter: { beatsPerBar: 3, beatValue: makeFraction(1, 4) } }),
   },

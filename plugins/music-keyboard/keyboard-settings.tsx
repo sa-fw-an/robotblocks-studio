@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Icon, ToolNumberBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
 import { InstrumentPicker } from './instrument-picker';
-import { HIGHEST_TEMPO, LOWEST_TEMPO, isTempo } from './tempo-limits';
 import type { MidiState } from './use-midi';
 
 type SettingsProps = {
@@ -40,22 +40,13 @@ function ToggleButton({ words, icon, isOn, toggle }: ToggleProps): ReactNode {
   );
 }
 
-function readTempo(typed: string): number | undefined {
-  const tempo = Number(typed);
-  return isTempo(tempo) ? tempo : undefined;
-}
-
 function TempoBox({ api, bpm, setBpm }: SettingsProps): ReactNode {
+  const { isTempo } = api.services.get<MusicTempoService>('music.tempo');
+  const readTempo = (typed: string) => (isTempo(Number(typed)) ? Number(typed) : undefined);
   return (
     <label className="music-keyboard-field">
       {api.text.find('tempo')}
-      <ToolNumberBox
-        min={LOWEST_TEMPO}
-        max={HIGHEST_TEMPO}
-        value={bpm}
-        read={readTempo}
-        onPick={setBpm}
-      />
+      <ToolNumberBox value={bpm} read={readTempo} onPick={setBpm} />
     </label>
   );
 }

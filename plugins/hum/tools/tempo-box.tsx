@@ -1,32 +1,23 @@
 import type { ReactNode } from 'react';
 import { ToolNumberBox } from '@rbs/plugin-api';
-import { HIGHEST_TEMPO, LOWEST_TEMPO, isTempo } from '../tune/saved-tune';
+import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../../music/services';
 
 type BoxProps = {
-  label: string;
+  api: PluginApi;
   bpm: number;
   isDisabled: boolean;
   setBpm: (bpm: number) => void;
 };
 
-function readTempo(typed: string): number | undefined {
-  const tempo = Number(typed);
-  return isTempo(tempo) ? tempo : undefined;
-}
-
 /** The tempo, to type. */
-export function TempoBox({ label, bpm, isDisabled, setBpm }: BoxProps): ReactNode {
+export function TempoBox({ api, bpm, isDisabled, setBpm }: BoxProps): ReactNode {
+  const { isTempo } = api.services.get<MusicTempoService>('music.tempo');
+  const readTempo = (typed: string) => (isTempo(Number(typed)) ? Number(typed) : undefined);
   return (
     <label className="rbs-tool-field hum-tempo">
-      {label}
-      <ToolNumberBox
-        min={LOWEST_TEMPO}
-        max={HIGHEST_TEMPO}
-        value={bpm}
-        isDisabled={isDisabled}
-        read={readTempo}
-        onPick={setBpm}
-      />
+      {api.text.find('tempo')}
+      <ToolNumberBox value={bpm} isDisabled={isDisabled} read={readTempo} onPick={setBpm} />
     </label>
   );
 }

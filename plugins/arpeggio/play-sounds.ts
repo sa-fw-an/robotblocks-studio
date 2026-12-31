@@ -6,19 +6,12 @@ import type { Sound } from './marks';
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'arpeggio';
 const PREVIEW_VOLUME = 50;
-const SECONDS_PER_MINUTE = 60;
-// The tempo counts quarter notes a minute.
-const BEATS_PER_WHOLE_NOTE = 4;
-
-// How many seconds this many whole notes last at the project's tempo.
-function secondsOf(api: PluginApi, wholeNotes: number): number {
-  const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
-  return (wholeNotes * BEATS_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / tempo;
-}
+const QUARTERS_PER_WHOLE_NOTE = 4;
 
 // A rest plays nothing, but still takes its time.
 function previewStep(api: PluginApi, sound: Sound): PreviewStep {
-  const seconds = secondsOf(api, sound.wholeNotes);
+  const tempo = api.services.get<MusicTempoService>('music.tempo');
+  const seconds = tempo.secondsOf(sound.wholeNotes * QUARTERS_PER_WHOLE_NOTE);
   if (sound.hz === undefined) return { seconds, notes: [], hits: [] };
   const note = {
     channel: PREVIEW_CHANNEL,

@@ -31,11 +31,12 @@ function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
   const [setup] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
     const pitches = api.services.get<MusicPitchesService>('music.pitches');
+    const { isTempo } = api.services.get<MusicTempoService>('music.tempo');
     const found = tools.listSetup(api.program.read(), toolWindow.openedFrom);
     return {
       keys: readKeys(found, pitches),
       instrument: readInstrument(found),
-      tempo: readTempo(found),
+      tempo: readTempo(found, isTempo),
     };
   });
   return setup;
@@ -52,11 +53,9 @@ function listExtraKeys(setupKeys: readonly ToolKey[], added: readonly ToolKey[])
 // The tempo, starting at the mouth's, else the project's, and the instrument: the one picked in the tool, else the mouth's, else the default.
 function useKeyboardSound({ api, toolWindow }: ToolProps, setup: Setup) {
   const { savedWork } = toolWindow;
+  const tempo = api.services.get<MusicTempoService>('music.tempo');
   const [bpm, setBpm] = useState(
-    () =>
-      restoreTempo(savedWork) ??
-      setup.tempo ??
-      api.services.get<MusicTempoService>('music.tempo').projectTempo(),
+    () => restoreTempo(savedWork, tempo.isTempo) ?? setup.tempo ?? tempo.projectTempo(),
   );
   const [picked, setPicked] = useState(() =>
     restoreInstrument(savedWork, api.services.get<SoundService>('sound').listTunedInstruments()),

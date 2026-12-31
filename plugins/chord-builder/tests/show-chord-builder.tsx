@@ -147,7 +147,7 @@ function startTool(opening: Opening, record: ToolRecord) {
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(opening.setup ?? [], record) }),
       makeServicePlugin('music', {
-        'music.tempo': { projectTempo: () => TEMPO },
+        'music.tempo': { secondsOf: (quarters: number) => (quarters * 60) / TEMPO },
         'music.pitches': PITCHES,
       }),
       makeServicePlugin('sound', { sound }),

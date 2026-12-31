@@ -7,7 +7,7 @@ import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
 import type { Grid, GridRow } from '../grid';
 import { isMarked } from '../paint-cells';
-import { playGrid, playRow, secondsOf } from '../playback';
+import { playGrid, playRow } from '../playback';
 import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
@@ -41,14 +41,12 @@ function findOptional(api: PluginApi, sound: SoundService) {
 // Without a set-instrument in the tool block's mouth, the preview plays music's default instrument.
 const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
 
-type Sounds = { voice: Voice; tempo: MusicTempoService };
-
 // Marking a cell plays its sound.
-function playIfMarked(sounds: Sounds, grid: Grid, place: CellPlace): void {
+function playIfMarked(voice: Voice, grid: Grid, place: CellPlace): void {
   const found = grid.rows[place.row];
   const column = grid.columns[place.column];
   if (found === undefined || column === undefined || !isMarked(grid, place)) return;
-  playRow(sounds.voice, found, secondsOf(column.value, sounds.tempo.projectTempo()));
+  playRow(voice, found, column.value);
 }
 
 type SavedFrom = { toolBlock: BlockId | undefined; instrument: string | undefined };
@@ -145,11 +143,11 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
 /** The Phrase Maker's state and actions: the grid, the picked row or column, the preview, saving and export. */
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
-  const tempo = api.services.get<MusicTempoService>('music.tempo');
   const [instrument] = useState(() => readInstrument(api.program.read(), toolWindow.openedFrom));
   const voice = {
     sound,
     pitches: api.services.get<MusicPitchesService>('music.pitches'),
+    tempo: api.services.get<MusicTempoService>('music.tempo'),
     instrument: instrument ?? DEFAULT_INSTRUMENT,
   };
   const optional = findOptional(api, sound);
@@ -160,10 +158,10 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
   const play = () => {
-    preview.play((showColumn) => playGrid(grid, voice, tempo.projectTempo(), showColumn));
+    preview.play((showColumn) => playGrid(grid, voice, showColumn));
   };
   const hear = (shown: Grid, place: CellPlace) => {
-    playIfMarked({ voice, tempo }, shown, place);
+    playIfMarked(voice, shown, place);
   };
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
