@@ -2,18 +2,6 @@ import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { boxOf, middleOf } from './pointer-page';
 
-/** The two phone sizes the app is checked at, in portrait. */
-export const PHONES = [
-  { name: 'iPhone-size', width: 390, height: 844 },
-  { name: 'Android-size', width: 360, height: 800 },
-];
-
-/** The dialogs the project menu opens that fill a phone's screen, by menu item and title. */
-export const PROJECT_DIALOGS = [
-  { action: 'Open…', title: 'My Projects' },
-  { action: 'Examples…', title: 'Examples' },
-];
-
 /** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
   return page.getByRole('navigation', { name: 'Views' });

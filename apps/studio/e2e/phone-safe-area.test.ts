@@ -25,66 +25,50 @@ async function expectClearOfInsets(page: Page, insets: SafeAreaInsets): Promise<
   expect(await controlsOffScreen(page, insets)).toEqual([]);
 }
 
-// Each test opens the app with every plugin on, on a phone that reports its insets.
-function useNotchedPhone(phone: (typeof PHONES_WITH_NOTCH)[number]): void {
-  test.use({ viewport: phone.viewport, hasTouch: true, isMobile: true });
-  test.beforeEach(async ({ page }) => {
-    await setSafeAreaInsets(page, phone.insets);
-    await openApp(page);
-    await pickPreset(page, 'Studio');
-  });
+async function checkViews(page: Page, insets: SafeAreaInsets): Promise<void> {
+  for (const view of ['Blocks', 'Stage', 'Tools'] as const) {
+    await showView(page, view);
+    await expectClearOfInsets(page, insets);
+  }
+  await openPalettes(page);
+  await expectClearOfInsets(page, insets);
+  await showView(page, 'Stage');
+  await page.getByRole('button', { name: 'Maximize the stage' }).click();
+  await expect(page.locator('#rbs-stage')).toHaveAttribute('data-mode', 'full');
+  await expectClearOfInsets(page, insets);
+  await page.getByRole('button', { name: 'Back to window' }).click();
+}
+
+async function checkDialogs(page: Page, insets: SafeAreaInsets): Promise<void> {
+  await chooseFromProjectMenu(page, 'Open…');
+  // Each dialog rises into place, so its controls are checked once it has settled.
+  await expect(page.getByRole('dialog', { name: 'My projects' })).toHaveCSS('opacity', '1');
+  await expectClearOfInsets(page, insets);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCSS('opacity', '1');
+  await expectClearOfInsets(page, insets);
+  await page.keyboard.press('Escape');
+  await openTour(page);
+  await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toHaveCSS('opacity', '1');
+  await expectClearOfInsets(page, insets);
+  await page.getByRole('button', { name: 'Close the tour' }).click();
+  await showTool(page, 'Meter');
+  await expectClearOfInsets(page, insets);
 }
 
 for (const phone of PHONES_WITH_NOTCH) {
-  test.describe(`a phone with a notch, held ${phone.name}: the window`, () => {
-    useNotchedPhone(phone);
+  test.describe(`a phone with a notch, held ${phone.name}`, () => {
+    test.use({ viewport: phone.viewport, hasTouch: true, isMobile: true });
 
-    test('Every view and the palette drawer keep their controls clear of the notch and home bar', async ({
+    test('every view, dialog and tool keeps its controls clear of the notch and home bar', async ({
       page,
     }) => {
-      for (const view of ['Blocks', 'Stage', 'Tools'] as const) {
-        await showView(page, view);
-        await expectClearOfInsets(page, phone.insets);
-      }
-      await openPalettes(page);
-      await expectClearOfInsets(page, phone.insets);
-    });
-
-    test('Settings and My Projects keep their controls clear of the notch and home bar', async ({
-      page,
-    }) => {
-      await chooseFromProjectMenu(page, 'Open…');
-      // My Projects rises into place, so its controls are checked once it has settled.
-      await expect(page.getByRole('dialog', { name: 'My projects' })).toHaveCSS('opacity', '1');
-      await expectClearOfInsets(page, phone.insets);
-      await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: 'Settings', exact: true }).click();
-      await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCSS('opacity', '1');
-      await expectClearOfInsets(page, phone.insets);
-    });
-  });
-
-  test.describe(`a phone with a notch, held ${phone.name}: what fills the screen`, () => {
-    useNotchedPhone(phone);
-
-    test('The full-screen stage keeps its controls clear of the notch and home bar', async ({
-      page,
-    }) => {
-      await showView(page, 'Stage');
-      await page.getByRole('button', { name: 'Maximize the stage' }).click();
-      await expectClearOfInsets(page, phone.insets);
-    });
-
-    test('The welcome tour and a tool sheet keep their controls clear of the notch and home bar', async ({
-      page,
-    }) => {
-      await openTour(page);
-      await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toHaveCSS('opacity', '1');
-      await expectClearOfInsets(page, phone.insets);
-      await page.getByRole('button', { name: 'Close the tour' }).click();
-
-      await showTool(page, 'Meter');
-      await expectClearOfInsets(page, phone.insets);
+      await setSafeAreaInsets(page, phone.insets);
+      await openApp(page);
+      await pickPreset(page, 'Studio');
+      await checkViews(page, phone.insets);
+      await checkDialogs(page, phone.insets);
     });
   });
 }

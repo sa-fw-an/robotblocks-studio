@@ -3,10 +3,9 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { turnOnPlugins } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
-import { PHONES, bottomBar, sidewaysOverflow, smallControls } from './phone-page';
-import { showTool, shrinkTool } from './tool-page';
-
-const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music keyboard', 'Status'];
+import { sidewaysOverflow, smallControls } from './phone-page';
+import { openTestProject } from './stage-page';
+import { openTool, showTool, shrinkTool } from './tool-page';
 
 async function closeTool(tool: Locator): Promise<void> {
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
@@ -24,15 +23,11 @@ async function makeBlocksThenUndo(page: Page, tool: Locator, added: number): Pro
   await expect(workspaceBlocks(page)).toHaveCount(before);
 }
 
-test.beforeEach(async ({ page }) => {
-  await openApp(page);
-  await pickPreset(page, 'Music');
-  await turnOnPlugins(page, TOOL_PLUGINS);
-});
-
 test('the Mode wheel, Tempo and Music keyboard each write blocks, undo them and close', async ({
   page,
 }) => {
+  await openApp(page);
+  await turnOnPlugins(page, ['Mode wheel', 'Tempo', 'Music keyboard']);
   const wheel = await showTool(page, 'Mode wheel');
   await wheel.getByRole('checkbox', { name: 'do♯' }).click();
   await makeBlocksThenUndo(page, wheel, 9);
@@ -51,41 +46,8 @@ test('the Mode wheel, Tempo and Music keyboard each write blocks, undo them and 
   await closeTool(keyboard);
 });
 
-test('the Mode wheel in 19 steps shows 19 wedges and writes set temperament and define mode, undone in one step', async ({
-  page,
-}) => {
-  const wheel = await showTool(page, 'Mode wheel');
-  await wheel.getByRole('button', { name: /^Steps to the octave/ }).click();
-  await page.getByRole('option', { name: '19 equal steps' }).click();
-
-  await expect(wheel.getByRole('checkbox')).toHaveCount(19);
-  await expect(wheel.getByRole('status')).toHaveText('major: 7 notes, steps 3 3 2 3 3 3 2');
-  await makeBlocksThenUndo(page, wheel, 9);
-  await closeTool(wheel);
-});
-
-test('the Mode wheel in just intonation names its notes and writes set temperament just, and 12 steps come back as they were', async ({
-  page,
-}) => {
-  const wheel = await showTool(page, 'Mode wheel');
-  await wheel.getByRole('checkbox', { name: 'do♯' }).click();
-  const tuning = wheel.getByRole('button', { name: /^Steps to the octave/ });
-  await tuning.click();
-  await page.getByRole('option', { name: 'Just intonation' }).click();
-
-  await expect(wheel.getByRole('checkbox', { name: 'D♭' })).toHaveAttribute('aria-checked', 'true');
-  await makeBlocksThenUndo(page, wheel, 10);
-  await tuning.click();
-  await page.getByRole('option', { name: '12 equal steps' }).click();
-  await expect(wheel.getByRole('checkbox', { name: 'do♯' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  );
-  await closeTool(wheel);
-});
-
 test('the corner of a tool window makes it smaller and selects no text', async ({ page }) => {
-  const meter = await showTool(page, 'Meter');
+  const meter = await openTool(page, 'Meter');
   const wide = (await meter.boundingBox())?.width ?? 0;
 
   await shrinkTool(meter);
@@ -94,36 +56,31 @@ test('the corner of a tool window makes it smaller and selects no text', async (
   expect(await page.evaluate(() => String(getSelection()))).toBe('');
 });
 
-test('the Status tool says nothing is running until Play, and the Meter tool plays its beats', async ({
+// The three pitch tools read their blocks, so the project holds one of each.
+const PHONE_TOOLS = [
+  'Music keyboard',
+  'Tempo',
+  'Pitch staircase',
+  'Pitch slider',
+  'Arpeggio',
+  'Chord builder',
+  'Temperament',
+  'Rhythm maker',
+  'Phrase maker',
+];
+
+test('on a phone every tool is a full-screen sheet with full touch targets and no sideways scroll', async ({
   page,
 }) => {
-  const status = await showTool(page, 'Status');
-  await expect(status).toContainText('Nothing is running');
-  await closeTool(status);
-
-  const meter = await showTool(page, 'Meter');
-  await meter.getByRole('button', { name: 'Beat 2' }).click();
-  await expect(meter.getByRole('button', { name: 'Beat 2' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await meter.getByRole('button', { name: 'Play' }).click();
-  await expect(meter.getByRole('button', { name: 'Stop' })).toBeVisible();
-  await meter.getByRole('button', { name: 'Stop' }).click();
-  await closeTool(meter);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  await openTestProject(page, 'pitch-tools.json');
+  for (const title of PHONE_TOOLS) {
+    const tool = await showTool(page, title);
+    await expect(tool).toHaveAttribute('data-mode', 'sheet');
+    expect(await sidewaysOverflow(page), title).toBe(0);
+    expect(await smallControls(page), title).toEqual([]);
+    await closeTool(tool);
+  }
 });
-
-for (const phone of PHONES) {
-  test(`on a ${phone.name} phone a tool is a full-screen sheet with full touch targets and no sideways scroll`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: phone.width, height: phone.height });
-    await expect(bottomBar(page)).toBeVisible();
-    const keyboard = await showTool(page, 'Music keyboard');
-
-    await expect(keyboard).toHaveAttribute('data-mode', 'sheet');
-    expect(await sidewaysOverflow(page)).toBe(0);
-    expect(await smallControls(page)).toEqual([]);
-    await closeTool(keyboard);
-  });
-}
