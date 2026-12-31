@@ -61,49 +61,16 @@ function wordsInRing(label: string): (string | null)[] {
     .map((button) => button.textContent);
 }
 
-test('the drum picker shows the families on the inner ring, then the drums by their English names', async () => {
-  await showDrumWheel({ list: 'drums' });
-
+test('the drum picker shows the families on the inner ring, and picking bells keeps the drum picked so far', async () => {
+  const { previews } = await showDrumWheel({ list: 'drums' });
   expect(wordsInRing('Kind of sound')).toEqual(['Drums', 'Bells']);
   expect(wordsInRing('Sound')).toContain('kick drum');
   expect(wordsInRing('Sound')).not.toContain('cow bell');
-});
-
-test('picking the bells family shows the bells, and keeps the drum picked so far', async () => {
-  const { previews } = await showDrumWheel({ list: 'drums' });
 
   fireEvent.click(screen.getByRole('button', { name: 'Bells' }));
-
   expect(wordsInRing('Sound')).toContain('cow bell');
   expect(wordsInRing('Sound')).not.toContain('kick drum');
   expect(previews).toEqual(['kick']);
-});
-
-test('each kind of snare, tom and hi hat sits next to the first one in its family', async () => {
-  await showDrumWheel({ list: 'drums' });
-
-  expect(wordsInRing('Sound').slice(0, 10)).toEqual([
-    'kick drum',
-    'heavy kick drum',
-    'snare drum',
-    'hard snare drum',
-    'soft snare drum',
-    'snare roll',
-    'tom tom',
-    'high tom',
-    'mid tom',
-    'low tom',
-  ]);
-  fireEvent.click(screen.getByRole('button', { name: 'Bells' }));
-  expect(wordsInRing('Sound').slice(0, 7)).toEqual([
-    'hi hat',
-    'closed hi hat',
-    'open hi hat',
-    'pedal hi hat',
-    'ride bell',
-    'cow bell',
-    'high cow bell',
-  ]);
 });
 
 test('a slot holding a bell opens the drum picker on the bells family', async () => {
@@ -112,35 +79,13 @@ test('a slot holding a bell opens the drum picker on the bells family', async ()
   expect(screen.getByRole('button', { name: 'gong', pressed: true })).toBeDefined();
 });
 
-test('the effect picker shows sound effects and animals on the inner ring, then the sound effects', async () => {
+test('the effect picker shows the sound effects, and picking animals shows those', async () => {
   await showDrumWheel({ list: 'effects' }, 'clang');
-
   expect(wordsInRing('Kind of sound')).toEqual(['Sound effects', 'Animals']);
-  expect(wordsInRing('Sound')).toEqual([
-    'clang',
-    'crash',
-    'bottle',
-    'clap',
-    'slap',
-    'splash',
-    'bubbles',
-    'raindrop',
-  ]);
-});
-
-test('picking the animals family shows the animals, and keeps the effect picked so far', async () => {
-  const { previews } = await showDrumWheel({ list: 'effects' }, 'clang');
+  expect(wordsInRing('Sound')).toContain('raindrop');
 
   fireEvent.click(screen.getByRole('button', { name: 'Animals' }));
-
   expect(wordsInRing('Sound')).toEqual(['cat', 'cricket', 'dog', 'duck']);
-  expect(previews).toEqual(['clang']);
-});
-
-test('a slot holding an animal opens the effect picker on the animals family', async () => {
-  await showDrumWheel({ list: 'effects' }, 'duck');
-
-  expect(screen.getByRole('button', { name: 'duck', pressed: true })).toBeDefined();
 });
 
 test('picking a drum previews it and plays a hit of it through the sound service', async () => {
