@@ -22,6 +22,11 @@ export function beatSeconds(api: PluginApi, beats: number): number {
   return (beats * SECONDS_PER_MINUTE) / tempo;
 }
 
+/** How many seconds a sixteenth note, a quarter of a beat, lasts at the project's tempo. */
+export function sixteenthSeconds(api: PluginApi): number {
+  return beatSeconds(api, 0.25);
+}
+
 /** Plays a frequency now for this many seconds. */
 export function playTone(api: PluginApi, hz: number, seconds: number): void {
   soundOf(api).playNow({ ...toneFor(hz), length: seconds });

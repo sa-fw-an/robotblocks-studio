@@ -6,15 +6,13 @@ import { RecordedSlides } from './recorded-slides';
 import { recordingPreview } from './slide-blocks';
 import { slidersPreview } from './slider-blocks';
 import { SliderColumn } from './slider-column';
-import { beatSeconds } from './slider-tones';
+import { sixteenthSeconds } from './slider-tones';
 import './pitch-slider.css';
 import { usePitchSlider } from './use-pitch-slider';
 import type { PitchSlider } from './use-pitch-slider';
 import { useSlideRecorder } from './use-slide-recorder';
 import { useSliderPlayer } from './use-slider-player';
 import type { SliderPlayer } from './use-slider-player';
-
-const SIXTEENTH_BEATS = 0.25;
 
 type Recorder = ReturnType<typeof useSlideRecorder>;
 
@@ -128,8 +126,7 @@ export function SliderView(props: ToolProps): ReactNode {
           steps={slider.recording}
           isUpdate={slider.isUpdate}
           play={() => {
-            const sixteenth = beatSeconds(api, SIXTEENTH_BEATS);
-            player.play('recording', recordingPreview(slider.recording, sixteenth));
+            player.play('recording', recordingPreview(slider.recording, sixteenthSeconds(api)));
           }}
           makeBlocks={slider.makeSlides}
           remove={() => {
