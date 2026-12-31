@@ -39,8 +39,10 @@ import { withoutLinks } from './take-links.ts';
 
 // A mark and the rest of its line, so one the model made up, or wrote wrong, never shows.
 const MARK = /\[\[.*$/gm;
-const DO = /\[\[\s*do:\s*([^\]\n]*)\]\]/gi;
-const TITLE = /\[\[\s*title:\s*([^\]\n]+)\]\]/i;
+// Models squash the two marks into one, like [[do: clear], [title: Sunny]], so any brackets will do.
+const DO = /\[\s*do:([^\n]*)/gi;
+const TITLE = /\[\[[^\n]*?\btitle:\s*([^\]\n]+)/i;
+const BETWEEN_NAMES = /[,[\]]/;
 // A code block besides the program, or a fence left over. The Builder never shows code in its words.
 const LOOSE_CODE = /(?:```|~~~)[a-z]*(?:\s[\s\S]*?(?:```|~~~)|\s*$)/gi;
 const CODE_IN_WORDS = /\basync function\b|\bmouse\.\w+\(/;
@@ -159,7 +161,7 @@ export type BuildPlan = {
 export function readPlan(text: string, appActions: readonly AppAction[]): BuildPlan {
   const { answer, code } = splitProgram(text);
   const asked = [...answer.matchAll(DO)].flatMap((found) =>
-    (found[1] ?? '').split(',').map((name) => name.trim()),
+    (found[1] ?? '').split(BETWEEN_NAMES).map((name) => name.trim()),
   );
   const names = [...BUILD_ACTIONS, ...appActions.map(({ name }) => name)];
   const title = TITLE.exec(answer)?.[1];
