@@ -1,23 +1,16 @@
 import { isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { canWriteMeter } from './measures';
-import type { ScoreMeter } from './services';
-
-/** A key, meter or tempo a thread set before a note, as music's messages said it. A later one of the same kind wins. */
-export type PlayedChange = {
-  key?: { tonic: string; mode: string };
-  meter?: ScoreMeter;
-  tempo?: number;
-};
+import type { HeardChange } from './services';
 
 // Messages come from the music plugin, so each field is checked before it is used.
-function readKey(data: PlainObject): PlayedChange | undefined {
+function readKey(data: PlainObject): HeardChange | undefined {
   const { key, mode } = data;
   if (typeof key !== 'string' || typeof mode !== 'string') return undefined;
   return { key: { tonic: key, mode } };
 }
 
-function readMeter(data: PlainObject): PlayedChange | undefined {
+function readMeter(data: PlainObject): HeardChange | undefined {
   const { beatsPerBar, beatValue } = data;
   if (typeof beatsPerBar !== 'number') return undefined;
   const beat = typeof beatValue === 'string' ? readFraction(beatValue) : undefined;
@@ -27,11 +20,11 @@ function readMeter(data: PlainObject): PlayedChange | undefined {
   return canWriteMeter(meter) ? { meter } : undefined;
 }
 
-function readTempo(data: PlainObject): PlayedChange | undefined {
+function readTempo(data: PlainObject): HeardChange | undefined {
   return typeof data.bpm === 'number' ? { tempo: data.bpm } : undefined;
 }
 
-const READERS: Record<string, (data: PlainObject) => PlayedChange | undefined> = {
+const READERS: Record<string, (data: PlainObject) => HeardChange | undefined> = {
   'music.keyChanged': readKey,
   'music.meterChanged': readMeter,
   'music.tempoChanged': readTempo,
@@ -40,7 +33,7 @@ const READERS: Record<string, (data: PlainObject) => PlayedChange | undefined> =
 /** The thread and change of a `music.keyChanged`, `meterChanged` or `tempoChanged` message; undefined for any other, or one with a bad field. */
 export function readChange(
   message: SentMessage,
-): { thread: number; change: PlayedChange } | undefined {
+): { thread: number; change: HeardChange } | undefined {
   const read = READERS[message.name];
   const data = message.data;
   if (read === undefined || !isPlainObject(data) || typeof data.thread !== 'number') {

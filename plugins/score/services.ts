@@ -123,7 +123,7 @@ export type Score = {
   rounded: string[];
 };
 
-/** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. */
+/** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. A later one of the same kind wins. */
 export type HeardChange = {
   key?: { tonic: string; mode: string };
   meter?: ScoreMeter;
