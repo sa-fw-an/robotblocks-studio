@@ -16,9 +16,7 @@ function fakeCamera(): void {
   const streams: MediaStream[] = [];
   Reflect.set(window, 'rbsStreams', streams);
   navigator.mediaDevices.getUserMedia = () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 320;
-    canvas.height = 240;
+    const canvas = Object.assign(document.createElement('canvas'), { width: 320, height: 240 });
     const context = canvas.getContext('2d');
     if (context === null) throw new Error('No canvas');
     context.fillStyle = 'green';
