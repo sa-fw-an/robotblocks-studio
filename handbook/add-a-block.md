@@ -8,7 +8,7 @@ A block is one file in your plugin's `blocks/` folder. It exports one `defineBlo
 |---|---|---|
 | `command` | doing something | `turtle.forward` |
 | `holder` | a command with mouths that runs other blocks | `logic.repeat`, `logic.if` |
-| `start` | the top of a stack, started by Play or a trigger | `logic.start` |
+| `start` | the top of a stack, started by Play or a trigger; nothing plugs into its slots | `logic.start` |
 | `end` | nothing may go below it | `logic.stop` |
 | `value` | giving back a value | `logic.plus` |
 | `yes-no` | giving back yes or no | `logic.and` |

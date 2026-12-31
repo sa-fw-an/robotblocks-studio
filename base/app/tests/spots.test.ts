@@ -189,6 +189,31 @@ test('nothing plugs into a plain value block: it is only its value', async () =>
   expect(spots).not.toContainEqual({ kind: 'slot', block: 'n1', slot: 'value' });
 });
 
+test('nothing plugs into a Start: its slots are read before anything runs', async () => {
+  const { registry } = await startToys();
+  const withStarts = makeToyProject(
+    {
+      go: { name: 'toy.start', slots: { name: 'one' } },
+      ac: { name: 'toy.action', slots: { name: 'jump' } },
+      w1: { name: 'toy.word' },
+    },
+    [
+      { top: 'go', x: 0, y: 0 },
+      { top: 'ac', x: 300, y: 0 },
+      { top: 'w1', x: 600, y: 0 },
+    ],
+  );
+
+  const spots = findSpots(
+    withStarts,
+    registry,
+    { kind: 'existing', block: 'w1', justThis: false },
+    HERE,
+  );
+
+  expect(spots).toEqual([{ kind: 'newStack', ...HERE }]);
+});
+
 test('an empty slot still takes a value block', async () => {
   const { registry } = await startToys();
   const withEmptySlot = makeToyProject(

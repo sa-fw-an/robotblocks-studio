@@ -92,7 +92,7 @@ A project with no blocks saves nothing and says so.
 - Anything else, like `**`, `==`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a
-  plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
+  Start block or a plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
   own that starts with `// !` is a comment block), a call with the wrong parts or with blocks inside when it has no mouth (the tool shows how to write it),
   a loop that doesn't count up from 0 by one, a Start block that isn't alone in its function, a block after an End block, an object like
   `{ block: 'b1' }`, and code nested deeper than 200 levels (`code-reader.ts`).
