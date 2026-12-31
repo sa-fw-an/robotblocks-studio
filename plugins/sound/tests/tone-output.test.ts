@@ -103,24 +103,16 @@ beforeEach(() => {
   toneContext.rawContext = { currentTime: 0 };
 });
 
-test("letting go of the output stops listening to Tone's audio context", () => {
+test('a change of the audio context, like the browser letting sound start, is told until the output is let go', () => {
   const output = makeToneOutput();
   const heard = vi.fn();
   output.onUnlockChange(heard);
+
+  toneContext.send('statechange');
+  expect(heard).toHaveBeenCalledOnce();
 
   output.dispose();
   toneContext.send('statechange');
-
-  expect(heard).not.toHaveBeenCalled();
-});
-
-test('a change of the audio context, like the browser letting sound start, is told', () => {
-  const output = makeToneOutput();
-  const heard = vi.fn();
-  output.onUnlockChange(heard);
-
-  toneContext.send('statechange');
-
   expect(heard).toHaveBeenCalledOnce();
 });
 
@@ -147,20 +139,12 @@ test("the output delay counts the speakers' latency, which only the browser's ow
   expect(makeToneOutput().outputDelay()).toBeCloseTo(0.206);
 });
 
-test('a recording is fetched once, then kept', async () => {
+test('a recording is fetched once, then kept, and tells its length in seconds each time', async () => {
   const output = makeToneOutput();
 
-  await output.loadSample('piano.mp3');
-  await output.loadSample('piano.mp3');
-
+  expect(await output.loadSample('piano.mp3')).toBe(0.005);
+  expect(await output.loadSample('piano.mp3')).toBe(0.005);
   expect(heard.fetched).toEqual(['piano.mp3']);
-});
-
-test('loading a recording tells its length in seconds, also when it was already kept', async () => {
-  const output = makeToneOutput();
-
-  expect(await output.loadSample('piano.mp3')).toBe(0.005);
-  expect(await output.loadSample('piano.mp3')).toBe(0.005);
 });
 
 test('a recording that cannot be fetched fails to load', async () => {

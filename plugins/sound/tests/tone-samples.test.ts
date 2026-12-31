@@ -66,31 +66,19 @@ beforeEach(() => {
   heard.calls.length = 0;
 });
 
-test('a recorded note plays twice as fast to sound an octave up, and stops when its length ends', () => {
+test('a recorded note plays twice as fast to sound an octave up, at its loudness, and fades out when its length ends', () => {
   const voice = startSampleVoice(NOTE, RECORDING, OUTPUT);
 
   expect(heard.calls).toEqual(
     expect.arrayContaining([
+      'new Gain [0.5]',
       'ToneBufferSource starts at 1',
       'ToneBufferSource rate 2 at 1',
       'ToneBufferSource stops at 1.5',
+      expect.stringMatching(/^new ToneBufferSource .*"fadeOut":0\.1,"curve":"exponential"/),
     ]),
   );
   expect(voice.silentAt).toBeCloseTo(1.6);
-});
-
-test('a recorded note fades out over 0.1 s on an exponential curve', () => {
-  startSampleVoice(NOTE, RECORDING, OUTPUT);
-
-  expect(heard.calls).toContainEqual(
-    expect.stringMatching(/^new ToneBufferSource .*"fadeOut":0\.1,"curve":"exponential"/),
-  );
-});
-
-test('a recorded note plays at its loudness through its own fader', () => {
-  startSampleVoice(NOTE, RECORDING, OUTPUT);
-
-  expect(heard.calls).toContain('new Gain [0.5]');
 });
 
 test('a gliding recorded note slides its speed from the pitch it starts at', () => {
