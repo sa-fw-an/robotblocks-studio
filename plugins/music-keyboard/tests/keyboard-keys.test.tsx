@@ -155,6 +155,12 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
   expect(record.hits[0]?.instrument).toBe('drums.snare');
 });
 
+test('a drum key is named as the drum blocks name it', async () => {
+  await showKeyboard([{ id: 'd1', block: { name: 'drums.play-drum', slots: { drum: 'hi-hat' } } }]);
+
+  expect(screen.getByRole('button', { name: 'hi hat' })).toBeTruthy();
+});
+
 test('with the drums plugin off, drum keys are left out, and a mouth of only drums shows the piano keys, until it is on', async () => {
   const drum: FoundBlock = {
     id: 'd1',

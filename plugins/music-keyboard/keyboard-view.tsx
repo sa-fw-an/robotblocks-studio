@@ -31,11 +31,10 @@ function ShownKeys({ api, keyboard }: { api: PluginApi; keyboard: Keyboard }): R
         hands={hands}
       />
       <ExtraKeys
+        api={api}
         keys={keyboard.extraKeys}
         heldKeys={heldKeys}
         label={api.text.find('otherKeys')}
-        hertzWords={api.text.find('hertzKey')}
-        musicKey={musicKey}
         hands={hands}
       />
     </>

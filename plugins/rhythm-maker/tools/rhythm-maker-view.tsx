@@ -2,12 +2,14 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolChoices, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../../drums/services';
 import '../rhythm-maker.css';
 import { ModeBar } from './mode-bar';
 import type { View } from './mode-bar';
 import { rhythmMakerActions, rhythmMakerStatus } from './rhythm-maker-actions';
 import { RulerCircle } from './ruler-circle';
-import { rulerLength, soundName } from '../rulers';
+import { isDrumRuler, rulerLength, soundName } from '../rulers';
+import type { Ruler } from '../rulers';
 import { RulerRow } from './ruler-row';
 import type { Words } from './ruler-row';
 import { TapPad } from './tap-pad';
@@ -22,14 +24,21 @@ function makeWords(api: PluginApi): Words {
     });
 }
 
+// A drum is named as the drum blocks name it.
+function rulerName(api: PluginApi, ruler: Ruler): string {
+  if (!isDrumRuler(ruler)) return soundName(ruler);
+  return api.services.get<DrumsNamesService>('drums.names').nameOf(ruler.sound);
+}
+
 type Maker = ReturnType<typeof useRhythmMaker>;
+type PartProps = { words: Words; nameOf: (ruler: Ruler) => string; maker: Maker };
 
 // Each ruler is as long as its share of the longest one, so the rulers line up in time at any width.
 function longestLength(maker: Maker): number {
   return Math.max(...maker.shownRulers.map(rulerLength));
 }
 
-function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode {
+function RulerList({ words, nameOf, maker }: PartProps): ReactNode {
   const longest = longestLength(maker);
   return (
     <ul className="rhythm-maker-rulers" dir="ltr" aria-label={words('rulers')}>
@@ -37,6 +46,7 @@ function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode 
         <RulerRow
           key={index}
           ruler={ruler}
+          name={nameOf(ruler)}
           index={index}
           share={rulerLength(ruler) / longest}
           litPiece={maker.preview.lit.get(index)}
@@ -62,7 +72,7 @@ function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode 
 }
 
 // Tap mode: which ruler the rhythm goes into, and the pad to tap it on.
-function TapPanel({ words, maker }: { words: Words; maker: Maker }): ReactNode {
+function TapPanel({ words, nameOf, maker }: PartProps): ReactNode {
   const { tapping, tap, release, finish, cancel } = maker.tapping;
   const ruler = maker.rulers.rulers[maker.tapRuler];
   return (
@@ -71,7 +81,7 @@ function TapPanel({ words, maker }: { words: Words; maker: Maker }): ReactNode {
         label={words('tapRuler')}
         choices={maker.rulers.rulers.map((choice, index) => ({
           value: String(index),
-          label: soundName(choice),
+          label: nameOf(choice),
         }))}
         chosen={String(maker.tapRuler)}
         onChoose={(value) => {
@@ -97,6 +107,7 @@ function TapPanel({ words, maker }: { words: Words; maker: Maker }): ReactNode {
 /** The Rhythm Maker: drum rulers you split, join, resize, silence or tap into rhythms, hear, and save as blocks. */
 export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = makeWords(api);
+  const nameOf = (ruler: Ruler) => rulerName(api, ruler);
   const maker = useRhythmMaker(api, toolWindow);
   const [view, setView] = useState<View>('rows');
   return (
@@ -114,10 +125,11 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
           onSmallestLength={maker.setSmallestLength}
           onView={setView}
         />
-        {maker.mode === 'tap' && <TapPanel words={words} maker={maker} />}
+        {maker.mode === 'tap' && <TapPanel words={words} nameOf={nameOf} maker={maker} />}
         {view === 'circle' ? (
           <RulerCircle
             rulers={maker.shownRulers}
+            nameOf={nameOf}
             lit={maker.preview.lit}
             words={words}
             onPlay={maker.playRuler}
@@ -125,7 +137,7 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
             onMoveEnd={maker.moveEnd}
           />
         ) : (
-          <RulerList words={words} maker={maker} />
+          <RulerList words={words} nameOf={nameOf} maker={maker} />
         )}
       </div>
       <ToolStatusLine words={rhythmMakerStatus(words, maker)} />

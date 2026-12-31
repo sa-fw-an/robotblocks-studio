@@ -14,7 +14,7 @@ export function isDrumRuler(ruler: Ruler): boolean {
   return ruler.sound.startsWith(DRUM_START);
 }
 
-/** The ruler's sound as the tool names it: a drum by its id, like `snare`, an instrument by its short name, like `violin`. */
+/** The ruler's sound as a saved action's name and blocks hold it: a drum by its id, like `snare`, an instrument by its short name, like `violin`. */
 export function soundName(ruler: Ruler): string {
   return ruler.sound.slice(ruler.sound.indexOf('.') + 1);
 }

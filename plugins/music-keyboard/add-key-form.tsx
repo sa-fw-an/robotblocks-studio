@@ -5,6 +5,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
 import { listDrums } from './key-sounds';
+import { drumWords } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
 const SEMITONES_PER_OCTAVE = 12;
@@ -80,7 +81,7 @@ function OtherFields({ api, choice, change, drums }: FieldsProps & { drums: stri
       {drumLabel}
       <Dropdown
         label={drumLabel}
-        options={drums.map((drum) => ({ value: drum, label: drum }))}
+        options={drums.map((drum) => ({ value: drum, label: drumWords(api, drum) }))}
         value={choice.drum}
         onChange={(drum) => {
           change({ drum });

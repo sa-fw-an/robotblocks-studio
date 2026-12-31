@@ -31,8 +31,8 @@ test('split a ruler in Rhythm maker, play it, save it as a drum machine, and und
   const tool = await openTool(page, 'Rhythm maker');
   const blocksBefore = await workspaceBlocks(page).count();
 
-  await tool.getByRole('button', { name: 'snare, piece 1, 1' }).click();
-  await expect(tool.getByRole('button', { name: 'snare, piece 2, 1/2' })).toBeVisible();
+  await tool.getByRole('button', { name: 'snare drum, piece 1, 1' }).click();
+  await expect(tool.getByRole('button', { name: 'snare drum, piece 2, 1/2' })).toBeVisible();
   await tool.getByRole('button', { name: 'Play all' }).click();
   await expect(tool.locator('[data-state="playing"]').first()).toBeVisible();
   await tool.getByRole('button', { name: 'Stop', exact: true }).click();
@@ -51,13 +51,13 @@ test('in Circle view a click or the keyboard splits a ruler on its ring, and Row
   const tool = await openTool(page, 'Rhythm maker');
   await tool.getByRole('button', { name: 'Circle view' }).click();
 
-  await clickRingTop(tool.getByRole('button', { name: 'kick, piece 1, 1' }));
-  await tool.getByRole('button', { name: 'kick, piece 2, 1/2' }).focus();
+  await clickRingTop(tool.getByRole('button', { name: 'kick drum, piece 1, 1' }));
+  await tool.getByRole('button', { name: 'kick drum, piece 2, 1/2' }).focus();
   await page.keyboard.press('Enter');
-  await expect(tool.getByRole('button', { name: 'kick, piece 3, 1/4' })).toBeVisible();
+  await expect(tool.getByRole('button', { name: 'kick drum, piece 3, 1/4' })).toBeVisible();
   await tool.getByRole('button', { name: 'Rows', exact: true }).click();
 
-  await expect(tool.getByRole('button', { name: /^kick, piece/ })).toHaveText([
+  await expect(tool.getByRole('button', { name: /^kick drum, piece/ })).toHaveText([
     '1/2',
     '1/4',
     '1/4',
@@ -104,9 +104,9 @@ for (const phone of PHONES) {
     const box = await tool.boundingBox();
     expect(box?.width).toBe(phone.width);
 
-    await tool.getByRole('button', { name: 'kick, piece 1, 1' }).click();
+    await tool.getByRole('button', { name: 'kick drum, piece 1, 1' }).click();
 
-    await expect(tool.getByRole('button', { name: 'kick, piece 2, 1/2' })).toBeVisible();
+    await expect(tool.getByRole('button', { name: 'kick drum, piece 2, 1/2' })).toBeVisible();
   });
 
   test(`on an ${phone.name} phone the Rhythm maker's circle fits the sheet and splits by touch`, async ({
@@ -116,9 +116,9 @@ for (const phone of PHONES) {
     const tool = await openTool(page, 'Rhythm maker');
     await tool.getByRole('button', { name: 'Circle view' }).click();
 
-    await clickRingTop(tool.getByRole('button', { name: 'snare, piece 1, 1' }));
+    await clickRingTop(tool.getByRole('button', { name: 'snare drum, piece 1, 1' }));
 
-    await expect(tool.getByRole('button', { name: 'snare, piece 2, 1/2' })).toBeVisible();
+    await expect(tool.getByRole('button', { name: 'snare drum, piece 2, 1/2' })).toBeVisible();
     expect(await sidewaysOverflow(page)).toBe(0);
   });
 }
@@ -135,8 +135,10 @@ test('a rhythm tapped with Space against the click goes into the ruler, and a dr
   await page.keyboard.press('Enter');
 
   // The untouched ruler is one whole-note piece.
-  await expect(tool.getByRole('button', { name: 'snare, piece 1, 1', exact: true })).toHaveCount(0);
-  const lastPiece = tool.getByRole('button', { name: /^snare, piece/ }).last();
+  await expect(
+    tool.getByRole('button', { name: 'snare drum, piece 1, 1', exact: true }),
+  ).toHaveCount(0);
+  const lastPiece = tool.getByRole('button', { name: /^snare drum, piece/ }).last();
   const before = await lastPiece.innerText();
   await tool.getByRole('button', { name: 'Resize' }).click();
   const box = await lastPiece.boundingBox();

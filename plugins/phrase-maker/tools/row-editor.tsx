@@ -18,6 +18,7 @@ type RowEditorProps = {
   drums: readonly string[];
   music: PitchServices;
   words: (key: string) => string;
+  nameRow: (row: GridRow) => string;
   onChange: (row: GridRow) => void;
 };
 
@@ -88,7 +89,7 @@ function DrumPicker(props: RowEditorProps & { drum: string }): ReactNode {
     <Dropdown
       label={props.words('drumName')}
       value={props.drum}
-      options={drums.map((drum) => ({ value: drum, label: drum }))}
+      options={drums.map((drum) => ({ value: drum, label: props.nameRow({ kind: 'drum', drum }) }))}
       onChange={(drum) => {
         props.onChange({ kind: 'drum', drum });
       }}

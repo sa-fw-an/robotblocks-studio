@@ -53,7 +53,7 @@ The parts, each in its own file:
 - `sound`: Play books the columns with `playPreview`; a clicked cell plays with `playNow` and `hitNow`.
 - `music`: the saved blocks are its note, pitch and rest blocks; `music.pitches` reads the pitch rows and `music.key` spells and names the saved pitches.
 - `logic`: the saved phrase is a `logic.action`.
-- `drums` (optional): drum rows. With drums off, drum blocks make no rows.
+- `drums` (optional): drum rows, and their names (`drums.names`). With drums off, drum blocks make no rows.
 - `turtle` (optional): drawing and pen rows. With the turtle off, drawing blocks make no rows.
 
 ## Services it gives

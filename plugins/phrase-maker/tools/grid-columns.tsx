@@ -1,8 +1,7 @@
 import { fractionToNumber } from '@rbs/plugin-api';
 import type { CellPlace } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
-import type { Grid, GridColumn } from '../grid';
-import type { PitchWords } from '../pitches';
+import type { Grid, GridColumn, GridRow } from '../grid';
 
 // A column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
 export const WHOLE_NOTE_WIDTH_PX = 192;
@@ -19,7 +18,7 @@ export type GridTableProps = {
   selection: Selection;
   playingColumn: number | undefined;
   words: (key: string) => string;
-  pitchWords: PitchWords;
+  nameRow: (row: GridRow) => string;
   onToggle: (column: number, row: number) => void;
   // A stroke across cells or a new length, once it is done.
   onChange: (grid: Grid) => void;

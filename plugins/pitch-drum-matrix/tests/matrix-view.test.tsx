@@ -21,6 +21,14 @@ test('the columns are named by the drums’ words, and the rows by their pitches
   ]);
 });
 
+test('a column for any sound of the kit is named as the drum blocks name it', async () => {
+  await showMatrix([
+    { id: 'd1', block: { name: 'drums.play-drum', slots: { drum: 'open-hi-hat' } } },
+  ]);
+
+  expect(screen.getByRole('columnheader', { name: 'open hi hat' })).not.toBeNull();
+});
+
 // A tool block holding one pitch row, as a person may have typed it.
 function pitchRow(name: string) {
   return [{ id: 'p1', block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } } }];

@@ -47,7 +47,7 @@ The parts, each in its own file:
 
 - `tools`: its block sits in the Tool blocks palette.
 - `sound`: the preview plays drums through `hitNow` and instruments through `playNow`; `playPreview` books the click to tap against.
-- `music`, `drums`: the saved blocks are rhythm, note and drum blocks.
+- `music`, `drums`: the saved blocks are rhythm, note and drum blocks. `drums.names` names the drum rulers.
 - `logic`: the saved blocks are in `logic.action`s, with `logic.repeat`.
 
 ## Services it gives

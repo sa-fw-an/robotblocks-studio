@@ -5,14 +5,13 @@ import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '..
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
-import type { Grid } from '../grid';
+import type { Grid, GridRow } from '../grid';
 import { isMarked } from '../paint-cells';
-import { spelledPitchWords } from '../pitches';
-import type { PitchWords } from '../pitches';
 import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
+import { rowWords } from '../row-words';
 import { gridToSave, readOwnRows, restoreGrid } from '../saved-grid';
 import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
@@ -76,9 +75,8 @@ function rowsStep(api: PluginApi, grid: Grid, edit: RowsEdit): EditStep | undefi
   return makeRowsStep(project, grid.rows, { ...edit, label });
 }
 
-function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
-  const words = (key: string) => api.text.find(`tool.${key}`);
-  const page = gridAsHtml(grid, api.text.find('title'), words, pitchWords);
+function exportGrid(api: PluginApi, grid: Grid): void {
+  const page = gridAsHtml(grid, api.text.find('title'), (row) => rowWords(api, row));
   downloadFile(`${api.text.find('tool.fileName')}.html`, page, 'text/html');
 }
 
@@ -152,7 +150,6 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };
   // The pitch rows are named again as soon as the project's key changes.
   useSyncExternalStore(music.key.listenToKeyChanges, music.key.spellingNow);
-  const pitchWords = spelledPitchWords(music.pitches, music.key);
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
   const hear = (shown: Grid, place: CellPlace) => {
@@ -170,8 +167,9 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     setMadeFrom(grid);
   };
   const exportPage = () => {
-    exportGrid(api, grid, pitchWords);
+    exportGrid(api, grid);
   };
   const isMade = madeFrom === grid;
-  return { ...state, optional, preview, music, pitchWords, hear, toggle, save, isMade, exportPage };
+  const nameRow = (row: GridRow) => rowWords(api, row);
+  return { ...state, optional, preview, music, nameRow, hear, toggle, save, isMade, exportPage };
 }

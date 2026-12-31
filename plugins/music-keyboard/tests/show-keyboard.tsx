@@ -106,6 +106,13 @@ function fakeSound(record: ToolRecord, drums: string[]) {
 
 type Song = { bpm: number; key: MusicKeyService; drums: string[] };
 
+// The drums' stand-in names a drum by its id in words, like `hi hat`.
+const DRUMS = makeServicePlugin('drums', {
+  'drums.names': {
+    nameOf: (instrument: string) => instrument.replace('drums.', '').replaceAll('-', ' '),
+  },
+});
+
 function startTool(setup: FoundBlock[], record: ToolRecord, { bpm, key, drums }: Song) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -130,8 +137,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord, { bpm, key, drums }:
           nameOf: (instrument: string) => instrument.replace('sound.', ''),
         },
       }),
+      DRUMS,
     ],
-    [info.name],
+    [info.name, 'drums'],
     base,
   );
 }
