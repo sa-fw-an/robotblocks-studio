@@ -12,7 +12,7 @@ import { dynamicsVolume, wedgeHairpin } from './note-marks';
 import type { TimedMark } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
-import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
+import { childNamed, childNumber, childrenNamed } from './xml-elements';
 
 /** What the MusicXML reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
@@ -95,16 +95,25 @@ export function moveTo(reading: PartReading, at: Fraction): void {
   if (compareFractions(at, reading.music.length) > 0) reading.music.length = at;
 }
 
+// `<beats>` may be a sum, like 3+2.
+function beatsOf(beats: Element): number {
+  return beats.textContent.split('+').reduce((sum, part) => sum + Number(part), 0);
+}
+
+// A meter may have several pairs of beats and beat type, like 3/8 + 2/8 + 3/4. They add up, counted
+// in the shortest beat: 11/8.
 function readMeter(time: Element): { beats: number; beatValue: Fraction } | undefined {
   if (childNamed(time, 'senza-misura') !== undefined) return undefined;
-  const beats = childText(time, 'beats')
-    .split('+')
-    .reduce((sum, part) => sum + Number(part), 0);
-  const beatType = childNumber(time, 'beat-type') ?? 0;
-  const isMeter = [beats, beatType].every(
+  const beatTypes = childrenNamed(time, 'beat-type').map((type) => Number(type.textContent));
+  const shortest = Math.max(0, ...beatTypes);
+  const beats = childrenNamed(time, 'beats').reduce(
+    (sum, each, index) => sum + (beatsOf(each) * shortest) / (beatTypes[index] ?? 0),
+    0,
+  );
+  const isMeter = [beats, shortest].every(
     (value) => Number.isInteger(value) && value >= 1 && value <= LARGEST_METER_NUMBER,
   );
-  return isMeter ? { beats, beatValue: makeFraction(1, beatType) } : undefined;
+  return isMeter ? { beats, beatValue: makeFraction(1, shortest) } : undefined;
 }
 
 // The transposition comes first, so a transposing part's key is read as it sounds. A drum part has no key.

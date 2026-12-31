@@ -31,6 +31,25 @@ test('the key, time and sound tempo become changes at their place', () => {
   );
 });
 
+test('a meter of several parts is their sum, counted in the shortest beat', () => {
+  const pair = (beats: string, beatType: number) =>
+    `<beats>${beats}</beats><beat-type>${String(beatType)}</beat-type>`;
+  const meterOf = (pairs: string) =>
+    changesOf(onePart([`<attributes><time>${pairs}</time></attributes>${note('C4', 1)}`]))[1];
+  const eighths = (beats: number) => ({
+    ...AT_START,
+    kind: 'meter',
+    beats,
+    beatValue: { top: 1, bottom: 8 },
+  });
+
+  expect(meterOf(pair('3+2', 8))).toEqual(eighths(5));
+  expect(meterOf(pair('3', 8) + pair('2', 8) + pair('3', 4))).toEqual(eighths(11));
+  expect(meterOf(pair('5', 2) + pair('1', 8))).toEqual(eighths(21));
+  expect(meterOf(pair('0', 4))).toBeUndefined();
+  expect(meterOf('<beats>3</beats>')).toBeUndefined();
+});
+
 test('a metronome mark with no sound tempo gives the tempo: a dotted quarter at 60 is 90 quarters', () => {
   const metronome =
     '<direction><direction-type><metronome><beat-unit>quarter</beat-unit><beat-unit-dot/><per-minute>60</per-minute></metronome></direction-type></direction>';
