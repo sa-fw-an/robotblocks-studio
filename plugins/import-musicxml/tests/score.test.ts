@@ -163,6 +163,14 @@ test('a timewise score, measures holding parts, is read like a partwise one', ()
   expect(notesOf(timewise)).toEqual(['C4 0 1/4', 'D4 1/4 1/4']);
 });
 
+test('a part that leaves out its id is the one at its place in the part list', () => {
+  const nameless = onePart([DIVISIONS + note('C4', 2)]).replace('<part id="P1">', '<part>');
+  const other = nameless.replace('<part>', '<part id="P9">');
+
+  expect(notesOf(nameless)).toEqual(['C4 0 1/4']);
+  expect(notesOf(other)).toEqual([]);
+});
+
 test('the title is the work title', () => {
   const text = onePart([note('C4', 1)]).replace(
     '<part-list>',

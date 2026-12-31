@@ -18,7 +18,8 @@ None. Import music's tool block is `import-song`'s.
   is fetched, so a DOCTYPE's address is never followed.
 - **The score** (`score-parts.ts`): `score-partwise`, and `score-timewise`, whose measures hold a
   piece of each part, are read the same way. Each `score-part` of the part list is a part, named
-  by its `part-name`. The title is the work title, else the movement title.
+  by its `part-name`. A `<part>` with no id is the one at its place in the
+  list. The title is the work title, else the movement title.
 - **Instruments:** a part's first `midi-instrument` gives its General MIDI program (counted from 1
   in MusicXML), played as our nearest instrument by the `import-song` service's `instrumentOf`.
   A part with none plays the piano.
