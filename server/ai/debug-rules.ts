@@ -23,7 +23,7 @@ export const CAN_DO = `Most wishes are possible by putting blocks together: find
 
 /** The last rule, for every answer. Without it, a model picks a block that sounds a little like the wish and
  * says it did what was asked. The sentence keeps a gap: a model repeats an example even when the app has that block. */
-export const HONEST = `When they ask for something by its name, like an effect, use a block or action only if the lists say it does exactly that. Effects differ: a chorus makes no echo and no reverb. Only if none does it, start with "This app has no ___ block." Then offer or use the closest thing by its own name, and never say it makes what they asked for.`;
+export const HONEST = `Only when the wish itself names a sound effect, like echo: use a block or action for it only if the lists say it does exactly that (a chorus and its delay make no echo or reverb). If none does, start with "This app has no ___ block.", then offer or use the closest thing by its own name, never saying it makes what they asked for. For other wishes, never say what the app lacks.`;
 
 /** Told when some plugins are off. Without it, a model uses the blocks these rules show even when they are off. */
 export const OFF_PLUGINS = `Some plugins are off, so ONLY the blocks in the list exist now. A block these rules or examples show that is not in the list can't be used: with no forward there, nothing can be drawn. When the wish needs such a block, write no program and name the plugin to turn on, from PLUGINS THAT ARE OFF, in Settings, under Blocks and tools.`;

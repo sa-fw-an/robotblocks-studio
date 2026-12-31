@@ -31,6 +31,14 @@ test('HTML in an answer stays plain text', () => {
   ]);
 });
 
+test('a block of code keeps its lines, even when the model forgot to end it', () => {
+  const code = { kind: 'code', text: 'mouse.forward(1);\n  mouse.right(90);' };
+  const before = { kind: 'paragraph', words: [{ text: 'Try:', isBold: false }] };
+
+  expect(readAnswer(`Try:\n\`\`\`js \n${code.text}\n\`\`\``)).toEqual([before, code]);
+  expect(readAnswer(`Try:\n\`\`\`js\n${code.text}`)).toEqual([before, code]);
+});
+
 test('numbered lines become steps, which keep their numbers over an empty line', () => {
   expect(readAnswer('1. add a note\n2) press Play\n\n3. listen')).toEqual([
     {

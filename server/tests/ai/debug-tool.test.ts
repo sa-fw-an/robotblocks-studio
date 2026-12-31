@@ -95,6 +95,16 @@ test('a program in a fenced block is split from the words, and words alone stay 
   expect(splitProgram('Try `forward`:\n```js\nmouse.forward(1)\n```')).not.toHaveProperty('code');
 });
 
+test.each([
+  ['with no end', `\`\`\`js\n${PROGRAM}`],
+  ['with a space after js', `\`\`\`js \n${PROGRAM}\n\`\`\``],
+  ['with Windows line ends', `\`\`\`js\n${PROGRAM}\n\`\`\``.replaceAll('\n', '\r\n')],
+  ['between ~~~', `~~~js\n${PROGRAM}\n~~~`],
+  ['with no fence', PROGRAM],
+])('a program %s is still found, and never shown as words', (_name, written) => {
+  expect(splitProgram(`A square.\n${written}`)).toEqual({ answer: 'A square.', code: PROGRAM });
+});
+
 test('the reply holds the program only when there is one', () => {
   expect(debugTool.toReply('Look at repeat.', BODY)).toEqual({
     status: 200,

@@ -1,12 +1,15 @@
 /** A run of words in an answer: in bold, as code, or plain. */
 export type AnswerWords = { text: string; isBold: boolean; isCode?: true };
 
-/** One part of an answer: a paragraph, a list whose items were lines that start with "- " or "* ", or steps whose lines start with "1. " or "1) ". */
+/** One part of an answer: a paragraph, a code block, a list whose items were lines that start with "- " or "* ", or steps whose lines start with "1. " or "1) ". */
 export type AnswerPart =
   | { kind: 'paragraph'; words: AnswerWords[] }
+  | { kind: 'code'; text: string }
   | { kind: 'list'; items: AnswerWords[][] }
   | { kind: 'steps'; start: number; items: AnswerWords[][] };
 
+// A fenced block of code, whose end a model may forget.
+const CODE_BLOCK = /```[a-z]*[ \t]*\n([\s\S]*?)(?:```|$)/i;
 const LIST_ITEM = /^\s*[-*]\s+/;
 const STEP = /^\s*(\d{1,3})[.)]\s+/;
 const BOLD_OR_CODE = /(\*\*.+?\*\*|`[^`]+`)/;
@@ -49,11 +52,19 @@ function readBlock(lines: string[]): AnswerPart[] {
   return parts;
 }
 
-/** An answer's text as paragraphs and lists, split at empty lines. The only marks read are lists,
- * bold and code; the rest stays as plain text, never as HTML. */
-export function readAnswer(text: string): AnswerPart[] {
+function readText(text: string): AnswerPart[] {
   return text
     .split(/\n\s*\n/)
     .map((block) => block.split('\n').filter((line) => line.trim() !== ''))
     .flatMap(readBlock);
+}
+
+/** An answer's text as paragraphs, lists and code blocks, split at empty lines. The only marks read are
+ * lists, bold and code; the rest stays as plain text, never as HTML. */
+export function readAnswer(text: string): AnswerPart[] {
+  return text
+    .split(CODE_BLOCK)
+    .flatMap((piece, index) =>
+      index % 2 === 0 ? readText(piece) : [{ kind: 'code', text: piece.trimEnd() }],
+    );
 }

@@ -37,14 +37,17 @@ import { keepNewStacks } from './new-stacks.ts';
 import { shortName } from './prompt-text.ts';
 import { withoutLinks } from './take-links.ts';
 
-// Any mark, so one the model made up never shows.
-const MARK = /\[\[[^\]\n]*\]\]/g;
-const DO = /\[\[\s*do:\s*([^\]\n]*)\]\]/gi;
-const TITLE = /\[\[\s*title:\s*([^\]\n]+)\]\]/i;
-// A code block that is no program: empty, or a few lines of one. The Builder never shows code in its words.
-const LOOSE_CODE = /```[a-z]*\n([\s\S]*?)```/gi;
+// A mark and the rest of its line, so one the model made up, or wrote wrong, never shows.
+const MARK = /\[\[.*$/gm;
+// Models squash the two marks into one, like [[do: clear], [title: Sunny]], so any brackets will do.
+const DO = /\[\s*do:([^\n]*)/gi;
+const TITLE = /\[\[[^\n]*?\btitle:\s*([^\]\n]+)/i;
+const BETWEEN_NAMES = /[,[\]]/;
+// A code block besides the program, or a fence left over. The Builder never shows code in its words.
+const LOOSE_CODE = /(?:```|~~~)[a-z]*(?:\s[\s\S]*?(?:```|~~~)|\s*$)/gi;
+const CODE_IN_WORDS = /\basync function\b|\bmouse\.\w+\(/;
 const LOOSE_LINES =
-  'the code block is not a whole program: write every stack as async function stackN(mouse) with its start block. Without a change to the blocks, write no code block';
+  'there is code outside the one code block, or it is not a whole program: write every stack as async function stackN(mouse) with its start block, all in one code block that starts with ```js and ends with ```. Without a change to the blocks, write no code';
 const NO_DO_LINE =
   'the last line, [[do: ]], is missing. Write [[do: nothing]] only if the app has nothing to do besides the code block';
 const NOTHING_NEW =
@@ -158,7 +161,7 @@ export type BuildPlan = {
 export function readPlan(text: string, appActions: readonly AppAction[]): BuildPlan {
   const { answer, code } = splitProgram(text);
   const asked = [...answer.matchAll(DO)].flatMap((found) =>
-    (found[1] ?? '').split(',').map((name) => name.trim()),
+    (found[1] ?? '').split(BETWEEN_NAMES).map((name) => name.trim()),
   );
   const names = [...BUILD_ACTIONS, ...appActions.map(({ name }) => name)];
   const title = TITLE.exec(answer)?.[1];
@@ -194,9 +197,8 @@ function answerProblem(
   if (code !== undefined) {
     const problem = codeProblem(code, topMethodsOf(readPlugins(body)));
     if (problem !== undefined) return problem;
-  } else if ([...text.matchAll(LOOSE_CODE)].some((found) => found[1]?.includes('mouse.'))) {
-    return LOOSE_LINES;
   }
+  if (CODE_IN_WORDS.test(splitProgram(text).answer)) return LOOSE_LINES;
   // Without its last line the model may say it did something that nobody did.
   return text.search(DO) === -1 ? NO_DO_LINE : undefined;
 }
@@ -226,6 +228,8 @@ export function makeBuildTool(examples: readonly Example[]): AiTool {
     toReplyAnyway(text, body, isSmall = false) {
       const plan = planOf(text, body);
       if (plan.code === '') return BAD_ANSWER;
+      // Its actions stay undone too: a new project without its program would only be empty.
+      if (plan.code === undefined && CODE_IN_WORDS.test(text)) return BAD_ANSWER;
       return isUnsafeRewrite(plan, body, isSmall) ? TOO_BIG : { status: 200, body: plan };
     },
   };
