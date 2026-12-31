@@ -119,6 +119,7 @@ function makeFakeTime(clock: { now: number }, offset: number, startedAt: number)
   return {
     now: () => clock.now,
     toClockTime: (runTime) => runTime + offset,
+    runTimeNow: () => clock.now - offset,
     startedAt: () => startedAt,
     isSkipped: (runTime = 0) => runTime < startedAt,
     provideClock: () => undefined,

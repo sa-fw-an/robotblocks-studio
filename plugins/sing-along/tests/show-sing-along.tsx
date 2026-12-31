@@ -79,7 +79,7 @@ export async function showSingAlong(song: readonly SungNote[]) {
   const renderHeadless = () => Promise.resolve(renderOf(song));
   base.engine = { ...base.engine, status: () => run.status, renderHeadless };
   const bookVisual = (_runTime: number, show: () => void) => run.lights.push(show);
-  base.time = { ...base.time, now: () => 0, toClockTime: (runTime) => runTime, bookVisual };
+  base.time = { ...base.time, runTimeNow: () => 0, bookVisual };
   const kernel = await startPlugin(song, base);
   const api = kernel.apiFor('sing-along');
   await act(async () => {

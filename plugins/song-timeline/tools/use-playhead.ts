@@ -5,11 +5,6 @@ import type { RefObject } from 'react';
 // Where the playhead stands in the view after the view turned on to it, from its left edge.
 const TURNED_PLACE = 0.1;
 
-// The run time sounding now, from the audio clock: notes are booked a little ahead of their sound.
-function runTimeNow(api: PluginApi): number {
-  return api.time.now() - api.time.toClockTime(0);
-}
-
 // The view turns on like a page as the playhead leaves it, and back when a loop begins again. A person who scrolled away stays there.
 function turnPage(scroller: HTMLElement, x: number, lastX: number): void {
   const edge = scroller.scrollLeft + scroller.clientWidth;
@@ -30,7 +25,7 @@ export function usePlayhead(
     let lastX = 0;
     let frame = 0;
     const showFrame = () => {
-      const seconds = runTimeNow(api);
+      const seconds = api.time.runTimeNow();
       const x = Math.max(0, seconds) * zoom;
       if (playhead.current !== null) {
         playhead.current.hidden = seconds > end;

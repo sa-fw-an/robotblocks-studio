@@ -232,7 +232,7 @@ test('Right moves to the next note in time, and Down to the staff below', async 
 test('the playhead shows the run time sounding now, from the audio clock', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };
-    base.time = { ...base.time, now: () => 3, toClockTime: (runTime) => runTime + 1.5 };
+    base.time = { ...base.time, runTimeNow: () => 1.5 };
   });
 
   await liveScore.send(notePlayed());
@@ -282,7 +282,7 @@ test('the Staff and Piano roll switch shows which view is on, and Staff brings t
 test('in the piano roll, the key sounding now is highlighted', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };
-    base.time = { ...base.time, now: () => 0.25, toClockTime: (runTime) => runTime };
+    base.time = { ...base.time, runTimeNow: () => 0.25 };
   });
   await liveScore.send(notePlayed({ pitches: ['C 4'] }));
 

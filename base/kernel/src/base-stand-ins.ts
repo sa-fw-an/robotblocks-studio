@@ -45,6 +45,17 @@ const NO_ACTIONS: BaseParts['actions'] = {
   playFrom: notJoinedYet,
 };
 
+const NO_TIME: BaseParts['time'] = {
+  now: notJoinedYet,
+  toClockTime: notJoinedYet,
+  runTimeNow: notJoinedYet,
+  // No run has begun, so none passes over anything.
+  startedAt: () => 0,
+  isSkipped: () => false,
+  provideClock: notJoinedYet,
+  bookVisual: notJoinedYet,
+};
+
 /** Base parts that throw when used, except that no server is set: for loading plugins with no upper layers, as in a plugin's tests. */
 export function makeBaseStandIns(): BaseParts {
   return {
@@ -76,15 +87,7 @@ export function makeBaseStandIns(): BaseParts {
       listThreads: notJoinedYet,
       record: notJoinedYet,
     },
-    time: {
-      now: notJoinedYet,
-      toClockTime: notJoinedYet,
-      // No run has begun, so none passes over anything.
-      startedAt: () => 0,
-      isSkipped: () => false,
-      provideClock: notJoinedYet,
-      bookVisual: notJoinedYet,
-    },
+    time: NO_TIME,
   };
 }
 

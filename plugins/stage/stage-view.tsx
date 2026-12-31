@@ -44,7 +44,7 @@ type Canvases = {
 function makeRunClock(api: PluginApi): RunClock {
   return {
     isPaused: () => api.engine.status() === 'paused',
-    runTimeNow: () => api.time.now() - api.time.toClockTime(0),
+    runTimeNow: () => api.time.runTimeNow(),
   };
 }
 

@@ -3,7 +3,6 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { isBlackKey, keyName, keyY, rollHeight, rollKeys, ROW_PIXELS } from '../piano-roll-plan';
 import type { PianoRollPlan } from '../piano-roll-plan';
 import { NAME_WIDTH } from './staff-name';
-import { runTimeNow } from './use-playhead';
 
 const KEY_WIDTH = 32;
 const BLACK_KEY_WIDTH = 20;
@@ -23,7 +22,7 @@ function useSoundingKeys(api: PluginApi, roll: PianoRollPlan): Set<number> {
   useEffect(() => {
     let frame = 0;
     const showFrame = () => {
-      if (api.engine.status() === 'running') setSounding(soundingKeys(roll, runTimeNow(api)));
+      if (api.engine.status() === 'running') setSounding(soundingKeys(roll, api.time.runTimeNow()));
       frame = requestAnimationFrame(showFrame);
     };
     frame = requestAnimationFrame(showFrame);
