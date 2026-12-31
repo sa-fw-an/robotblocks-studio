@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
-import { useFileActions } from '../storage/index';
+import type { FileActions } from '../storage/index';
 import { Icon, IconButton, useCloseOnBack } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import { fillWords } from './language-files';
@@ -59,12 +59,11 @@ function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNod
 }
 
 /** The project title with its save state under it. Pressing the title opens the project menu. Saving owns the save state's words. */
-export function ProjectTitle(props: AppWindowProps): ReactNode {
+export function ProjectTitle(props: AppWindowProps & { files: FileActions }): ReactNode {
   const { findText } = props;
   const { title } = useProject(props.project);
   const menu = useMenuState();
   const parts = actionsFromWindow(props);
-  const files = useFileActions({ ...parts, registry: props.kernel.registry });
   const shownTitle = title === '' ? findText('window.untitled') : title;
   return (
     <div className="rbs-title">
@@ -74,14 +73,13 @@ export function ProjectTitle(props: AppWindowProps): ReactNode {
         <ProjectMenu
           parts={parts}
           title={title}
-          files={files}
+          files={props.files}
           opener={menu.button.current}
           openDialog={menu.setDialog}
           close={menu.close}
         />
       )}
       <ProjectDialog {...parts} dialog={menu.dialog} close={menu.closeDialog} />
-      {files.dialogs}
     </div>
   );
 }

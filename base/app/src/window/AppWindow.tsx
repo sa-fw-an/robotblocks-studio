@@ -5,6 +5,7 @@ import { Notifications } from '../notifications/Notifications';
 import { HomeScreen } from '../start/HomeScreen';
 import { useAppAddress } from './use-app-address';
 import { useFileActions } from '../storage/index';
+import type { FileActions } from '../storage/index';
 import { useStoredOpener } from './use-stored-opener';
 import { SkipLinks } from './SkipLinks';
 import { readBaseSettings } from './base-settings';
@@ -99,7 +100,7 @@ function useWindowSetup(partsRef: RefObject<HTMLDivElement | null>, props: AppWi
   const fileDrop = useFileDrop(files.openFile);
   useFailureNotices(props);
   useAnnounceLoop(props);
-  return { settings, play, fileDialogs: files.dialogs, fileDrop };
+  return { settings, play, files, fileDrop };
 }
 
 // The Stage tab shows only when a plugin fills the stage space.
@@ -137,6 +138,7 @@ function drawStatusBar(
 
 type ToolbarSettings = {
   play: SharedPlay;
+  files: FileActions;
   slowSeconds: number;
   settingsDoor: SettingsDoor;
   choosePhoneView: (view: PhoneView) => void;
@@ -167,7 +169,7 @@ function drawToolbar(
       slowSeconds={settings.slowSeconds}
       openHome={settings.openHome}
       addStartBlock={startBlockAdder(props, settings.choosePhoneView)}
-      projectTitle={<ProjectTitle {...props} />}
+      projectTitle={<ProjectTitle {...props} files={settings.files} />}
       registry={shownRegistry(props.kernel.registry, props.hiddenPlugins)}
       parts={parts}
       helpButton={
@@ -280,7 +282,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
   const partsRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
-  const { settings, play, fileDialogs, fileDrop } = useWindowSetup(partsRef, props);
+  const { settings, play, files, fileDrop } = useWindowSetup(partsRef, props);
   const phone = usePhoneTabs(props, play.isSlow);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
@@ -294,6 +296,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       {props.notices}
       {drawToolbar(props, parts, {
         play,
+        files,
         slowSeconds: settings.slowSpeed,
         settingsDoor,
         choosePhoneView: phone.choose,
@@ -308,7 +311,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       ) : (
         statusBar
       )}
-      {fileDialogs}
+      {files.dialogs}
       {home.home}
     </WindowRoot>
   );
