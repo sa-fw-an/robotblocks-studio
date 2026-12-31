@@ -3,16 +3,16 @@ import { expect, test } from 'vitest';
 import { note, notesOf, onePart } from './read-score';
 
 const STACCATO = '<notations><articulations><staccato/></articulations></notations>';
+const ACCENT = '<notations><articulations><accent/></articulations></notations>';
 
 function dynamics(mark: string): string {
   return `<direction><direction-type><dynamics><${mark}/></dynamics></direction-type></direction>`;
 }
 
-test('a note with a staccato articulation is staccato', () => {
-  expect(notesOf(onePart([note('C4', 1, STACCATO) + note('D4', 1)]))).toEqual([
-    'C4 0 1/4 staccato',
-    'D4 1/4 1/4',
-  ]);
+test('a staccato or accent articulation marks only its own note', () => {
+  expect(
+    notesOf(onePart([note('C4', 1, STACCATO) + note('D4', 1, ACCENT) + note('E4', 1)])),
+  ).toEqual(['C4 0 1/4 staccato', 'D4 1/4 1/4 accent', 'E4 1/2 1/4']);
 });
 
 test('a dynamics direction gives its volume to every note after it, into the next measures', () => {
@@ -51,12 +51,6 @@ test('a dynamics direction with an offset starts where the offset puts it', () =
     'C4 0 1/4',
     'D4 1/4 1/4 volume 65',
   ]);
-});
-
-test('a note with an accent articulation is accented', () => {
-  const accent = '<notations><articulations><accent/></articulations></notations>';
-
-  expect(notesOf(onePart([note('C4', 1, accent)]))).toEqual(['C4 0 1/4 accent']);
 });
 
 function wedge(type: string): string {

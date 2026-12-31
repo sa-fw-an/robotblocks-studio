@@ -77,10 +77,10 @@ test('a slashed grace note plays at the start of its main note, which plays the 
   expect(notesOf(onePart([music]))).toEqual(['B3 0 1/32', 'C4 1/32 7/32', 'E4 1/4 1/4']);
 });
 
-test('an unslashed grace note plays its written type, here a 16th note', () => {
-  const music = DIVISIONS + grace('D4', '<grace/>', '<type>16th</type>') + note('C4', 2);
+test('an unslashed grace note plays its written type and dots, here a dotted 16th note', () => {
+  const music = DIVISIONS + grace('D4', '<grace/>', '<type>16th</type><dot/>') + note('C4', 2);
 
-  expect(notesOf(onePart([music]))).toEqual(['D4 0 1/16', 'C4 1/16 3/16']);
+  expect(notesOf(onePart([music]))).toEqual(['D4 0 3/32', 'C4 3/32 5/32']);
 });
 
 test('a grace chord sounds together, and the main chord starts after it', () => {
@@ -108,17 +108,11 @@ test('grace notes before a rest are left out', () => {
 const CLARINET =
   '<attributes><divisions>2</divisions><key><fifths>2</fifths></key><transpose><diatonic>-1</diatonic><chromatic>-2</chromatic></transpose></attributes>';
 
-test('a B flat clarinet part sounds a tone lower than written: written D4 and F sharp 4 sound C4 and E4', () => {
-  expect(notesOf(onePart([CLARINET + note('D4', 2) + note('F#4', 2)]))).toEqual([
-    'C4 0 1/4',
-    'E4 1/4 1/4',
-  ]);
-});
+test('a B flat clarinet part written in D major sounds a tone lower, in C major', () => {
+  const clarinet = onePart([CLARINET + note('D4', 2) + note('F#4', 2) + note('C#4', 2)]);
 
-test("a B flat clarinet's written D major is the key of C major it sounds in", () => {
-  const song = readSong(onePart([CLARINET + note('D4', 2)])).song;
-
-  expect(song.changes).toContainEqual({
+  expect(notesOf(clarinet)).toEqual(['C4 0 1/4', 'E4 1/4 1/4', 'B3 1/2 1/4']);
+  expect(readSong(clarinet).song.changes).toContainEqual({
     at: { top: 0, bottom: 1 },
     kind: 'key',
     key: { tonic: 'C', mode: 'major' },
