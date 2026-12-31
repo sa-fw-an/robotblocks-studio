@@ -1,12 +1,11 @@
 import {
   addFractions,
   divideFractions,
-  fractionFromNumber,
   isPlainObject,
   listChain,
   makeFraction,
   multiplyFractions,
-  readFraction,
+  readFractionSlot,
 } from '@rbs/plugin-api';
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { drawingOfBlock, startingValues } from './drawing-rows';
@@ -28,11 +27,10 @@ const DEFAULT_RHYTHMS = [
 /** What the blocks in the tool block's mouth set up: the rows, the note value of each column, and whether there are lyrics. */
 type Setup = { rows: GridRow[]; values: Fraction[]; hasLyrics: boolean };
 
-// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
+// Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
-  const value = typeof slot === 'number' ? fractionFromNumber(slot) : undefined;
-  const fraction = typeof slot === 'string' ? readFraction(slot) : value;
-  return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
+  const value = readFractionSlot(slot);
+  return value !== undefined && value.top > 0 ? value : undefined;
 }
 
 function readCount(slot: ProjectSlotValue | undefined): number {

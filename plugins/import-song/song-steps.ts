@@ -1,4 +1,4 @@
-import { fractionToText, greatestCommonDivisor, makeFraction } from '@rbs/plugin-api';
+import { fractionSlotValue, greatestCommonDivisor, makeFraction } from '@rbs/plugin-api';
 import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
 import type { ImportedSong } from './services';
 
@@ -34,6 +34,5 @@ export function toSteps(time: Fraction, perWholeNote: number): number {
 
 /** A number of steps as a note value slot saves it: a whole value as a number, any other as text like `3/16`. */
 export function noteValueOf(steps: number, perWholeNote: number): ProjectSlotValue {
-  const value = makeFraction(steps, perWholeNote);
-  return value.bottom === 1 ? value.top : fractionToText(value);
+  return fractionSlotValue(makeFraction(steps, perWholeNote));
 }

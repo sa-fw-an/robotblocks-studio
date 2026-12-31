@@ -57,6 +57,7 @@ export {
   divideFractions,
   exactFraction,
   fractionFromNumber,
+  fractionSlotValue,
   fractionToNumber,
   fractionToText,
   greatestCommonDivisor,
@@ -65,6 +66,7 @@ export {
   multiplyFractions,
   nearestFraction,
   readFraction,
+  readFractionSlot,
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';

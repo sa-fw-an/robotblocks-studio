@@ -1,3 +1,4 @@
+import type { ProjectSlotValue } from './project';
 import type { Value } from './values';
 
 /** An exact fraction, like 1/3: a whole-number top and bottom, always reduced, so it never rounds. */
@@ -114,6 +115,17 @@ export function readFraction(text: string): Fraction | undefined {
 export function fractionToText(fraction: Fraction): string {
   if (fraction.bottom === 1) return String(fraction.top);
   return `${fraction.top}/${fraction.bottom}`;
+}
+
+/** Reads a saved fraction slot, like `0.5` or `'3/8'`. Undefined for anything else, like a plugged block. */
+export function readFractionSlot(slot: ProjectSlotValue | undefined): Fraction | undefined {
+  if (typeof slot === 'number' && Number.isFinite(slot)) return fractionFromNumber(slot);
+  return typeof slot === 'string' ? readFraction(slot) : undefined;
+}
+
+/** The fraction as a fraction slot saves it: a whole one as a number, any other as text like `3/8`. */
+export function fractionSlotValue(fraction: Fraction): number | string {
+  return fraction.bottom === 1 ? fraction.top : fractionToText(fraction);
 }
 
 /** Tells whether a running value is an exact fraction. */
