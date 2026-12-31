@@ -110,15 +110,9 @@ The same and more from the terminal, in `server/container/`:
 
 ```sh
 docker compose exec server node moderate-planet.ts reports
-docker compose exec server node moderate-planet.ts projects
-docker compose exec server node moderate-planet.ts delete my-song
-docker compose exec server node moderate-planet.ts clear-reports
-docker compose exec server node moderate-planet.ts accounts
-docker compose exec server node moderate-planet.ts delete-account ana
-docker compose exec server node moderate-planet.ts playlist-reports
 ```
 
-`delete` is for good. `delete-account` is too, and takes all the projects and playlists of that account with it. Remixes of a project stay: find them with `projects`, and delete each. More in [git-planet/README.md](../server/git-planet/README.md#moderate).
+Put another command in place of `reports` to list or delete projects, accounts and playlists. All of them, and what each one deletes, are in [git-planet/README.md](../server/git-planet/README.md#moderate).
 
 ## Back up, restore and wipe
 
