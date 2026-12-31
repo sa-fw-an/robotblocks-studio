@@ -337,8 +337,8 @@ test('when the engine falls behind, the whole run slides later together', async 
   clock.advance(1);
 
   const behind = messages.find((message) => message.name === 'time.behind');
-  expect(behind?.data).toHaveProperty('seconds', 0.7);
-  expect(behind?.sender).toBe('time');
+  expect(behind).toMatchObject({ sender: 'time', data: { seconds: 0.7 } });
+  expect(engine.time.toClockTime(0)).toBeCloseTo(LOOK_AHEAD_SECONDS + 0.7);
   expect(saidWithTimes(messages)).toEqual([
     ['a', 0],
     ['b', 0.2],

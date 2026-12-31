@@ -16,6 +16,40 @@ const slotBlocks = [
     },
   }),
   defineBlock({
+    name: 'showAboveZero',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'number', default: 1, rules: { more: 0 } } },
+    run: () => undefined,
+  }),
+  defineBlock({
+    name: 'showOneOrTwo',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'number', default: 1, rules: { allowed: [1, 2] } } },
+    run: () => undefined,
+  }),
+  defineBlock({
+    name: 'showWords',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'text', default: 'hi', rules: { notEmpty: true } } },
+    run: () => undefined,
+  }),
+  defineBlock({
+    name: 'made',
+    palette: 'slots',
+    shape: 'value',
+    gives: 'anything',
+    slots: {
+      kind: { type: 'dropdown', default: 'number', options: ['number', 'fraction', 'yes'] },
+    },
+    run(_ctx, { kind }) {
+      if (kind === 'fraction') return { top: 1, bottom: 3 };
+      return kind === 'yes' ? true : 0.5;
+    },
+  }),
+  defineBlock({
     name: 'showFixed',
     palette: 'slots',
     shape: 'command',
@@ -156,13 +190,20 @@ test('a plugged endless number fails in a fraction slot', async () => {
   expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'needsNumber' } }]);
 });
 
-test('a plugged value that breaks a slot rule fails with a kind error', async () => {
+test.each([
+  ['showNumber', '2.5', 'needsWhole', 2.5],
+  ['showNumber', '-1', 'tooSmall', -1],
+  ['showNumber', '11', 'tooBig', 11],
+  ['showAboveZero', '0', 'tooSmall', 0],
+  ['showOneOrTwo', '3', 'notAllowed', 3],
+  ['showWords', '', 'empty', ''],
+])('a block %s with %j plugged in fails as %s', async (name, text, code, value) => {
   const result = await runBlock(
-    { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },
-    pluggedText('2.5'),
+    { name: `slots.${name}`, slots: { value: { block: 'v1' } } },
+    pluggedText(text),
   );
 
-  expect(result.errors).toMatchObject([{ data: { code: 'needsWhole', params: { value: 2.5 } } }]);
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code, params: { value } } }]);
 });
 
 test("a slot set to 'fix' clamps a plugged value to its limits", async () => {
@@ -201,13 +242,17 @@ test('a number slot turns a plugged fraction into a number', async () => {
   expect(shown(result)).toEqual([0.25]);
 });
 
-test('a text slot turns a plugged number into text', async () => {
+test.each([
+  ['number', '0.5'],
+  ['fraction', '1/3'],
+  ['yes', 'yes'],
+])('a text slot shows a plugged %s as %j', async (kind, text) => {
   const result = await runBlock(
     { name: 'slots.showText', slots: { value: { block: 'v1' } } },
-    { v1: { name: 'test.random' } },
+    { v1: { name: 'slots.made', slots: { kind } } },
   );
 
-  expect(typeof shown(result)[0]).toBe('string');
+  expect(shown(result)).toEqual([text]);
 });
 
 test('a slot that grows gives the block a list, with plugged values worked out', async () => {

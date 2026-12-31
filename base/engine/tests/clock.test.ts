@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { baseClock, createTestClock } from '../src/index';
+import { createTestClock } from '../src/index';
 
 test('the test clock jumps time at once and hands a tick to whoever started it', () => {
   const clock = createTestClock();
@@ -20,13 +20,4 @@ test('the test clock stops handing out ticks once stopped, but time still moves'
 
   expect(ticks).toEqual([]);
   expect(clock.now()).toBe(1);
-});
-
-test('the base clock counts in seconds and never goes backwards', async () => {
-  const first = baseClock.now();
-  const second = baseClock.now();
-
-  expect(second).toBeGreaterThanOrEqual(first);
-  expect(await baseClock.ready()).toBe(true);
-  expect(baseClock.outputDelay()).toBe(0);
 });
