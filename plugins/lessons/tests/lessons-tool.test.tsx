@@ -150,6 +150,14 @@ test('an edited thought is kept with its new words', () => {
   expect(readNotes()[0]?.thoughts.map((thought) => thought.text)).toEqual(['Snare first']);
 });
 
+test('a renamed note is kept under its new title', () => {
+  const { readNotes } = showDrumsNote();
+  const title = screen.getByLabelText('Title');
+  fireEvent.change(title, { target: { value: ' Loud drums ' } });
+  fireEvent.blur(title);
+  expect(readNotes().map((note) => note.title)).toEqual(['Loud drums']);
+});
+
 test('deleting a thought asks first, and Cancel keeps it', () => {
   const { kept, readNotes } = showDrumsNote();
 
