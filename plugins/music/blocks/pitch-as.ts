@@ -6,7 +6,7 @@ import type { MusicThreadMemory } from '../memory';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import { pitchFact, PITCH_FACTS } from '../pitch-facts';
-import { letterNameOf } from '../letter-name';
+import { letterPitch } from '../letter-name';
 import { pitchToText } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
 import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from '../pitch-numbers';
@@ -68,7 +68,9 @@ export default defineBlock({
     // A named pitch keeps its own spelling, so number-to-pitch 6 stays G♭, not F♯.
     const isSpelled = as === 'alphabet' && typeof read !== 'number';
     const place = placeOfPitch(read, semitone, tuning);
-    const fact = isSpelled ? letterNameOf(read, tuning) : pitchFact(as, semitone, place, tuning);
+    const fact = isSpelled
+      ? letterPitch(read, tuning).name
+      : pitchFact(as, semitone, place, tuning);
     if (fact !== undefined) return fact;
     const style = as === 'solfege' ? 'solfege' : 'letters';
     return pitchToText(pitchFromSemitone(semitone, style, tuning));
