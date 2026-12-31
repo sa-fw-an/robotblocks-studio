@@ -28,14 +28,14 @@ function pickFile(text: string, name = 'tuning.scl'): void {
   });
 }
 
-test('loading a .scl file makes it the custom temperament, in one edit step, and shows it', async () => {
+test('loading a .scl file makes it the custom temperament, octave and all, in one edit step, and shows it', async () => {
   const record = await showTemperament();
-
-  pickFile('! a comment\nThree steps\n3\n6/5\n700.0\n2/1\n');
+  pickFile('! a comment\nTritave\n3\n6/5\n700.0\n3/1\n');
 
   await waitFor(() => {
     expect(record.custom).toEqual(['1/1', '6/5', '1.498307']);
   });
+  expect(record.octave).toBe('3/1');
   expect(record.applied.map((step) => step.label)).toEqual(['temperament.steps.loadScala']);
   expect(screen.getByRole('button', { name: 'Temperament custom' })).toBeDefined();
 });
@@ -60,18 +60,6 @@ test('Save as .scl file downloads the temperament shown as a .scl file', async (
   expect(String(downloads[0]?.contents)).toMatch(
     /^! temperament-equal\.scl\n!\nequal \(12 steps\)\n12\n/,
   );
-});
-
-test('a .scl file that repeats at 3/1 loads, setting the custom octave in the same edit step', async () => {
-  const record = await showTemperament();
-
-  pickFile('Tritave\n2\n5/3\n3/1\n');
-
-  await waitFor(() => {
-    expect(record.octave).toBe('3/1');
-  });
-  expect(record.custom).toEqual(['1/1', '5/3']);
-  expect(record.applied).toHaveLength(1);
 });
 
 test('a custom temperament that repeats at 3/1 saves as a .scl file ending with 3/1', async () => {

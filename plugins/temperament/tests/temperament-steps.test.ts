@@ -33,41 +33,28 @@ test("any other temperament shows music's ratios as decimals with their cents", 
   expect(steps[1]?.cents).toBeCloseTo(1200 / 19);
 });
 
-test('a set-temperament base pitch reads as a letter; anything else is C4', () => {
-  expect(readBasePitch({ name: 'sol', octave: 3 }, PITCHES)).toEqual({ name: 'G', octave: 3 });
-  expect(readBasePitch({ name: 'Bb', octave: 2 }, PITCHES)).toEqual({ name: 'A#', octave: 2 });
-  expect(readBasePitch({ name: 'nope', octave: 3 }, PITCHES)).toEqual({ name: 'C', octave: 4 });
+test('a set-temperament base pitch reads as a letter in the octave it sounds in; anything else is C4', () => {
+  const read = (name: string, octave: number) => readBasePitch({ name, octave }, PITCHES);
+
+  expect(read('sol', 3)).toEqual({ name: 'G', octave: 3 });
+  expect(read('Bb', 2)).toEqual({ name: 'A#', octave: 2 });
+  expect(read('Cb', 4)).toEqual({ name: 'B', octave: 3 });
+  expect(read('B#', 3)).toEqual({ name: 'C', octave: 4 });
+  expect(read('nope', 3)).toEqual({ name: 'C', octave: 4 });
   expect(readBasePitch('C4', PITCHES)).toEqual({ name: 'C', octave: 4 });
 });
 
-test('a base pitch spelled across the octave line keeps the octave it sounds in: Cb 4 is B 3, B# 3 is C 4', () => {
-  expect(readBasePitch({ name: 'Cb', octave: 4 }, PITCHES)).toEqual({ name: 'B', octave: 3 });
-  expect(readBasePitch({ name: 'B#', octave: 3 }, PITCHES)).toEqual({ name: 'C', octave: 4 });
-});
-
-test('Play all goes up every step, plays the octave, then comes back down', () => {
-  expect(playAllOrder([1, 1.5], 2)).toEqual([1, 1.5, 2, 1.5, 1]);
-});
-
-test("custom steps are music's custom ratios as written, decimals included", () => {
+test("the custom temperament has music's custom ratios and octave, every other one repeats at 2/1", () => {
   const tuning = {
     ...NO_TUNING,
-    customTemperament: () => ({ ratios: ['1/1', '1.25'], octave: '2/1' }),
+    customTemperament: () => ({ ratios: ['1/1', '1.25', '5/2'], octave: '3/1' }),
   };
 
-  expect(stepsOf('custom', tuning).map((step) => step.ratio)).toEqual([1, 1.25]);
-});
-
-test("the custom temperament repeats at music's custom octave, every other one at 2/1", () => {
-  const tuning = {
-    ...NO_TUNING,
-    customTemperament: () => ({ ratios: ['1/1', '5/2'], octave: '3/1' }),
-  };
-
+  expect(stepsOf('custom', tuning).map((step) => step.ratio)).toEqual([1, 1.25, 2.5]);
   expect(octaveOf('custom', tuning).ratio).toBe(3);
   expect(octaveOf('just', tuning).ratioText).toBe('2/1');
 });
 
-test('Play all goes up to the octave the temperament repeats at, like 3/1', () => {
-  expect(playAllOrder([1, 2.5], 3)).toEqual([1, 2.5, 3, 2.5, 1]);
+test('Play all goes up every step to the octave the temperament repeats at, like 3/1, then back down', () => {
+  expect(playAllOrder([1, 1.5, 2.5], 3)).toEqual([1, 1.5, 2.5, 3, 2.5, 1.5, 1]);
 });
