@@ -1,5 +1,8 @@
 // Letters, digits and marks in any script, not only a to z, so "rápido" and Hindi words with vowel signs stay one word.
 const WORD = /[\p{L}\p{N}\p{M}]+/gu;
+// Chinese, Japanese and Thai put no spaces between words, so a dictionary has to find where each one ends.
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+const WORD_ENDS = new Intl.Segmenter('en', { granularity: 'word' });
 
 // Question words match every document and drown out the words that matter.
 const STOPWORDS = new Set(
@@ -10,11 +13,16 @@ const STOPWORDS = new Set(
   ).split(' '),
 );
 
+function splitUnspaced(word: string): string[] {
+  if (!UNSPACED.test(word)) return [word];
+  return [...WORD_ENDS.segment(word)].map(({ segment }) => segment);
+}
+
 /** The words of a text that a search counts: lower case, in one Unicode form, without question words. */
 export function searchWords(text: string): string[] {
   // NFC, so a letter typed as one character or as a letter and a mark, like the Hindi ज़, is the same word.
   const words = text.normalize('NFC').toLowerCase().match(WORD) ?? [];
-  return words.filter((word) => !STOPWORDS.has(word));
+  return words.flatMap(splitUnspaced).filter((word) => !STOPWORDS.has(word));
 }
 
 const TEMPO = 'tempo speed bpm';

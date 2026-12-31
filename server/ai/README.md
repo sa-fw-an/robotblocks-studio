@@ -70,7 +70,8 @@ Which model to choose, thinking models, and **backup** models for when the first
   without meanings: then blocks go by their short names, and the check says nothing about unknown ones.
 - `search.ts`, `search-words.ts`: finds the blocks, tools or examples that best match a question (BM25 search), by
   their labels, help and search words. For the Builder, a tool comes with the mark that opens it. To make "faster" find a block, add it to that block's `searchWords`. Only a
-  few everyday words are translated here, for languages whose blocks have no search words of their own.
+  few everyday words are translated here, for languages whose blocks have no search words of their own. Chinese,
+  Japanese and Thai have no spaces between words, so Node's `Intl.Segmenter` splits them.
 - `examples.ts`: the app's example projects, read from `apps/studio/examples` when the server starts, so there is no
   copy. The two that best match go to the model as outlines, never one that uses a block that is off.
 - `project-reader.ts`, `render-project.ts`, `project-check.ts`: a project file read as a tree, then

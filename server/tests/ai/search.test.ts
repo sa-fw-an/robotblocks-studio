@@ -22,6 +22,16 @@ test('the same question in Spanish or Hindi finds the tempo block', () => {
   expect(questionWords('rápido')).toContain('tempo');
 });
 
+test.each([
+  ['Japanese', 'テンポを設定', '曲の速さを変えます。', 'カメの速さはどう変えますか'],
+  ['Chinese', '设置节拍', '改变音乐的速度。', '请问怎么让速度变快'],
+  ['Thai', 'ตั้งจังหวะ', 'เปลี่ยนความเร็วของเพลง', 'อยากให้เพลงเล่นเร็วขึ้น'],
+])('a %s question, with no spaces in it, finds the block', (_language, title, text, question) => {
+  const tempo = { title, text };
+
+  expect(findBest([...ITEMS, tempo], question, 1)).toEqual([tempo]);
+});
+
 test('what the question names comes first', () => {
   expect(findBest(ITEMS, 'what does repeat do', 4)[0]).toBe(REPEAT);
 });
