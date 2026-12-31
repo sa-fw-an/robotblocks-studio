@@ -20,7 +20,7 @@ function scoreOf(part: Partial<ScorePart>): Score {
     measures: [],
     ...part,
   };
-  return { title: '100% fun', tempo: 120, parts: [whole], rounded: [] };
+  return { title: "100% caf\\'e", tempo: 120, parts: [whole], rounded: [] };
 }
 
 const B_FLAT = { step: 'B', alter: -1, octave: 4 };
@@ -50,41 +50,27 @@ test('a tuplet opens with its counts and a tie is a dash after the note', () => 
   expect(text).toContain('(3:2:3B2 B2 B2-');
 });
 
-test('a pitch two chords share is tied in the ABC file and the others are not', () => {
+test('a tie is a dash after the tied note, or inside a chord after the one pitch it holds', () => {
   const D5 = { step: 'D', alter: 0, octave: 5 };
   const F5 = { step: 'F', alter: 0, octave: 5 };
-  const notes = [eighth([B_FLAT, D5], { tiedPitches: [0] }), eighth([B_FLAT, F5])];
+  const single = [eighth([B_FLAT], { isTiedToNext: true }), eighth([B_FLAT])];
+  const chords = [eighth([B_FLAT, D5], { tiedPitches: [0] }), eighth([B_FLAT, F5])];
 
-  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
-
-  expect(text).toContain('[B-d]2 [Bf]2');
+  expect(writeAbc(scoreOf({ measures: [{ notes: single }] }))).toContain('B2- B2');
+  expect(writeAbc(scoreOf({ measures: [{ notes: chords }] }))).toContain('[B-d]2 [Bf]2');
 });
 
-test('a single tied pitch is tied after its length', () => {
-  const notes = [eighth([B_FLAT], { isTiedToNext: true }), eighth([B_FLAT])];
-
-  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
-
-  expect(text).toContain('B2- B2');
-});
-
-test('the header names the voice, its clef and the key, and % in a title cannot start a comment', () => {
+test('the header names the voice, its clef and the key, and a title cannot start a comment or an accent', () => {
   const text = writeAbc(scoreOf({ measures: [{ notes: [eighth([])] }] }));
 
   expect(text.split('\n').slice(0, 6)).toEqual([
     'X:1',
-    'T:100％ fun',
+    "T:100％ caf＼'e",
     'L:1/16',
     'Q:1/4=120',
     'V:1 clef=treble name="Fox"',
     'K:F',
   ]);
-});
-
-test('a backslash in a title cannot start an ABC accent', () => {
-  const text = writeAbc({ ...scoreOf({}), title: "caf\\'e" });
-
-  expect(text).toContain("T:caf＼'e");
 });
 
 const GONG: ScoreDrum = {
