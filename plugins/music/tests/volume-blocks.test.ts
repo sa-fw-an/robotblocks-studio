@@ -11,6 +11,7 @@ import setMasterVolume from '../blocks/set-master-volume';
 import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import volume from '../blocks/volume';
+import { MUSIC_TEMPLATES } from '../templates';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -131,14 +132,29 @@ test('an instrument slot holding something that is not a name stops the thread',
 test('instrument volume for changes only the notes on its instrument, then puts its volume back', () => {
   const world = makeFakeWorld({
     mouths: [
-      mouthOf([setInstrument, { instrument: 'sound.piano' }], [pitch, { pitch: SOL_4 }]),
+      mouthOf([setInstrument, { instrument: 'sound.violin' }], [pitch, { pitch: SOL_4 }]),
       PITCH_SOL,
     ],
   });
-  runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 70 });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.violin', volume: 70 });
 
-  runBlock(instrumentVolumeFor, world, { instrument: 'sound.piano', volume: 10 });
+  runBlock(instrumentVolumeFor, world, { instrument: 'sound.violin', volume: 10 });
 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([10, 50]);
-  expect(runBlock(instrumentVolume, world, { instrument: 'sound.piano' })).toBe(70);
+  expect(runBlock(instrumentVolume, world, { instrument: 'sound.violin' })).toBe(70);
+});
+
+test('the dynamics from ppp to fff on the palette get louder one after the other', () => {
+  const dynamics = MUSIC_TEMPLATES.filter((template) => template.palette === 'volume');
+
+  expect(dynamics.map(({ name, block }) => [name, block.slots?.volume])).toEqual([
+    ['ppp', 10],
+    ['pp', 20],
+    ['p', 30],
+    ['mp', 40],
+    ['mf', 50],
+    ['f', 60],
+    ['ff', 80],
+    ['fff', 100],
+  ]);
 });
