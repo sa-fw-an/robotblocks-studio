@@ -57,12 +57,9 @@ test('every size gives the code that readers were checked with', async () => {
   );
 });
 
-test('a link one byte too long for a size takes the next one', () => {
+test('a text one byte too long for a size takes the next one, and こ counts as three bytes', () => {
   expect(makeQrCode('a'.repeat(14))?.side).toBe(21);
   expect(makeQrCode('a'.repeat(15))?.side).toBe(25);
-});
-
-test('letters that take several bytes count as that many', () => {
   expect(makeQrCode('こ'.repeat(4))?.side).toBe(21);
   expect(makeQrCode('こ'.repeat(5))?.side).toBe(25);
 });
