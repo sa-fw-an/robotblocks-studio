@@ -25,11 +25,7 @@ function joined(notes: ImportedNote[]): string[] {
   );
 }
 
-test('a note tied to the next note of its key becomes one long note', () => {
-  expect(joined([note(60, '0', '3/4', true), note(60, '3/4', '1/2')])).toEqual(['60 0 5/4']);
-});
-
-test('a chain of ties becomes one note', () => {
+test('notes tied one to the next become one long note', () => {
   const notes = [note(60, '0', '1/4', true), note(60, '1/4', '1/4', true), note(60, '1/2', '1/4')];
 
   expect(joined(notes)).toEqual(['60 0 3/4']);
