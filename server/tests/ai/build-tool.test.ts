@@ -34,7 +34,10 @@ test('marks become actions the app does, and never show in the words', () => {
 });
 
 test('only actions the app sent can be asked for, and a made-up mark is dropped', () => {
-  const plan = readPlan('Opened.\n[[do: tool.phrase-maker.grid, delete everything]]', ACTIONS);
+  const plan = readPlan(
+    'Opened.\n[[title: Tune], mood: sad],\n[[do: tool.phrase-maker.grid, delete everything]]',
+    ACTIONS,
+  );
 
   expect(plan).toEqual({
     answer: 'Opened.',
@@ -138,6 +141,24 @@ test('an empty code block never shows in the words, and loose lines of code go b
   expect(
     buildTool.toReply('Done.\n```js\nawait mouse.forward(1);\n```\n[[do: nothing]]', BODY),
   ).toHaveProperty('problem');
+});
+
+test('a program whose block never ends still goes in, with what to do after it', () => {
+  const text = `A song.\n${FENCED.slice(0, -4)}\n[[do: app.newProject]]`;
+
+  expect(buildTool.toReply(text, BODY)).toEqual({
+    status: 200,
+    body: { answer: 'A song.', code: PROGRAM, isAdded: false, actions: ['app.newProject'] },
+  });
+});
+
+test('code left in the words goes back, and never empties the project by itself', () => {
+  const cut = 'A song.\n```js\nawait mouse.forward(100);\n[[do: app.newProject]]';
+  const twoPrograms = `A song.\n${FENCED}\nand\n${FENCED}\n[[do: nothing]]`;
+
+  expect(buildTool.toReply(cut, BODY)).toHaveProperty('problem');
+  expect(buildTool.toReplyAnyway?.(cut, BODY)).toMatchObject({ status: 502 });
+  expect(buildTool.toReply(twoPrograms, BODY)).toHaveProperty('problem');
 });
 
 test('a program never goes in over a project too big for the model to see', () => {
