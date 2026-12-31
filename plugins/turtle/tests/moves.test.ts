@@ -17,32 +17,15 @@ function startThread() {
   return { run, thread: makeFakeThread(run) };
 }
 
-test("a move books its line and the turtle's picture at the thread's run time", () => {
+test("forward books its line and the turtle's picture at the thread's run time, and moves it at once", () => {
   const { run, thread } = startThread();
   thread.now = 2.5;
-
   runBlock(forward, thread, { steps: 100 });
-
+  expect(runBlock(yValue, thread)).toBe(100);
   expect(run.stage.bookings.map((booking) => [booking.kind, booking.at])).toEqual([
     ['draw', 2.5],
     ['showSprite', 2.5],
   ]);
-});
-
-test("the turtle's memory changes at once, before its line is shown", () => {
-  const { thread } = startThread();
-  thread.now = 3;
-
-  runBlock(forward, thread, { steps: 100 });
-
-  expect(runBlock(yValue, thread)).toBe(100);
-});
-
-test('forward draws a line from home, straight up', () => {
-  const { run, thread } = startThread();
-
-  runBlock(forward, thread, { steps: 100 });
-
   expect(linesOn(run.stage)).toEqual([
     [
       { x: 0, y: 0 },
@@ -61,11 +44,13 @@ test('back moves the other way without turning round', () => {
   expect(lastSpriteOn(run.stage)?.at).toEqual({ x: 0, y: -50 });
 });
 
-test('right turns clockwise and left turns back, and the sprite shows the new heading', () => {
+test('right turns clockwise and left turns back, and forward goes where the sprite faces', () => {
   const { run, thread } = startThread();
 
   runBlock(right, thread, { degrees: 90 });
   expect(runBlock(headingValue, thread)).toBe(90);
+  runBlock(forward, thread, { steps: 100 });
+  expect(runBlock(xValue, thread)).toBeCloseTo(100);
   runBlock(left, thread, { degrees: 135 });
 
   expect(runBlock(headingValue, thread)).toBe(315);
@@ -80,16 +65,6 @@ test('set heading keeps the heading from 0 up to 360', () => {
   runBlock(setHeading, thread, { degrees: 450 });
 
   expect(runBlock(headingValue, thread)).toBe(90);
-});
-
-test('forward after a right turn goes to the right', () => {
-  const { thread } = startThread();
-
-  runBlock(right, thread, { degrees: 90 });
-  runBlock(forward, thread, { steps: 100 });
-
-  expect(runBlock(xValue, thread)).toBeCloseTo(100);
-  expect(runBlock(yValue, thread)).toBeCloseTo(0);
 });
 
 test('set xy draws a line to the new place', () => {

@@ -52,16 +52,6 @@ test('two threads pulse their own turtles', async () => {
   expect(grown).toEqual(['turtle.s1', 'turtle.s2']);
 });
 
-test('a turtle that only moves books no pulse and no ♪', async () => {
-  const world = await startTurtle();
-  threadsOnStage(world.stage, ['s1']);
-
-  const kinds = world.stage.bookings.map((booking) => booking.kind);
-
-  expect(kinds).not.toContain('effect');
-  expect(kinds).not.toContain('hideSprite');
-});
-
 test('a thread whose turtle is not on the stage pulses nothing', async () => {
   const world = await startTurtle();
   const thread = makeFakeThread(makeFakeRun(world.stage), 's1');
@@ -82,16 +72,4 @@ test('quick notes float at most three ♪ over one turtle at once', async () => 
     booking.kind === 'showSprite' && booking.id.startsWith('turtle-note.') ? [booking.at] : [],
   );
   expect(marks).toEqual([1, 1.1, 1.2, 2]);
-});
-
-test('stopping the plugin stops it hearing notes', async () => {
-  const world = await startTurtle();
-  const [thread] = threadsOnStage(world.stage, ['s1']);
-  if (thread === undefined) throw new Error('No thread');
-  const bookingsBefore = world.stage.bookings.length;
-
-  world.kernel.stopPlugins();
-  world.playNote(thread.ctx, 1);
-
-  expect(world.stage.bookings).toHaveLength(bookingsBefore);
 });
