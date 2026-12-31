@@ -63,6 +63,8 @@ function writtenNote(heard: HeardNote, kind: PartKind): WrittenNote {
     dots: 0,
     length: heard.value,
     isTiedToNext: false,
+    // An eighth off the beat goes on the beam of the eighth on it.
+    ...(heard.value.bottom === 8 && heard.start.bottom === 8 ? { canJoinBeam: true } : {}),
     source: {
       at: heard.at,
       seconds: heard.seconds,

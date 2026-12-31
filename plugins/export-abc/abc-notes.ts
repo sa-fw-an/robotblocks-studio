@@ -143,13 +143,23 @@ function changeText(note: WrittenNote, place: PartPlace, written: BarAccidentals
   return place.changeFields(note.change);
 }
 
+function isSounding(note: WrittenNote | undefined): boolean {
+  return note !== undefined && note.pitches.length + note.drums.length > 0;
+}
+
+// ABC joins notes under one beam when no space parts them (ABC 2.1, section 4.7).
+function isBeamedOn(before: WrittenNote | undefined, note: WrittenNote): boolean {
+  return note.canJoinBeam === true && isSounding(before) && isSounding(note);
+}
+
 /** Writes one bar of a part in ABC, with accidentals only where the key and the bar don't already give them. */
 export function measureText(measure: ScoreMeasure, place: PartPlace): string {
   const written: BarAccidentals = new Map();
   return measure.notes
     .map((note, index, notes) => {
+      const space = index === 0 || isBeamedOn(notes[index - 1], note) ? '' : ' ';
       const change = changeText(note, place, written);
-      return change + tupletOpening(note, notes, index) + noteText(note, place, written);
+      return space + change + tupletOpening(note, notes, index) + noteText(note, place, written);
     })
-    .join(' ');
+    .join('');
 }

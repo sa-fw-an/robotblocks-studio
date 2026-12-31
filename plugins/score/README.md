@@ -26,6 +26,9 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   music exporters save no file.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
   group until they add up to a plain value, and stay whole in the bar they start in.
+- Eighths and shorter side by side in one beat share a beam (`canJoinBeam`, `beam-groups.ts`), as does
+  a whole tuplet. 6, 9, 12 or 15 beats join in threes. Beats shorter than a
+  quarter join too: 3/8 whole, 4/8 as 2+2, 5/8 as 3+2, 7/8 as 2+2+3.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
   like 5/16, becomes tied note heads. Rests are never tied.
 - A pitch a tie held on from the chord before (music's `heldHz`) is tied on its own: the chord

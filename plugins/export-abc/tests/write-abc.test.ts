@@ -37,6 +37,19 @@ test('the key gives B flat, so only a B natural needs a sign, and it lasts to th
   expect(text).toContain('B2 =B2 B2 | =B2 |]');
 });
 
+test('notes under one beam have no space between them, but a rest breaks the beam', () => {
+  const joined = { canJoinBeam: true as const };
+  const notes = [
+    eighth([B_FLAT]),
+    eighth([B_FLAT], joined),
+    eighth([B_FLAT]),
+    eighth([], joined),
+    eighth([B_FLAT], joined),
+  ];
+
+  expect(writeAbc(scoreOf({ measures: [{ notes }] }))).toContain('B2B2 B2 z2 B2 |]');
+});
+
 test('a tuplet opens with its counts and a tie is a dash after the note', () => {
   const tuplet = (place: 'first' | 'middle' | 'last') => ({ actual: 3, normal: 2, place });
   const notes = [

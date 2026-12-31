@@ -16,6 +16,7 @@ of sheet music that many websites and programs show and play.
 - Each part as a voice that sets its own meter, key and clef, four bars to a line. An octave clef
   is `clef=bass-8` or `clef=treble+8`; ABC players sound its notes an octave from where they are
   written, so each note is written an octave up (bass-8) or down (treble+8).
+- Notes under one beam with no space between them, by the beam rule of the score service: `C2E2 G4`.
 - Accidentals only where the key and the bar don't already give them, as ABC carries them to the
   bar line.
 - Chords in `[ ]`, ties as `-`, rests as `z`, tuplets as `(3:2:3`. A pitch of a chord tied on its
