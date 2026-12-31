@@ -341,7 +341,8 @@ function joinEngine(layers: Layers): Base {
 // A rebuild: stop every plugin, load the new set, then redraw the same project. The App finishes any edit in progress first.
 async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base> {
   const { late } = layers;
-  late.engine?.stop();
+  // Through the App's Stop once there is one, so its button knows that a run still starting is cancelled too.
+  (late.runner ?? late.engine)?.stop();
   late.engine = undefined;
   // The new set's sound plugin, if any, hands over its clock again in start.
   late.providedClock = undefined;

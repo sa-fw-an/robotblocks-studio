@@ -31,7 +31,7 @@ type RunView = {
   status: RunState;
   loopedBlock?: BlockId;
   // True from a press until its run goes on: a camera or sounds may take a while to get ready.
-  isStarting?: boolean;
+  isStarting: boolean;
   // True while it takes long to find when a block runs.
   isFinding?: boolean;
   seed?: number;
@@ -39,7 +39,7 @@ type RunView = {
 
 /** Whether there is a run to stop, one that is still starting included, so Play is Stop. */
 export function canStop({ status, isStarting }: RunView): boolean {
-  return status !== 'stopped' || isStarting === true;
+  return status !== 'stopped' || isStarting;
 }
 
 /** Run state for the window, read from the Engine's messages, plus Play and Step with a seed the App picks. */
@@ -240,14 +240,15 @@ function followStarts(engine: RunEngine, show: (isStarting: boolean) => void): R
 
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(given: RunParts): RunSource {
-  let view: RunView = { status: given.engine.status() };
+  let view: RunView = { status: given.engine.status(), isStarting: false };
   const listeners = makeListeners();
   function update(next: RunView): void {
     view = next;
     listeners.tell();
   }
   const engine = followStarts(given.engine, (isStarting) => {
-    update({ ...view, isStarting });
+    // A plugin rebuild stops the run too, and the window must not draw in the middle of one for nothing.
+    if (isStarting !== view.isStarting) update({ ...view, isStarting });
   });
   const parts = { ...given, engine };
   const exports = guardDuringExports(engine);

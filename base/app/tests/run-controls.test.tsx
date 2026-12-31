@@ -92,6 +92,14 @@ test('Play turns into Stop on the same button while the program runs, and back o
   expect(screen.getByRole('button', { name: 'Play' })).toBe(button);
 });
 
+test('holding Enter on Play presses it once', () => {
+  showControls();
+  const play = screen.getByRole('button', { name: 'Play' });
+
+  expect(fireEvent.keyDown(play, { key: 'Enter' })).toBe(true);
+  expect(fireEvent.keyDown(play, { key: 'Enter', repeat: true })).toBe(false);
+});
+
 test('a paused program shows Stop, with Resume beside it', async () => {
   showControls();
   fireEvent.click(screen.getByRole('button', { name: 'Step' }));

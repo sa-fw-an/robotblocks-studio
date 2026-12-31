@@ -53,6 +53,10 @@ function PlayButton({ words, canStop, onPlay, onStop }: RunButtonsProps): ReactN
       data-tip={label}
       data-works-behind-dialog={canStop ? '' : undefined}
       onClick={canStop ? onStop : onPlay}
+      onKeyDown={(event) => {
+        // Held down, Enter presses again and again: Play and Stop would take turns.
+        if (event.repeat && event.key === 'Enter') event.preventDefault();
+      }}
     >
       <Icon name={canStop ? 'stop' : 'play'} />
       <span className="rbs-button-words">

@@ -121,7 +121,7 @@ function hearPluginKey(event: KeyboardEvent, parts: KeyParts): void {
 function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void {
   if (isSpaceForProgram(event, parts.run.isReadingKeys)) {
     tellPlugins(event, parts, 'app.keyPressed');
-    // Also keeps a focused Play button from pressing, which would start the run again.
+    // Also keeps a focused Stop button from pressing, which would end the run.
     event.preventDefault();
     return;
   }
