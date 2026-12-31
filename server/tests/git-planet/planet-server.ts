@@ -1,20 +1,14 @@
-import type { AddressInfo } from 'node:net';
 import { onTestFinished, vi } from 'vitest';
 import { readConfig } from '../../config.ts';
 import { planet } from '../../routes/planet.ts';
 import { makeServer } from '../../start-server.ts';
+import { listenOnFreePort } from '../listen-on-free-port.ts';
 import { signedInAs } from './test-accounts.ts';
 
 /** Starts the server with Planet on, on a free port, and gives back its address. Each start has new rate limits. */
 export async function startPlanet(environment: Record<string, string> = {}): Promise<string> {
   const server = makeServer(readConfig({ GIT_PLANET: 'on', ...environment }), [planet]);
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  onTestFinished(() => {
-    server.close();
-  });
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
-  return `http://127.0.0.1:${port}/api/github`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}/api/github`;
 }
 
 /** Gives a way to call Planet's routes with `username` signed in, or nobody for null. It sends `body` as JSON, and gives

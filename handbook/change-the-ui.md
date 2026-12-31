@@ -85,8 +85,6 @@ A tool reaches the rest of the window through `api.tools`:
 
 To do what the window's buttons do for the user, like opening a tool, saving a file or starting a new project, use `api.actions`: `list()` gives each action's name and words, `run(name)` does one and gives `false` when its button can't be pressed now, `rename(title)` gives the open project a title, and `listOffPlugins()` gives the plugins the user can turn on.
 
-A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
-
 ### Shared looks for a tool window
 
 Every button, box and dropdown in a tool window is already compact and in the theme's colours: 36 px tall, 44 px on a touch screen or a phone. Build the layout from these shared classes before you write your own CSS. They live in `base/app/src/tools/tool-windows.css` and `tool-parts.css`.

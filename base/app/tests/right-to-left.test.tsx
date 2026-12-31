@@ -1,5 +1,9 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
@@ -12,6 +16,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  document.head.replaceChildren();
   document.documentElement.dir = '';
 });
 
@@ -80,4 +85,43 @@ test('right to left, a failed block behind something on the right half of the pa
 
   expect(screen.getByText(/Problem in step/)).toBeTruthy();
   card.remove();
+});
+
+// happy-dom loads no style sheets by itself.
+function addStyles(...files: string[]): void {
+  for (const file of files) {
+    const sheet = document.createElement('style');
+    sheet.textContent = readFileSync(join(import.meta.dirname, '../src', file), 'utf8');
+    document.head.append(sheet);
+  }
+}
+
+function transformOf(icon: Element | null): string {
+  return icon === null ? 'no icon' : getComputedStyle(icon).transform;
+}
+
+test.each<IconName>(['previous', 'next', 'undo', 'redo'])(
+  'right to left, the %s icon points the other way',
+  (name) => {
+    addStyles('window/toolbar.css');
+    const { container } = render(<Icon name={name} />);
+
+    expect(transformOf(container.querySelector('svg'))).toBe('scaleX(-1)');
+  },
+);
+
+test.each([
+  ['start', 'none'],
+  ['end', 'rotate(180deg)'],
+  ['up', 'rotate(-90deg)'],
+  ['down', 'rotate(90deg)'],
+])('right to left, the arrow to a stack past the %s edge points at it', (side, transform) => {
+  addStyles('editor/overlays.css', 'window/toolbar.css');
+  const { container } = render(
+    <button type="button" className="rbs-off-screen-mark" data-side={side}>
+      <Icon name="next" />
+    </button>,
+  );
+
+  expect(transformOf(container.querySelector('svg'))).toBe(transform);
 });

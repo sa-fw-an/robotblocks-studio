@@ -7,6 +7,7 @@ import type { Registry } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
+import { shownTitle } from '../shown-title';
 import { downloadFile, Icon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
@@ -111,7 +112,7 @@ async function deleteAndSay(
   project: ProjectSummary,
 ): Promise<void> {
   await storage.deleteProject(project.id);
-  const title = project.title || findText('window.untitled');
+  const title = shownTitle(project.title, findText);
   announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
 }
 
@@ -120,7 +121,7 @@ function useProjectSearch(projects: ProjectSummary[], openId: string, findText: 
   const [search, setSearch] = useState('');
   const isLong = projects.filter((project) => project.id !== openId).length > MOST_WITHOUT_SEARCH;
   const shown = projects.filter(
-    (project) => !isLong || hasSearch(project.title || findText('window.untitled'), search),
+    (project) => !isLong || hasSearch(shownTitle(project.title, findText), search),
   );
   const label = findText('window.start.findProject');
   return {

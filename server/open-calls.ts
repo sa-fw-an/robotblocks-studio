@@ -15,7 +15,7 @@ export function limitOpenCalls(limits: ShareLimits = DEFAULT_LIMITS): RequestHan
     const caller = callerGroup(request.ip ?? '');
     if (!open.hasLeft(caller, 1)) {
       response.setHeader('connection', 'close');
-      writeJson(response, { status: 429, body: { error: 'too-many' } }, {});
+      writeJson(response, { status: 429, body: { error: 'too-many' } });
       return;
     }
     open.add(caller, 1);

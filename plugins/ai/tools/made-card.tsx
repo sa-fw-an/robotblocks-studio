@@ -106,6 +106,23 @@ function ShownText({ text, label }: { text: string; label: string }): ReactNode 
   );
 }
 
+type ShowButtonProps = { words: string; isShown: boolean; setIsShown: (isShown: boolean) => void };
+
+function ShowButton({ words, isShown, setIsShown }: ShowButtonProps): ReactNode {
+  return (
+    <button
+      type="button"
+      className="ai-quiet"
+      aria-expanded={isShown}
+      onClick={() => {
+        setIsShown(!isShown);
+      }}
+    >
+      {words}
+    </button>
+  );
+}
+
 type ShownTextButtonProps = { text: string; label: string; showWords: string };
 
 /** A quiet button that shows a made thing as text, and hides it again. */
@@ -114,16 +131,7 @@ export function ShownTextButton({ text, label, showWords }: ShownTextButtonProps
   return (
     <>
       <div className="ai-made-row">
-        <button
-          type="button"
-          className="ai-quiet"
-          aria-expanded={isShown}
-          onClick={() => {
-            setIsShown(!isShown);
-          }}
-        >
-          {showWords}
-        </button>
+        <ShowButton words={showWords} isShown={isShown} setIsShown={setIsShown} />
       </div>
       {isShown && <ShownText text={text} label={label} />}
     </>
@@ -142,16 +150,7 @@ export function MadeCard(props: MadeCardProps): ReactNode {
           <PutPart {...props} isAsking={isAsking} setIsAsking={setIsAsking} />
         )}
         {!isAsking && (
-          <button
-            type="button"
-            className="ai-quiet"
-            aria-expanded={isShown}
-            onClick={() => {
-              setIsShown(!isShown);
-            }}
-          >
-            {props.showWords}
-          </button>
+          <ShowButton words={props.showWords} isShown={isShown} setIsShown={setIsShown} />
         )}
         {!isAsking && props.more}
       </div>

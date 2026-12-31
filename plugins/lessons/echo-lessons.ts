@@ -38,7 +38,7 @@ const BRIDGE: Lesson = {
     octaves: [4, 4, 4, 4, 4],
   },
   badges: [
-    { name: 'bridgeBuilder', criterion: 'completePattern' },
+    { name: 'bridgeBuilder', criterion: 'lessonGoal' },
     { name: 'nameKeeper', criterion: 'renamedChunks' },
     { name: 'skyBuilder', criterion: 'changedOctave' },
     { name: 'melodyShifter', criterion: 'usedTranspose' },
@@ -74,7 +74,7 @@ const SAKURA: Lesson = {
     octaves: SAKURA_OCTAVES,
   },
   badges: [
-    { name: 'sakuraEcho', criterion: 'completePattern' },
+    { name: 'sakuraEcho', criterion: 'lessonGoal' },
     { name: 'groveNameKeeper', criterion: 'renamedChunks' },
     { name: 'petalLifter', criterion: 'changedOctave' },
     { name: 'groveShifter', criterion: 'usedTranspose' },
@@ -106,7 +106,7 @@ const PULSE_CAVE: Lesson = {
   ],
   check: { kind: 'rhythmMaker' },
   badges: [
-    { name: 'pulseCaveKeeper', criterion: 'completeRhythmWorkflow' },
+    { name: 'pulseCaveKeeper', criterion: 'lessonGoal' },
     { name: 'beatShaper', criterion: 'changedRhythmLength' },
     { name: 'drumTaster', criterion: 'changedDrumSound' },
     { name: 'drumMachineBuilder', criterion: 'savedDrumMachine' },
@@ -141,7 +141,7 @@ const BODY_BEAT: Lesson = {
   ],
   check: { kind: 'phraseMakerDrums', leastDrums: 6 },
   badges: [
-    { name: 'bodyBeatBuilder', criterion: 'completePhraseWorkflow' },
+    { name: 'bodyBeatBuilder', criterion: 'lessonGoal' },
     { name: 'twoPartMapper', criterion: 'completedTwoPartForm' },
     { name: 'loopLeader', criterion: 'usedRepeatLoop' },
     { name: 'bodySoundDesigner', criterion: 'changedPhraseDrums' },

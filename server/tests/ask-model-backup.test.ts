@@ -1,33 +1,13 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig, AiProvider } from '../ai/ai-config.ts';
 import { askModel } from '../ai/ask-model.ts';
-import type { ModelRequest } from '../ai/model-types.ts';
+import { CALLER_STAYS, OPENAI, REQUEST } from './ask-model-parts.ts';
 
-const OPENAI: AiProvider = {
-  baseUrl: 'https://provider.test/v1',
-  apiKey: 'secret-key',
-  model: 'small',
-  style: 'openai',
-  tokensField: 'max_tokens',
-  reasoningEffort: undefined,
-};
 // Made new for each test, since a first model that fails rests for a while.
 function withBackup(): AiConfig {
   const place = { baseUrl: 'https://spare.test/v1', apiKey: 'spare-key' };
   return [{ ...OPENAI }, { ...OPENAI, ...place, model: 'spare' }];
 }
-const REQUEST: ModelRequest = {
-  system: 'Be kind.',
-  messages: [{ role: 'user', text: 'Hello' }],
-  maxTokens: 100,
-};
-// The caller waits for the answer, and nothing is used up yet.
-const CALLER_STAYS = {
-  hungUp: new AbortController().signal,
-  timeUp: new AbortController().signal,
-  secondsPerAsk: 360,
-  takeCall: () => true,
-};
 
 afterEach(() => {
   vi.unstubAllGlobals();

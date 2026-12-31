@@ -237,7 +237,10 @@
 
 .planet-viewer-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.625rem 1rem;
   border-block-end: 1px solid var(--ui-border);
   background: var(--ui-panel);
@@ -310,7 +313,8 @@
   border-block-start: 1px solid var(--ui-border);
 }
 
-.planet-action-row {
+.planet-action-row,
+.planet-action-line {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -319,12 +323,6 @@
 .planet-action-line,
 .planet-action-row.is-end {
   flex-basis: 100%;
-}
-
-.planet-action-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
 /* These have no edge, so their words, not their boxes, line up with the buttons above. */

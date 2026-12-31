@@ -1,8 +1,8 @@
-import type { AddressInfo } from 'node:net';
-import { beforeEach, expect, onTestFinished, test } from 'vitest';
+import { beforeEach, expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { makeReportsServer } from '../../git-planet/reports-page/reports-server.ts';
 import { listReports } from '../../git-planet/services/moderate.ts';
+import { listenOnFreePort } from '../listen-on-free-port.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { sendAs } from './planet-server.ts';
 import { addShared, makePlaylistOf, projectsIn, startWithPlaylists } from './playlist-calls.ts';
@@ -16,12 +16,7 @@ beforeEach(() => {
 
 async function startPage(): Promise<string> {
   const server = makeReportsServer({ allowedOrigins: ['https://app.example.org'] });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  onTestFinished(() => {
-    server.close();
-  });
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  return `http://127.0.0.1:${await listenOnFreePort(server)}`;
 }
 
 const readPage = async (page: string) => (await fetch(page)).text();

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { shownTitle } from '../shown-title';
 import { fillWords } from '../window/language-files';
 import type { ChooseForSameProject, SameProjectChoice } from './project-files';
 
@@ -27,7 +28,7 @@ type SameProjectDialogProps = { choice: PendingChoice; findText: FindText };
 
 /** Asks "Replace it" or "Keep both" when a project with the same id is already stored. Escape keeps both, the safe answer. */
 export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) {
-  const title = choice.title === '' ? findText('window.untitled') : choice.title;
+  const title = shownTitle(choice.title, findText);
   return (
     <DialogBox
       role="alertdialog"

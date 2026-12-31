@@ -1,3 +1,4 @@
+import { downloadFile } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchZip, reportProject } from '../explore-calls';
 import { addMine, newMine } from '../planet-memory';
@@ -77,21 +78,11 @@ export async function reportTask(parts: TaskParts, project: NamedProject, reason
   return 'done.reported';
 }
 
-// A link to the file's bytes, pressed once, is how a page saves a file without asking where.
-function saveDownload(zip: Blob, fileName: string): void {
-  const address = URL.createObjectURL(zip);
-  const link = document.createElement('a');
-  link.href = address;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(address);
-}
-
 /** Downloads a project's repo as a zip file. */
 export async function downloadTask(parts: TaskParts, project: NamedProject) {
   const { server, planet } = parts;
   const answer = await fetchZip(server, project.repoName, readToken(planet));
   if (!answer.isOk) return readProblem(parts, project.repoName, answer.problem);
-  saveDownload(answer.value, `${project.repoName}.zip`);
+  downloadFile(`${project.repoName}.zip`, answer.value, 'application/zip');
   return 'done.downloaded';
 }

@@ -1,13 +1,12 @@
-import type { Server } from 'node:http';
 import { request as sendRequest } from 'node:http';
 import { connect } from 'node:net';
-import type { AddressInfo } from 'node:net';
 import express from 'express';
-import { afterEach, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { readConfig } from '../config.ts';
 import { jsonBody } from '../read-body.ts';
 import type { Feature, RouterFeature } from '../routes.ts';
 import { makeServer } from '../start-server.ts';
+import { listenOnFreePort } from './listen-on-free-port.ts';
 
 const ECHO: Feature = {
   name: 'echo',
@@ -32,22 +31,13 @@ const WHO: Feature = {
   }),
 };
 const JSON_TYPE = { 'content-type': 'application/json' };
-const running: Server[] = [];
 
-afterEach(() => {
-  for (const server of running.splice(0)) server.close();
-});
-
-// Port 0 asks the system for any free port, so tests never clash.
 async function startOnFreePort(
   environment: Record<string, string>,
   features: (Feature | RouterFeature)[],
 ) {
   const server = makeServer(readConfig(environment), features);
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  running.push(server);
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  const { port } = server.address() as AddressInfo;
+  const port = await listenOnFreePort(server);
   return { address: `http://127.0.0.1:${port}`, port };
 }
 

@@ -54,8 +54,8 @@ test('lesson 4 is not done with fewer drum hits than the lesson asks for', () =>
   expect(isLessonDone(project, { kind: 'phraseMakerDrums', leastDrums: 7 })).toBe(false);
 });
 
-test('completePhraseWorkflow is earned once the lesson is done', () => {
-  expect(hasBadgeEvidence(solvedLesson4(), 'completePhraseWorkflow', LESSON_4)).toBe(true);
+test('lessonGoal is earned once the lesson is done', () => {
+  expect(hasBadgeEvidence(solvedLesson4(), 'lessonGoal', LESSON_4)).toBe(true);
 });
 
 test('completedTwoPartForm is earned when Start calls two drum phrases', () => {

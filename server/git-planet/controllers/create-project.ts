@@ -1,9 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { getDb, runInTransaction } from '../lib/db.ts';
-import { getRepoName } from '../lib/get-repo-name.ts';
-import { createMetaData } from '../lib/hash.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
+import { createMetaData } from '../lib/meta-data.ts';
 import { readPicture } from '../lib/picture-check.ts';
 import { repoNameFrom } from '../lib/repo-name-from.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
@@ -16,13 +15,12 @@ import type { SignedIn } from '../services/sessions.ts';
 
 function readCreateBody(body: unknown) {
   const repoName = textOrDefault(body, 'repoName', new Date().toISOString());
-  const thumbnail = textField(body, 'thumbnail') ?? textField(body, 'ProjectImage');
   return {
     repoName,
     theme: textOrDefault(body, 'theme', 'default'),
     description: textField(body, 'description')?.trim() ?? '',
     projectName: textOrDefault(body, 'projectName', repoName).trim(),
-    thumbnail: readPicture(thumbnail),
+    thumbnail: readPicture(textField(body, 'thumbnail')),
   };
 }
 
@@ -65,8 +63,7 @@ async function makeProject(
   { accountId, username }: Pick<SignedIn, 'accountId' | 'username'>,
 ): Promise<string> {
   const metadata = createMetaData(fields.theme, fields.projectName);
-  const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
-  const repository = getRepoName(repoUrl);
+  const repository = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
   // This fails too when the account was deleted meanwhile.
   await orUndoRepo(repository, () => {
     runInTransaction(getDb(), () => {

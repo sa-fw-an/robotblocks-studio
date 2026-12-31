@@ -5,6 +5,7 @@ import type { PluginInfo, Project } from '@rbs/plugin-api';
 import { Icon, pluginIcon, useSeen } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { shownTitle } from '../shown-title';
 import type { ProjectStorage, ProjectSummary } from '../storage/index';
 import { RecentlyDeleted } from '../storage/recently-deleted';
 import { MOST_WITHOUT_SEARCH, useMyProjects } from '../storage/use-my-projects';
@@ -77,15 +78,10 @@ type CardProps = Omit<ProjectCardsProps, 'onOpened' | 'announcer'> &
     attempt: (action: () => Promise<void>) => Promise<void>;
   };
 
-// A project with no title shows, and is found by, the word for untitled.
-function titleOf(summary: ProjectSummary, findText: FindText): string {
-  return summary.title === '' ? findText('window.untitled') : summary.title;
-}
-
 // The card opens the project; its More button is beside it, not in it, so each is its own button.
 function ProjectCard(props: CardProps): ReactNode {
   const { summary, findText } = props;
-  const title = titleOf(summary, findText);
+  const title = shownTitle(summary.title, findText);
   // The picture is read and drawn only as its card comes near the view.
   const { place, isSeen } = useSeen();
   return (
@@ -179,7 +175,7 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const hasSearchBox = worthACard.length > MOST_WITHOUT_SEARCH;
   const isSearching = hasSearchBox && search.trim() !== '';
   const shown = worthACard.filter(
-    (summary) => !isSearching || hasSearch(titleOf(summary, findText), search),
+    (summary) => !isSearching || hasSearch(shownTitle(summary.title, findText), search),
   );
   function open(summary: ProjectSummary): void {
     void attempt(async () => {

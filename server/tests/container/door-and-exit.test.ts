@@ -1,26 +1,15 @@
 import { once } from 'node:events';
 import { createServer, request } from 'node:http';
 import { connect } from 'node:net';
-import type { AddressInfo, Server, Socket } from 'node:net';
+import type { Socket } from 'node:net';
 import { promisify } from 'node:util';
-import { afterEach, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { makeDoor } from '../../container/door.ts';
 import { makeExit, readHosts } from '../../container/exit.ts';
+import { listenOnFreePort } from '../listen-on-free-port.ts';
 
-const running: Server[] = [];
-
-afterEach(() => {
-  for (const server of running.splice(0)) server.close();
-});
-
-async function listen(server: Server): Promise<number> {
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  running.push(server);
-  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
-  return (server.address() as AddressInfo).port;
-}
-
-const startWeb = () => listen(createServer((_request, response) => response.end('hello')));
+const startWeb = () =>
+  listenOnFreePort(createServer((_request, response) => response.end('hello')));
 
 // Asks the exit for a way to `place`, and gives the status it answers.
 function askFor(port: number, place: string): Promise<number | undefined> {
@@ -36,7 +25,7 @@ function askFor(port: number, place: string): Promise<number | undefined> {
 }
 
 test('the door hands a call to the server, and its answer back', async () => {
-  const door = await listen(makeDoor('127.0.0.1', await startWeb()));
+  const door = await listenOnFreePort(makeDoor('127.0.0.1', await startWeb()));
 
   const response = await fetch(`http://127.0.0.1:${door}`);
 
@@ -47,7 +36,7 @@ test('the exit opens a way only to the hosts named, only by https', async () => 
   const web = await startWeb();
   const goToWeb = (_port: number, _host: string, done: () => void) =>
     connect(web, '127.0.0.1', done);
-  const exit = await listen(makeExit(['ai.example.org'], goToWeb as typeof connect));
+  const exit = await listenOnFreePort(makeExit(['ai.example.org'], goToWeb as typeof connect));
 
   expect(await askFor(exit, 'ai.example.org:443')).toBe(200);
   expect(await askFor(exit, 'ai.example.org:22')).toBe(403);
@@ -63,7 +52,7 @@ test('an exit with no hosts named lets nothing out', () => {
 
 test('a caller who hangs up while being refused does not stop the exit', async () => {
   const exit = makeExit([]);
-  const port = await listen(exit);
+  const port = await listenOnFreePort(exit);
   // Gives the exit a connection that breaks, as a reset one does.
   exit.prependOnceListener('connect', (_request, caller: Socket) => {
     setImmediate(() => caller.emit('error', new Error('ECONNRESET')));
@@ -75,11 +64,11 @@ test('a caller who hangs up while being refused does not stop the exit', async (
 });
 
 test('the door cuts off a caller who asks for a lot and reads none of it', async () => {
-  const web = await listen(
+  const web = await listenOnFreePort(
     createServer((_request, response) => response.end(Buffer.alloc(20_000_000))),
   );
   const door = makeDoor('127.0.0.1', web, 50);
-  const port = await listen(door);
+  const port = await listenOnFreePort(door);
   const isIn = once(door, 'connection');
   const caller = connect(port, '127.0.0.1', () =>
     caller.write('GET / HTTP/1.1\r\nhost: a\r\n\r\n'),
@@ -95,8 +84,10 @@ test('the door cuts off a caller who asks for a lot and reads none of it', async
 
 test('the door lets a caller who reads slowly but steadily finish', async () => {
   const size = 3_000_000;
-  const web = await listen(createServer((_request, response) => response.end(Buffer.alloc(size))));
-  const port = await listen(makeDoor('127.0.0.1', web, 200));
+  const web = await listenOnFreePort(
+    createServer((_request, response) => response.end(Buffer.alloc(size))),
+  );
+  const port = await listenOnFreePort(makeDoor('127.0.0.1', web, 200));
   const answer = await fetch(`http://127.0.0.1:${port}`);
   let read = 0;
   for await (const part of answer.body ?? []) {

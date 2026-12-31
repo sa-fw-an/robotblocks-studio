@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { DEFAULT_SCALE } from '../zoom';
 import { fakeProgram } from './fake-program';
+import { notePlayed } from './note-played';
 import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
@@ -11,22 +11,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const NOTE: SentMessage = {
-  name: 'music.notePlayed',
-  data: {
-    thread: 1,
-    pitches: ['sol 4'],
-    drums: [],
-    start: 0,
-    length: 0.5,
-    wholeNotesPlayed: '0',
-    noteValue: '1/4',
-    block: 'n1',
-    pitchBlocks: ['p1'],
-    drumBlocks: [],
-  },
-  runTime: 0,
-};
+const NOTE = notePlayed();
 
 // The zoom shown, as a level: 1 is 100%, drawn at the default scale.
 function shownZoom(): number {

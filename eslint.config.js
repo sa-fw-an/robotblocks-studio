@@ -41,7 +41,6 @@ export default defineConfig([
     'docs/',
     'scripts/fixtures/',
     'scripts/plugin-template/',
-    '**/*.json',
   ]),
   {
     linterOptions: {

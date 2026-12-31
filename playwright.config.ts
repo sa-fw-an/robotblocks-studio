@@ -26,18 +26,18 @@ export default defineConfig({
     {
       command: `pnpm --filter @rbs/studio preview --port ${PREVIEW_PORT} --strictPort`,
       port: PREVIEW_PORT,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: true,
     },
     {
       command: `node scripts/serve-built.ts apps/studio/dist ${STATIC_PORT}`,
       port: STATIC_PORT,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: true,
     },
     {
       command: 'node server/main.ts',
       env: { ROOMS: 'on', PORT: String(ROOMS_PORT) },
       port: ROOMS_PORT,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: true,
     },
   ],
 });

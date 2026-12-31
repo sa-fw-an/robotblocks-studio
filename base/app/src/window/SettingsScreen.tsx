@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import type { FindText } from '../find-text';
 import { Dropdown, Icon, IconButton, useFocusReturn } from '@rbs/plugin-api';
+import { ListSearch } from './ListSearch';
 import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
 import type { SettingSection } from './setting-sections';
@@ -69,33 +70,6 @@ function SectionPicker({ sections, chosen, choose, findText }: SectionListProps)
         onChange={choose}
       />
     </div>
-  );
-}
-
-type SearchBoxProps = { search: string; setSearch: (search: string) => void; findText: FindText };
-
-// The search box takes focus when the screen opens. Escape empties it first, then a second Escape closes Settings.
-function SearchBox({ search, setSearch, findText }: SearchBoxProps): ReactNode {
-  const searchRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    searchRef.current?.focus();
-  }, []);
-  return (
-    <input
-      ref={searchRef}
-      type="search"
-      aria-label={findText('window.settings.search')}
-      placeholder={findText('window.settings.search')}
-      value={search}
-      onChange={(event) => {
-        setSearch(event.target.value);
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || search === '') return;
-        event.preventDefault();
-        setSearch('');
-      }}
-    />
   );
 }
 
@@ -168,7 +142,12 @@ function SettingsPanel(props: SettingsScreenProps & { place: SettingsPlace }): R
       <SettingsHeader titleId={titleId} findText={findText} close={close} />
       <div ref={bodyRef} className="rbs-settings-body">
         <nav ref={sectionsRef} className="rbs-settings-sections">
-          <SearchBox search={search} setSearch={setSearch} findText={findText} />
+          <ListSearch
+            label={findText('window.settings.search')}
+            search={search}
+            setSearch={setSearch}
+            isFocusedAtStart
+          />
           <SectionList
             sections={sections}
             chosen={search.trim() === '' ? chosen : ''}

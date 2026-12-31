@@ -77,7 +77,7 @@ export function SlideNav(props: SlideMoves & { api: PluginApi }): ReactNode {
     <div className="tour-nav">
       <button
         type="button"
-        className="tour-icon-button tour-arrow"
+        className="tour-icon-button"
         aria-label={api.text.find('previousSlide')}
         disabled={slide === 0}
         onClick={goBack}
@@ -91,7 +91,7 @@ export function SlideNav(props: SlideMoves & { api: PluginApi }): ReactNode {
       <button
         ref={nextRef}
         type="button"
-        className={isLast ? 'is-main' : 'tour-icon-button tour-arrow is-main'}
+        className={isLast ? 'is-main' : 'tour-icon-button is-main'}
         aria-label={isLast ? undefined : api.text.find('nextSlide')}
         onClick={goNext}
       >

@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { DEFAULT_PORT } from '../../config.ts';
 import { config } from '../config/git-config.ts';
+import { DEFAULT_DATABASE } from './db.ts';
 import { httpError } from './http-error.ts';
 
-const DEFAULT_DATABASE = 'data/projects.sqlite';
-const DEFAULT_PORT = '8787';
 // Only names GitHub allows too, so a name from a request can never point outside the repos folder.
 const SAFE_NAME = /^[A-Za-z0-9._-]+$/;
 
@@ -44,7 +44,7 @@ export function existingRepoFolder(repo: string): string {
 
 /** The address a local repo shows as its page, like http://localhost:8787/local-github/local/my-song. */
 export function localHtmlUrl(repo: string, rest = ''): string {
-  const port =
-    process.env.PORT === undefined || process.env.PORT === '' ? DEFAULT_PORT : process.env.PORT;
+  const chosen = process.env.PORT;
+  const port = chosen === undefined || chosen === '' ? DEFAULT_PORT : chosen;
   return `http://localhost:${port}/local-github/${localOrg()}/${repo}${rest}`;
 }

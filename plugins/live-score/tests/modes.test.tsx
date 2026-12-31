@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import type { BlockId, ProjectBlock, SentMessage } from '@rbs/plugin-api';
+import type { BlockId, ProjectBlock } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
+import { notePlayed } from './note-played';
 import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
@@ -10,22 +11,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const NOTE: SentMessage = {
-  name: 'music.notePlayed',
-  data: {
-    thread: 1,
-    pitches: ['sol 4'],
-    drums: [],
-    start: 0,
-    length: 0.5,
-    wholeNotesPlayed: '0',
-    noteValue: '1/4',
-    block: 'n1',
-    pitchBlocks: ['p1'],
-    drumBlocks: [],
-  },
-  runTime: 0,
-};
+const NOTE = notePlayed();
 
 const BLOCKS: Record<string, ProjectBlock> = {
   s1: { name: 'logic.start', next: 'n1' },

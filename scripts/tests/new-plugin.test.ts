@@ -28,6 +28,12 @@ test('a new plugin has its name filled in everywhere', () => {
   expect(readFileSync(join(pluginFolder, 'text/en.json'), 'utf8')).not.toContain('__name__');
 });
 
+test('a new plugin names the group Settings lists it under', () => {
+  const pluginFolder = createPlugin('demo', makeEmptyFolder());
+
+  expect(readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8')).toContain("group: 'blocks'");
+});
+
 test('a new plugin comes with main.ts', () => {
   const pluginFolder = createPlugin('demo', makeEmptyFolder());
 

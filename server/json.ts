@@ -31,12 +31,8 @@ export function readTrimmedText(value: unknown, mostChars: number): string | und
   return text.length <= mostChars ? text : undefined;
 }
 
-/** Sends a reply as JSON, with the extra headers given, like the CORS ones. */
-export function writeJson(
-  response: ServerResponse,
-  reply: Reply,
-  headers: Readonly<Record<string, string>>,
-): void {
-  response.writeHead(reply.status, { ...headers, 'content-type': 'application/json' });
+/** Sends a reply as JSON. */
+export function writeJson(response: ServerResponse, reply: Reply): void {
+  response.writeHead(reply.status, { 'content-type': 'application/json' });
   response.end(JSON.stringify(reply.body));
 }

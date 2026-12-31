@@ -5,16 +5,10 @@ import { join } from 'node:path';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { runGit } from '../lib/run-git.ts';
 import { encodeSave, makeForkMeta, shortName } from './fork-repo.ts';
+import type { Fork } from './fork-repo.ts';
 import { orUndoRepo } from './undo-new-repo.ts';
 
 const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' };
-
-/** What a fork with history gives back: its repo, its save and its description. */
-export type ForkWithHistory = {
-  repoName: string;
-  projectData: string;
-  description: string;
-};
 
 function readJsonFile(path: string, fallback: unknown): unknown {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
@@ -37,10 +31,7 @@ async function commitNewMeta(folder: string, meta: unknown): Promise<void> {
 }
 
 /** Copies a project into a new repo with all its commits, plus one that says where it came from. */
-export async function forkWithHistory(
-  originalRepo: string,
-  projectName: string,
-): Promise<ForkWithHistory> {
+export async function forkWithHistory(originalRepo: string, projectName: string): Promise<Fork> {
   const host = getGitHost();
   // A deleted project fails here with a 404; cloning would only say that git failed.
   await host.getBranchSha(originalRepo, 'main');

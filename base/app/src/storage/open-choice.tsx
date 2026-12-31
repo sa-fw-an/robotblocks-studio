@@ -4,6 +4,7 @@ import { DialogBox } from '@rbs/plugin-api';
 import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
+import { shownTitle } from '../shown-title';
 import { fillWords } from '../window/language-files';
 import { DAYS_KEPT } from './deleted-projects';
 import type { PickedFile } from './pick-file';
@@ -106,7 +107,7 @@ type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };
 
 /** Replace, Merge or Cancel, for the project about to open. Replace is the main answer. */
 export function OpenChoiceQuestion({ question, findText }: OpenChoiceQuestionProps): ReactNode {
-  const title = question.title === '' ? findText('window.untitled') : question.title;
+  const title = shownTitle(question.title, findText);
   const copyWords = question.isKeptByPlugin ? 'copyKept' : 'copyInRecentlyDeleted';
   return (
     <DialogBox

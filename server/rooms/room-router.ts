@@ -16,8 +16,7 @@ import { openStream } from './member-streams.ts';
 import { savePlace } from './places.ts';
 import { makeRefusals } from './refusals.ts';
 import type { Refusals } from './refusals.ts';
-import { BAD_REQUEST, DONE, FORBIDDEN, NO_ROOM, NOT_HOST } from './replies.ts';
-import { TOO_BIG, TOO_MANY } from './replies.ts';
+import { BAD_REQUEST, DONE, FORBIDDEN, NO_ROOM, NOT_HOST, TOO_MANY } from './replies.ts';
 import {
   ASSET_BODY_BYTES,
   JOIN_RULE,
@@ -54,10 +53,9 @@ function limitCallers(rule: RateRule, now: () => number, send: SendAnswer): Requ
 function answerBadCall(refusals: Refusals): ErrorRequestHandler {
   return (error: unknown, request, response, next) => {
     const status = Number(statusOfError(error));
-    const isCallersMistake = status >= 400 && status < 500;
-    if (isCallersMistake) refusals.add(request.ip ?? '');
-    // The server's own error answer also hangs up on a too-big body, which was never read.
-    if (response.headersSent || !isCallersMistake || status === TOO_BIG.status) {
+    if (status >= 400 && status < 500) refusals.add(request.ip ?? '');
+    // The server's own error answer also hangs up on a too-big, too-slow or packed body, which was never read.
+    if (response.headersSent || status !== BAD_REQUEST.status) {
       next(error);
       return;
     }

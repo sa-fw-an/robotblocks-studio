@@ -1,4 +1,4 @@
-import { getDb, numberOf, runInTransaction, textOf } from '../lib/db.ts';
+import { countRows, getDb, runInTransaction, textOf } from '../lib/db.ts';
 import { httpError } from '../lib/http-error.ts';
 import { makePlaylistId } from '../lib/secret-codes.ts';
 import type { PlaylistWords } from './playlist-words.ts';
@@ -29,11 +29,6 @@ function checkNameIsFree(name: string, { id, accountId }: OwnPlaylist): void {
   }
 }
 
-function countOf(table: 'playlists' | 'playlist_projects', where: string, value: string | number) {
-  const row = getDb().prepare(`SELECT count(*) AS total FROM ${table} WHERE ${where} = ?`);
-  return numberOf(row.get(value) ?? {}, 'total');
-}
-
 function markChanged(id: string): void {
   getDb()
     .prepare('UPDATE playlists SET updatedAt = ? WHERE id = ?')
@@ -54,7 +49,7 @@ export function makePlaylist(accountId: number, { name, description }: PlaylistW
   const id = makePlaylistId();
   runInTransaction(getDb(), () => {
     checkNameIsFree(name, { id, accountId });
-    if (countOf('playlists', 'accountId', accountId) >= MOST_PLAYLISTS) {
+    if (countRows('FROM playlists WHERE accountId = ?', accountId) >= MOST_PLAYLISTS) {
       throw httpError(409, 'too-many-playlists');
     }
     getDb()
@@ -90,7 +85,7 @@ export function addToPlaylist(playlist: OwnPlaylist, repoName: string): void {
     // A project that is not shared gets the same answer as none, so this never tells that it is there.
     const shared = getDb().prepare('SELECT 1 FROM projects WHERE repoName = ? AND visible = 1');
     if (shared.get(repoName) === undefined) throw httpError(404, 'not-shared');
-    if (countOf('playlist_projects', 'playlistId', playlist.id) >= MOST_PROJECTS) {
+    if (countRows('FROM playlist_projects WHERE playlistId = ?', playlist.id) >= MOST_PROJECTS) {
       throw httpError(409, 'playlist-full');
     }
     getDb()

@@ -45,7 +45,7 @@ export default {
 - `needs`: plugins that must be on first, like `['stage']` if you draw.
 - `optionalNeeds`: plugins you use only if they are on.
 - `linkNames`: the names in a page address whose links your plugin opens, like `['id']` for `?id=rain-song`. A visit by such a link turns your plugin on.
-- `group`: the heading Settings › Blocks and tools lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. With none it goes under Other.
+- `group`: the heading Settings › Blocks and tools lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. A test checks that every plugin names one.
 - `version`: starts at 1. It goes up only when your saved data changes shape (see [add-a-block.md](add-a-block.md#released-names)).
 
 ## 3. Add a palette colour
@@ -134,11 +134,7 @@ The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours t
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
 
-If a test can't see files you just added, clear the test cache once:
-
-```sh
-pnpm vitest --clearCache
-```
+If a test can't see files you just added, [clear the test cache](testing.md#run-tests).
 
 ## 8. Write the README
 

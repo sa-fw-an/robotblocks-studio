@@ -55,8 +55,8 @@ test('lesson 9 is not done when the second drum is outside the loop', () => {
   expect(isLessonDone(project, LESSON_9)).toBe(false);
 });
 
-test('completeMetronome is earned once the metronome ticks and tocks', () => {
-  expect(hasBadgeEvidence(solvedLesson9(), 'completeMetronome', LESSON_9)).toBe(true);
+test('lessonGoal is earned once the metronome ticks and tocks', () => {
+  expect(hasBadgeEvidence(solvedLesson9(), 'lessonGoal', LESSON_9)).toBe(true);
 });
 
 test('swungThePendulum is earned by a set-heading block in a stack', () => {
@@ -92,8 +92,8 @@ test('lesson 10 is done with a second key that plays a note', () => {
   expect(isLessonDone(solvedLesson10(), LESSON_10)).toBe(true);
 });
 
-test('completePianoKeys is earned once there are two keys', () => {
-  expect(hasBadgeEvidence(solvedLesson10(), 'completePianoKeys', LESSON_10)).toBe(true);
+test('lessonGoal is earned once there are two keys', () => {
+  expect(hasBadgeEvidence(solvedLesson10(), 'lessonGoal', LESSON_10)).toBe(true);
 });
 
 test('namedTheKeys is earned when the keys have different names', () => {

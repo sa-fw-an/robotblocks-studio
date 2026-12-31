@@ -1,10 +1,8 @@
-import { createTestClock, runHeadless } from '@rbs/engine';
+import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import type { NoteBooking } from '../../../plugins/sound/services';
-import { catalog } from '../src/catalog';
 import { beepPlugin } from '../src/sound-check/beep-plugin';
-import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin, openProject, readTestFile } from './test-base';
+import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
 
 // A stand-in for the sound plugin that writes down what was booked, so tests make no sound.
 function makeRecordingSound(bookings: NoteBooking[]) {
@@ -22,27 +20,12 @@ function makeRecordingSound(bookings: NoteBooking[]) {
 
 test('the sound check books a steady beat from two threads at exact run times', async () => {
   const bookings: NoteBooking[] = [];
-  const logic = catalog.filter((entry) => entry.info.name === 'logic');
-  const clock = createTestClock();
-  const base = await startBase({
-    catalog: [...logic, makeRecordingSound(bookings), beepPlugin],
-    chosen: ['logic', 'beep'],
-    presetSettings: {},
-    ...NO_USER_SETTINGS,
-    ...NO_TOOL_WINDOWS,
-    clock,
-    timer: clock,
-    announce: () => undefined,
-    notify: () => undefined,
-    assets: NO_ASSETS,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const base = await startTestBase(['logic', 'beep'], [makeRecordingSound(bookings), beepPlugin]);
   openProject(base, readTestFile('../src/sound-check/steady-beat.json'));
 
   await runHeadless(base.runParts, { seed: 1, maxTime: 1 });
 
+  expect(base.errors).toEqual([]);
   expect(bookings.map(({ at, hz }) => [at, hz])).toEqual([
     [0, 880],
     [0.25, 440],

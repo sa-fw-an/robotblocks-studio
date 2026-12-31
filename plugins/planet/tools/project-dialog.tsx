@@ -62,7 +62,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
   const [description, setDescription] = useState(props.start.description);
   const [tags, setTags] = useState(props.start.tags);
   const picture = usePicture(api, props.readProject);
-  const isReady = picture.kind === 'made' && title.trim() !== '';
+  const isReady = picture !== undefined && title.trim() !== '';
   const find = (key: string) => api.text.find(`${kind}Dialog.${key}`);
   return (
     <DialogBox
@@ -71,7 +71,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
       confirm={{
         words: find('confirm'),
         press: () => {
-          if (isReady) props.send({ title, description, tags, thumbnail: picture.thumbnail });
+          if (isReady) props.send({ title, description, tags, thumbnail: picture });
         },
       }}
       cancel={{ words: find('cancel'), press: props.cancel }}

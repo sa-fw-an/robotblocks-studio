@@ -1,4 +1,4 @@
-import { getDb, numberOf, textOf } from '../lib/db.ts';
+import { countRows, getDb, textOf } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
 import { PUBLIC_PROJECT_COLUMNS } from './project-columns.ts';
 
@@ -41,14 +41,11 @@ export function listMakerPlaylists(username: string): Row[] {
 }
 
 function countNotShown(id: string): number {
-  const row = getDb()
-    .prepare(
-      `SELECT count(*) AS total
-       FROM playlist_projects JOIN projects ON projects.repoName = playlist_projects.repoName
-       WHERE playlistId = ? AND visible = 0`,
-    )
-    .get(id);
-  return row === undefined ? 0 : numberOf(row, 'total');
+  return countRows(
+    `FROM playlist_projects JOIN projects ON projects.repoName = playlist_projects.repoName
+     WHERE playlistId = ? AND visible = 0`,
+    id,
+  );
 }
 
 /** One playlist with its projects in order, or undefined when there is none that `accountId` may see. Its owner

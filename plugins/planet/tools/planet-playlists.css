@@ -127,21 +127,11 @@
   width: 100%;
 }
 
-.planet-viewer-bar {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
 .planet-viewer-steps {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   font-variant-numeric: tabular-nums;
-}
-
-[dir='rtl'] .planet-viewer .rbs-icon:is(.rbs-icon-previous, .rbs-icon-next) {
-  transform: scaleX(-1);
 }
 
 .planet-checks {

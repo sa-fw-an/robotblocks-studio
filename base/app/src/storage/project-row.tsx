@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { shownTitle } from '../shown-title';
 import { fillWords } from '../window/language-files';
 import type { MenuItem } from '../menu';
 import { MenuButton } from '../window/MenuButton';
@@ -236,7 +237,7 @@ export function ProjectRow(props: ProjectRowProps) {
   const [mode, setMode] = useState<RowMode>('normal');
   const [isBackFromRename, setIsBackFromRename] = useState(false);
   const titleId = useId();
-  const title = project.title === '' ? findText('window.untitled') : project.title;
+  const title = shownTitle(project.title, findText);
   return (
     <li className="rbs-project-row" aria-current={props.openWords !== undefined || undefined}>
       <span className="rbs-project-words">

@@ -129,25 +129,15 @@ function hasLessonDataEvidence(
   criterion: Criterion,
   check: LessonCheck,
 ): boolean {
-  if (criterion === 'completePattern') return isLessonDone(project, check);
+  if (criterion === 'lessonGoal') return isLessonDone(project, check);
   if (criterion === 'changedOctave') {
     return hasChangedOctave(project, check.kind === 'pattern' ? check.octaves : undefined);
-  }
-  if (criterion === 'completePhraseWorkflow') {
-    return check.kind === 'phraseMakerDrums' && isPhraseLessonDone(project, check.leastDrums);
   }
   return hasActionNameEvidence(project, criterion, check);
 }
 
-// The badges for a lesson's goal, which any lesson can earn, and the hidden discoveries that need more than one block.
+// The hidden discoveries that need more than one block.
 const WORK_BADGES: Partial<Record<Criterion, (project: Project) => boolean>> = {
-  completeRhythmWorkflow: isRhythmMakerDone,
-  completeBasicShapeSet: isShapeSetDone,
-  completeAnimatedPolyrhythm: isPolyrhythmDone,
-  completeCircularRhythmRing: isSignalRingDone,
-  completeTwinkleForm: isTwinkleDone,
-  completeMetronome: isMetronomeDone,
-  completePianoKeys: isPianoDone,
   completedTwoPartForm: isTwoPartForm,
   changedPhraseDrums: hasChangedPhraseDrums,
   createdPhraseVariation: hasCreatedPhraseVariation,

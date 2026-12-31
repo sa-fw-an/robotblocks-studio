@@ -11,7 +11,7 @@ import { limitOpenCalls } from './open-calls.ts';
 import { MANY_PARTS, readJson } from './read-body.ts';
 import { findHandler } from './routes.ts';
 import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './routes.ts';
-import { makeEventsRoute } from './routes/events.ts';
+import { makeEventsRoute, MOST_OPEN_CONNECTIONS } from './routes/events.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
 // A caller that sends slowly on purpose holds a connection open for nothing. Node's own limits are 60
@@ -86,7 +86,7 @@ async function answerRoute(request: Request, response: Response, handler: Handle
 }
 
 function sendReply(request: IncomingMessage, response: ServerResponse, reply: Reply): void {
-  writeJson(response, reply, {});
+  writeJson(response, reply);
   // The rest of a refused body is never read: hang up once the answer is sent.
   if (BODY_REPLIES.includes(reply)) {
     response.on('finish', () => {
@@ -176,7 +176,8 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
   app.use(checkCaller(config.allowedOrigins));
   app.use(limitOpenCalls());
   app.use(guardBodies());
-  app.get('/events', makeEventsRoute(featuresOn));
+  const eventLimits = { perCaller: MOST_OPEN_CONNECTIONS, total: Infinity };
+  app.get('/events', limitOpenCalls(eventLimits), makeEventsRoute(featuresOn));
   app.use(answerOwnRoutes(routes));
   for (const { path, router } of routers) app.use(path, router);
   app.use((request: Request, response: Response) => {

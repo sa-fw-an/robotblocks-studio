@@ -184,25 +184,6 @@
   transform: rotate(45deg);
 }
 
-/* The palette's tile: its block colour, with its icon in the colour of words on blocks, so it reads in every theme. */
-.rbs-tree-swatch {
-  display: grid;
-  flex: none;
-  place-items: center;
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border: 1px solid transparent;
-  border-radius: var(--rbs-radius-badge);
-  color: var(--block-text);
-}
-
-.rbs-tree-swatch .rbs-icon {
-  width: 15px;
-  height: 15px;
-  stroke-width: 2;
-}
-
 .rbs-tree-row:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: -2px;
