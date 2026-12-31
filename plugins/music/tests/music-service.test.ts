@@ -4,9 +4,10 @@ import note from '../blocks/note';
 import hertz from '../blocks/hertz';
 import pitch from '../blocks/pitch';
 import setPan from '../blocks/set-pan';
+import tie from '../blocks/tie';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
-import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -129,6 +130,26 @@ test('a drum volume makes that drum play at its own volume, and leaves other dru
     { instrument: 'drums.kick', volume: 90 },
     { instrument: 'drums.snare', volume: 50 },
   ]);
+});
+
+test('a drum struck in the first note of a tie keeps its own volume', () => {
+  const world: FakeWorld = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
+      function* (ctx) {
+        yield* runInside(pitch, ctx, { pitch: SOL_4 });
+        yield* musicFor(world).playDrum(ctx, 'drums.snare');
+        return undefined;
+      },
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  musicFor(world).setDrumVolume(world.ctx, 'drums.snare', 90);
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toMatchObject([{ at: 0, volume: 50 }]);
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.snare', at: 0, volume: 90 }]);
 });
 
 test('a drum volume also sets the volume of pitches played as that drum', () => {
