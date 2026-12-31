@@ -3,15 +3,10 @@ import { wavePoints, zoomIn, zoomOut } from '../wave-points';
 
 const SIZE = { width: 100, height: 40 };
 
-test('a sample of 1 is drawn at the top, -1 at the bottom and 0 in the middle', () => {
+test('a sample of 1 is drawn at the top, -1 at the bottom and 0 in the middle, across the whole width', () => {
   const points = wavePoints(new Float32Array([1, 0, -1, 0]), SIZE, 1);
 
   expect(points.map((point) => point.y)).toEqual([0, 20, 40, 20]);
-});
-
-test('zoom 1 spreads the whole wave across the width', () => {
-  const points = wavePoints(new Float32Array(4), SIZE, 1);
-
   expect(points.map((point) => point.x)).toEqual([0, 25, 50, 75]);
 });
 
