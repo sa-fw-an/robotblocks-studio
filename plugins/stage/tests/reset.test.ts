@@ -28,40 +28,22 @@ async function startWithDrawing(settings = {}) {
   return world;
 }
 
-test('with "keep drawing" off, Play clears the drawing', async () => {
+test('with "keep drawing" off, Play clears the drawing at once, booking nothing', async () => {
   const world = await startWithDrawing();
-
   await world.playAgain();
-
+  expect(world.bookings).toEqual([]);
   expect(world.stage.picture.drawings).toEqual([]);
   expect(world.stage.picture.background).toBeUndefined();
   expect(world.stage.picture.middle).toEqual({ x: 0, y: 0 });
   expect(world.service.edges().left).toBe(-600);
 });
 
-test('with "keep drawing" on, Play keeps the drawing and background', async () => {
+test('with "keep drawing" on, Play keeps the drawing and background, and takes only the sprites off', async () => {
   const world = await startWithDrawing({ 'stage.keepDrawing': true });
-
   await world.playAgain();
-
   expect(world.stage.picture.drawings).toEqual([LINE]);
   expect(world.stage.picture.background).toEqual({ hue: 20, shade: 50, grey: 100 });
-});
-
-test('Play takes every sprite off the stage, so their plugins show them afresh', async () => {
-  const world = await startWithDrawing({ 'stage.keepDrawing': true });
-
-  await world.playAgain();
-
   expect(world.stage.picture.sprites.size).toBe(0);
-});
-
-test('Play books nothing: the run has not started yet', async () => {
-  const world = await startWithDrawing();
-
-  await world.playAgain();
-
-  expect(world.bookings).toEqual([]);
 });
 
 test('a headless Play leaves the picture alone', async () => {
@@ -72,24 +54,15 @@ test('a headless Play leaves the picture alone', async () => {
   expect(world.stage.picture.drawings).toEqual([LINE]);
 });
 
-test('after a headless run, the next Play with a screen books again', async () => {
+test('after a headless run, the next Play and a clicked stack book again', async () => {
   const world = await startStageWorld();
   await world.playAgain(true);
-
   await world.playAgain(false);
   world.service.draw(1, LINE);
-
-  expect(world.bookings.map((booking) => booking.at)).toEqual([1]);
-});
-
-test('after a headless run, a clicked stack books again', async () => {
-  const world = await startStageWorld();
   await world.playAgain(true);
-
   await world.clickStack();
-  world.service.draw(1, LINE);
-
-  expect(world.bookings.map((booking) => booking.at)).toEqual([1]);
+  world.service.draw(2, LINE);
+  expect(world.bookings.map((booking) => booking.at)).toEqual([1, 2]);
 });
 
 test('scroll in a headless run moves only its own edges, not the stage on screen', async () => {
@@ -146,10 +119,11 @@ test('Play keeps the grid a block showed in the last run of the same project', a
   expect(world.stage.picture.grid).toBe('polar');
 });
 
-test('a loop that begins again keeps the picture until its start is due, then clears it', async () => {
+test('a loop that begins again keeps the picture until its start is due, then clears it and scrolls back', async () => {
   const world = await startWithDrawing();
 
   world.loopAgain();
+  expect(world.service.edges().left).toBe(-600);
   expect(world.stage.picture.drawings).toEqual([LINE]);
   world.service.draw(0, { ...LINE, owner: 'stack-1' });
   world.showBooked();

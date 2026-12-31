@@ -39,20 +39,16 @@ function paintGrid(middle = { x: 0, y: 0 }) {
   return { calls: context.calls, fill, context };
 }
 
-test('a row grid draws each row as a line across the whole view', () => {
-  const { calls } = paintGrid({ x: 100, y: 0 });
+test('a row grid draws rows across the whole view, with its marks held to the edges after a scroll', () => {
+  const { calls, fill } = paintGrid({ x: 100, y: 0 });
 
   expect(calls).toContain('moveTo(-500, 25)');
   expect(calls).toContain('lineTo(700, 25)');
   expect(calls).toContain('lineTo(700, 50)');
-});
-
-test('marks are held to their edge of the view, even after a scroll', () => {
-  const { calls } = paintGrid({ x: 100, y: 0 });
-
   expect(calls).toContain('translate(-500, 0)');
   expect(calls).toContain('translate(700, 0)');
   expect(calls).toContain('fillRect(0, 20, 20, 10)');
+  expect(fill).toHaveBeenCalledWith(new FakePath2D('M 0 0 L 10 0 L 10 10 Z'));
 });
 
 test('grid words are written left to right, so a minus sign stays in front on an RTL page', () => {
@@ -60,12 +56,6 @@ test('grid words are written left to right, so a minus sign stays in front on an
 
   expect(calls).toContain('fillText(-12.5, 0, 0)');
   expect(context.direction).toBe('ltr');
-});
-
-test('a shape is filled from its path data', () => {
-  const { fill } = paintGrid();
-
-  expect(fill).toHaveBeenCalledWith(new FakePath2D('M 0 0 L 10 0 L 10 10 Z'));
 });
 
 test('the row grid service books the grid at its run time, and show grid puts a stage grid back', async () => {

@@ -37,7 +37,7 @@ async function pictureService(): Promise<StagePictureService> {
   return world.api.services.get<StagePictureService>('stage.picture');
 }
 
-test('the picture after a render keeps only the drawings since the last clear', async () => {
+test('the picture after a render keeps the drawings since the last clear, on the default background', async () => {
   const service = await pictureService();
 
   const picture = service.pictureAfter([
@@ -48,13 +48,6 @@ test('the picture after a render keeps only the drawings since the last clear', 
   ]);
 
   expect(picture.drawings).toEqual([line(10)]);
-});
-
-test('with no background block the picture shows the "default background" setting', async () => {
-  const service = await pictureService();
-
-  const picture = service.pictureAfter([]);
-
   expect(picture.background).toEqual(NAMED_COLORS.black);
 });
 

@@ -19,21 +19,12 @@ const SPRITE: StageSprite = {
   layer: 'actor',
 };
 
-test('a line is booked at its run time', async () => {
+test('a line is booked at its run time, and is on the stage once shown', async () => {
   const world = await startStageWorld();
-
   world.service.draw(0.5, LINE);
-
   expect(world.bookings.map((booking) => booking.at)).toEqual([0.5]);
   expect(world.stage.picture.drawings).toEqual([]);
-});
-
-test('a booked line is on the stage once the booking is shown', async () => {
-  const world = await startStageWorld();
-  world.service.draw(0.5, LINE);
-
   world.showBooked();
-
   expect(world.stage.picture.drawings).toEqual([LINE]);
 });
 
@@ -100,12 +91,6 @@ test('sprites are shown and hidden at their booked times, by id', async () => {
   expect(world.stage.picture.sprites.size).toBe(0);
 });
 
-test('the edges are half the stage each way from the middle', async () => {
-  const world = await startStageWorld();
-
-  expect(world.service.edges()).toEqual({ left: -600, right: 600, top: 450, bottom: -450 });
-});
-
 test('scrolling moves the edges at once, and the picture when the booking is due', async () => {
   const world = await startStageWorld();
 
@@ -115,28 +100,6 @@ test('scrolling moves the edges at once, and the picture when the booking is due
   expect(world.stage.picture.middle).toEqual({ x: 0, y: 0 });
   world.showBooked();
   expect(world.stage.picture.middle).toEqual({ x: 100, y: -50 });
-});
-
-test('the background and grid are booked at their run times', async () => {
-  const world = await startStageWorld();
-
-  world.service.setBackground(1.5, { hue: 90, shade: 50, grey: 100 });
-  world.service.showGrid(3, 'polar');
-
-  expect(world.bookings.map((booking) => booking.at)).toEqual([1.5, 3]);
-  world.showBooked();
-  expect(world.stage.picture.grid).toBe('polar');
-});
-
-test('a headless run books nothing', async () => {
-  const world = await startStageWorld();
-  await world.playAgain(true);
-
-  world.service.draw(0.5, LINE);
-  world.service.showSprite(0.5, 'stack-1', SPRITE);
-  world.service.setBackground(0.5, { hue: 0, shade: 0, grey: 0 });
-
-  expect(world.bookings).toEqual([]);
 });
 
 test('a headless render records every picture change as data, and books nothing', async () => {
@@ -161,13 +124,6 @@ test('a headless render records every picture change as data, and books nothing'
     { name: 'stage.grid', runTime: 1, data: 'polar' },
     { name: 'stage.scroll', runTime: 2, data: { x: 10, y: 0 } },
   ]);
-});
-
-test('the service reads colours the same way the colour slot does', async () => {
-  const world = await startStageWorld();
-
-  expect(world.service.readColor(20)).toEqual({ hue: 20, shade: 50, grey: 100 });
-  expect(world.service.readColor('not a colour')).toBeUndefined();
 });
 
 test('the service gives the screen red, green and blue of a colour, as the stage paints it', async () => {

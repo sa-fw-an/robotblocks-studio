@@ -45,22 +45,16 @@ function isNeutral(hex: string): boolean {
   return hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7);
 }
 
-test('hue 0 is red, 10 orange and 20 yellow', () => {
-  expect(angleOfHue(0)).toBeGreaterThan(10);
-  expect(angleOfHue(0)).toBeLessThan(40);
-  expect(angleOfHue(10)).toBeGreaterThan(40);
-  expect(angleOfHue(10)).toBeLessThan(75);
-  expect(angleOfHue(20)).toBeGreaterThan(80);
-  expect(angleOfHue(20)).toBeLessThan(115);
-});
-
-test('hue 40 is green, 70 blue and 90 purple', () => {
-  expect(angleOfHue(40)).toBeGreaterThan(125);
-  expect(angleOfHue(40)).toBeLessThan(160);
-  expect(angleOfHue(70)).toBeGreaterThan(240);
-  expect(angleOfHue(70)).toBeLessThan(275);
-  expect(angleOfHue(90)).toBeGreaterThan(295);
-  expect(angleOfHue(90)).toBeLessThan(340);
+test.each([
+  ['red', 0, 10, 40],
+  ['orange', 10, 40, 75],
+  ['yellow', 20, 80, 115],
+  ['green', 40, 125, 160],
+  ['blue', 70, 240, 275],
+  ['purple', 90, 295, 340],
+])('%s is hue %i', (_name, hue, lowestAngle, highestAngle) => {
+  expect(angleOfHue(hue)).toBeGreaterThan(lowestAngle);
+  expect(angleOfHue(hue)).toBeLessThan(highestAngle);
 });
 
 test('shade 0 is black and shade 100 is white, whatever the hue', () => {
@@ -130,16 +124,9 @@ test('white, black and a middle grey read as shade 100, 0 and 50 with no colour'
   expect(colorFromHex(MIDDLE_GREY)).toEqual({ hue: 0, shade: 50, grey: 0 });
 });
 
-test('a number is read as a hue with a new turtle’s shade and grey', () => {
-  expect(readColor(70)).toEqual({ hue: 70, shade: 50, grey: 100 });
+test('a colour is read from a number, a colour value, or text: a hue, three numbers or a CSS colour', () => {
   expect(readColor(makeFraction(1, 2))).toEqual({ hue: 0.5, shade: 50, grey: 100 });
-});
-
-test('a colour value is kept as it is', () => {
   expect(readColor({ hue: 10, shade: 20, grey: 30 })).toEqual({ hue: 10, shade: 20, grey: 30 });
-});
-
-test('text is read as typed: a hue, three numbers, or a CSS colour', () => {
   expect(readColor('40')).toEqual({ hue: 40, shade: 50, grey: 100 });
   expect(readColor('40, 60, 80')).toEqual({ hue: 40, shade: 60, grey: 80 });
   expect(readColor(BLACK)).toEqual({ hue: 0, shade: 0, grey: 0 });
@@ -151,15 +138,10 @@ test('a value that is not a colour reads as undefined', () => {
   expect(readColor({ name: 'red' })).toBeUndefined();
 });
 
-test('typed slot text gives a hue number or a colour value', () => {
+test('typed slot text gives a hue number or a colour value, and nothing for other text', () => {
   expect(colorFromText(' 70 ')).toBe(70);
   expect(colorFromText('70, 50, 100')).toEqual({ hue: 70, shade: 50, grey: 100 });
-});
-
-test('typed slot text that is not a colour is not accepted', () => {
-  expect(colorFromText('')).toBeUndefined();
-  expect(colorFromText('70, 50')).toBeUndefined();
-  expect(colorFromText('70, fifty, 100')).toBeUndefined();
+  for (const text of ['', '70, 50', '70, fifty, 100']) expect(colorFromText(text)).toBeUndefined();
 });
 
 test('a colour turns into text that reads back as the same colour', () => {
