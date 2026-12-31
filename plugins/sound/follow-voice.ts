@@ -1,4 +1,4 @@
-import { letGo } from './mic-recording';
+import { askForMicrophone, letGo } from './microphone';
 import type { SoundSingingService, VoiceListener, VoiceProblem } from './services';
 import { makeMomentReader } from './voice-moments';
 
@@ -27,9 +27,7 @@ type VoiceInput = {
 /** The real browser parts: a plain Web Audio analyser behind two filters. */
 export const browserVoiceDevices: VoiceDevices = {
   askForStream: () =>
-    navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-    }),
+    askForMicrophone({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }),
   listen(stream) {
     const context = new AudioContext();
     const source = context.createMediaStreamSource(stream);

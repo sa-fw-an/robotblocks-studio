@@ -41,6 +41,16 @@ test('keeping the work of one tool leaves the work of the others', () => {
   expect(readWork(project, crab)).toBe('claws');
 });
 
+test('a tool block whose id is a name every JavaScript object has starts with no work, and loses its work when gone', () => {
+  const place = { tool: 'sea.net', openedFrom: 'constructor' };
+  expect(readWork(projectWith('constructor'), place)).toBeUndefined();
+
+  const kept = keep(projectWith('constructor'), place, 'grid');
+  const after = keep({ ...kept, blocks: {}, stacks: [] }, FROM_LIST, 'new');
+
+  expect(after.pluginData).toEqual({ app: { toolWork: { 'sea.net': { '': 'new' } } } });
+});
+
 test('the work of a tool block that is gone is dropped the next time its tool keeps work', () => {
   const kept = keep(projectWith('b1'), FROM_B1, 'grid');
 

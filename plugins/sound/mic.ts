@@ -1,17 +1,18 @@
 import type { EngineApi } from '@rbs/plugin-api';
-import { findPitch } from './find-pitch';
-import { letGo, makeMicRecording, startBrowserRecorder } from './mic-recording';
+import { findPitch, pitchWindow } from './find-pitch';
+import { makeMicRecording, startBrowserRecorder } from './mic-recording';
 import type { ClipRecorder } from './mic-recording';
+import { askForMicrophone, letGo } from './microphone';
 import type { MicReading, SoundMicService } from './services';
 
-// 2048 samples is about 46 ms at 44.1 kHz: long enough for a low voice, short enough to follow it.
-const SAMPLE_COUNT = 2048;
 const LOUDEST = 100;
 const SILENT: MicReading = { loudness: 0, hz: 0 };
 
 /** The open microphone as the service reads it: its latest stretch of the sound wave. */
 type MicInput = {
   sampleRate: number;
+  // As many as finding a pitch needs: long enough for a low voice, short enough to follow it.
+  sampleCount: number;
   readWave(into: Float32Array<ArrayBuffer>): void;
   close(): void;
 };
@@ -20,22 +21,23 @@ type MicInput = {
 export type MicDevices = {
   // Rejects when the user says no, or there is no microphone.
   askForStream(): Promise<MediaStream>;
-  listen(stream: MediaStream, sampleCount: number): MicInput;
+  listen(stream: MediaStream): MicInput;
   startRecorder(stream: MediaStream): ClipRecorder;
 };
 
 /** The real browser parts: a plain Web Audio analyser, outside Tone, as it only listens. */
 export const browserMicDevices: MicDevices = {
-  askForStream: () => navigator.mediaDevices.getUserMedia({ audio: true }),
+  askForStream: () => askForMicrophone(true),
   startRecorder: startBrowserRecorder,
-  listen(stream, sampleCount) {
+  listen(stream) {
     const context = new AudioContext();
     const source = context.createMediaStreamSource(stream);
     const analyser = context.createAnalyser();
-    analyser.fftSize = sampleCount;
+    analyser.fftSize = pitchWindow(context.sampleRate);
     source.connect(analyser);
     return {
       sampleRate: context.sampleRate,
+      sampleCount: analyser.fftSize,
       readWave: (into) => {
         analyser.getFloatTimeDomainData(into);
       },
@@ -54,7 +56,7 @@ function readLoudness(wave: Float32Array): number {
 }
 
 function readMic(input: MicInput): MicReading {
-  const wave = new Float32Array(SAMPLE_COUNT);
+  const wave = new Float32Array(input.sampleCount);
   input.readWave(wave);
   return {
     loudness: readLoudness(wave),
@@ -86,8 +88,14 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
     letGo(stream);
     return false;
   }
+  try {
+    state.input = devices.listen(stream);
+  } catch {
+    // Some browsers refuse a microphone whose sample rate is not the speakers': the same answer as none.
+    letGo(stream);
+    return false;
+  }
   state.stream = stream;
-  state.input = devices.listen(stream, SAMPLE_COUNT);
   return true;
 }
 

@@ -90,7 +90,60 @@ test('a file it can not read says why: not MIDI, cut short, time in frames a sec
   const whole = midiFile(0, [[...noteOn(0, 60), ...noteOff(QUARTER, 60)]]);
 
   expect(readMidi(new TextEncoder().encode('Hello, this is text'))).toEqual({ problem: 'notMidi' });
-  expect(readMidi(whole.slice(0, whole.length - 6))).toEqual({ problem: 'broken' });
+  expect(readMidi(whole.slice(0, whole.length - 12))).toEqual({ problem: 'broken' });
   expect(readMidi(midiFile(0, [[]], 0xe728))).toEqual({ problem: 'smpteTime' });
   expect(readMidi(midiFile(2, [[]]))).toEqual({ problem: 'severalSongs' });
+});
+
+test('a last track cut short keeps every whole event before the cut', () => {
+  const events = [...noteOn(0, 60), ...noteOff(QUARTER, 60), ...noteOn(0, 62)];
+  const whole = midiFile(1, [[...tempo(0, 500_000)], events]);
+  const eventsWithout = (missingBytes: number) =>
+    readFile(whole.slice(0, whole.length - missingBytes)).tracks[1]?.length;
+
+  // The end of the track is 4 bytes, and the last note before it 4 more.
+  expect([1, 2, 3, 4].map(eventsWithout)).toEqual([3, 3, 3, 3]);
+  expect([5, 8].map(eventsWithout)).toEqual([2, 2]);
+});
+
+test('a file cut short before its last track, or before that track has a note, is broken', () => {
+  const song = [...noteOn(0, 60), ...noteOff(QUARTER, 60)];
+  const cut = (tracks: number[][], missingBytes: number) => {
+    const whole = midiFile(1, tracks);
+    return readMidi(whole.slice(0, whole.length - missingBytes));
+  };
+
+  // An empty track is 12 bytes: its name, its length and its end.
+  expect(cut([song, []], 13)).toEqual({ problem: 'broken' });
+  expect(cut([song, []], 12)).toEqual({ problem: 'broken' });
+  expect(cut([song, []], 1)).toEqual({ problem: 'broken' });
+  expect(cut([[0, 0x90, 0xff, 100, ...song]], 1)).toEqual({ problem: 'broken' });
+});
+
+test('a chunk that is not a track, and bytes after the last track, are skipped', () => {
+  const file = midiFile(0, [noteOn(0, 60)]);
+  const junk = [...new TextEncoder().encode('Junk'), 0, 0, 0, 2, 0x90, 60];
+  const withJunk = Uint8Array.from([...file.slice(0, 14), ...junk, ...file.slice(14), 42]);
+
+  expect(readFile(withJunk)).toEqual(readFile(file));
+});
+
+test('running status goes on after a text or a system exclusive message in between', () => {
+  const text = [0, 0xff, 0x01, 1, 65];
+  const exclusive = [0, 0xf0, 2, 0x7e, 0xf7];
+  const events = [...noteOn(0, 60), ...text, 0, 62, 100, ...exclusive, 0, 64, 100];
+
+  const keys = readFile(midiFile(0, [events])).tracks[0]?.map((event) =>
+    event.kind === 'note' ? event.key : event.kind,
+  );
+  expect(keys).toEqual([60, 62, 64, 'end']);
+});
+
+test('a wait may take 1 to 4 bytes, with zeros in front, but not 5', () => {
+  const waits = [[0x60], [0x80, 0x60], [0x80, 0x80, 0x60], [0x80, 0x80, 0x80, 0x60]];
+  const fileWith = (wait: number[]) => midiFile(0, [[...wait, 0x90, 60, 100]]);
+
+  for (const wait of waits) expect(readFile(fileWith(wait)).tracks[0]?.[0]?.tick).toBe(96);
+  expect(readFile(fileWith([0xff, 0xff, 0xff, 0x7f])).tracks[0]?.[0]?.tick).toBe(2 ** 28 - 1);
+  expect(readMidi(fileWith([0x80, 0x80, 0x80, 0x80, 0x60]))).toEqual({ problem: 'broken' });
 });

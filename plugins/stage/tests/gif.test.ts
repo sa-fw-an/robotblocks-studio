@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { composeFrames } from '../gif-frames';
 import { decodeLzw } from '../gif-lzw';
 import { readGif } from '../gif-read';
-import { writeGif } from './gif-bytes';
+import { packWithoutClearing, writeGif } from './gif-bytes';
 import type { TestGif } from './gif-bytes';
 
 const WHITE: [number, number, number] = [255, 255, 255];
@@ -77,6 +77,23 @@ test('a two-frame GIF gives each frame with its delay, and its loop count', () =
     [[...BLUE, 255]],
   ]);
   expect(file.loopCount).toBe(0);
+});
+
+test('the older looping mark, ANIMEXTS1.0, loops a GIF too', () => {
+  const image = { width: 1, height: 1, indices: [1] };
+  const gif = { width: 1, height: 1, colors: COLORS, loopCount: 3, images: [image, image] };
+
+  expect(readGif(writeGif({ ...gif, loopingApp: 'ANIMEXTS1.0' }))?.loopCount).toBe(3);
+  expect(readGif(writeGif({ ...gif, loopingApp: 'SOMEAPP 1.0' }))?.loopCount).toBeUndefined();
+});
+
+test('a picture with more codes than the table holds keeps its pixels, however many clear codes start it', () => {
+  const indices = Array.from({ length: 6000 }, (_unused, at) => (at * at + (at >> 3)) % 4);
+
+  for (const clearCount of [0, 1, 2]) {
+    const data = packWithoutClearing(indices, clearCount);
+    expect([...decodeLzw(data, 2, indices.length)]).toEqual(indices);
+  }
 });
 
 test('a transparent pixel shows what the frame before left there', () => {

@@ -17,6 +17,8 @@ note), each track, the ticks between events, running status (an event that leave
 byte repeats the last one), note on and note off (a note on with velocity 0 is a note off),
 program changes, and the meta events for track name, tempo, time signature and key signature.
 System exclusive messages, pressure, controllers and pitch bend are read past and left out.
+A last track cut short, as when a file loses its last bytes, keeps every whole event before the cut.
+When that leaves no note, the file is broken.
 
 `midi-song.ts` then turns the file into the shape every importer shares, an imported song (see
 the `import-song` plugin), which writes the blocks:
@@ -54,6 +56,8 @@ the `import-song` plugin), which writes the blocks:
 
 Not a MIDI file, broken or cut short, time counted in film frames (SMPTE) instead of beats, and
 several songs one after another (format 2). Each is said kindly in the window; nothing is added.
+A tuned part with more than 1000 notes at once is said to be broken: each could need a Start stack
+of its own, and writing them would freeze the page.
 
 ## Needs
 

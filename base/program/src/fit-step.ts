@@ -1,3 +1,4 @@
+import { ownField } from '@rbs/plugin-api';
 import type { Change, EditStep, Project } from '@rbs/plugin-api';
 import { applyChange } from './apply-change';
 import { checkProject, copyOuterLists } from './apply-step';
@@ -11,7 +12,7 @@ export type FittedStep = { step: EditStep; project: Project };
 
 // Two people may change different parts of one plugin's data at once, like two sliders of a tool.
 function fitPluginData(project: Project, change: PluginDataChange): Change {
-  const now = project.pluginData[change.plugin];
+  const now = ownField(project.pluginData, change.plugin);
   const joined = joinPluginData(now, change.before, change.after);
   if (joined === undefined) return change;
   const { kind, plugin } = change;

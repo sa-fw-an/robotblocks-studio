@@ -1,3 +1,4 @@
+import { ownField } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, Project } from '@rbs/plugin-api';
 import { compareText } from './block-order';
 import { isSameValue } from './same-value';
@@ -65,7 +66,7 @@ function listChangedBlocks(before: Project, after: Project): BlockId[] {
 
 /** What changed between two versions of the project, after steps from other people came in. */
 export function describeShared(before: Project, after: Project): ChangedMessage {
-  const isIn = (project: Project, id: BlockId) => project.blocks[id] !== undefined;
+  const isIn = (project: Project, id: BlockId) => ownField(project.blocks, id) !== undefined;
   const added = Object.keys(after.blocks).filter((id) => !isIn(before, id));
   const removed = Object.keys(before.blocks).filter((id) => !isIn(after, id));
   const changed = listChangedBlocks(before, after).filter((id) => isIn(before, id));

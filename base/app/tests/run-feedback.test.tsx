@@ -54,6 +54,21 @@ test('a failed block shows a red outline and its plugin message, read as its des
   expect(descriptionOf(step())).toBe('That is too far.');
 });
 
+// Every JavaScript object has a `constructor`, so a plain look-up finds a failure that never happened.
+test('a block whose id is constructor turns red, and is said out loud, only once it fails', async () => {
+  const blocks = { constructor: { name: 'toy.step', slots: { far: 1 } } };
+  const mounted = await mountEditor(makeToyProject(blocks, [{ top: 'constructor', x: 0, y: 0 }]));
+  expect(step().className).not.toContain('is-failed');
+
+  act(() => {
+    mounted.run.send('run.blockFailed', { block: 'constructor', code: 'tooFar', params: {} });
+  });
+  await act(() => Promise.resolve());
+
+  expect(step().className).toContain('is-failed');
+  expect(mounted.announcer.read().assertive).toBe('Problem in step: That is too far.');
+});
+
 test("a failed block's outline takes the theme's error colour", async () => {
   const mounted = await mountEditor(project);
 

@@ -10,7 +10,7 @@ import type {
 import { exactSteps, FINE_CLOSENESS_STEPS, stepsToWholeNotes, wideStepOf } from './grid-steps';
 import { findParts } from './midi-parts';
 import type { MidiChange, MidiPart } from './midi-parts';
-import { placeNotes } from './note-places';
+import { hasTooManyAtOnce, placeNotes } from './note-places';
 import type { NotePlace } from './note-places';
 import { readMidi } from './read-midi';
 
@@ -97,6 +97,10 @@ export function readMidiSongs(bytes: Uint8Array, generalMidi: GeneralMidi): Song
   if ('problem' in read) return read;
   const { ticksPerQuarter, parts, changes } = findParts(read.file);
   const placed = parts.map((part) => ({ part, places: placeNotes(part, ticksPerQuarter) }));
+  // A drum is never held, so drums never need more stacks.
+  if (placed.some(({ part, places }) => !part.isDrum && hasTooManyAtOnce(places))) {
+    return { problem: 'broken' };
+  }
   const song: ImportedSong = {
     changes: [...MIDI_START, ...changes].flatMap((change) => songChange(change, ticksPerQuarter)),
     parts: placed.map((part) => songPart(part, generalMidi)),

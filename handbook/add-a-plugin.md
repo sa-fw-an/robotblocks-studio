@@ -44,7 +44,7 @@ export default {
 
 - `needs`: plugins that must be on first, like `['stage']` if you draw.
 - `optionalNeeds`: plugins you use only if they are on.
-- `linkNames`: the names in a page address whose links your plugin opens, like `['id']` for `?id=rain-song`. A visit by such a link turns your plugin on.
+- `linkNames`: the names in a page address whose links your plugin opens, like `['id']` for `?id=rain-song`. A visit by such a link turns your plugin on. Add the name to `LINK_PARAMETERS` in `apps/studio/sw/sw.ts` too, so the link also opens offline.
 - `group`: the heading Settings › Blocks and tools lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. A test checks that every plugin names one.
 - `version`: starts at 1. It goes up only when your saved data changes shape (see [add-a-block.md](add-a-block.md#released-names)).
 

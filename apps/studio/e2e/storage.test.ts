@@ -25,6 +25,33 @@ test('Autosave survives a tab crash', async ({ page, context }) => {
   await expect(workspaceBlocks(reopened)).toHaveCount(1);
 });
 
+// Runs in the page before the app: keeps each database the app opens, so a test can close them all, as a browser sometimes does.
+function keepDatabases(): void {
+  const opened: IDBDatabase[] = [];
+  Reflect.set(window, 'openedDatabases', opened);
+  const open = indexedDB.open.bind(indexedDB);
+  indexedDB.open = (...args) => {
+    const request = open(...args);
+    request.addEventListener('success', () => opened.push(request.result));
+    return request;
+  };
+}
+
+test('a block added after the browser closed its storage is saved', async ({ page }) => {
+  await page.addInitScript(keepDatabases);
+  await openApp(page);
+
+  const closedCount = await page.evaluate(() => {
+    const opened = Reflect.get(window, 'openedDatabases') as IDBDatabase[];
+    for (const database of opened) database.close();
+    return opened.length;
+  });
+  expect(closedCount).toBeGreaterThan(0);
+  await paletteBlock(page, 'repeat 4').click();
+
+  await expect.poll(() => readStore(page, 'projects')).toContain('logic.repeat');
+});
+
 for (const { way, leave } of [
   { way: 'a reload', leave: (page: Page) => page.reload() },
   { way: 'closing the tab', leave: (page: Page) => page.close({ runBeforeUnload: true }) },

@@ -20,6 +20,7 @@ It imports nothing from the other layers.
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `clear-project.ts` | `clearProjectChanges`: the changes that take away every stack and block, for a step that puts new ones in their place |
 | `setting-change.ts` | `settingChange`: the change that sets a plugin's project setting, for an edit step |
+| `own-field.ts` | `ownField`: looks up a name that may come from a file, never finding what every JavaScript object has, like `constructor` |
 | `project-links.ts` | `listChain`, `listBlocksFrom` and `findParentLink`: read how a project's blocks hang together |
 | `match-kept.ts` | `matchKept`: finds which kept work still belongs to a tool block after its blocks changed |
 | `show-made.ts` | `applyAndShow` and `showMade`: show the blocks a tool made, as they may land out of view |
@@ -29,7 +30,7 @@ It imports nothing from the other layers.
 | `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar: one main action first, and a ⋯ menu for the less used ones), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |
 | `tool-number-box.tsx` | `ToolNumberBox`: a box for a typed number, taken on Enter or when the box is left |
 | `tool-player.ts` | `useToolPlayer`: plays one preview at a time for a tool, with the step that sounds now, and stops it when the tool closes |
-| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for the app's own database and a plugin's |
+| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for the app's own database and a plugin's. `keepDatabaseOpen`: opens one, and opens it again when the browser closed it by itself |
 | `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
 | `choice-menu.tsx` | `ChoiceMenu`: an icon button for a small header that opens a menu of on/off switches and one-of choices, with what is on ticked. It shares the dropdown's look |
 | `menu-keys.ts` | `moveMenuFocus`: moves the focus in an open menu. Every menu uses it, so the arrows wrap round, and Home and End go to the ends |

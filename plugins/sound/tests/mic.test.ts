@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { pitchWindow } from '../find-pitch';
 import { makeMicService } from '../mic';
 import type { MicDevices } from '../mic';
 
@@ -38,6 +39,7 @@ function makeFakeDevices(options: FakeSound & { isRefused?: boolean } = {}) {
     },
     listen: () => ({
       sampleRate,
+      sampleCount: pitchWindow(sampleRate),
       readWave: (into) => {
         events.push('wave read');
         into.forEach((_sample, index) => {
@@ -91,7 +93,7 @@ function richTone(hz: number) {
     0.1 * wave(1, seconds) + 0.3 * wave(2, seconds) + 0.2 * wave(3, seconds);
 }
 
-test.each([44_100, 48_000])(
+test.each([44_100, 48_000, 88_200, 96_000])(
   'at %i samples a second, every semitone from 60 Hz to 1500 Hz reads within 3 cents',
   async (sampleRate) => {
     for (let hz = 60; hz <= 1500; hz *= 2 ** (1 / 12)) {
@@ -116,6 +118,21 @@ test('a refused microphone opens as false and keeps reading silence', async () =
 
   expect(await mic.open()).toBe(false);
   expect(mic.read().loudness).toBe(0);
+});
+
+test('a microphone the browser can not listen to is let go, and opens as false', async () => {
+  const { devices, events, answer } = makeFakeDevices();
+  const listen = () => {
+    throw new DOMException('Sample rates differ', 'NotSupportedError');
+  };
+  const mic = makeMicService({ ...devices, listen }, LIVE);
+
+  const opened = mic.open();
+  answer();
+
+  expect(await opened).toBe(false);
+  expect(events).toEqual(['asked', 'track stopped']);
+  expect(mic.read()).toEqual({ loudness: 0, hz: 0 });
 });
 
 test('asking twice while waiting asks the user once', async () => {

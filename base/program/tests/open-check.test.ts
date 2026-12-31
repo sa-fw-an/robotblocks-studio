@@ -37,6 +37,24 @@ const LINK_CASES: RepairCase[] = [
     },
   },
   {
+    name: 'links and stacks naming what every JavaScript object has are broken like any other',
+    blocks: {
+      b1: { name: 'logic.start', inside: { do: 'toString' } },
+      b2: { name: 'logic.repeat', slots: { times: { block: 'constructor' } } },
+    },
+    stacks: [START_AT_TOP, { top: 'b2', x: 0, y: 100 }, { top: 'valueOf', x: 0, y: 200 }],
+    problems: [
+      { kind: 'brokenLink', block: 'b1' },
+      { kind: 'brokenLink', block: 'b2' },
+      { kind: 'brokenLink', block: 'valueOf' },
+    ],
+    checkRepaired: (project) => {
+      expect(project.blocks.b1).toEqual({ name: 'logic.start' });
+      expect(project.blocks.b2?.slots).toEqual({ times: null });
+      expect(stackTops(project)).toEqual(['b1', 'b2']);
+    },
+  },
+  {
     name: 'a block with two parents keeps the first link',
     blocks: {
       b1: { name: 'logic.start', inside: { do: 'b2' } },

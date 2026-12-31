@@ -122,6 +122,8 @@ class FakeDatabase {
   private stores = new Map<string, StoreData>();
   // A test sets this to make every write fail as a full disk does.
   isFull = false;
+  // A test sets this to close the connection as a browser does by itself. Opening again clears it.
+  isClosed = false;
   private lastWrite = Promise.resolve();
 
   createObjectStore(name: string, options: { keyPath?: string } = {}) {
@@ -144,6 +146,7 @@ class FakeDatabase {
   }
 
   transaction(_stores: string | string[], mode = 'readonly'): FakeTransaction {
+    if (this.isClosed) throw new DOMException('It is closing', 'InvalidStateError');
     if (mode !== 'readwrite') {
       const turn = { ready: Promise.resolve(), finish: () => undefined };
       return new FakeTransaction(this, false, turn);
@@ -167,6 +170,7 @@ export function makeFakeIndexedDb() {
     setTimeout(() => {
       if (!isMade) request.onupgradeneeded?.();
       isMade = true;
+      database.isClosed = false;
       request.onsuccess?.();
     });
     return request;

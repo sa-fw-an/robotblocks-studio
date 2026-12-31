@@ -272,7 +272,7 @@ export type SoundSingingService = {
 
 /** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler. */
 export type SoundMicService = {
-  /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none. Close it once for each open, refused or not. */
+  /** Asks for the microphone, after a click like Play. Resolves to false if the user says no, there is none, or the browser can't listen to it. Close it once for each open, refused or not. */
   open(): Promise<boolean>;
   /** What it hears at this moment. */
   read(): MicReading;

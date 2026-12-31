@@ -1,3 +1,4 @@
+import { letGo } from './microphone';
 import type { RecordedClip } from './services';
 
 /** A recording in progress. Stopping it gives back the clip. */
@@ -17,15 +18,18 @@ export function startBrowserRecorder(stream: MediaStream): ClipRecorder {
   const recorder = new MediaRecorder(stream);
   const chunks: Blob[] = [];
   recorder.addEventListener('dataavailable', (event) => chunks.push(event.data));
+  // Listened for from the start, as an unplugged microphone stops the recorder by itself.
+  const clip = new Promise<RecordedClip>((resolve) => {
+    recorder.addEventListener('stop', () => {
+      resolve(toClip(chunks, recorder.mimeType));
+    });
+  });
   recorder.start();
   return {
-    stop: () =>
-      new Promise((resolve) => {
-        recorder.addEventListener('stop', () => {
-          void toClip(chunks, recorder.mimeType).then(resolve);
-        });
-        recorder.stop();
-      }),
+    stop: () => {
+      if (recorder.state !== 'inactive') recorder.stop();
+      return clip;
+    },
   };
 }
 
@@ -42,11 +46,6 @@ type RecordingDevices = {
   askForStream(): Promise<MediaStream>;
   startRecorder(stream: MediaStream): ClipRecorder;
 };
-
-/** Lets go of a microphone stream: the browser's recording light goes out. */
-export function letGo(stream: MediaStream | undefined): void {
-  for (const track of stream?.getTracks() ?? []) track.stop();
-}
 
 async function askAndRecord(devices: RecordingDevices, state: RecordingState): Promise<boolean> {
   let stream: MediaStream;

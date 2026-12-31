@@ -46,6 +46,13 @@ test('two people who each save the first field both keep it', () => {
   expect(both.data()).toEqual({ levels: { a: 5, b: 7 } });
 });
 
+test('a field named constructor that the other person took away stays away', () => {
+  const both = changeAtOnce({ a: 1, constructor: 5 }, { a: 2, constructor: 5 }, { a: 1 });
+
+  expect(both.dropped).toBe(0);
+  expect(both.data()).toEqual({ a: 2 });
+});
+
 test('two people who change the same field keep the first one the server got', () => {
   const both = changeAtOnce({ a: 1 }, { a: 5 }, { a: 7 });
 

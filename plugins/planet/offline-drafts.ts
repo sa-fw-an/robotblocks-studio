@@ -1,4 +1,5 @@
-import { requestResult, writeCommitted } from '@rbs/plugin-api';
+import { keepDatabaseOpen, requestResult, writeCommitted } from '@rbs/plugin-api';
+import type { BeginTransaction } from '@rbs/plugin-api';
 import { fieldsOf } from './read-fields';
 import type { NewProject } from './project-calls';
 
@@ -74,10 +75,10 @@ function countWaiting(drafts: readonly Draft[], repoName: string): number {
 
 // Runs one change in a write transaction, and ends once the browser has committed it.
 async function change(
-  database: IDBDatabase,
+  begin: BeginTransaction,
   work: (store: IDBObjectStore) => Promise<boolean>,
 ): Promise<boolean> {
-  const transaction = database.transaction(DRAFTS, 'readwrite');
+  const transaction = await begin(DRAFTS, 'readwrite');
   const commit = writeCommitted(transaction, 'A draft write failed');
   const isDone = await work(transaction.objectStore(DRAFTS));
   await commit;
@@ -102,18 +103,18 @@ async function rename(store: IDBObjectStore, from: string, to: string): Promise<
 
 /** Opens the browser database that keeps drafts. It is apart from the app's own, so the base never needs to know about it. */
 export async function openDraftStorage(): Promise<DraftStorage> {
-  const database = await openDatabase();
+  const begin = await keepDatabaseOpen(openDatabase);
   return {
-    list: () => listIn(database.transaction(DRAFTS).objectStore(DRAFTS)),
-    add: (draft) => change(database, (store) => add(store, draft)),
+    list: async () => listIn((await begin(DRAFTS)).objectStore(DRAFTS)),
+    add: (draft) => change(begin, (store) => add(store, draft)),
     remove: async (id) => {
-      await change(database, (store) => {
+      await change(begin, (store) => {
         store.delete(id);
         return Promise.resolve(true);
       });
     },
     rename: async (from, to) => {
-      await change(database, (store) => rename(store, from, to));
+      await change(begin, (store) => rename(store, from, to));
     },
   };
 }
