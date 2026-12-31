@@ -40,7 +40,8 @@ export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './c
 export { definePlugin } from './define-plugin';
 export { DialogBox } from './dialog-box';
 export type { DialogBoxProps, DialogButton } from './dialog-box';
-export { requestResult, writeCommitted } from './browser-database';
+export { keepDatabaseOpen, requestResult, writeCommitted } from './browser-database';
+export type { BeginTransaction } from './browser-database';
 export { downloadFile } from './download-file';
 export { Dropdown } from './dropdown';
 export type { DropdownProps } from './dropdown';

@@ -29,7 +29,7 @@ It imports nothing from the other layers.
 | `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar: one main action first, and a ⋯ menu for the less used ones), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |
 | `tool-number-box.tsx` | `ToolNumberBox`: a box for a typed number, taken on Enter or when the box is left |
 | `tool-player.ts` | `useToolPlayer`: plays one preview at a time for a tool, with the step that sounds now, and stops it when the tool closes |
-| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for the app's own database and a plugin's |
+| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for the app's own database and a plugin's. `keepDatabaseOpen`: opens one, and opens it again when the browser closed it by itself |
 | `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
 | `choice-menu.tsx` | `ChoiceMenu`: an icon button for a small header that opens a menu of on/off switches and one-of choices, with what is on ticked. It shares the dropdown's look |
 | `menu-keys.ts` | `moveMenuFocus`: moves the focus in an open menu. Every menu uses it, so the arrows wrap round, and Home and End go to the ends |

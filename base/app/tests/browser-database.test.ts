@@ -118,3 +118,41 @@ test('a write is committed at once, so a page that is going away keeps it', asyn
 
   expect(steps).toEqual(['put', 'commit']);
 });
+
+test('a save after the browser closed the database by itself opens it again and is stored', async () => {
+  const { database, request, open } = stubIndexedDb();
+  const transaction = Object.assign(new EventTarget(), {
+    objectStore: () => ({ put: vi.fn() }),
+    commit: () => transaction.dispatchEvent(new Event('complete')),
+  });
+  database.transaction.mockReturnValue(transaction).mockImplementationOnce(() => {
+    throw new DOMException('The database connection is closing', 'InvalidStateError');
+  });
+  const opening = openBrowserDatabase('robotblocks:/');
+  request.onsuccess?.();
+  const saving = (await opening).write([{ store: 'projects', key: 'p1', value: 'text' }]);
+  await vi.waitFor(() => {
+    expect(open).toHaveBeenCalledTimes(2);
+  });
+  request.onsuccess?.();
+
+  await expect(saving).resolves.toBeUndefined();
+});
+
+test('a write the browser cut off by closing the database fails, and is not written again', async () => {
+  const { database, request, open } = stubIndexedDb();
+  const transaction = Object.assign(new EventTarget(), {
+    error: new DOMException('Connection is closing', 'AbortError'),
+    objectStore: () => ({ put: vi.fn() }),
+    commit: () => transaction.dispatchEvent(new Event('abort')),
+  });
+  database.transaction.mockReturnValue(transaction);
+  const opening = openBrowserDatabase('robotblocks:/');
+  request.onsuccess?.();
+
+  const saving = (await opening).write([{ store: 'projects', key: 'p1', value: 'text' }]);
+
+  await expect(saving).rejects.toBe(transaction.error);
+  expect(database.transaction).toHaveBeenCalledTimes(1);
+  expect(open).toHaveBeenCalledTimes(1);
+});

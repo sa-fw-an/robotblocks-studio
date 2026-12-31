@@ -1,4 +1,5 @@
-import { requestResult, writeCommitted } from '@rbs/plugin-api';
+import { keepDatabaseOpen, requestResult, writeCommitted } from '@rbs/plugin-api';
+import type { BeginTransaction } from '@rbs/plugin-api';
 import { MAX_SAVE_POINTS, newestFirst } from './save-point';
 import type { SavePoint } from './save-point';
 import { isStoredSavePoint } from './stored-save-point';
@@ -46,11 +47,11 @@ async function listOf(savePoints: IDBObjectStore, projectId: string): Promise<Sa
 
 // Runs one change in a transaction on both stores, and gives back the project's list once it is committed.
 async function change(
-  database: IDBDatabase,
+  begin: BeginTransaction,
   projectId: string,
   work: (transaction: IDBTransaction) => Promise<void>,
 ): Promise<SavePoint[]> {
-  const transaction = database.transaction([SAVE_POINTS, SAVE_FILES], 'readwrite');
+  const transaction = await begin([SAVE_POINTS, SAVE_FILES], 'readwrite');
   const commit = writeCommitted(transaction, 'A save point write failed');
   await work(transaction);
   const savePoints = await listOf(transaction.objectStore(SAVE_POINTS), projectId);
@@ -92,8 +93,8 @@ async function removeProject(transaction: IDBTransaction, projectId: string): Pr
   removeEach(transaction, await listOf(transaction.objectStore(SAVE_POINTS), projectId));
 }
 
-async function readSaveFile(database: IDBDatabase, id: string): Promise<Uint8Array | undefined> {
-  const transaction = database.transaction(SAVE_FILES);
+async function readSaveFile(begin: BeginTransaction, id: string): Promise<Uint8Array | undefined> {
+  const transaction = await begin(SAVE_FILES);
   const stored: unknown = await requestResult(
     transaction.objectStore(SAVE_FILES).get(id),
     REQUEST_FAILED,
@@ -103,12 +104,12 @@ async function readSaveFile(database: IDBDatabase, id: string): Promise<Uint8Arr
 
 /** Opens the browser database that keeps save points. It is apart from the app's own, so the base never needs to know about it. */
 export async function openSavePointStorage(): Promise<SavePointStorage> {
-  const database = await openDatabase();
+  const begin = await keepDatabaseOpen(openDatabase);
   const changeOf = (projectId: string, work: (transaction: IDBTransaction) => Promise<void>) =>
-    change(database, projectId, work);
+    change(begin, projectId, work);
   return {
-    list: (projectId) =>
-      listOf(database.transaction(SAVE_POINTS).objectStore(SAVE_POINTS), projectId),
+    list: async (projectId) =>
+      listOf((await begin(SAVE_POINTS)).objectStore(SAVE_POINTS), projectId),
     add: (savePoint, saveFile) =>
       changeOf(savePoint.projectId, (transaction) => add(transaction, savePoint, saveFile)),
     rename: (projectId, id, name) =>
@@ -117,6 +118,6 @@ export async function openSavePointStorage(): Promise<SavePointStorage> {
       changeOf(projectId, (transaction) => remove(transaction, projectId, id)),
     removeProject: (projectId) =>
       changeOf(projectId, (transaction) => removeProject(transaction, projectId)),
-    readSaveFile: (id) => readSaveFile(database, id),
+    readSaveFile: (id) => readSaveFile(begin, id),
   };
 }

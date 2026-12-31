@@ -1,4 +1,5 @@
-import { requestResult, writeCommitted } from '@rbs/plugin-api';
+import { keepDatabaseOpen, requestResult, writeCommitted } from '@rbs/plugin-api';
+import type { BeginTransaction } from '@rbs/plugin-api';
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
@@ -13,8 +14,8 @@ function makeStores(database: IDBDatabase): void {
   }
 }
 
-async function readAll(database: IDBDatabase, store: StoreName): Promise<[string, unknown][]> {
-  const objects = database.transaction(store).objectStore(store);
+async function readAll(begin: BeginTransaction, store: StoreName): Promise<[string, unknown][]> {
+  const objects = (await begin(store)).objectStore(store);
   const [keys, values] = await Promise.all([
     requestResult(objects.getAllKeys(), REQUEST_FAILED),
     requestResult<unknown[]>(objects.getAll(), REQUEST_FAILED),
@@ -22,17 +23,17 @@ async function readAll(database: IDBDatabase, store: StoreName): Promise<[string
   return keys.map(String).map((key, index) => [key, values[index]]);
 }
 
-async function readKeys(database: IDBDatabase, store: StoreName): Promise<string[]> {
-  const request = database.transaction(store).objectStore(store).getAllKeys();
+async function readKeys(begin: BeginTransaction, store: StoreName): Promise<string[]> {
+  const request = (await begin(store)).objectStore(store).getAllKeys();
   const keys = await requestResult(request, REQUEST_FAILED);
   return keys.map(String);
 }
 
 // IndexedDB refuses a transaction on no stores, so writing nothing does nothing.
-function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
-  if (writes.length === 0) return Promise.resolve();
+async function write(begin: BeginTransaction, writes: readonly Write[]): Promise<void> {
+  if (writes.length === 0) return;
   const stores = [...new Set(writes.map((entry) => entry.store))];
-  const transaction = database.transaction(stores, 'readwrite');
+  const transaction = await begin(stores, 'readwrite');
   for (const entry of writes) {
     const objects = transaction.objectStore(entry.store);
     if ('remove' in entry) objects.delete(entry.key);
@@ -41,7 +42,7 @@ function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
   const committing = writeCommitted(transaction, 'A browser storage write failed');
   // At once: a page that is going away never gets to commit by itself, and its last save would be lost.
   transaction.commit();
-  return committing;
+  await committing;
 }
 
 // Blocked means a tab of an older version still holds the database open, so the upgrade can't run.
@@ -59,25 +60,23 @@ function opened(request: IDBOpenDBRequest): Promise<IDBDatabase> {
   });
 }
 
+async function read(begin: BeginTransaction, store: StoreName, key: string): Promise<unknown> {
+  return requestResult<unknown>((await begin(store)).objectStore(store).get(key), REQUEST_FAILED);
+}
+
 /** Opens this app folder's IndexedDB database. A database from a newer app version is refused, never deleted. */
 export async function openBrowserDatabase(name: string): Promise<Database> {
-  const request = indexedDB.open(name, DATABASE_VERSION);
-  request.onupgradeneeded = () => {
-    makeStores(request.result);
-  };
-  const database = await opened(request);
-  // A newer version in another tab wants to upgrade: let go, so this tab never blocks it.
-  database.onversionchange = () => {
-    database.close();
-  };
+  const begin = await keepDatabaseOpen(() => {
+    const request = indexedDB.open(name, DATABASE_VERSION);
+    request.onupgradeneeded = () => {
+      makeStores(request.result);
+    };
+    return opened(request);
+  });
   return {
-    read: (store, key) =>
-      requestResult<unknown>(
-        database.transaction(store).objectStore(store).get(key),
-        REQUEST_FAILED,
-      ),
-    readAll: (store) => readAll(database, store),
-    readKeys: (store) => readKeys(database, store),
-    write: (writes) => write(database, writes),
+    read: (store, key) => read(begin, store, key),
+    readAll: (store) => readAll(begin, store),
+    readKeys: (store) => readKeys(begin, store),
+    write: (writes) => write(begin, writes),
   };
 }

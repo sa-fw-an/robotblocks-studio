@@ -2,8 +2,9 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { ServerCheckService } from '../../server-check/services';
 import { syncDrafts } from '../draft-sync';
-import { MOST_WAITING_VERSIONS } from '../offline-drafts';
+import { MOST_WAITING_VERSIONS, openDraftStorage } from '../offline-drafts';
 import type { Draft, DraftStorage } from '../offline-drafts';
+import { makeFakeDraftsDb } from './fake-drafts-db';
 import { addMine, newMine } from '../planet-memory';
 import { findPlanet } from '../planet-state';
 import type { PlanetState } from '../planet-state';
@@ -50,6 +51,16 @@ test('drafts are listed oldest first', async () => {
   await drafts.add(version('a', 'r', '2026-12-01'));
 
   expect((await drafts.list()).map((draft) => draft.id)).toEqual(['a', 'b']);
+});
+
+test('a draft is kept after the browser closed the database by itself', async () => {
+  const { indexedDB, database } = makeFakeDraftsDb();
+  vi.stubGlobal('indexedDB', indexedDB);
+  const storage = await openDraftStorage();
+  database.isClosed = true;
+
+  expect(await storage.add(version('a', 'r', '2026-12-01'))).toBe(true);
+  expect(await storage.list()).toHaveLength(1);
 });
 
 test('a project may have only a few versions waiting; one more is not kept', async () => {
