@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Booking, Project, ToolWindow } from '@rbs/plugin-api';
@@ -88,14 +88,15 @@ test('while the notes play, the button is Stop, which stops them', async () => {
   expect(calls.stopCount).toBe(1);
 });
 
-test('each filter has its own row, and removing one is one edit step', async () => {
+test('each filter has its own row among the filters, and removing one is one edit step', async () => {
   const filter = {
     name: 'timbre.filter',
     slots: { type: 'lowpass', rolloff: -12, frequency: 800 },
   };
   const { steps } = await showTool(timbreProject('bell', [filter, filter]));
 
-  fireEvent.click(screen.getAllByRole('button', { name: 'timbre.tool.remove' })[1] as HTMLElement);
+  const filters = within(screen.getByRole('group', { name: 'timbre.tool.filters' }));
+  fireEvent.click(filters.getAllByRole('button', { name: 'timbre.tool.remove' })[1] as HTMLElement);
 
   expect(steps).toHaveLength(1);
   expect(steps[0]?.changes).toContainEqual(
@@ -172,20 +173,14 @@ test('in a project with no timbre block, the tool offers to add one, with three 
   expect(added?.filter((name) => name === 'music.note')).toHaveLength(3);
 });
 
-test('after Add a timbre block the status line says it is made and undo takes it back', async () => {
+test('with no timbre block the status line says so, and after Add a timbre block that it is made', async () => {
   const { shown } = await showTool({ ...timbreProject('bell'), stacks: [], blocks: {} });
+  expect(screen.getByRole('status').textContent).toBe('timbre.tool.noInstrument');
+
   // The real program changes the project on apply; this stand-in shows the new block by hand.
   shown.project = timbreProject('bell');
-
   fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.addTimbre' }));
-
   expect(screen.getByText('timbre.tool.made').getAttribute('role')).toBe('status');
-});
-
-test('in a project with no timbre block, the status line says there is no instrument yet', async () => {
-  await showTool({ ...timbreProject('bell'), stacks: [], blocks: {} });
-
-  expect(screen.getByRole('status').textContent).toBe('timbre.tool.noInstrument');
 });
 
 test('choosing the synth that is already chosen changes nothing', async () => {
