@@ -71,4 +71,6 @@ None.
 - Safari refuses the microphone while the page says it only plays sound, so every part asks for it with `askForMicrophone` and
   gives it back with `letGo` (`microphone.ts`). While one is asked for or open the audio session is `play-and-record`, else
   `playback`, which sounds even with the iPhone's silent switch on.
+- Tone keeps the waves it makes for harmonics, and plays one made at another sample rate off pitch. So they are forgotten when
+  a voice starts at another rate, as in a WAV export at 44,100 Hz after live play at 48,000 Hz (`tone-wave-cache.ts`).
 - Only the `tone-*.ts` files touch Tone.js. Tests use a recorded fake instead, so they never make real sound.

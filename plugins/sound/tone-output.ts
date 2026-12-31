@@ -16,6 +16,7 @@ import { startSampleVoice, trimSilentStart } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
 import { disposeToneVoice } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
+import { forgetWavesOfOtherRates } from './tone-wave-cache';
 
 // Without a click the browser never answers the unlock, so the run goes on silently.
 const UNLOCK_WAIT_SECONDS = 1;
@@ -105,6 +106,7 @@ function outputFor(voices: ToneVoices, request: VoiceRequest): Gain {
 function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
   const { sound } = request;
   const output = outputFor(voices, request);
+  forgetWavesOfOtherRates(getContext().sampleRate);
   if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, output);
   if (sound.kind === 'designed-synth') return startDesignedVoice(sound.design, request, output);
   const recording = voices.recordings.get(sound.url);
