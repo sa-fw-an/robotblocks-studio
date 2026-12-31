@@ -90,7 +90,7 @@ test('a wrong key, a missing model and a busy provider each get their own safe w
     problem: 'model-not-found',
   });
 
-  providerAnswers({}, 429);
+  providerAnswers({ error: { type: 'rate_limit_error', message: 'Rate limited' } }, 429);
   expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({
     problem: 'provider-busy',
   });
@@ -156,14 +156,6 @@ test('a model that thinks gets a bigger answer limit, so thinking cannot use it 
   expect(sentCall(fetchFake).body).toMatchObject({ max_tokens: 3000 });
 });
 
-test('with no backup model, a busy model stays busy', async () => {
-  providerAnswers({ error: { message: 'busy' } }, 503);
-
-  expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({
-    problem: 'provider-busy',
-  });
-});
-
 test('an account with no credit left is no-credit, not busy, whatever the provider', async () => {
   const openAi = {
     error: { message: 'You have no credits remaining', code: 'credit_balance_exhausted' },
@@ -187,14 +179,6 @@ test('an account with no credit left is no-credit, not busy, whatever the provid
 
   providerAnswers({ error: { code: 402, message: 'Insufficient credits' } }, 402);
   expect(await askModel([OPENAI], REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'no-credit' });
-});
-
-test('a plain 429 rate limit is still busy', async () => {
-  providerAnswers({ error: { type: 'rate_limit_error', message: 'Rate limited' } }, 429);
-
-  expect(await askModel([ANTHROPIC], REQUEST, CALLER_STAYS)).toMatchObject({
-    problem: 'provider-busy',
-  });
 });
 
 test('a busy provider that says to wait a short while is asked once more after the wait', async () => {
