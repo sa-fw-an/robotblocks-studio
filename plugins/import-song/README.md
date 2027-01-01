@@ -117,14 +117,14 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
   the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the
   place's main sound, an unused place as the kick, and a one-line staff skips the pedal hi-hat, low tom and high tom places.
-- `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
-  last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
+- `playOrder(bars)`: the bars in played order, for files with repeats. Repeats pair up as brackets do (`find-repeats.ts`):
+  an end sign closes the nearest forward sign still open, or goes back to just after the last repeat or last ending,
+  and a repeat inside another plays in full each time the outer one comes round. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest
   ending number, and at most 16. A repeat that starts in an ending (`:|2 |: … :|`) always plays it.
   - **Jumps:** a bar may hold jump marks. D.C. (da capo) at a bar's end goes back to the start,
     and D.S. (dal segno) to the nearest segno sign before it (or the start when there is none),
-    each once, after the bar's own repeat is done. After a jump back, Fine at a bar's end ends the
-    piece, and To Coda goes on to the next coda sign. A file with no To Coda may draw the coda
+    each once, after the bar's own repeat is done. After a jump back, Fine at a bar's end ends the piece, and To Coda goes on to the next coda sign. A file with no To Coda may draw the coda
     sign at both places, so then the first of two coda signs acts as To Coda. A plain D.C. with a
     Fine in the music plays al Fine, and with a To Coda al Coda, as musicians read it.
   - **Repeats after a jump** play once, as the standard rule is: only the last ending plays, unless
