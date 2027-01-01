@@ -1,19 +1,21 @@
-import { memo } from 'react';
+import { memo, useContext } from 'react';
+import { BAR_LINE_BEFORE_NOTE } from '../bar-room';
 import type { BarLine } from '../bars';
 import { HEAD_RADIUS_X } from '../chord-places';
 import type { Labels } from '../note-labels';
 import { ledgerSteps, staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { timeX } from '../timeline';
+import type { Timeline } from '../timeline';
+import { TimelineContext } from './timeline-context';
 
-// A bar line sits just before its note's accidental; the bar's number sits above the staff.
-const BEFORE_NOTE = 16;
+// The bar's number sits above the staff.
 const NUMBER_ABOVE = 4;
 const LEDGER_HALF_WIDTH = 7;
 
 /** Where a bar line is drawn for a bar starting at this run time: just before its note's accidental, and before the room a key or meter change there takes. */
-export function barLineX(at: number, room: number): number {
-  return timeX(at) - BEFORE_NOTE - room;
+export function barLineX(timeline: Timeline, at: number, room: number): number {
+  return timeX(timeline, at) - BAR_LINE_BEFORE_NOTE - room;
 }
 
 // A bar's number is a button in the keyboard order that replays its bar.
@@ -53,13 +55,20 @@ const StaffBar = memo(function StaffBar(props: StaffBarProps) {
   );
 });
 
-type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number; labels: Labels };
+type StaffBarsProps = {
+  barLines: BarLine[];
+  lineX: (line: BarLine) => number;
+  top: number;
+  bottom: number;
+  labels: Labels;
+};
 
 /** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A pickup, bar 0, has no number, as sheet music writes it. */
-export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
-  return barLines.map(({ at, bar, room }, index) => {
+export function StaffBars({ barLines, lineX, top, bottom, labels }: StaffBarsProps) {
+  return barLines.map((line, index) => {
+    const { bar } = line;
     const title = labels.words('playBar').replace('{bar}', String(bar));
-    const place = { x: barLineX(at, room), bar, top, bottom, title };
+    const place = { x: lineX(line), bar, top, bottom, title };
     return <StaffBar key={bar} {...place} hasLine={index > 0} />;
   });
 }
@@ -74,6 +83,7 @@ type StaffFrameProps = {
 
 /** A staff's lines across the whole timeline, and its bars. */
 export function StaffFrame({ clef, range, barLines, width, labels }: StaffFrameProps) {
+  const timeline = useContext(TimelineContext);
   const lineYs = staffLines(clef).map((line) => stepY(range, line));
   return (
     <>
@@ -82,6 +92,7 @@ export function StaffFrame({ clef, range, barLines, width, labels }: StaffFrameP
       ))}
       <StaffBars
         barLines={barLines}
+        lineX={({ at, room }) => barLineX(timeline, at, room)}
         top={Math.min(...lineYs)}
         bottom={Math.max(...lineYs)}
         labels={labels}
@@ -106,16 +117,7 @@ export function LedgerLines({ x, step, clef, range }: NotePlaceProps) {
   ));
 }
 
-/** A faint line after a head, as long as the note sounds. */
-export function NoteTail(props: { start: number; length: number; headX: number; y: number }) {
-  const { start, length, headX, y } = props;
-  return (
-    <line
-      className="live-score-tail"
-      x1={timeX(start) + headX + HEAD_RADIUS_X}
-      x2={timeX(start + length)}
-      y1={y}
-      y2={y}
-    />
-  );
+/** A faint line from a head to where the note's sound ends. */
+export function NoteTail({ headX, endX, y }: { headX: number; endX: number; y: number }) {
+  return <line className="live-score-tail" x1={headX + HEAD_RADIUS_X} x2={endX} y1={y} y2={y} />;
 }

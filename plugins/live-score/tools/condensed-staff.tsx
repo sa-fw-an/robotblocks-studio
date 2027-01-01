@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import type { BarLine } from '../bars';
 import { HEAD_WIDTH } from '../chord-places';
 import type { CondensedGrandStaff } from '../condensed-score';
@@ -8,6 +9,7 @@ import type { PlannedNote } from '../written-notes';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import { StaffFrame } from './staff-frame';
 import { StaffSignatures } from './staff-signatures';
+import { TimelineContext } from './timeline-context';
 import { drawnHead, SoundHead } from './written-heads';
 import { WrittenMarks } from './written-marks';
 import { WrittenStems } from './written-stems';
@@ -33,13 +35,14 @@ function layerPlan({ grand, voice, shift }: LayerProps): WrittenStaffPlan {
 
 // Each head is its own part's: its thread (for playback and its label) and its block.
 function LayerHeads({ plan, props }: { plan: WrittenStaffPlan; props: LayerProps }) {
+  const timeline = useContext(TimelineContext);
   const { voice, labelsOf } = props;
   const { range, clef } = plan;
   return plan.notes.flatMap((written, noteIndex) =>
     (voice.heads.get(written) ?? []).map(({ note, sound, thread }, index) => (
       <SoundHead
         key={`${String(noteIndex)}-${String(index)}`}
-        head={drawnHead({ note, sound, range, clef, labels: labelsOf(thread), thread })}
+        head={drawnHead({ timeline, note, sound, range, clef, labels: labelsOf(thread), thread })}
       />
     )),
   );

@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import type { BarLine } from '../bars';
 import { pitchLabel } from '../note-labels';
 import type { Labels } from '../note-labels';
@@ -5,6 +6,7 @@ import { isBlackKey, keyName, keyY, rollHeight, rollKeys, ROW_PIXELS } from '../
 import type { PianoRollPlan, RollBar } from '../piano-roll-plan';
 import { timeX } from '../timeline';
 import { StaffBars } from './staff-frame';
+import { TimelineContext } from './timeline-context';
 
 // A bar is a little shorter than its row, so two keys' bars never touch.
 const BAR_GAP = 2;
@@ -49,13 +51,16 @@ function RollBarShape({
   bar: RollBar;
   labels: Labels;
 }) {
+  const timeline = useContext(TimelineContext);
   const { start, length } = bar.note;
+  const x = timeX(timeline, start);
+  const end = start + length;
   const height = ROW_PIXELS - BAR_GAP;
-  const width = Math.max(SHORTEST_BAR, timeX(start + length) - timeX(start));
+  const width = Math.max(SHORTEST_BAR, timeX(timeline, end) - x);
   // A held bar reaches back over the rounded end of the bar before, so the two read as one sound.
   const reach = bar.isHeld ? BAR_GAP : 0;
   const y = keyY(roll, bar.semitones) - height / 2;
-  const box = { x: timeX(start) - reach, y, width: width + reach, height };
+  const box = { x: x - reach, y, width: width + reach, height };
   return (
     <g
       role="button"
@@ -64,8 +69,9 @@ function RollBarShape({
       data-note={bar.note.block}
       data-edit="roll-pitch"
       data-key={bar.nearestKey}
-      data-x={timeX(start)}
+      data-x={x}
       data-start={start}
+      data-end={end}
       aria-label={pitchLabel(labels, bar.text, bar.note)}
     >
       <title>{barTitle(bar, labels.words)}</title>
@@ -84,6 +90,7 @@ type PianoRollProps = {
 
 /** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. It carries its thread and top key, so a click on an empty spot can add a note there. */
 export function PianoRoll({ thread, roll, barLines, width, labels }: PianoRollProps) {
+  const timeline = useContext(TimelineContext);
   const height = rollHeight(roll);
   return (
     <svg
@@ -105,7 +112,14 @@ export function PianoRoll({ thread, roll, barLines, width, labels }: PianoRollPr
             height={ROW_PIXELS}
           />
         ))}
-      <StaffBars barLines={barLines} top={0} bottom={height} labels={labels} />
+      {/* No signs are written here, so a bar line stands right where its bar starts. */}
+      <StaffBars
+        barLines={barLines}
+        lineX={({ at }) => timeX(timeline, at)}
+        top={0}
+        bottom={height}
+        labels={labels}
+      />
       {roll.bars.map((bar, index) => (
         <RollBarShape key={index} roll={roll} bar={bar} labels={labels} />
       ))}

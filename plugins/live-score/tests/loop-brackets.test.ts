@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import type { LiveThread } from '../live-score';
 import { FIRST_BAR_COUNT } from '../bars';
 import { findLoopBrackets } from '../loop-brackets';
-import { timeX } from '../timeline';
+import { EVEN_TIMELINE, timeX } from '../timeline';
 import { planTurtleClef } from '../turtle-clef-plan';
 
 /** One thing the thread heard, in order: a note of this block (half a second long), a pass of a loop, or a loop's end. */
@@ -47,7 +47,7 @@ function hear(thread: LiveThread, heard: Heard): void {
 function bracketsFor(heard: Heard[]) {
   const thread = emptyThread();
   for (const each of heard) hear(thread, each);
-  return findLoopBrackets(thread);
+  return findLoopBrackets(thread, EVEN_TIMELINE);
 }
 
 function passesOf(loop: string, count: number, played: Heard[]): Heard[] {
@@ -62,10 +62,10 @@ test('a loop that sent 4 passes gets one bracket of 4 passes, with a divider at 
   expect(bracketsFor(passesOf('r1', 4, ['a', 'b']))).toEqual([
     {
       loop: 'r1',
-      left: timeX(0),
-      right: timeX(4),
+      left: timeX(EVEN_TIMELINE, 0),
+      right: timeX(EVEN_TIMELINE, 4),
       passes: 4,
-      dividers: [timeX(1), timeX(2), timeX(3)],
+      dividers: [timeX(EVEN_TIMELINE, 1), timeX(EVEN_TIMELINE, 2), timeX(EVEN_TIMELINE, 3)],
       level: 0,
     },
   ]);
@@ -88,7 +88,7 @@ test('a loop that played no notes or moves gets no bracket', () => {
 test('a note after the loop ended is left out of its bracket', () => {
   const brackets = bracketsFor([...passesOf('r1', 2, ['a', 'b']), 'after']);
 
-  expect(brackets.map(({ right }) => right)).toEqual([timeX(2)]);
+  expect(brackets.map(({ right }) => right)).toEqual([timeX(EVEN_TIMELINE, 2)]);
 });
 
 test('notes an action played, called inside a loop, are in its bracket, and a later call after the loop is not', () => {
@@ -96,14 +96,16 @@ test('notes an action played, called inside a loop, are in its bracket, and a la
   const brackets = bracketsFor([...passesOf('r1', 2, ['a', 'b']), 'a', 'b']);
 
   expect(brackets.map(({ left, right, passes }) => [left, right, passes])).toEqual([
-    [timeX(0), timeX(2), 2],
+    [timeX(EVEN_TIMELINE, 0), timeX(EVEN_TIMELINE, 2), 2],
   ]);
 });
 
 test('a loop still playing spans everything since its first pass', () => {
   const brackets = bracketsFor([{ loop: 'r1', pass: 1 }, 'a', { loop: 'r1', pass: 2 }, 'a']);
 
-  expect(brackets.map(({ right, passes }) => [right, passes])).toEqual([[timeX(1), 2]]);
+  expect(brackets.map(({ right, passes }) => [right, passes])).toEqual([
+    [timeX(EVEN_TIMELINE, 1), 2],
+  ]);
 });
 
 test('repeat 2 round repeat 3 shows ×2 one level above two brackets of ×3', () => {
@@ -129,9 +131,9 @@ test('a loop of turtle moves at one moment spans the grace moves where the turtl
     thread.passes.push({ loop: 'r1', pass, notesBefore: 0, movesBefore: thread.moves.length });
     thread.moves.push({ ...move('f'), isPenDown: true }, { ...move('r'), isPenDown: true });
   }
-  const places = planTurtleClef(thread.moves).map(({ x }) => x);
+  const places = planTurtleClef(thread.moves, EVEN_TIMELINE).map(({ x }) => x);
 
-  const [bracket] = findLoopBrackets(thread);
+  const [bracket] = findLoopBrackets(thread, EVEN_TIMELINE);
 
   expect([bracket?.left, bracket?.right, bracket?.dividers]).toEqual([
     places[0],
@@ -148,5 +150,5 @@ test('a loop of very many moves still gets its bracket', () => {
     thread.moves.push({ ...place, thread: 1, isPenDown: true });
   }
 
-  expect(findLoopBrackets(thread)).toHaveLength(1);
+  expect(findLoopBrackets(thread, EVEN_TIMELINE)).toHaveLength(1);
 });

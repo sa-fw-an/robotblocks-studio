@@ -1,13 +1,14 @@
-import { memo } from 'react';
+import { memo, useContext } from 'react';
 import type { ReactNode } from 'react';
+import { FLAG_LENGTH } from '../bar-room';
 import { isSameData } from '../same-data';
 import { beamCount, beamedStems, hasStem, plainStem } from '../stem-lines';
 import type { StemLine } from '../stem-lines';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote } from '../written-notes';
+import { TimelineContext } from './timeline-context';
 
 const FLAG_GAP = 5;
-const FLAG_LENGTH = 7;
 const BEAM_THICKNESS = 3;
 const BEAM_GAP = 5;
 // A beam only one note has, like a sixteenth beside eighths, is a short stub.
@@ -107,19 +108,20 @@ const BeamedGroup = memo(function BeamedGroup({ stems, segments, isUp }: BeamedG
 
 /** The stems of a written staff: beamed groups under one beam, other notes with their flags. */
 export function WrittenStems({ plan }: { plan: WrittenStaffPlan }): ReactNode {
+  const timeline = useContext(TimelineContext);
   const beamed = new Set(plan.beams.flat());
   const alone = plan.notes.filter((note) => hasStem(note) && !beamed.has(note));
   return (
     <g className="live-score-stem">
       {alone.map((note, index) => {
         const isUp = plan.stemUp.get(note) ?? true;
-        const stem = plainStem(note, isUp, plan.range);
+        const stem = plainStem(note, isUp, plan.range, timeline);
         return <LoneStem key={index} stem={stem} count={beamCount(note)} isUp={isUp} />;
       })}
       {plan.beams.map((group, index) => {
         const first = group[0];
         const isUp = first === undefined || (plan.stemUp.get(first) ?? true);
-        const stems = beamedStems(group, isUp, plan.range);
+        const stems = beamedStems(group, isUp, plan.range, timeline);
         const segments = beamSegments(group, stems);
         return (
           <BeamedGroup

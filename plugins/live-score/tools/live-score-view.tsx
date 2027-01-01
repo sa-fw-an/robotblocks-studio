@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { LiveScore } from '../live-score';
+import { layOutScore } from '../score-layout';
 import { musicEndX } from '../timeline';
+import type { Timeline } from '../timeline';
 import { drawnScale } from '../zoom';
 import './live-score.css';
 import './live-score-toolbar.css';
@@ -69,11 +71,26 @@ function Toolbar({ api, playhead, zoom, view, noteActions }: ToolbarProps) {
   );
 }
 
+// The score changes in place, so its count of changes says when to plan it again.
+function useLayout(api: PluginApi, liveScore: ReturnType<typeof useLiveScore>, view: PartsView) {
+  const { score, changes } = liveScore;
+  const { isPianoRoll, isCondensed } = view;
+  return useMemo(
+    () => layOutScore(api, score, { isPianoRoll, isCondensed }),
+    [api, score, changes, isPianoRoll, isCondensed],
+  );
+}
+
 // The score's zoom, and its playhead, which follows at that zoom; both scroll the same view.
-function useZoomAndPlayhead(api: PluginApi, score: LiveScore) {
+function useZoomAndPlayhead(api: PluginApi, score: LiveScore, timeline: Timeline, view: PartsView) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const zoom = useZoom(scrollRef);
-  const playhead = usePlayhead(api, scrollRef, musicEndX(score), drawnScale(zoom.level));
+  const playhead = usePlayhead(api, scrollRef, {
+    timeline,
+    musicEndX: musicEndX(score, timeline),
+    zoom: drawnScale(zoom.level),
+    view: `${String(view.isPianoRoll)} ${String(view.isCondensed)}`,
+  });
   useZoomGestures(scrollRef, zoom);
   return { zoom, playhead };
 }
@@ -93,8 +110,9 @@ function PlayAction({ api }: { api: PluginApi }): ReactNode {
 /** The Live score: what the program plays and draws, as sheet music, while it runs. */
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
-  const { zoom, playhead } = useZoomAndPlayhead(api, liveScore.score);
   const view = usePartsView();
+  const layout = useLayout(api, liveScore, view);
+  const { zoom, playhead } = useZoomAndPlayhead(api, liveScore.score, layout.timeline, view);
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');
   const [picked, setPicked] = useState<PickedNote | null>(null);
@@ -118,7 +136,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
           api={api}
           playhead={playhead}
           zoom={drawnScale(zoom.level)}
-          isPianoRoll={view.isPianoRoll}
+          layout={layout}
           isEditing={view.isEditing}
           isCondensed={view.isCondensed}
           liveScore={liveScore}

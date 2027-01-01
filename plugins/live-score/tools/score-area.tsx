@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { LiveScore } from '../live-score';
-import { timelineWidth, timeX } from '../timeline';
+import type { ScoreLayout } from '../score-layout';
+import { timelineWidth } from '../timeline';
 import { CondensedRows } from './condensed-rows';
 import type { PickedNote } from './note-actions';
 import { ScrollEdgeContext, useScrollEdge } from './key-in-force';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
+import { TimelineContext } from './timeline-context';
 import { useChangedMarks } from './use-changed-marks';
 import { useFirstRowFloor } from './use-first-row-floor';
 import { NAME_WIDTH } from './staff-name';
@@ -20,7 +21,7 @@ type ScoreAreaProps = {
   api: PluginApi;
   playhead: Playhead;
   zoom: number;
-  isPianoRoll: boolean;
+  layout: ScoreLayout;
   isEditing: boolean;
   isCondensed: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
@@ -31,11 +32,7 @@ type ScoreAreaProps = {
 // The playhead moves on every screen frame without React, through its ref.
 function PlayheadLine({ playhead }: { playhead: Playhead }) {
   return (
-    <div
-      ref={playhead.playheadRef}
-      className="live-score-playhead"
-      style={{ left: NAME_WIDTH, transform: `translateX(${timeX(0)}px)` }}
-    />
+    <div ref={playhead.playheadRef} className="live-score-playhead" style={{ left: NAME_WIDTH }} />
   );
 }
 
@@ -46,22 +43,15 @@ function OpenNumberBox(props: { api: PluginApi; numberBox: ReturnType<typeof use
   return <NumberBox api={props.api} box={box} write={write} close={close} />;
 }
 
-type DrawingProps = {
-  api: PluginApi;
-  isPianoRoll: boolean;
-  isCondensed: boolean;
-  score: LiveScore;
-  changes: number;
-  width: number;
-};
+type DrawingProps = { api: PluginApi; isCondensed: boolean; layout: ScoreLayout; width: number };
 
 // Separate parts draws each thread's staves; Condensed, every pitched part on one grand staff.
-function ScoreDrawing({ api, isPianoRoll, isCondensed, score, changes, width }: DrawingProps) {
-  if (isCondensed) {
-    return <CondensedRows api={api} score={score} changes={changes} width={width} />;
-  }
+function ScoreDrawing({ api, isCondensed, layout, width }: DrawingProps) {
+  const Rows = isCondensed ? CondensedRows : ScoreRows;
   return (
-    <ScoreRows api={api} score={score} changes={changes} width={width} isPianoRoll={isPianoRoll} />
+    <TimelineContext value={layout.timeline}>
+      <Rows api={api} layout={layout} width={width} />
+    </TimelineContext>
   );
 }
 
@@ -70,19 +60,20 @@ export const ROOM_BELOW_PIXELS = 8 * STEP_PIXELS;
 
 /** The score itself: every thread's staves and the playhead. Its frame is only as big as the music, up to the window's room, then it scrolls both ways; time flows left to right in every language, as sheet music is written. */
 export function ScoreArea(props: ScoreAreaProps) {
-  const { api, playhead, zoom, isEditing, liveScore } = props;
-  const { score, changes } = liveScore;
+  const { api, playhead, zoom, isEditing, isCondensed, layout, liveScore } = props;
+  const { timeline } = layout;
   const contentRef = useRef<HTMLDivElement>(null);
   const numberBox = useNumberBox(api, contentRef, props.say, zoom);
   const input = useScoreInput(api, {
     ...props,
+    timeline,
     scrollRef: playhead.scrollRef,
     openNumbers: numberBox.open,
   });
-  useChangedMarks(playhead.scrollRef, score.changedBlocks);
+  useChangedMarks(playhead.scrollRef, liveScore.score.changedBlocks);
   useFirstRowFloor(playhead.scrollRef, ROOM_BELOW_PIXELS * zoom);
   const scrollEdge = useScrollEdge(playhead.scrollRef, zoom);
-  const width = timelineWidth(score);
+  const width = timelineWidth(liveScore.score, timeline);
   return (
     <div
       ref={playhead.scrollRef}
@@ -100,7 +91,7 @@ export function ScoreArea(props: ScoreAreaProps) {
         style={{ width: NAME_WIDTH + width, zoom, paddingBottom: ROOM_BELOW_PIXELS }}
       >
         <ScrollEdgeContext value={scrollEdge}>
-          <ScoreDrawing {...props} score={score} changes={changes} width={width} />
+          <ScoreDrawing api={api} isCondensed={isCondensed} layout={layout} width={width} />
         </ScrollEdgeContext>
         <PlayheadLine playhead={playhead} />
         <OpenNumberBox api={api} numberBox={numberBox} />

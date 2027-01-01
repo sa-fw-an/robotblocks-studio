@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import type { BarLine } from '../bars';
 import type { Labels } from '../note-labels';
 import { staffHeight, staffLines, stepY } from '../staff-layout';
@@ -6,6 +7,7 @@ import { timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import { StaffSignatures } from './staff-signatures';
 import { StaffFrame } from './staff-frame';
+import { TimelineContext } from './timeline-context';
 import { WrittenHeads } from './written-heads';
 import { WrittenMarks } from './written-marks';
 import { WrittenStems } from './written-stems';
@@ -30,12 +32,13 @@ const INSTRUMENT_ABOVE = 28;
 const LINE_NAME_ABOVE = 34;
 
 function InstrumentMarks({ marks, plan }: { marks: InstrumentMark[]; plan: WrittenStaffPlan }) {
+  const timeline = useContext(TimelineContext);
   const top = stepY(plan.range, Math.max(...staffLines(plan.clef)));
   return marks.map((mark) => (
     <text
       key={mark.at}
       className="live-score-instrument"
-      x={timeX(mark.at)}
+      x={timeX(timeline, mark.at)}
       y={top - INSTRUMENT_ABOVE}
     >
       {mark.words}
@@ -46,11 +49,17 @@ function InstrumentMarks({ marks, plan }: { marks: InstrumentMark[]; plan: Writt
 // A percussion line names its sound above the note, where the sound changes, as orchestral
 // percussion parts do.
 function LineSoundNames({ plan }: { plan: WrittenStaffPlan }) {
+  const timeline = useContext(TimelineContext);
   const top = stepY(plan.range, Math.max(...staffLines(plan.clef)));
   return plan.notes.map(({ at, written }) => {
     if (written.soundNames === undefined) return null;
     return (
-      <text key={at} className="live-score-instrument" x={timeX(at)} y={top - LINE_NAME_ABOVE}>
+      <text
+        key={at}
+        className="live-score-instrument"
+        x={timeX(timeline, at)}
+        y={top - LINE_NAME_ABOVE}
+      >
         {written.soundNames.map(capitalized).join(' + ')}
       </text>
     );

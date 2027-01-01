@@ -4,8 +4,10 @@ import { makeFraction } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { ScoreChange, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
 import { barStarts } from '../bars';
+import { staffRooms } from '../bar-room';
 import { changeRoom } from '../change-room';
-import { timeX } from '../timeline';
+import { EVEN_TIMELINE, makeTimeline, timeX } from '../timeline';
+import { TimelineContext } from '../tools/timeline-context';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
 import { drawnPlace } from './drawn-place';
@@ -29,16 +31,20 @@ function wholeNote(at: number, change?: ScoreChange): WrittenNote {
   return change === undefined ? note : { ...note, change };
 }
 
-// Draws a staff the way a thread draws it: its bar lines leave the room each change takes.
+// Draws a staff the way a thread draws it: its bar lines leave the room each change takes. Gives its timeline.
 function drawStaff(part: ScorePart) {
   const plan = planWrittenStaff(part, 'pitch', 90);
   const barNotes = plan.notes.map((note, index) => {
     return { start: note.at, bar: note.bar, room: changeRoom(plan.notes, index, true) };
   });
   const barLines = barStarts(barNotes);
+  const timeline = makeTimeline(staffRooms(plan, barLines));
   render(
-    <WrittenStaff plan={plan} barLines={barLines} width={600} labels={LABELS} hasTempo={false} />,
+    <TimelineContext value={timeline}>
+      <WrittenStaff plan={plan} barLines={barLines} width={600} labels={LABELS} hasTempo={false} />
+    </TimelineContext>,
   );
+  return timeline;
 }
 
 function rightmost(selector: string): number {
@@ -60,7 +66,56 @@ test("a key and meter change at a bar line sit after the line and end before the
   );
   expect(signXs.length).toBeGreaterThan(0);
   expect(Math.min(...signXs)).toBeGreaterThan(barLine);
-  expect(rightmost('.live-score-time')).toBeLessThan(timeX(2) - ACCIDENTAL_GAP);
+  expect(rightmost('.live-score-time')).toBeLessThan(timeX(EVEN_TIMELINE, 2) - ACCIDENTAL_GAP);
+});
+
+// A short note of G4 sounding from `at`, an eighth or shorter.
+function shortNote(at: number, bottom: number, change?: ScoreChange): WrittenNote {
+  const value = makeFraction(1, bottom);
+  return { ...wholeNote(at, change), value, length: value };
+}
+
+test('after a very short note, a new key and meter still fit between it and the next note', () => {
+  const change = { key: D_MAJOR, meter: THREE_FOUR };
+  const measures = [
+    { notes: [shortNote(0, 32), shortNote(0.05, 32)] },
+    { notes: [shortNote(0.1, 32, change)] },
+  ];
+
+  const timeline = drawStaff({
+    name: '',
+    clef: 'treble',
+    key: C_MAJOR,
+    meter: FOUR_FOUR,
+    measures,
+  });
+
+  const flagEnds = [...document.querySelectorAll('.live-score-stem line')]
+    .map((line) => Number(line.getAttribute('x2')))
+    .filter((x) => x < timeX(timeline, 0.05) + 20);
+  const barLine = Number(document.querySelector('.live-score-bar line')?.getAttribute('x1'));
+  expect(barLine).toBeGreaterThan(Math.max(...flagEnds));
+  expect(rightmost('.live-score-time')).toBeLessThan(timeX(timeline, 0.1) - ACCIDENTAL_GAP);
+});
+
+test('a new key in the middle of a bar fits between two very short notes', () => {
+  const change = { key: D_MAJOR };
+  const measures = [{ notes: [shortNote(0, 32), shortNote(0.05, 32, change)] }];
+
+  const timeline = drawStaff({
+    name: '',
+    clef: 'treble',
+    key: C_MAJOR,
+    meter: FOUR_FOUR,
+    measures,
+  });
+
+  const signXs = [...document.querySelectorAll('.live-score-sign')].map(
+    (sign) => drawnPlace(sign).x,
+  );
+  expect(signXs).toHaveLength(2);
+  expect(Math.min(...signXs)).toBeGreaterThan(timeX(timeline, 0) + ACCIDENTAL_GAP);
+  expect(Math.max(...signXs)).toBeLessThan(timeX(timeline, 0.05) - ACCIDENTAL_GAP);
 });
 
 test('on a grand staff the key signs of both staves line up, one above the other', () => {

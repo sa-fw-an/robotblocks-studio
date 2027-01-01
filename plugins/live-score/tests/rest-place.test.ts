@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import type { ScoreKey, WrittenNote } from '../../score/services';
 import { restPlace } from '../rest-place';
 import { stepY } from '../staff-layout';
+import { EVEN_TIMELINE } from '../timeline';
 import { planWrittenStaff } from '../written-staff-plan';
 
 const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
@@ -25,7 +26,7 @@ function placeOfLast(notes: WrittenNote[], barBefore: WrittenNote[] = []) {
   const plan = planWrittenStaff({ ...part, measures }, 'pitch', 90);
   const last = plan.notes.at(-1);
   if (last === undefined) throw new Error('The plan has no notes');
-  return { place: restPlace(last, plan), range: plan.range };
+  return { place: restPlace(last, plan, EVEN_TIMELINE), range: plan.range };
 }
 
 test('a whole rest hangs from the fourth line, and shorter ones sit on the middle line, an eighth with one flag', () => {

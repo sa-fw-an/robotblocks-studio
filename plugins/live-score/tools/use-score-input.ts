@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
 import type { ScoreKeeper } from '../score-keeper';
 import { addNote } from '../add-note';
+import type { Timeline } from '../timeline';
 import { dropEdit, isEditKey, keyEdit, repeatWords, rollSpotAt } from './note-edits';
 import type { PickedNote } from './note-actions';
 import { useEditKeys } from './use-edit-keys';
@@ -29,7 +30,7 @@ function clickScore(
   event: MouseEvent,
   parts: ScoreInputParts,
 ): Element | null {
-  const spot = parts.isEditing ? rollSpotAt(event.target, event, parts.zoom) : undefined;
+  const spot = parts.isEditing ? rollSpotAt(event.target, event, parts) : undefined;
   if (spot !== undefined) {
     parts.say(addNote(api, keeper, spot));
     return null;
@@ -71,20 +72,21 @@ function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputPa
     isEditing,
   );
   const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
-    (drop) => sayAny(say, isCondensed ? refusal : dropEdit(api, keeper, drop)),
+    (drop) => sayAny(say, isCondensed ? refusal : dropEdit(api, keeper, drop, parts.timeline)),
     sayIfRepeated,
     parts.zoom,
   );
   return { editKeys, isClickAfterDrag, dragPointer: isEditing ? dragPointer : {} };
 }
 
-/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn, and whether it is in Edit and in Condensed. */
+/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn and how it is spaced, and whether it is in Edit and in Condensed. */
 type ScoreInputParts = {
   scrollRef: RefObject<HTMLDivElement | null>;
   say: (words: string) => void;
   openNumbers: (note: Element | null) => void;
   onPick: (picked: PickedNote | null) => void;
   zoom: number;
+  timeline: Timeline;
   isEditing: boolean;
   isCondensed: boolean;
 };

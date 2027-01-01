@@ -2,8 +2,8 @@ import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { findLoopBrackets } from '../../../plugins/live-score/loop-brackets';
 import { findScoreKeeper } from '../../../plugins/live-score/score-keeper';
-import { timeX } from '../../../plugins/live-score/timeline';
-import { writeThread } from '../../../plugins/live-score/tools/score-rows';
+import { layOutScore } from '../../../plugins/live-score/score-layout';
+import { EVEN_TIMELINE, timeX } from '../../../plugins/live-score/timeline';
 import { openProject, runLive, startTestBase } from './test-base';
 
 // One Start block named "melody" that plays sol 4 as a quarter note.
@@ -79,8 +79,9 @@ test('notes an action plays when called inside a loop count in its bracket, and 
   const second = thread?.notes[1];
   if (thread === undefined || second === undefined) throw new Error('The chorus did not play');
   expect(thread.notes).toHaveLength(3);
-  expect(findLoopBrackets(thread).map(({ loop, passes, right }) => [loop, passes, right])).toEqual([
-    ['r1', 2, timeX(second.start + second.length)],
+  const brackets = findLoopBrackets(thread, EVEN_TIMELINE);
+  expect(brackets.map(({ loop, passes, right }) => [loop, passes, right])).toEqual([
+    ['r1', 2, timeX(EVEN_TIMELINE, second.start + second.length)],
   ]);
 });
 
@@ -116,7 +117,7 @@ test('a meter no sheet music can show, like 7 beats of 1/997, is left out, so a 
 
   await runLive(base);
 
-  const thread = findScoreKeeper(api).score.threads[0];
-  if (thread === undefined) throw new Error('Nothing played');
-  expect(writeThread(api, thread).written.pitch?.measures).toHaveLength(1);
+  const view = { isPianoRoll: false, isCondensed: false };
+  const { threads } = layOutScore(api, findScoreKeeper(api).score, view);
+  expect(threads[0]?.written.pitch?.measures).toHaveLength(1);
 });
