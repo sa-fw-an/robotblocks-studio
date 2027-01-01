@@ -12,6 +12,8 @@ export const TIME_GAP = 6;
 export const TIME_WIDTH = 12;
 // Room between a change and the accidental of the note after it.
 const AFTER_CHANGE = 8;
+/** How far before its note a change in the middle of a bar ends, just clear of the note's accidental, in pixels. */
+export const BEFORE_NOTE = 14;
 
 // The key's signs on one staff (when `hasKey`), then the time signature.
 function changeWidth(change: ScoreChange, fromKey: ScoreKey, hasKey: boolean): number {
@@ -28,6 +30,15 @@ export function changeRoom(notes: readonly PlannedNote[], index: number, hasKey:
   if (note === undefined || change === undefined || note.place.top !== 0) return 0;
   const width = changeWidth(change, notes[index - 1]?.key ?? note.key, hasKey);
   return width === 0 ? 0 : width + AFTER_CHANGE;
+}
+
+/** How far left of its note a key change in the middle of a bar starts, in pixels; 0 for a note with no such change. */
+export function midBarRoom(notes: readonly PlannedNote[], index: number, hasKey: boolean): number {
+  const note = notes[index];
+  const change = note?.written.change;
+  if (note === undefined || change === undefined || note.place.top === 0) return 0;
+  const width = changeWidth(change, notes[index - 1]?.key ?? note.key, hasKey);
+  return width === 0 ? 0 : width + BEFORE_NOTE + signRoom(note.sounds);
 }
 
 /** Bar lines moved left to clear the accidentals of the chords after them; `notes` are all the notes on the staff. */

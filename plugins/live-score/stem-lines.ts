@@ -2,6 +2,7 @@ import { HEAD_RADIUS_X } from './chord-places';
 import { STEP_PIXELS, stepY } from './staff-layout';
 import type { StaffRange } from './staff-layout';
 import { timeX } from './timeline';
+import type { Timeline } from './timeline';
 import type { PlannedNote } from './written-notes';
 
 // A stem is an octave long, from the note nearest its tip (Gould, "Behind Bars").
@@ -25,13 +26,18 @@ export function hasStem(note: PlannedNote): boolean {
 }
 
 /** A note's stem on its own, an octave long, before any beam moves its tip. */
-export function plainStem(note: PlannedNote, isUp: boolean, range: StaffRange): StemLine {
+export function plainStem(
+  note: PlannedNote,
+  isUp: boolean,
+  range: StaffRange,
+  timeline: Timeline,
+): StemLine {
   const steps = note.sounds.map(({ step }) => step);
   const direction = isUp ? 1 : -1;
   const far = isUp ? Math.min(...steps) : Math.max(...steps);
   const near = isUp ? Math.max(...steps) : Math.min(...steps);
   return {
-    x: timeX(note.at) + direction * HEAD_RADIUS_X,
+    x: timeX(timeline, note.at) + direction * HEAD_RADIUS_X,
     fromY: stepY(range, far),
     // Counted in pixels from the near head, so a stem never stretches over a grand staff's gap.
     tipY: stepY(range, near) - direction * STEM_STEPS * STEP_PIXELS,
@@ -44,8 +50,9 @@ export function beamedStems(
   group: readonly PlannedNote[],
   isUp: boolean,
   range: StaffRange,
+  timeline: Timeline,
 ): StemLine[] {
-  const stems = group.map((note) => plainStem(note, isUp, range));
+  const stems = group.map((note) => plainStem(note, isUp, range, timeline));
   const first = stems[0];
   const last = stems.at(-1);
   if (first === undefined || last === undefined || first === last) return stems;

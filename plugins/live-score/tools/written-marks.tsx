@@ -1,9 +1,11 @@
+import { useContext } from 'react';
 import type { ReactNode } from 'react';
 import { stepY } from '../staff-layout';
 import { timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote } from '../written-notes';
 import { Rest } from './rest-figures';
+import { TimelineContext } from './timeline-context';
 
 const TIE_GAP = 6;
 const TIE_CURVE = 6;
@@ -18,11 +20,12 @@ const TUPLET_NUMBER_GAP = 6;
 const TUPLET_REACH = 5;
 
 function Tie({ from, to, plan }: { from: PlannedNote; to: PlannedNote; plan: WrittenStaffPlan }) {
+  const timeline = useContext(TimelineContext);
   // A tie curves away from the stems: under the heads when they point up.
   const away = (plan.stemUp.get(from) ?? true) ? 1 : -1;
   // Clear of the outer heads of both chords.
-  const x1 = timeX(from.at) + (from.sounds[0]?.reach?.right ?? 0) + TIE_GAP;
-  const x2 = timeX(to.at) + (to.sounds[0]?.reach?.left ?? 0) - TIE_GAP;
+  const x1 = timeX(timeline, from.at) + (from.sounds[0]?.reach?.right ?? 0) + TIE_GAP;
+  const x2 = timeX(timeline, to.at) + (to.sounds[0]?.reach?.left ?? 0) - TIE_GAP;
   return from.sounds
     .filter((sound) => sound.isTiedOn)
     .map((sound, index) => {
@@ -39,6 +42,7 @@ function Tie({ from, to, plan }: { from: PlannedNote; to: PlannedNote; plan: Wri
 }
 
 function TupletBracket({ group, plan }: { group: PlannedNote[]; plan: WrittenStaffPlan }) {
+  const timeline = useContext(TimelineContext);
   const first = group[0];
   const last = group.at(-1);
   const actual = first?.written.tuplet?.actual;
@@ -47,7 +51,10 @@ function TupletBracket({ group, plan }: { group: PlannedNote[]; plan: WrittenSta
   const isUp = plan.stemUp.get(first) ?? true;
   const above = isUp ? highest + TUPLET_ABOVE_STEMS : highest + TUPLET_ABOVE_HEADS;
   const y = stepY(plan.range, Math.max(TOP_LINE + 2, above));
-  const [x1, x2] = [timeX(first.at) - TUPLET_REACH, timeX(last.at) + TUPLET_REACH];
+  const [x1, x2] = [
+    timeX(timeline, first.at) - TUPLET_REACH,
+    timeX(timeline, last.at) + TUPLET_REACH,
+  ];
   const middleX = (x1 + x2) / 2;
   const left = `M ${String(x1)} ${String(y + TUPLET_HOOK)} V ${String(y)} H ${String(middleX - TUPLET_NUMBER_GAP)}`;
   const right = `M ${String(middleX + TUPLET_NUMBER_GAP)} ${String(y)} H ${String(x2)} V ${String(y + TUPLET_HOOK)}`;

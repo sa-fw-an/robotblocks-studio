@@ -1,5 +1,6 @@
 import { BASS_MIDDLE, stepY, TREBLE_MIDDLE } from './staff-layout';
 import { timeX } from './timeline';
+import type { Timeline } from './timeline';
 import type { WrittenStaffPlan } from './written-staff-plan';
 import type { PlannedNote } from './written-notes';
 
@@ -23,9 +24,13 @@ function wholeRestLine(plan: WrittenStaffPlan): number {
 }
 
 /** Where a rest goes on its staff. A whole-bar rest is a whole rest in the middle of its bar, in any meter. */
-export function restPlace(note: PlannedNote, plan: WrittenStaffPlan): RestPlace {
+export function restPlace(
+  note: PlannedNote,
+  plan: WrittenStaffPlan,
+  timeline: Timeline,
+): RestPlace {
   const isWholeBar = note.written.isWholeBarRest === true;
-  const x = isWholeBar ? timeX(note.at + note.seconds / 2) : timeX(note.at);
+  const x = timeX(timeline, isWholeBar ? note.at + note.seconds / 2 : note.at);
   const bottom = note.written.value.bottom;
   if (isWholeBar || bottom === 1) {
     return { figure: 'whole', flags: 0, x, y: stepY(plan.range, wholeRestLine(plan)) };

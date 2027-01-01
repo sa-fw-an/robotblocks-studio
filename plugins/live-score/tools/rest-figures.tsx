@@ -1,7 +1,9 @@
+import { useContext } from 'react';
 import { restPlace } from '../rest-place';
 import { STEP_PIXELS } from '../staff-layout';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote } from '../written-notes';
+import { TimelineContext } from './timeline-context';
 
 const BLOCK_REST_HALF_WIDTH = 5;
 const BLOCK_REST_HEIGHT = 4;
@@ -55,7 +57,7 @@ function BlockRest({ x, y }: { x: number; y: number }) {
 
 /** A rest, drawn by its value, at its run time on the middle of its staff. */
 export function Rest({ note, plan }: { note: PlannedNote; plan: WrittenStaffPlan }) {
-  const { figure, flags, x, y } = restPlace(note, plan);
+  const { figure, flags, x, y } = restPlace(note, plan, useContext(TimelineContext));
   if (figure === 'whole') return <BlockRest x={x} y={y} />;
   // A dot sits in the space above the middle line.
   const dot = note.written.dots > 0 && (

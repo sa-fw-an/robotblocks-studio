@@ -1,5 +1,6 @@
-import { memo } from 'react';
+import { memo, useContext } from 'react';
 import type { ScoreDrum } from '../../score/services';
+import { DOT_GAP } from '../bar-room';
 import { HEAD_RADIUS_X, HEAD_RADIUS_Y, SIGN_X } from '../chord-places';
 import { writtenLabel, writtenPitchName } from '../note-labels';
 import type { Labels } from '../note-labels';
@@ -8,13 +9,14 @@ import { stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { dotStep } from '../staff-symbols';
 import { timeX } from '../timeline';
+import type { Timeline } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote, PlannedSound } from '../written-notes';
 import { AccidentalSign } from './accidental-sign';
 import { LedgerLines, NoteTail } from './staff-frame';
+import { TimelineContext } from './timeline-context';
 
 const DRUM_HEAD_SIZE = 4;
-const DOT_GAP = 4;
 const DOT_RADIUS = 1.2;
 // Whole and half notes have hollow heads.
 const LONGEST_FILLED_BOTTOM = 4;
@@ -52,6 +54,7 @@ function DrumHead({ head, x, y }: { head: ScoreDrum['head']; x: number; y: numbe
 }
 
 type SoundProps = {
+  timeline: Timeline;
   note: PlannedNote;
   sound: PlannedSound;
   range: StaffRange;
@@ -68,14 +71,15 @@ function editOf(sound: PlannedSound): string | undefined {
 }
 
 /** Everything one sound's head shows, and nothing more, so it is quick to compare with the draw before. */
-export function drawnHead({ note, sound, range, clef, labels, thread }: SoundProps) {
+export function drawnHead({ timeline, note, sound, range, clef, labels, thread }: SoundProps) {
   const name = sound.pitch === undefined ? (sound.drum?.name ?? '') : writtenPitchName(sound.pitch);
   return {
     thread,
     range,
     clef,
     start: note.at,
-    seconds: note.seconds,
+    x: timeX(timeline, note.at),
+    endX: timeX(timeline, note.at + note.seconds),
     noteBlock: note.written.source?.block,
     isHollow: note.written.value.bottom < LONGEST_FILLED_BOTTOM,
     dots: note.written.dots,
@@ -122,11 +126,11 @@ function OvalHead({ head, x, y }: { head: DrawnHead; x: number; y: number }) {
 // Every change writes the notes again from bar 1, so a head is drawn again only when it differs.
 /** One sound's head, with a faint line after it as long as it sounds: a button carrying the block that gave it, so it can be found and changed. */
 export const SoundHead = memo(function SoundHead({ head }: { head: DrawnHead }) {
-  const x = timeX(head.start);
+  const { x } = head;
   const y = stepY(head.range, head.step);
   return (
     <g data-thread={head.thread}>
-      <NoteTail start={head.start} length={head.seconds} headX={head.headX} y={y} />
+      <NoteTail headX={x + head.headX} endX={head.endX} y={y} />
       <g
         role="button"
         className="live-score-note"
@@ -152,12 +156,13 @@ export const SoundHead = memo(function SoundHead({ head }: { head: DrawnHead }) 
 
 /** Every head of a written staff. */
 export function WrittenHeads({ plan, labels }: { plan: WrittenStaffPlan; labels: Labels }) {
+  const timeline = useContext(TimelineContext);
   const { range, clef } = plan;
   return plan.notes.flatMap((note, noteIndex) =>
     note.sounds.map((sound, index) => (
       <SoundHead
         key={`${String(noteIndex)}-${String(index)}`}
-        head={drawnHead({ note, sound, range, clef, labels })}
+        head={drawnHead({ timeline, note, sound, range, clef, labels })}
       />
     )),
   );
