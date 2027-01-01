@@ -24,7 +24,7 @@ a stack's pickup and for edits.
   key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
   ties, tuplets; accidentals by the bar, beams as the score joins them, stems by the note farthest from the
   middle line (drum stems up). In a chord, heads a second apart stand either side of the stem, accidentals step left until clear, dots share one column (`chord-places.ts`), and the bar line leaves them room. Heads keep their run time and block (`data-block`, a button), so
-  only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
+  only spacing is by time, widened only where a bar line, key or meter needs room; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
 - **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a row per key, keys
   named on the left (`C4`, `C♯4`…), each note a bar as long as its sound, joined to the bar before
@@ -98,7 +98,7 @@ a stack's pickup and for edits.
   pass to its end, notes from an action called in the loop too (a run not ended yet spans all
   since). Nested loops stack, the outer one higher. A bracket is a button: a click or Enter shows
   its loop block.
-- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter starts a new bar at the thread's next note. A key or meter change at a bar line sits just after it, and the line moves left to make room, so the change never touches the bar's first note (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
+- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter starts a new bar at the thread's next note. A key or meter change at a bar line sits just after it, and the line moves left to make room, so the change never touches the bar's first note (every staff of a thread leaves the pitch staff's room). Where the notes around a bar line, or around a key change in the middle of a bar, are too short to leave room for it, the time between them is drawn wider, the same on every staff, so nothing covers the note before (`bar-room.ts`). In the piano roll, which writes no signs, a bar line stands right where its bar starts. A grand staff writes its key on both staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
 - **Key in force:** the staff names stay in view while the timeline scrolls, and a pitch staff's name cell repeats the key after its clef, as sheet music writes clef and key again at the start of every line: the last key signature that has scrolled in under the names (`key-in-force.tsx`), on both staves of a grand staff, in Separate parts and Condensed. Before scrolling it shows nothing, as the timeline's own key is in view; C major shows no signs. The time signature is not repeated. The name column has room for seven signs.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every screen frame while the program runs. The view follows it until you scroll sideways; **Follow** brings it back.
 - **Fits its music:** the score's frame is only as tall as its staves, plus one staff of room below the last (`ROOM_BELOW_PIXELS`), and only as wide as its bars; it grows a staff at a time as turtles arrive, up to the window's room, then scrolls. It never shrinks below its first staff, any loop brackets over it and the room under it (`use-first-row-floor.ts`): a window too short for that scrolls itself, and a zoom there keeps its point by scrolling the window too. Nothing is stretched to fill the window, and before the first Play only the words show. The window opens just big enough for the toolbar and one staff at 100%, then grows with the music, up to the room in the workspace, until the user moves or resizes it.
@@ -110,6 +110,7 @@ The parts, each in its own file:
 
 - `read-messages.ts`: checks each message's fields, since they come from other plugins;
 - `live-score.ts`: the score model, plain data and plain functions, with no React;
+- `score-layout.ts`: plans every staff, and the one timeline they are all drawn along;
 - `bars.ts`: which bar each note starts in, from the project's meter and music's changes to it, and where bar lines go;
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
@@ -117,8 +118,7 @@ The parts, each in its own file:
 - `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`: pitch names, the staves' lines and steps, a note value's head;
 - `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
-- `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
-- `turtle-path.ts`: the lines a turtle's moves drew, as SVG path data, and the square that fits them;
+- `turtle-clef-plan.ts`, `move-words.ts`, `turtle-path.ts`: where each move goes on the turtle clef, its words, and the lines the moves drew;
 - `path-strip-plan.ts`: the path each square of the path strip draws, going on from the square before;
 - `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;

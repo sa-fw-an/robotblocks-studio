@@ -1,6 +1,7 @@
 import type { BlockId } from '@rbs/plugin-api';
 import type { LiveLoopEnd, LivePass, LiveThread } from './live-score';
 import { timeX } from './timeline';
+import type { Timeline } from './timeline';
 import { planTurtleClef } from './turtle-clef-plan';
 
 /** A loop bracket, in pixels along the timeline: its loop block, where its notes and moves begin and end, its passes, where each pass after the first begins, and how high it stacks (0 is lowest). */
@@ -29,12 +30,12 @@ type Mark = { notesBefore: number; movesBefore: number };
 type MarkedRun = { run: LoopRun; from: Mark; to: Mark };
 
 // Notes sit at their run time; moves where the turtle clef draws them, grace moves apart.
-function playedIn(thread: LiveThread): Played {
+function playedIn(thread: LiveThread, timeline: Timeline): Played {
   const notes = thread.notes.map((note) => ({
-    left: timeX(note.start),
-    right: timeX(note.start + note.length),
+    left: timeX(timeline, note.start),
+    right: timeX(timeline, note.start + note.length),
   }));
-  const moves = planTurtleClef(thread.moves).map(({ x }) => ({ left: x, right: x }));
+  const moves = planTurtleClef(thread.moves, timeline).map(({ x }) => ({ left: x, right: x }));
   return { notes, moves };
 }
 
@@ -117,8 +118,8 @@ function levelsOf(runs: readonly MarkedRun[]): number[] {
 }
 
 /** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves played from its first pass to its end, nested loops stacked. */
-export function findLoopBrackets(thread: LiveThread): LoopBracket[] {
-  const played = playedIn(thread);
+export function findLoopBrackets(thread: LiveThread, timeline: Timeline): LoopBracket[] {
+  const played = playedIn(thread, timeline);
   const runs = findRuns(thread)
     .flatMap((run) => markRun(run, thread))
     .filter(({ from, to }) => placesBetween(played, from, to).length > 0);

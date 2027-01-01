@@ -6,7 +6,7 @@ import type { ScoreKey, ScorePart, WrittenNote } from '../../score/services';
 import { barStarts } from '../bars';
 import { clearSigns } from '../change-room';
 import { planCondensedScore } from '../condensed-score';
-import { timeX } from '../timeline';
+import { EVEN_TIMELINE, timeX } from '../timeline';
 import { CondensedStaff } from '../tools/condensed-staff';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
@@ -76,7 +76,10 @@ function signX(name: string): number | undefined {
 
 function dotPlace(name: string) {
   const dot = headOf(name).querySelector('circle');
-  return { x: Number(dot?.getAttribute('cx')) - timeX(0), y: Number(dot?.getAttribute('cy')) };
+  return {
+    x: Number(dot?.getAttribute('cx')) - timeX(EVEN_TIMELINE, 0),
+    y: Number(dot?.getAttribute('cy')),
+  };
 }
 
 test('of two notes a second apart, the upper one stands right of the stem, up or down', () => {
@@ -123,14 +126,14 @@ test('a tie between two seconds starts and ends clear of their heads', () => {
   const starts = [...document.querySelectorAll('.live-score-tie')].map((tie) =>
     Number(tie.getAttribute('d')?.split(' ')[1]),
   );
-  expect(starts).toEqual([timeX(0) + 15, timeX(0) + 15]);
+  expect(starts).toEqual([timeX(EVEN_TIMELINE, 0) + 15, timeX(EVEN_TIMELINE, 0) + 15]);
 });
 
 test('a bar line leaves room for the accidentals of the chord after it', () => {
   drawStaff([chord(['C4'], 0, { length: makeFraction(1, 1) })], [chord(['F#4', 'A#4', 'C#5'], 2)]);
 
   const line = Number(document.querySelector('.live-score-bar line')?.getAttribute('x1'));
-  const signs = ['F#4', 'A#4', 'C#5'].map((name) => timeX(2) + (signX(name) ?? 0));
+  const signs = ['F#4', 'A#4', 'C#5'].map((name) => timeX(EVEN_TIMELINE, 2) + (signX(name) ?? 0));
   expect(line).toBeLessThan(Math.min(...signs) - 3);
 });
 

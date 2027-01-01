@@ -10,7 +10,8 @@ import { countPlays } from '../live-score';
 import { ROW_PIXELS } from '../piano-roll-plan';
 import type { ScoreKeeper } from '../score-keeper';
 import { STEP_PIXELS } from '../staff-layout';
-import { PIXELS_PER_SECOND, timeAt } from '../timeline';
+import { timeAt, timeX } from '../timeline';
+import type { Timeline } from '../timeline';
 import type { NoteDrop } from './use-note-drag';
 import { NOTE } from './use-note-keys';
 
@@ -36,10 +37,17 @@ function moveUpOrDown(
 }
 
 /** What letting go of a dragged note changes, as the words to show; undefined when it changes nothing. */
-export function dropEdit(api: PluginApi, keeper: ScoreKeeper, drop: NoteDrop): string | undefined {
+export function dropEdit(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  drop: NoteDrop,
+  timeline: Timeline,
+): string | undefined {
   if (drop.edit === 'length') {
     const noteBlock = drop.note.getAttribute('data-note') ?? '';
-    return stretchNoteLength(api, keeper, noteBlock, drop.dx / PIXELS_PER_SECOND);
+    const end = Number(drop.note.getAttribute('data-end'));
+    const droppedAt = timeAt(timeline, timeX(timeline, end) + drop.dx);
+    return stretchNoteLength(api, keeper, noteBlock, droppedAt - end);
   }
   const pixels = PIXELS_PER_STEP[drop.edit];
   if (pixels === undefined) return undefined;
@@ -53,7 +61,7 @@ function rollSpotOfNote(note: Element): RollSpot | undefined {
   const roll = note.closest('[data-roll-thread]');
   const key = note.getAttribute('data-key');
   if (roll === null || key === null) return undefined;
-  const time = timeAt(Number(note.getAttribute('data-x')));
+  const time = Number(note.getAttribute('data-start'));
   return { thread: Number(roll.getAttribute('data-roll-thread')), key: Number(key), time };
 }
 
@@ -118,11 +126,11 @@ export function repeatWords(
   return api.text.find('edit.changesAll').replace('{count}', String(count));
 }
 
-/** The empty spot of a piano roll under the pointer: its thread, the key of its row and its run time; undefined off a roll or on a note. `zoom` is how big the score is drawn. */
+/** The empty spot of a piano roll under the pointer: its thread, the key of its row and its run time; undefined off a roll or on a note. `zoom` is how big the score is drawn, and `timeline` how it is spaced. */
 export function rollSpotAt(
   target: EventTarget,
   pointer: { clientX: number; clientY: number },
-  zoom: number,
+  { zoom, timeline }: { zoom: number; timeline: Timeline },
 ): RollSpot | undefined {
   if (!(target instanceof Element) || target.closest(NOTE) !== null) return undefined;
   const roll = target.closest('[data-roll-thread]');
@@ -133,6 +141,6 @@ export function rollSpotAt(
   return {
     thread: Number(roll.getAttribute('data-roll-thread')),
     key: Number(roll.getAttribute('data-roll-top')) - row,
-    time: timeAt((pointer.clientX - box.left) / zoom),
+    time: timeAt(timeline, (pointer.clientX - box.left) / zoom),
   };
 }

@@ -1,5 +1,6 @@
 import type { TurtleMoved } from './read-messages';
 import { timeX } from './timeline';
+import type { Timeline } from './timeline';
 
 /** The turtle clef's five lines, top to bottom: one kind of move per line. */
 export const CLEF_LINES = ['forward', 'back', 'left', 'right', 'set'] as const;
@@ -42,7 +43,7 @@ function halfRoom(move: TurtleMoved): number {
 
 // Each grace move sits one half room after the one before ends; the group ends a half room
 // before its moment, but never starts before the lead-in.
-function graceXs(group: readonly TurtleMoved[]): number[] {
+function graceXs(group: readonly TurtleMoved[], timeline: Timeline): number[] {
   const offsets: number[] = [];
   let offset = 0;
   group.forEach((move, index) => {
@@ -52,19 +53,19 @@ function graceXs(group: readonly TurtleMoved[]): number[] {
   });
   const last = group.at(-1);
   const end = offset + (last === undefined ? 0 : 2 * halfRoom(last));
-  const first = Math.max(timeX(group[0]?.at ?? 0) - end, LEAD_IN);
+  const first = Math.max(timeX(timeline, group[0]?.at ?? 0) - end, LEAD_IN);
   return offsets.map((place) => first + place);
 }
 
 /** Lays out a thread's moves on the turtle clef. A move alone at its moment sits at that moment; several at one moment are grace moves bunched just before it, in the order they ran. */
-export function planTurtleClef(moves: readonly TurtleMoved[]): PlannedMove[] {
+export function planTurtleClef(moves: readonly TurtleMoved[], timeline: Timeline): PlannedMove[] {
   return groupByMoment(moves).flatMap((group) => {
     const isGrace = group.length > 1;
-    const xs = graceXs(group);
+    const xs = graceXs(group, timeline);
     return group.map((move, index) => ({
       move,
       line: lineOf(move),
-      x: isGrace ? (xs[index] ?? 0) : timeX(move.at),
+      x: isGrace ? (xs[index] ?? 0) : timeX(timeline, move.at),
       isGrace,
     }));
   });

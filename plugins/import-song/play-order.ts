@@ -1,61 +1,32 @@
+import { findRepeats } from './find-repeats';
+import type { BarRepeats, Repeat } from './find-repeats';
 import type { BarRepeat, JumpMark } from './services';
 
-// A repeat played more often than this is a broken file, and would make a huge project.
-const MOST_PASSES = 16;
 // Jumps that would play more bars than this are a broken file, not music.
 const MOST_PLAYED_BARS = 20000;
-
-function hasEndings(bar: BarRepeat | undefined): boolean {
-  return bar !== undefined && bar.endings.length > 0;
-}
 
 function hasJump(bar: BarRepeat | undefined, jump: JumpMark): boolean {
   return bar !== undefined && bar.jumps.includes(jump);
 }
 
-// How many times the repeat that ends at each bar plays in all. With endings, it is the largest number
-// of the endings from that bar on: with `|1 … :|2 …` twice, with `|1 … :|2 … :|3 …` three times.
-function timesPlayed(bars: readonly BarRepeat[]): number[] {
-  let lastEnding = 0;
-  const times = bars.toReversed().map((bar) => {
-    lastEnding = hasEndings(bar) ? Math.max(lastEnding, ...bar.endings) : 0;
-    if (bar.endsRepeat === 0) return 0;
-    return Math.min(hasEndings(bar) ? lastEnding : bar.endsRepeat, MOST_PASSES);
-  });
-  return times.toReversed();
-}
-
-// A repeat that starts in an ending, as in `:|2 |: … :|`, is played after that ending was chosen, so
-// from its sign on, the ending's bars play every time. A first ending there is the new repeat's own.
-function readyBars(bars: readonly BarRepeat[]): BarRepeat[] {
-  const times = timesPlayed(bars);
-  let isChosen = false;
-  return bars.map((bar, index) => {
-    const before = bars[index - 1];
-    const isNewEnding = bar.endings.join() !== before?.endings.join();
-    if (isNewEnding) isChosen = false;
-    const isOwnEnding = isNewEnding && bar.endings.includes(1);
-    if (bar.startsRepeat && hasEndings(before) && !isOwnEnding) isChosen = true;
-    return { ...bar, endsRepeat: times[index] ?? 0, endings: isChosen ? [] : bar.endings };
-  });
-}
-
-/** Where play has got to: the bar, the bar its repeat goes back to, which time through it is, and
- * whether play has jumped back by a D.C. or D.S. */
-type Place = { index: number; start: number; pass: number; isJumpedBack: boolean };
+/** Where play has got to: the bar, the bar play last jumped to, which time through each repeat begun it
+ * is, and whether play has jumped back by a D.C. or D.S. */
+type Place = {
+  index: number;
+  jumpedTo: number;
+  passes: Map<Repeat, number>;
+  isJumpedBack: boolean;
+};
 
 // After a jump back, a repeat is played once, on its last pass, so only its last ending plays, as
 // the standard rule is, unless the file says the repeat is played after the jump too.
-function firstPass(bars: readonly BarRepeat[], start: number, isJumpedBack: boolean): number {
-  if (!isJumpedBack) return 1;
-  const end = bars.findIndex((bar, index) => index >= start && bar.endsRepeat > 0);
-  const bar = bars[end];
-  if (bar === undefined || bar.isRepeatedAfterJump) return 1;
-  return bar.endsRepeat;
+function passOf(place: Place, repeat: Repeat): number {
+  const isLastPass = place.isJumpedBack && !repeat.isRepeatedAfterJump;
+  return place.passes.get(repeat) ?? (isLastPass ? repeat.times : 1);
 }
 
-function sectionFrom(bars: readonly BarRepeat[], index: number, isJumpedBack: boolean): Place {
-  return { index, start: index, pass: firstPass(bars, index, isJumpedBack), isJumpedBack };
+function placeAt(index: number): Place {
+  return { index, jumpedTo: index, passes: new Map(), isJumpedBack: true };
 }
 
 /** The song's jumps: the bars whose D.C. or D.S. is taken, and its coda signs, found once, as looking for them at every bar would freeze the page on a long song. */
@@ -94,56 +65,53 @@ function jumpPlace(bars: readonly BarRepeat[], place: Place, jumps: Jumps): Plac
   const bar = bars[index];
   if (isJumpedBack && hasJump(bar, 'fine')) return { ...place, index: bars.length };
   const coda = isJumpedBack ? codaFrom(bars, index, jumps) : undefined;
-  if (coda !== undefined) return sectionFrom(bars, coda, true);
+  if (coda !== undefined) return placeAt(coda);
   if (jumps.taken.has(index)) return undefined;
   if (hasJump(bar, 'daCapo') || hasJump(bar, 'dalSegno')) {
     jumps.taken.add(index);
     const target = hasJump(bar, 'daCapo') ? 0 : segnoBefore(bars, index);
-    return sectionFrom(bars, target, true);
+    return placeAt(target);
   }
   return undefined;
 }
 
-// After a bar: back to the repeat's start for the next pass, a jump, or on to the next bar. Once a
-// repeat is done, or its last ending, the next repeat starts after it.
-function nextPlace(
+// After a bar that played: back to its repeat's start for the next pass, but never to before where play
+// last jumped to, or a jump; undefined to go on.
+function placeBack(
   bars: readonly BarRepeat[],
+  repeat: Repeat | undefined,
   place: Place,
-  isPlayed: boolean,
   jumps: Jumps,
-): Place {
-  const { index, start, pass } = place;
-  const bar = bars[index];
-  const onward = { ...place, index: index + 1 };
-  if (!isPlayed || bar === undefined) return onward;
-  if (pass < bar.endsRepeat) {
-    return { ...place, index: start, pass: pass + 1 };
+): Place | undefined {
+  if (repeat !== undefined && passOf(place, repeat) < repeat.times) {
+    place.passes.set(repeat, passOf(place, repeat) + 1);
+    return { ...place, index: Math.max(repeat.start, place.jumpedTo) };
   }
-  const jumped = jumpPlace(bars, place, jumps);
-  if (jumped !== undefined) return jumped;
-  const isLastEndingDone = hasEndings(bar) && !hasEndings(bars[index + 1]);
-  if (bar.endsRepeat > 0 || isLastEndingDone) {
-    return sectionFrom(bars, index + 1, place.isJumpedBack);
-  }
-  return onward;
+  return jumpPlace(bars, place, jumps);
+}
+
+// A repeat that is over starts again from its first pass if an outer repeat comes back to it.
+function placeAfter(place: Place, { over }: BarRepeats): Place {
+  for (const repeat of over) place.passes.delete(repeat);
+  return { ...place, index: place.index + 1 };
 }
 
 /** The bars' indexes in played order: repeats, endings, then D.C. and D.S. jumps (README, playOrder).
  * Undefined when they would play more than 20000 bars, which only a broken file does. */
-export function playOrder(writtenBars: readonly BarRepeat[]): number[] | undefined {
-  if (writtenBars.length > MOST_PLAYED_BARS) return undefined;
-  const bars = readyBars(writtenBars);
+export function playOrder(bars: readonly BarRepeat[]): number[] | undefined {
+  if (bars.length > MOST_PLAYED_BARS) return undefined;
+  const repeats = findRepeats(bars);
   const order: number[] = [];
   const jumps = findJumps(bars);
-  let place = sectionFrom(bars, 0, false);
+  let place: Place = { index: 0, jumpedTo: 0, passes: new Map(), isJumpedBack: false };
   for (let bar = bars[0]; bar !== undefined; bar = bars[place.index]) {
-    if (bar.startsRepeat && place.index !== place.start) {
-      place = sectionFrom(bars, place.index, place.isJumpedBack);
-    }
-    const isPlayed = !hasEndings(bar) || bar.endings.includes(place.pass);
+    const here = repeats[place.index] ?? { over: [] };
+    const chooser = here.choosesEnding;
+    const isPlayed = chooser === undefined || bar.endings.includes(passOf(place, chooser));
     if (isPlayed) order.push(place.index);
     if (order.length > MOST_PLAYED_BARS) return undefined;
-    place = nextPlace(bars, place, isPlayed, jumps);
+    const back = isPlayed ? placeBack(bars, here.goesBack, place, jumps) : undefined;
+    place = back ?? placeAfter(place, here);
   }
   return order;
 }

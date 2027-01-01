@@ -60,6 +60,48 @@ test('a repeat that starts in the second ending plays that ending every time', (
   }
 });
 
+test('a first ending alone plays once, and the repeat goes on without it', () => {
+  expect(playOrder([bar(), bar({ endings: [1], endsRepeat: 2 }), bar()])).toEqual([0, 1, 0, 2]);
+});
+
+const START = bar({ startsRepeat: true });
+const END = bar({ endsRepeat: 2 });
+const ONE_BAR_REPEAT = bar({ startsRepeat: true, endsRepeat: 2 });
+
+test('a repeat inside another plays in full each time the outer one comes round', () => {
+  expect(playOrder([START, ONE_BAR_REPEAT, END, bar()])).toEqual([0, 1, 1, 2, 0, 1, 1, 2, 3]);
+  expect(playOrder([START, START, ONE_BAR_REPEAT, END, END])).toEqual([
+    0, 1, 2, 2, 3, 1, 2, 2, 3, 4, 0, 1, 2, 2, 3, 1, 2, 2, 3, 4,
+  ]);
+});
+
+test('the inner repeat and the outer one each keep their own endings', () => {
+  const first = bar({ endings: [1], endsRepeat: 2 });
+  const second = bar({ endings: [2] });
+
+  expect(playOrder([START, START, first, second, END])).toEqual([
+    0, 1, 2, 1, 3, 4, 0, 1, 2, 1, 3, 4,
+  ]);
+  expect(playOrder([START, ONE_BAR_REPEAT, first, second])).toEqual([0, 1, 1, 2, 0, 1, 1, 3]);
+});
+
+test('a repeat inside a first ending plays only on the first pass', () => {
+  const inner = bar({ startsRepeat: true, endsRepeat: 2, endings: [1] });
+  const first = bar({ endings: [1], endsRepeat: 2 });
+
+  expect(playOrder([START, inner, first, bar({ endings: [2] })])).toEqual([0, 1, 1, 2, 0, 3]);
+});
+
+test('a repeat sign that nothing ends holds no repeat', () => {
+  expect(playOrder([START, ONE_BAR_REPEAT, bar()])).toEqual([0, 1, 1, 2]);
+});
+
+test('after a jump back, a repeat inside another plays once too', () => {
+  const bars = [START, ONE_BAR_REPEAT, END, bar({ jumps: ['daCapo'] })];
+
+  expect(playOrder(bars)).toEqual([0, 1, 1, 2, 0, 1, 1, 2, 3, 0, 1, 2, 3]);
+});
+
 test('a first ending right after a second one belongs to the repeat that starts there', () => {
   const first = bar({ endings: [1], endsRepeat: 2 });
   const second = bar({ endings: [2] });
@@ -118,6 +160,14 @@ test('a repeat the file plays after the jump too is played again', () => {
   const bars = [bar({ endsRepeat: 2, isRepeatedAfterJump: true }), bar({ jumps: ['daCapo'] })];
 
   expect(playOrder(bars)).toEqual([0, 0, 1, 0, 0, 1]);
+});
+
+test('a coda that the file repeats after the jump goes back to the coda sign, not before it', () => {
+  const coda = bar({ jumps: ['coda'], endsRepeat: 2, isRepeatedAfterJump: true });
+
+  expect(playOrder([bar(), bar({ jumps: ['toCoda'] }), bar({ jumps: ['daCapo'] }), coda])).toEqual([
+    0, 1, 2, 0, 1, 3, 3,
+  ]);
 });
 
 test('jumps that would play more than 20000 bars give no order', () => {
